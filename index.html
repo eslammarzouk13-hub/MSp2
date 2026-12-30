@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563EB">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="قسم SP2">
+    <title>قسم SP2 - إدارة المهام الميدانية</title>
+    <link id="dynamicFavicon" rel="icon" type="image/png" href="icon-192.png">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png">
+    <link id="dynamicManifest" rel="manifest" href="manifest.webmanifest">
+    <style>
+        /* Design tokens & clean light theme */
+        :root {
+            --bg: #F4F6F9;
+            --surface: #FFFFFF;
+            --surface-soft: #F8FAFC;
+            --border: #E2E8F0;
+            --border-strong: #CBD5E1;
+            --text: #0F172A;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --teal: #0D9488;
+            --teal-hover: #0F766E;
+            --whatsapp: #16A34A;
+            --whatsapp-hover: #15803D;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --warn-bg: #EEF2FF;
+            --warn-text: #4F46E5;
+            --info-bg: #F0FDFA;
+            --info-text: #0F766E;
+            --ok-bg: #ECFDF5;
+            --ok-text: #15803D;
+            --radius: 14px;
+            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --popover-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 56px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--teal));
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-sub {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs {
+            display: inline-flex;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .nav-tab {
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* Buttons */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 16px;
+            transition: background-color 0.15s ease, transform 0.08s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 12px;
+            border-radius: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: #FFFFFF;
+        }
+
+        .btn-teal:hover {
+            background: var(--teal-hover);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #FFFFFF;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-hover);
+        }
+
+        .btn-dark {
+            background: var(--text);
+            color: #FFFFFF;
+        }
+
+        .btn-soft {
+            background: var(--surface-soft);
+            color: var(--text);
+            border-color: var(--border-strong);
+        }
+
+        .btn-soft:hover {
+            background: #EEF2F6;
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: #FECACA;
+        }
+
+        /* Cards & Sections */
+        .section {
+            margin-top: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-box {
+            border-top: 4px solid var(--border-strong);
+        }
+
+        .stat-box.is-total { border-top-color: var(--text); }
+        .stat-box.is-active { border-top-color: var(--primary); }
+        .stat-box.is-done { border-top-color: var(--teal); }
+        .stat-box.is-amount { border-top-color: #0F766E; }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .stat-value {
+            margin-top: 6px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        /* Teams Page Styles */
+        .teams-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .teams-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .team-card {
+            border-top: 5px solid var(--primary);
+        }
+
+        .team-card.team-2 {
+            border-top-color: var(--teal);
+        }
+
+        .team-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .team-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .team-lead {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .rating-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            white-space: nowrap;
+        }
+
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .team-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .team-mini-stat {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
+
+        .team-mini-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .team-mini-val {
+            font-size: 15px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .members-box {
+            margin-top: 14px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .members-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .member-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        @media (min-width: 540px) {
+            .member-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 12.5px;
+        }
+
+        .member-role {
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .team-orders-list {
+            margin-top: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .team-order-row {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: var(--surface);
+        }
+
+        .team-order-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .confirm-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .confirm-yes {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+        }
+
+        .confirm-no {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            margin-top: 6px;
+        }
+
+        .team-badge.t2 {
+            background: var(--info-bg);
+            color: var(--info-text);
+        }
+
+        /* Print Controls & Popovers */
+        .print-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .print-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .print-box {
+            position: relative;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .print-box-title {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .selected-date-readout {
+            min-height: 38px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .calendar-popover {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            left: 0;
+            z-index: 45;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            box-shadow: var(--popover-shadow);
+            padding: 14px;
+            display: none;
+        }
+
+        .calendar-popover.open {
+            display: block;
+        }
+
+        .cal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cal-title {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .cal-nav-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-strong);
+            color: var(--text);
+        }
+
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .month-btn {
+            padding: 10px 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 10px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            color: var(--text);
+            position: relative;
+        }
+
+        .month-btn.has-records {
+            border-color: #99F6E4;
+            background: var(--ok-bg);
+            color: var(--ok-text);
+        }
+
+        .month-btn.selected {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #FFFFFF;
+        }
+
+        .weekdays-grid, .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .weekday-cell {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding: 4px 0;
+        }
+
+        .day-btn {
+            height: 36px;
+            padding: 0;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 9px;
+            background: var(--surface-soft);
+            border: 1px solid transparent;
+            color: var(--text);
+            position: relative;
+        }
+
+        .day-btn.muted {
+            color: #94A3B8;
+            background: transparent;
+        }
+
+        .day-btn.has-records::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--primary);
+        }
+
+        .day-btn.selected {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .day-btn.selected::after {
+            background: #FFFFFF;
+        }
+
+        /* Inputs */
+        input, select, textarea {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--surface-soft);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            background: var(--surface);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 84px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .date-picker-wrap {
+            position: relative;
+        }
+
+        .date-picker-trigger {
+            width: 100%;
+            text-align: right;
+            min-height: 42px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Search & Filters */
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            margin-top: 12px;
+        }
+
+        .chip {
+            white-space: nowrap;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--surface-soft);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .chip.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        /* Orders Grid */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 820px) {
+            .orders-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .order-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .order-ref {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .order-client {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-new { background: var(--info-bg); color: var(--info-text); }
+        .badge-active { background: #EFF6FF; color: #1D4ED8; }
+        .badge-wait { background: var(--warn-bg); color: var(--warn-text); }
+        .badge-done { background: var(--ok-bg); color: var(--ok-text); }
+        .badge-maint { background: #FEF3C7; color: #B45309; }
+        .badge-quote { background: #F3E8FF; color: #6B21A8; }
+        .badge-home { background: #E0F2FE; color: #0369A1; }
+
+        .meta-list {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: grid;
+            gap: 4px;
+        }
+
+        .order-desc {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text);
+            white-space: pre-wrap;
+        }
+
+        .order-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .order-amount {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--teal);
+        }
+
+        .order-payment {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 44px 18px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.48);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 580px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+            padding: 20px;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Luxury Confirmation Card inside Modal */
+        .success-box {
+            text-align: center;
+            padding: 16px 8px;
+        }
+
+        .luxury-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            padding: 24px 20px;
+            background: linear-gradient(145deg, #0F172A 0%, #1E293B 55%, #0F766E 100%);
+            color: #FFFFFF;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            margin-bottom: 18px;
+            animation: luxPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 55%);
+            pointer-events: none;
+        }
+
+        .luxury-seal {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .luxury-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #E2E8F0;
+            margin-bottom: 8px;
+        }
+
+        .success-title {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 900;
+            color: #FFFFFF;
+        }
+
+        .luxury-status-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 800;
+            background: #FFFFFF;
+            color: #0F172A;
+            margin: 4px 0 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .luxury-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+            text-align: right;
+        }
+
+        .luxury-meta-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+
+        /* Floating Luxury Banner */
+        .lux-banner {
+            position: fixed;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-18px);
+            z-index: 85;
+            width: min(92vw, 480px);
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, var(--lux-accent, #0D9488) 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            padding: 14px 18px;
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lux-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .lux-banner-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .lux-banner-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lux-banner-title {
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+
+        .lux-banner-sub {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #E2E8F0;
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @keyframes luxPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            background: var(--text);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        /* Print output matching reference report cards */
+        #printArea {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+            .topbar, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner {
+                display: none !important;
+            }
+            #printArea {
+                display: block !important;
+                padding: 0;
+            }
+            .receipt-box {
+                --theme: #1D4ED8;
+                --theme-soft: #EFF6FF;
+                border: 1.5px solid #CBD5E1;
+                border-radius: 18px;
+                overflow: hidden;
+                width: 100%;
+                max-width: 560px;
+                min-height: 760px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                background: #FFFFFF;
+            }
+            .receipt-box.status-done { --theme: #15803D; --theme-soft: #ECFDF5; }
+            .receipt-box.status-active { --theme: #1D4ED8; --theme-soft: #EFF6FF; }
+            .receipt-box.status-wait { --theme: #4F46E5; --theme-soft: #EEF2FF; }
+            .receipt-box.status-new { --theme: #0F766E; --theme-soft: #F0FDFA; }
+            .receipt-box.status-maint { --theme: #B45309; --theme-soft: #FEF3C7; }
+            .receipt-box.status-quote { --theme: #6B21A8; --theme-soft: #F3E8FF; }
+            .receipt-box.status-home { --theme: #0369A1; --theme-soft: #E0F2FE; }
+
+            .print-brand-header {
+                background: var(--theme);
+                color: #FFFFFF;
+                padding: 18px 22px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-brand-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .print-logo-wrap {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .print-logo-box {
+                background: #FFFFFF;
+                color: var(--theme);
+                border-radius: 10px;
+                padding: 6px 14px;
+                font-weight: 900;
+                font-size: 18px;
+                line-height: 1.1;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-center-title {
+                font-size: 21px;
+                font-weight: 800;
+                color: #FFFFFF;
+            }
+            .print-meta-bar {
+                padding: 16px 20px 12px;
+                background: #FFFFFF;
+            }
+            .print-pills-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 12px;
+            }
+            .print-status-pill {
+                background: var(--theme);
+                color: #FFFFFF;
+                border-radius: 999px;
+                padding: 7px 18px;
+                font-size: 14px;
+                font-weight: 800;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-inq-box {
+                background: #F1F5F9;
+                color: #0F172A;
+                border-radius: 999px;
+                padding: 7px 16px;
+                font-size: 14px;
+                font-weight: 800;
+                direction: ltr;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-sub-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                font-size: 13px;
+                font-weight: 700;
+                color: #475569;
+                padding-bottom: 8px;
+                border-bottom: 1px solid #E2E8F0;
+            }
+            .print-body-wrap {
+                padding: 0 20px 20px;
+            }
+            table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+                border: 1px solid #CBD5E1;
+                border-radius: 14px;
+                overflow: hidden;
+                font-size: 13.5px;
+            }
+            th, td {
+                border-bottom: 1px solid #E2E8F0;
+                padding: 13px 14px;
+                text-align: right;
+                vertical-align: top;
+            }
+            tr:last-child th, tr:last-child td {
+                border-bottom: none;
+            }
+            th {
+                background: #F8FAFC !important;
+                color: #0F172A;
+                font-weight: 800;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                width: 185px;
+                border-left: 1px solid #E2E8F0;
+            }
+            .table-report th {
+                width: auto;
+                text-align: right;
+            }
+            .print-signature-footer {
+                margin-top: 22px;
+                padding: 14px 20px;
+                border-top: 1.5px dashed #CBD5E1;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+            }
+            .print-signature-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--theme-soft);
+                color: var(--theme);
+                border: 1px solid #CBD5E1;
+                border-radius: 10px;
+                padding: 8px 18px;
+                font-size: 13px;
+                font-weight: 800;
+                letter-spacing: 0.2px;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <div class="brand-badge">SP2</div>
+                <div>
+                    <h1 class="brand-title">قسم SP2 ⚡</h1>
+                    <p class="brand-sub">إدارة ومتابعة العملاء والفرق الميدانية</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="nav-tabs" role="tablist">
+                    <button type="button" class="nav-tab active" id="tabOrdersBtn" onclick="switchPage('orders')">📋 سجل العملاء</button>
+                    <button type="button" class="nav-tab" id="tabTeamsBtn" onclick="switchPage('teams')">👥 فرق SP2</button>
+                </div>
+                <button type="button" class="btn-primary" onclick="openCreateModal()">✨ تسجيل عميل جديد</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Luxury Floating Confirmation Banner -->
+    <div class="lux-banner" id="luxBanner" onclick="this.classList.remove('show')">
+        <div class="lux-banner-icon" id="luxBannerIcon">👑</div>
+        <div class="lux-banner-body">
+            <div class="lux-banner-title" id="luxBannerTitle">تم تسجيل الطلب</div>
+            <div class="lux-banner-sub" id="luxBannerSub">تمت المعاينة وحفظ البيانات</div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- ==================== PAGE 1: ORDERS ==================== -->
+        <div id="ordersPage">
+            <!-- Statistics -->
+            <section class="section stats-grid" id="statsGrid"></section>
+
+            <!-- Print Controls with Custom Arabic Calendars -->
+            <section class="section card">
+                <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير</div>
+                <div class="print-grid">
+                    <!-- Full Print -->
+                    <div class="print-box">
+                        <div class="print-box-title">📑 طباعة كاملة</div>
+                        <button type="button" class="btn-primary" onclick="printAll()">🖨️ طباعة كاملة</button>
+                    </div>
+
+                    <!-- Month Calendar Print -->
+                    <div class="print-box" id="monthPrintBox">
+                        <div class="print-box-title">🗓️ طباعة حسب الشهر</div>
+                        <div class="selected-date-readout" onclick="toggleMonthPopover(event)" style="cursor:pointer;">
+                            <span id="selectedMonthLabel">اختر الشهر من التقويم</span>
+                            <span>▾</span>
+                        </div>
+                        <button type="button" class="btn-teal" id="printMonthBtn" onclick="printByMonth()">🗓️ طباعة حسب الشهر</button>
+
+                        <div class="calendar-popover" id="monthPopover" onclick="event.stopPropagation()">
+                            <div class="cal-head">
+                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)">السابق</button>
+                                <div class="cal-title" id="monthCalYear"></div>
+                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(1)">التالي</button>
+                            </div>
+                            <div class="month-grid" id="monthGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Day Calendar Print -->
+                    <div class="print-box" id="dayPrintBox">
+                        <div class="print-box-title">📅 طباعة حسب اليوم</div>
+                        <div class="selected-date-readout" onclick="toggleDayPopover(event)" style="cursor:pointer;">
+                            <span id="selectedDayLabel">اختر اليوم من التقويم</span>
+                            <span>▾</span>
+                        </div>
+                        <button type="button" class="btn-dark" id="printDayBtn" onclick="printByDay()">📅 طباعة حسب اليوم</button>
+
+                        <div class="calendar-popover" id="dayPopover" onclick="event.stopPropagation()">
+                            <div class="cal-head">
+                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)">السابق</button>
+                                <div class="cal-title" id="dayCalTitle"></div>
+                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)">التالي</button>
+                            </div>
+                            <div class="weekdays-grid">
+                                <div class="weekday-cell">أحد</div>
+                                <div class="weekday-cell">إثنين</div>
+                                <div class="weekday-cell">ثلاثاء</div>
+                                <div class="weekday-cell">أربعاء</div>
+                                <div class="weekday-cell">خميس</div>
+                                <div class="weekday-cell">جمعة</div>
+                                <div class="weekday-cell">سبت</div>
+                            </div>
+                            <div class="days-grid" id="dayGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search & Filter -->
+            <section class="section card">
+                <input type="text" id="searchInput" oninput="renderOrders()" placeholder="🔍 ابحث بالعميل، الجوال، العنوان، أو رقم INQ..." aria-label="بحث">
+                <div class="filters" id="filterChips"></div>
+            </section>
+
+            <!-- Orders List -->
+            <section class="section">
+                <div class="orders-grid" id="ordersGrid"></div>
+                <div class="card empty-box" id="emptyState">📭 لا توجد طلبات مسجلة</div>
+            </section>
+        </div>
+
+        <!-- ==================== PAGE 2: TEAMS ==================== -->
+        <div id="teamsPage" style="display:none;">
+            <section class="section card">
+                <div class="teams-top-bar">
+                    <div>
+                        <h2 style="margin:0;font-size:18px;font-weight:900;">👥 صفحة فرق SP2 الميدانية (الفريق 1 والفريق 2)</h2>
+                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
+                            إتمام الطلبات حسب INQ، تأكيد الإسناد، سجل الشغل اليومي، والتقييم التلقائي حسب الأداء والتحصيل
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
+                        <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()">عرض كل الأيام</button>
+                        <button type="button" class="btn-whatsapp btn-sm" onclick="shareTeamsDailySummary()">💬 ملخص اليوم للجروب</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Summary Log Cards -->
+            <section class="section stats-grid" id="teamsSummaryStats"></section>
+
+            <!-- Teams Cards -->
+            <section class="teams-grid" id="teamsGrid"></section>
+        </div>
+    </main>
+
+    <!-- Create / Edit Order Modal -->
+    <div class="modal-backdrop" id="orderModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 class="modal-title" id="modalTitle">✨ تسجيل عميل جديد</h2>
+                <button type="button" class="btn-soft" onclick="closeModal()">✖️ إغلاق</button>
+            </div>
+
+            <form id="orderForm" onsubmit="handleSaveOrder(event)">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="dateInput">
+
+                <!-- 1. تاريخ الزيارة -->
+                <div class="date-picker-wrap">
+                    <label class="field-label">📅 تاريخ الزيارة</label>
+                    <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)">
+                        <span id="visitDateDisplay"></span>
+                        <span>▾</span>
+                    </button>
+
+                    <div class="calendar-popover" id="visitPopover" onclick="event.stopPropagation()">
+                        <div class="cal-head">
+                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)">السابق</button>
+                            <div class="cal-title" id="visitCalTitle"></div>
+                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)">التالي</button>
+                        </div>
+                        <div class="weekdays-grid">
+                            <div class="weekday-cell">أحد</div>
+                            <div class="weekday-cell">إثنين</div>
+                            <div class="weekday-cell">ثلاثاء</div>
+                            <div class="weekday-cell">أربعاء</div>
+                            <div class="weekday-cell">خميس</div>
+                            <div class="weekday-cell">جمعة</div>
+                            <div class="weekday-cell">سبت</div>
+                        </div>
+                        <div class="days-grid" id="visitGrid"></div>
+                    </div>
+                </div>
+
+                <!-- INQ | حالة الطلب -->
+                <div class="form-grid form-grid-2" style="margin-top:12px;">
+                    <div>
+                        <label class="field-label" for="inquiryInput">🔢 INQ</label>
+                        <input type="text" id="inquiryInput" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="statusInput">📌 حالة الطلب</label>
+                        <select id="statusInput" required>
+                            <option value=""></option>
+                            <option value="قيد التنفيذ">⚙️ قيد التنفيذ</option>
+                            <option value="مكتمل">✅ مكتمل</option>
+                            <option value="بانتظار التحويل">⏳ بانتظار التحويل</option>
+                            <option value="معاينة">🔍 معاينة</option>
+                            <option value="صيانة">🛠️ صيانة</option>
+                            <option value="طلب عرض سعر">📋 طلب عرض سعر</option>
+                            <option value="زيارة منزلية">🏠 زيارة منزلية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- تحويل الطلب للفريق (بداية التسجيل) -->
+                <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
+                    <label class="field-label" for="teamInput">👥 تحويل الطلب إلى فريق (اختياري عند التسجيل)</label>
+                    <select id="teamInput">
+                        <option value="">— غير محوّل (سجل عميل فقط) —</option>
+                        <option value="team1">🔵 تحويل إلى الفريق 1</option>
+                        <option value="team2">🟢 تحويل إلى الفريق 2</option>
+                    </select>
+                </div>
+
+                <!-- اسم العميل | رقم الجوال -->
+                <div class="form-grid form-grid-2" style="margin-top:12px;">
+                    <div>
+                        <label class="field-label" for="clientInput">👤 اسم العميل</label>
+                        <input type="text" id="clientInput" required>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="phoneInput">📱 رقم الجوال</label>
+                        <input type="tel" id="phoneInput" dir="ltr" required>
+                    </div>
+                </div>
+
+                <!-- العنوان -->
+                <div style="margin-top:12px;">
+                    <label class="field-label" for="addressInput">📍 العنوان</label>
+                    <input type="text" id="addressInput" required>
+                </div>
+
+                <!-- نوع الخدمة -->
+                <div style="margin-top:12px;">
+                    <label class="field-label" for="descInput">📝 نوع الخدمة / تفاصيل العمل</label>
+                    <textarea id="descInput" required></textarea>
+                </div>
+
+                <!-- المبلغ | طريقة الدفع -->
+                <div class="form-grid form-grid-2" style="margin-top:12px;">
+                    <div>
+                        <label class="field-label" for="amountInput">💰 المبلغ / السعر</label>
+                        <input type="number" id="amountInput" step="0.01" min="0" required>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="paymentInput">💳 طريقة الدفع (اختياري)</label>
+                        <select id="paymentInput">
+                            <option value="">-- اختياري --</option>
+                            <option value="كاش">💵 كاش</option>
+                            <option value="تحويل بنكي">🏦 تحويل بنكي</option>
+                            <option value="شبكة">💳 شبكة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary" style="flex:1;">💾 حفظ البيانات</button>
+                    <button type="button" class="btn-soft" onclick="closeModal()">إلغاء</button>
+                </div>
+            </form>
+
+            <div class="success-box" id="saveSuccessBox" style="display:none;">
+                <div class="luxury-card" id="luxuryConfirmCard">
+                    <div class="luxury-seal" id="luxurySeal">👑</div>
+                    <div class="luxury-kicker">SP2 • تأكيد فوري</div>
+                    <h3 class="success-title" id="luxuryMainTitle">تم تسجيل الطلب</h3>
+                    <div class="luxury-status-line" id="luxuryStatusLine">🔍 تمت المعاينة</div>
+                    <div class="luxury-meta" id="luxuryMetaGrid"></div>
+                </div>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button type="button" class="btn-primary" id="printSavedClientBtn">🖨️ طباعة بيانات العميل</button>
+                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">💬 واتساب</button>
+                    <button type="button" class="btn-teal" id="imageSavedClientBtn">🖼️ إرسال صورة</button>
+                    <button type="button" class="btn-soft" onclick="closeModal()">✖️ إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Team Member Modal -->
+    <div class="modal-backdrop" id="memberModal">
+        <div class="modal-card" style="max-width:440px;">
+            <div class="modal-head">
+                <h2 class="modal-title" id="memberModalTitle">➕ إضافة عضو للفريق</h2>
+                <button type="button" class="btn-soft btn-sm" onclick="closeMemberModal()">✖️</button>
+            </div>
+            <form onsubmit="handleAddMember(event)">
+                <input type="hidden" id="memberTeamId">
+                <div>
+                    <label class="field-label" for="memberRoleInput">الدور / المسمى الوظيفي</label>
+                    <select id="memberRoleInput" required>
+                        <option value="مشرف القسم">مشرف القسم</option>
+                        <option value="الفني المختص">الفني المختص</option>
+                        <option value="مساعد الفني">مساعد الفني</option>
+                        <option value="عامل">عامل</option>
+                        <option value="سائق">سائق</option>
+                        <option value="فني إضافي">فني إضافي</option>
+                    </select>
+                </div>
+                <div style="margin-top:12px;">
+                    <label class="field-label" for="memberNameInput">الاسم</label>
+                    <input type="text" id="memberNameInput" placeholder="مثال: م/ أحمد" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary" style="flex:1;">حفظ العضو</button>
+                    <button type="button" class="btn-soft" onclick="closeMemberModal()">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Area -->
+    <div id="printArea" dir="rtl"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const STORAGE_KEY = 'sp2_orders_v1';
+        const TEAMS_KEY = 'sp2_teams_v1';
+        const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'زيارة منزلية'];
+        const MONTHS_AR = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        const DEFAULT_TEAMS = {
+            team1: {
+                id: 'team1',
+                name: 'الفريق الأول (SP2 - T1)',
+                lead: 'مشرف القسم',
+                members: [
+                    { id: 'm1', role: 'مشرف القسم', name: '' },
+                    { id: 'm2', role: 'الفني المختص', name: 'م/' },
+                    { id: 'm3', role: 'مساعد الفني', name: '' },
+                    { id: 'm4', role: 'عامل', name: '' },
+                    { id: 'm5', role: 'عامل', name: '' },
+                    { id: 'm6', role: 'سائق', name: '' }
+                ]
+            },
+            team2: {
+                id: 'team2',
+                name: 'الفريق الثاني (SP2 - T2)',
+                lead: 'مشرف القسم',
+                members: [
+                    { id: 'm21', role: 'مشرف القسم', name: '' },
+                    { id: 'm22', role: 'الفني المختص', name: 'م/' },
+                    { id: 'm23', role: 'مساعد الفني', name: '' },
+                    { id: 'm24', role: 'عامل', name: '' },
+                    { id: 'm25', role: 'عامل', name: '' },
+                    { id: 'm26', role: 'سائق', name: '' }
+                ]
+            }
+        };
+
+        const STATUS_EMOJIS = {
+            'الكل': '✨',
+            'مكتمل': '✅',
+            'قيد التنفيذ': '⚙️',
+            'بانتظار التحويل': '⏳',
+            'معاينة': '🔍',
+            'صيانة': '🛠️',
+            'طلب عرض سعر': '📋',
+            'زيارة منزلية': '🏠'
+        };
+
+        const STATUS_CONFIRM_TEXT = {
+            'معاينة': 'تمت المعاينة',
+            'مكتمل': 'تم الإكمال',
+            'قيد التنفيذ': 'قيد التنفيذ الآن',
+            'بانتظار التحويل': 'بانتظار التحويل',
+            'صيانة': 'تم تسجيل الصيانة',
+            'طلب عرض سعر': 'تم تسجيل عرض السعر',
+            'زيارة منزلية': 'تمت جدولة الزيارة المنزلية'
+        };
+
+        const PAYMENT_EMOJIS = {
+            'كاش': '💵',
+            'تحويل بنكي': '🏦',
+            'شبكة': '💳'
+        };
+
+        const STATUS_THEMES = {
+            'مكتمل': { cls: 'status-done', main: '#15803D', pillLabel: '✅ الحالة: مكتمل' },
+            'قيد التنفيذ': { cls: 'status-active', main: '#1D4ED8', pillLabel: '⚙️ الحالة: قيد التنفيذ' },
+            'بانتظار التحويل': { cls: 'status-wait', main: '#4F46E5', pillLabel: '⏳ الحالة: بانتظار التحويل' },
+            'معاينة': { cls: 'status-new', main: '#0F766E', pillLabel: '🔍 الحالة: معاينة' },
+            'صيانة': { cls: 'status-maint', main: '#B45309', pillLabel: '🛠️ الحالة: صيانة' },
+            'طلب عرض سعر': { cls: 'status-quote', main: '#6B21A8', pillLabel: '📋 الحالة: طلب عرض سعر' },
+            'زيارة منزلية': { cls: 'status-home', main: '#0369A1', pillLabel: '🏠 الحالة: زيارة منزلية' }
+        };
+
+        function getStatusEmoji(status) { return STATUS_EMOJIS[status] || '📌'; }
+        function getStatusConfirmLabel(status) { return STATUS_CONFIRM_TEXT[status] || status || 'تم التسجيل'; }
+        function getPaymentEmoji(method) { return PAYMENT_EMOJIS[method] || '💳'; }
+        function formatStatusText(status) { return status ? `${getStatusEmoji(status)} ${status}` : ''; }
+        function formatTableStatusText(status) { return status ? (status === 'صيانة' ? `🛠️ ${status}` : status) : ''; }
+        function formatPaymentText(method) { return method ? `${getPaymentEmoji(method)} ${method}` : '—'; }
+
+        function formatEnglish12HourTime(input) {
+            const d = input ? new Date(input) : new Date();
+            if (Number.isNaN(d.getTime())) return '12:00 AM';
+            return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        let luxBannerTimeout = null;
+        function showLuxuryBanner({ icon = '👑', title = 'تم تسجيل الطلب', sub = '', accent = '#0D9488' }) {
+            const banner = document.getElementById('luxBanner');
+            document.getElementById('luxBannerIcon').textContent = icon;
+            document.getElementById('luxBannerTitle').textContent = title;
+            document.getElementById('luxBannerSub').textContent = sub;
+            banner.style.setProperty('--lux-accent', accent);
+            banner.classList.add('show');
+            clearTimeout(luxBannerTimeout);
+            luxBannerTimeout = setTimeout(() => banner.classList.remove('show'), 4200);
+        }
+
+        let orders = [];
+        let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
+        let activeFilter = 'الكل';
+        let currentPage = 'orders';
+
+        const now = new Date();
+        let selectedMonthKey = '';
+        let monthCalYear = now.getFullYear();
+
+        let selectedDayKey = '';
+        let dayCalYear = now.getFullYear();
+        let dayCalMonth = now.getMonth();
+
+        let visitCalYear = now.getFullYear();
+        let visitCalMonth = now.getMonth();
+
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        }
+        function getStatusTheme(status) {
+            return STATUS_THEMES[status] || { cls: 'status-active', main: '#1D4ED8', pillLabel: status ? `${getStatusEmoji(status)} الحالة: ${status}` : '' };
+        }
+
+        function createPngIconDataUrl(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#2563EB');
+            grad.addColorStop(1, '#0D9488');
+            const r = Math.round(size * 0.22);
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, r);
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `800 ${Math.round(size * 0.31)}px system-ui, Tahoma, Arial, sans-serif`;
+            ctx.fillText('SP2', size / 2, size * 0.53);
+            return canvas.toDataURL('image/png');
+        }
+
+        function setupAppIcons() {
+            try {
+                const icon192 = createPngIconDataUrl(192);
+                const icon512 = createPngIconDataUrl(512);
+                const fav = document.getElementById('dynamicFavicon');
+                const apple = document.getElementById('dynamicAppleIcon');
+                const manifestLink = document.getElementById('dynamicManifest');
+                if (fav) fav.href = icon192;
+                if (apple) apple.href = icon192;
+                const manifestObj = {
+                    name: 'قسم SP2 - إدارة المهام الميدانية',
+                    short_name: 'قسم SP2',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    background_color: '#F4F6F9',
+                    theme_color: '#2563EB',
+                    icons: [
+                        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+            } catch (err) {}
+        }
+
+        function loadOrders() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                orders = Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                orders = [];
+            }
+        }
+
+        function saveOrders() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            } catch (err) {
+                showToast('⚠️ تعذر حفظ البيانات محلياً');
+            }
+        }
+
+        function loadTeams() {
+            try {
+                const raw = localStorage.getItem(TEAMS_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.team1 && parsed.team2) {
+                    teams = parsed;
+                }
+            } catch (err) {}
+        }
+
+        function saveTeams() {
+            try {
+                localStorage.setItem(TEAMS_KEY, JSON.stringify(teams));
+            } catch (err) {}
+        }
+
+        function switchPage(page) {
+            currentPage = page;
+            document.getElementById('ordersPage').style.display = page === 'orders' ? 'block' : 'none';
+            document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
+            document.getElementById('tabOrdersBtn').classList.toggle('active', page === 'orders');
+            document.getElementById('tabTeamsBtn').classList.toggle('active', page === 'teams');
+            if (page === 'teams') renderTeamsPage();
+        }
+
+        function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
+        function handleDigitsPaste(event) {
+            event.preventDefault();
+            const text = (event.clipboardData || window.clipboardData).getData('text') || '';
+            const cleaned = text.replace(/[^0-9]/g, '');
+            const input = event.target;
+            const start = input.selectionStart || 0;
+            const end = input.selectionEnd || 0;
+            input.value = input.value.slice(0, start) + cleaned + input.value.slice(end);
+        }
+
+        function escapeHtml(val) {
+            return String(val || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getBadgeClass(status) {
+            if (status === 'مكتمل') return 'badge badge-done';
+            if (status === 'بانتظار التحويل') return 'badge badge-wait';
+            if (status === 'قيد التنفيذ') return 'badge badge-active';
+            if (status === 'صيانة') return 'badge badge-maint';
+            if (status === 'طلب عرض سعر') return 'badge badge-quote';
+            if (status === 'زيارة منزلية') return 'badge badge-home';
+            return 'badge badge-new';
+        }
+
+        function getTeamLabel(teamId) {
+            if (teamId === 'team1') return 'الفريق 1';
+            if (teamId === 'team2') return 'الفريق 2';
+            return '';
+        }
+
+        function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '' }) {
+            const dateText = inspectionDate || getTodayKey();
+            const timeText = formatEnglish12HourTime(invoiceTime);
+            const theme = getStatusTheme(status);
+            return `
+                <div class="print-brand-header">
+                    <div class="print-brand-top">
+                        <div class="print-logo-wrap"><div class="print-logo-box">SP2</div></div>
+                        <div class="print-center-title">تقرير زيارة ميدانية - قسم SP2</div>
+                    </div>
+                </div>
+                <div class="print-meta-bar">
+                    <div class="print-pills-row">
+                        <div class="print-status-pill">${escapeHtml(theme.pillLabel)}</div>
+                        <div class="print-inq-box">${inquiry ? `INQ: ${escapeHtml(inquiry)}` : ''}</div>
+                    </div>
+                    <div class="print-sub-row">
+                        <div>تاريخ الزيارة: <span dir="ltr">${escapeHtml(dateText)}</span> | الوقت: <span dir="ltr">${escapeHtml(timeText)}</span></div>
+                        <div>${extraLeft}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeAllPopovers() {
+            document.getElementById('monthPopover').classList.remove('open');
+            document.getElementById('dayPopover').classList.remove('open');
+            document.getElementById('visitPopover').classList.remove('open');
+        }
+        document.addEventListener('click', () => closeAllPopovers());
+
+        // Month Calendar
+        function toggleMonthPopover(event) {
+            event.stopPropagation();
+            const pop = document.getElementById('monthPopover');
+            const isOpen = pop.classList.contains('open');
+            closeAllPopovers();
+            if (!isOpen) { renderMonthCalendar(); pop.classList.add('open'); }
+        }
+        function shiftMonthYear(delta) { monthCalYear += delta; renderMonthCalendar(); }
+        function renderMonthCalendar() {
+            document.getElementById('monthCalYear').textContent = String(monthCalYear);
+            const monthCounts = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
+            document.getElementById('monthGrid').innerHTML = MONTHS_AR.map((name, idx) => {
+                const key = `${monthCalYear}-${pad2(idx + 1)}`;
+                const classes = ['month-btn'];
+                if (monthCounts.has(key)) classes.push('has-records');
+                if (selectedMonthKey === key) classes.push('selected');
+                return `<button type="button" class="${classes.join(' ')}" onclick="selectMonth('${key}')">${name}</button>`;
+            }).join('');
+        }
+        function selectMonth(key) {
+            selectedMonthKey = key;
+            const [y, m] = key.split('-');
+            document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`;
+            renderMonthCalendar();
+            closeAllPopovers();
+        }
+
+        // Day Calendar (Print)
+        function toggleDayPopover(event) {
+            event.stopPropagation();
+            const pop = document.getElementById('dayPopover');
+            const isOpen = pop.classList.contains('open');
+            closeAllPopovers();
+            if (!isOpen) { renderDayCalendar(); pop.classList.add('open'); }
+        }
+        function shiftDayMonth(delta) {
+            const d = new Date(dayCalYear, dayCalMonth + delta, 1);
+            dayCalYear = d.getFullYear(); dayCalMonth = d.getMonth();
+            renderDayCalendar();
+        }
+        function renderDayCalendar() {
+            document.getElementById('dayCalTitle').textContent = `${MONTHS_AR[dayCalMonth]} ${dayCalYear}`;
+            const dayCounts = new Set(orders.map(o => o.date).filter(Boolean));
+            const firstWeekday = new Date(dayCalYear, dayCalMonth, 1).getDay();
+            const daysInMonth = new Date(dayCalYear, dayCalMonth + 1, 0).getDate();
+            const daysInPrev = new Date(dayCalYear, dayCalMonth, 0).getDate();
+            const cells = [];
+            for (let i = firstWeekday - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${daysInPrev - i}</button>`);
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = `${dayCalYear}-${pad2(dayCalMonth + 1)}-${pad2(day)}`;
+                const classes = ['day-btn'];
+                if (dayCounts.has(key)) classes.push('has-records');
+                if (selectedDayKey === key) classes.push('selected');
+                cells.push(`<button type="button" class="${classes.join(' ')}" onclick="selectPrintDay('${key}')">${day}</button>`);
+            }
+            const trailing = (7 - (cells.length % 7)) % 7;
+            for (let i = 1; i <= trailing; i++) cells.push(`<button type="button" class="day-btn muted" disabled>${i}</button>`);
+            document.getElementById('dayGrid').innerHTML = cells.join('');
+        }
+        function selectPrintDay(key) {
+            selectedDayKey = key;
+            document.getElementById('selectedDayLabel').textContent = key;
+            renderDayCalendar();
+            closeAllPopovers();
+        }
+
+        // Visit Date Calendar (Modal)
+        function toggleVisitPopover(event) {
+            event.stopPropagation();
+            const pop = document.getElementById('visitPopover');
+            const isOpen = pop.classList.contains('open');
+            closeAllPopovers();
+            if (!isOpen) {
+                const current = document.getElementById('dateInput').value;
+                if (/^\d{4}-\d{2}-\d{2}$/.test(current)) {
+                    const [y, m] = current.split('-').map(Number);
+                    visitCalYear = y; visitCalMonth = m - 1;
+                }
+                renderVisitCalendar();
+                pop.classList.add('open');
+            }
+        }
+        function shiftVisitMonth(delta) {
+            const d = new Date(visitCalYear, visitCalMonth + delta, 1);
+            visitCalYear = d.getFullYear(); visitCalMonth = d.getMonth();
+            renderVisitCalendar();
+        }
+        function renderVisitCalendar() {
+            document.getElementById('visitCalTitle').textContent = `${MONTHS_AR[visitCalMonth]} ${visitCalYear}`;
+            const selected = document.getElementById('dateInput').value;
+            const firstWeekday = new Date(visitCalYear, visitCalMonth, 1).getDay();
+            const daysInMonth = new Date(visitCalYear, visitCalMonth + 1, 0).getDate();
+            const daysInPrev = new Date(visitCalYear, visitCalMonth, 0).getDate();
+            const cells = [];
+            for (let i = firstWeekday - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${daysInPrev - i}</button>`);
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = `${visitCalYear}-${pad2(visitCalMonth + 1)}-${pad2(day)}`;
+                const classes = ['day-btn'];
+                if (selected === key) classes.push('selected');
+                cells.push(`<button type="button" class="${classes.join(' ')}" onclick="selectVisitDate('${key}')">${day}</button>`);
+            }
+            const trailing = (7 - (cells.length % 7)) % 7;
+            for (let i = 1; i <= trailing; i++) cells.push(`<button type="button" class="day-btn muted" disabled>${i}</button>`);
+            document.getElementById('visitGrid').innerHTML = cells.join('');
+        }
+        function selectVisitDate(key) {
+            document.getElementById('dateInput').value = key;
+            document.getElementById('visitDateDisplay').textContent = key;
+            renderVisitCalendar();
+            closeAllPopovers();
+        }
+
+        // Stats, Filters & Orders
+        function renderStats() {
+            const total = orders.length;
+            const inProgress = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length;
+            const completed = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length;
+            const sum = orders.reduce((acc, o) => acc + (Number(o.amount) || 0), 0);
+
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="card stat-box is-total"><div class="stat-label">📊 إجمالي الطلبات</div><div class="stat-value">${total}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">⚙️ قيد التنفيذ</div><div class="stat-value" style="color:var(--primary)">${inProgress}</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">✅ المكتمل</div><div class="stat-value" style="color:var(--teal)">${completed}</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي المبلغ</div><div class="stat-value">${sum.toLocaleString('en-US')} ر.س</div></div>
+            `;
+        }
+
+        function renderFilters() {
+            document.getElementById('filterChips').innerHTML = FILTERS.map(f => {
+                const cls = f === activeFilter ? 'chip active' : 'chip';
+                return `<button type="button" class="${cls}" onclick="setFilter('${f}')">${getStatusEmoji(f)} ${f}</button>`;
+            }).join('');
+        }
+
+        function setFilter(f) { activeFilter = f; renderFilters(); renderOrders(); }
+
+        function renderOrders() {
+            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const list = orders.filter(o => {
+                const okFilter = activeFilter === 'الكل' || o.status === activeFilter;
+                if (!okFilter) return false;
+                if (!q) return true;
+                const hay = [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            const grid = document.getElementById('ordersGrid');
+            const empty = document.getElementById('emptyState');
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+
+            grid.innerHTML = list.map(o => {
+                const teamLabel = getTeamLabel(o.assignedTeam);
+                const teamBadge = teamLabel
+                    ? `<div class="team-badge ${o.assignedTeam === 'team2' ? 't2' : ''}">👥 ${teamLabel} ${o.teamConfirmed ? '• مؤكد' : '• بانتظار التأكيد'}</div>`
+                    : '';
+                return `
+                    <article class="card">
+                        <div class="order-top">
+                            <div>
+                                <div class="order-ref">🔢 INQ: ${escapeHtml(o.inquiry)}</div>
+                                <div class="order-client">👤 ${escapeHtml(o.client)}</div>
+                                ${teamBadge}
+                            </div>
+                            <span class="${getBadgeClass(o.status)}">${escapeHtml(formatStatusText(o.status))}</span>
+                        </div>
+
+                        <div class="meta-list">
+                            <div>📱 الجوال: <span dir="ltr">${escapeHtml(o.phone)}</span></div>
+                            <div>📍 العنوان: ${escapeHtml(o.address)}</div>
+                            <div>📅 تاريخ الزيارة: <span dir="ltr">${escapeHtml(o.date)}</span></div>
+                        </div>
+
+                        <div class="order-desc">📝 ${escapeHtml(o.description)}</div>
+
+                        <div class="order-footer">
+                            <div>
+                                <div class="order-amount">💰 ${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</div>
+                                ${o.paymentMethod ? `<div class="order-payment">${escapeHtml(formatPaymentText(o.paymentMethod))}</div>` : ''}
+                            </div>
+                            <div class="order-actions">
+                                <button type="button" class="btn-soft" onclick="printClient('${o.id}')">🖨️ طباعة</button>
+                                <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">💬 واتساب</button>
+                                <button type="button" class="btn-teal" onclick="sendClientImage('${o.id}')">🖼️ صورة</button>
+                                <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">✏️ تعديل</button>
+                                <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==================== TEAMS PAGE LOGIC ====================
+        function calcTeamMetrics(teamId, dateFilter = '') {
+            const teamOrders = orders.filter(o => {
+                if (o.assignedTeam !== teamId) return false;
+                if (dateFilter && o.date !== dateFilter) return false;
+                return true;
+            });
+
+            const total = teamOrders.length;
+            const confirmed = teamOrders.filter(o => o.teamConfirmed).length;
+            const completed = teamOrders.filter(o => o.status === 'مكتمل').length;
+            const collectedAmount = teamOrders
+                .filter(o => o.status === 'مكتمل' || o.paymentMethod === 'كاش' || o.paymentMethod === 'شبكة' || o.paymentMethod === 'تحويل بنكي')
+                .reduce((s, o) => s + (Number(o.amount) || 0), 0);
+            const totalAmount = teamOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0);
+
+            const completionRate = total ? (completed / total) : 0;
+            const confirmRate = total ? (confirmed / total) : 0;
+            const collectionRate = totalAmount ? (collectedAmount / totalAmount) : 0;
+            const score = total ? Math.round((completionRate * 45 + confirmRate * 20 + collectionRate * 35)) : 0;
+
+            let grade = '—';
+            if (total > 0) {
+                if (score >= 90) grade = 'ممتاز (A+)';
+                else if (score >= 75) grade = 'جيد جداً (A)';
+                else if (score >= 55) grade = 'جيد (B)';
+                else grade = 'يحتاج متابعة (C)';
+            }
+
+            return { teamOrders, total, confirmed, completed, collectedAmount, totalAmount, score, grade };
+        }
+
+        function clearTeamDateFilter() {
+            document.getElementById('teamDateFilter').value = '';
+            renderTeamsPage();
+        }
+
+        function renderTeamsPage() {
+            const dateInput = document.getElementById('teamDateFilter');
+            const selectedDate = dateInput ? dateInput.value : '';
+
+            const m1 = calcTeamMetrics('team1', selectedDate);
+            const m2 = calcTeamMetrics('team2', selectedDate);
+
+            document.getElementById('teamsSummaryStats').innerHTML = `
+                <div class="card stat-box is-total"><div class="stat-label">👥 إجمالي مهام الفرق</div><div class="stat-value">${m1.total + m2.total}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">🔵 محصّل الفريق 1</div><div class="stat-value" style="color:var(--primary)">${m1.collectedAmount.toLocaleString('en-US')} ر.س</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">🟢 محصّل الفريق 2</div><div class="stat-value" style="color:var(--teal)">${m2.collectedAmount.toLocaleString('en-US')} ر.س</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي التحصيل</div><div class="stat-value">${(m1.collectedAmount + m2.collectedAmount).toLocaleString('en-US')} ر.س</div></div>
+            `;
+
+            const renderCard = (teamId, m) => {
+                const t = teams[teamId];
+                const isT2 = teamId === 'team2';
+                const membersHtml = (t.members || []).map(mem => `
+                    <div class="member-item">
+                        <div>
+                            <span class="member-role">${escapeHtml(mem.role)}:</span>
+                            <span>${escapeHtml(mem.name || 'غير محدد')}</span>
+                        </div>
+                        <div style="display:flex;gap:4px;">
+                            <button type="button" class="btn-soft btn-sm" onclick="editMemberName('${teamId}','${mem.id}')">✏️</button>
+                            <button type="button" class="btn-danger btn-sm" onclick="removeMember('${teamId}','${mem.id}')">✖</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const ordersHtml = m.teamOrders.length ? m.teamOrders.map(o => `
+                    <div class="team-order-row">
+                        <div class="team-order-top">
+                            <div>
+                                <strong>🔢 INQ: ${escapeHtml(o.inquiry)}</strong> — <span>${escapeHtml(o.client)}</span>
+                                <span class="${getBadgeClass(o.status)}" style="margin-right:6px;">${escapeHtml(formatStatusText(o.status))}</span>
+                            </div>
+                            <span class="confirm-badge ${o.teamConfirmed ? 'confirm-yes' : 'confirm-no'}">
+                                ${o.teamConfirmed ? '✅ مؤكد للفريق' : '⏳ بانتظار التأكيد'}
+                            </span>
+                        </div>
+                        <div class="meta-list" style="margin-top:6px;">
+                            <div>📍 ${escapeHtml(o.address)} | 📅 <span dir="ltr">${escapeHtml(o.date)}</span> | 💰 <strong>${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</strong></div>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                            ${!o.teamConfirmed ? `<button type="button" class="btn-primary btn-sm" onclick="confirmTeamOrder('${o.id}')">✔️ تأكيد الطلب</button>` : ''}
+                            ${o.status !== 'مكتمل' ? `<button type="button" class="btn-teal btn-sm" onclick="completeTeamOrder('${o.id}')">✅ إتمام الطلب</button>` : ''}
+                            <button type="button" class="btn-soft btn-sm" onclick="switchOrderTeam('${o.id}','${teamId === 'team1' ? 'team2' : 'team1'}')">🔄 نقل لـ ${teamId === 'team1' ? 'فريق 2' : 'فريق 1'}</button>
+                            <button type="button" class="btn-soft btn-sm" onclick="editOrder('${o.id}')">✏️ تعديل</button>
+                        </div>
+                    </div>
+                `).join('') : `<div class="empty-box" style="padding:20px;">لا توجد طلبات مسندة لهذا الفريق ${selectedDate ? 'في هذا التاريخ' : ''}.</div>`;
+
+                return `
+                    <article class="card team-card ${isT2 ? 'team-2' : ''}">
+                        <div class="team-head">
+                            <div>
+                                <h3 class="team-title">${escapeHtml(t.name)}</h3>
+                                <div class="team-lead">المسؤول: ${escapeHtml(t.lead || 'مشرف القسم')}</div>
+                            </div>
+                            <div class="rating-pill">⭐ التقييم: ${m.score}/100 (${escapeHtml(m.grade)})</div>
+                        </div>
+
+                        <div class="team-stats">
+                            <div class="team-mini-stat"><div class="team-mini-label">الطلبات</div><div class="team-mini-val">${m.total}</div></div>
+                            <div class="team-mini-stat"><div class="team-mini-label">المؤكدة</div><div class="team-mini-val">${m.confirmed}</div></div>
+                            <div class="team-mini-stat"><div class="team-mini-label">المكتملة</div><div class="team-mini-val">${m.completed}</div></div>
+                            <div class="team-mini-stat"><div class="team-mini-label">المحصّل</div><div class="team-mini-val">${m.collectedAmount.toLocaleString('en-US')}</div></div>
+                        </div>
+
+                        <div class="members-box">
+                            <div class="members-head">
+                                <strong style="font-size:13px;">👷 أعضاء الفريق</strong>
+                                <button type="button" class="btn-soft btn-sm" onclick="openMemberModal('${teamId}')">➕ إضافة عضو</button>
+                            </div>
+                            <div class="member-list">${membersHtml}</div>
+                        </div>
+
+                        <div style="margin-top:14px;font-size:13px;font-weight:800;">📦 طلبات الفريق حسب INQ</div>
+                        <div class="team-orders-list">${ordersHtml}</div>
+                    </article>
+                `;
+            };
+
+            document.getElementById('teamsGrid').innerHTML = renderCard('team1', m1) + renderCard('team2', m2);
+        }
+
+        function openMemberModal(teamId) {
+            document.getElementById('memberTeamId').value = teamId;
+            document.getElementById('memberRoleInput').value = 'عامل';
+            document.getElementById('memberNameInput').value = '';
+            document.getElementById('memberModal').classList.add('open');
+        }
+        function closeMemberModal() { document.getElementById('memberModal').classList.remove('open'); }
+
+        function handleAddMember(e) {
+            e.preventDefault();
+            const teamId = document.getElementById('memberTeamId').value;
+            const role = document.getElementById('memberRoleInput').value;
+            const name = document.getElementById('memberNameInput').value.trim();
+            if (!teams[teamId]) return;
+            teams[teamId].members.push({ id: 'm-' + Date.now(), role, name });
+            saveTeams();
+            closeMemberModal();
+            renderTeamsPage();
+            showToast('✅ تمت إضافة العضو للفريق');
+        }
+
+        function editMemberName(teamId, memberId) {
+            const mem = (teams[teamId]?.members || []).find(m => m.id === memberId);
+            if (!mem) return;
+            const updated = prompt(`تعديل اسم (${mem.role}):`, mem.name || '');
+            if (updated === null) return;
+            mem.name = updated.trim();
+            saveTeams();
+            renderTeamsPage();
+        }
+
+        function removeMember(teamId, memberId) {
+            if (!teams[teamId]) return;
+            teams[teamId].members = teams[teamId].members.filter(m => m.id !== memberId);
+            saveTeams();
+            renderTeamsPage();
+        }
+
+        function confirmTeamOrder(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.teamConfirmed = true;
+            o.teamConfirmedAt = new Date().toISOString();
+            saveOrders();
+            renderOrders();
+            renderTeamsPage();
+            showLuxuryBanner({
+                icon: '✔️',
+                title: 'تم تأكيد الطلب للفريق',
+                sub: `INQ: ${o.inquiry} — ${getTeamLabel(o.assignedTeam)}`,
+                accent: '#2563EB'
+            });
+        }
+
+        function completeTeamOrder(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.teamConfirmed = true;
+            o.status = 'مكتمل';
+            saveOrders();
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            showLuxuryBanner({
+                icon: '✅',
+                title: 'تم إتمام الطلب',
+                sub: `INQ: ${o.inquiry} — ${getTeamLabel(o.assignedTeam)}`,
+                accent: '#15803D'
+            });
+        }
+
+        function switchOrderTeam(id, newTeamId) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.assignedTeam = newTeamId;
+            o.teamConfirmed = false;
+            saveOrders();
+            renderOrders();
+            renderTeamsPage();
+            showToast(`🔄 تم نقل INQ ${o.inquiry} إلى ${getTeamLabel(newTeamId)}`);
+        }
+
+        function shareTeamsDailySummary() {
+            const dateFilter = document.getElementById('teamDateFilter').value || getTodayKey();
+            const m1 = calcTeamMetrics('team1', dateFilter);
+            const m2 = calcTeamMetrics('team2', dateFilter);
+            const text = [
+                `📊 *ملخص أداء فرق SP2 — التاريخ: ${dateFilter}*`,
+                `🔵 *الفريق 1:* ${m1.total} طلب | مؤكد: ${m1.confirmed} | مكتمل: ${m1.completed} | محصّل: ${m1.collectedAmount.toLocaleString('en-US')} ر.س | تقييم: ${m1.score}/100 (${m1.grade})`,
+                `🟢 *الفريق 2:* ${m2.total} طلب | مؤكد: ${m2.confirmed} | مكتمل: ${m2.completed} | محصّل: ${m2.collectedAmount.toLocaleString('en-US')} ر.س | تقييم: ${m2.score}/100 (${m2.grade})`,
+                `💰 *إجمالي التحصيل:* ${(m1.collectedAmount + m2.collectedAmount).toLocaleString('en-US')} ر.س`
+            ].join('\n');
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        }
+
+        // Modal CRUD
+        function openCreateModal() {
+            closeAllPopovers();
+            const today = getTodayKey();
+            document.getElementById('modalTitle').textContent = '✨ تسجيل عميل جديد';
+            document.getElementById('orderForm').reset();
+            document.getElementById('editId').value = '';
+            document.getElementById('inquiryInput').value = '';
+            document.getElementById('statusInput').value = '';
+            document.getElementById('teamInput').value = '';
+            document.getElementById('clientInput').value = '';
+            document.getElementById('dateInput').value = today;
+            document.getElementById('visitDateDisplay').textContent = today;
+            const [y, m] = today.split('-').map(Number);
+            visitCalYear = y; visitCalMonth = m - 1;
+            document.getElementById('addressInput').value = '';
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('descInput').value = '';
+            document.getElementById('amountInput').value = '';
+            document.getElementById('paymentInput').value = '';
+            document.getElementById('orderForm').style.display = 'block';
+            document.getElementById('saveSuccessBox').style.display = 'none';
+            document.getElementById('orderModal').classList.add('open');
+        }
+
+        function editOrder(id) {
+            closeAllPopovers();
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            document.getElementById('modalTitle').textContent = '✏️ تعديل بيانات العميل';
+            document.getElementById('editId').value = o.id;
+            document.getElementById('inquiryInput').value = o.inquiry || '';
+            document.getElementById('statusInput').value = o.status || '';
+            document.getElementById('teamInput').value = o.assignedTeam || '';
+            document.getElementById('clientInput').value = o.client || '';
+            document.getElementById('dateInput').value = o.date || '';
+            document.getElementById('visitDateDisplay').textContent = o.date || '';
+            document.getElementById('addressInput').value = o.address || '';
+            document.getElementById('phoneInput').value = o.phone || '';
+            document.getElementById('descInput').value = o.description || '';
+            document.getElementById('amountInput').value = o.amount ?? '';
+            document.getElementById('paymentInput').value = o.paymentMethod || '';
+            document.getElementById('orderForm').style.display = 'block';
+            document.getElementById('saveSuccessBox').style.display = 'none';
+            document.getElementById('orderModal').classList.add('open');
+        }
+
+        function closeModal() {
+            closeAllPopovers();
+            document.getElementById('orderModal').classList.remove('open');
+        }
+
+        function handleSaveOrder(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editId').value;
+            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
+            if (!inquiry) { showToast('⚠️ INQ يجب أن يكون أرقاماً فقط'); return; }
+
+            const existing = editId ? orders.find(x => x.id === editId) : null;
+            const assignedTeam = document.getElementById('teamInput').value || '';
+            const teamChanged = existing ? existing.assignedTeam !== assignedTeam : Boolean(assignedTeam);
+
+            const record = {
+                id: editId || ('ord-' + Date.now()),
+                inquiry,
+                status: document.getElementById('statusInput').value,
+                assignedTeam,
+                teamConfirmed: teamChanged ? false : Boolean(existing && existing.teamConfirmed),
+                client: document.getElementById('clientInput').value.trim(),
+                date: document.getElementById('dateInput').value.trim(),
+                address: document.getElementById('addressInput').value.trim(),
+                phone: document.getElementById('phoneInput').value.trim(),
+                description: document.getElementById('descInput').value.trim(),
+                amount: Number(document.getElementById('amountInput').value) || 0,
+                paymentMethod: document.getElementById('paymentInput').value || '',
+                invoiceTime: existing && existing.invoiceTime ? existing.invoiceTime : new Date().toISOString()
+            };
+
+            const isUpdate = Boolean(editId);
+            if (isUpdate) {
+                const i = orders.findIndex(x => x.id === editId);
+                if (i !== -1) orders[i] = record;
+            } else {
+                orders.unshift(record);
+            }
+
+            saveOrders();
+            renderStats();
+            renderOrders();
+            if (currentPage === 'teams') renderTeamsPage();
+
+            const theme = getStatusTheme(record.status);
+            const emoji = getStatusEmoji(record.status);
+            const confirmText = getStatusConfirmLabel(record.status);
+            const mainTitle = isUpdate ? 'تم تحديث الطلب' : 'تم تسجيل الطلب';
+            const teamText = getTeamLabel(record.assignedTeam);
+
+            document.getElementById('luxurySeal').textContent = emoji;
+            document.getElementById('luxuryMainTitle').textContent = mainTitle;
+            document.getElementById('luxuryStatusLine').textContent = `${emoji} ${confirmText}${teamText ? ` • ${teamText}` : ''}`;
+            document.getElementById('luxuryConfirmCard').style.background =
+                `linear-gradient(145deg, #0F172A 0%, #1E293B 55%, ${theme.main} 100%)`;
+            document.getElementById('luxuryMetaGrid').innerHTML = `
+                <div class="luxury-meta-item">🔢 INQ: ${escapeHtml(record.inquiry)}</div>
+                <div class="luxury-meta-item">👤 ${escapeHtml(record.client)}</div>
+                <div class="luxury-meta-item">📅 ${escapeHtml(record.date)}</div>
+                <div class="luxury-meta-item">💰 ${(Number(record.amount) || 0).toLocaleString('en-US')} ر.س</div>
+            `;
+
+            showLuxuryBanner({
+                icon: emoji,
+                title: `${mainTitle} • ${confirmText}`,
+                sub: `INQ: ${record.inquiry} — ${record.client}${teamText ? ` (${teamText})` : ''}`,
+                accent: theme.main
+            });
+
+            document.getElementById('orderForm').style.display = 'none';
+            document.getElementById('saveSuccessBox').style.display = 'block';
+            document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
+            document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
+            document.getElementById('imageSavedClientBtn').onclick = () => sendClientImage(record.id);
+        }
+
+        function deleteOrder(id) {
+            const target = orders.find(x => x.id === id);
+            orders = orders.filter(x => x.id !== id);
+            saveOrders();
+            renderStats();
+            renderOrders();
+            if (currentPage === 'teams') renderTeamsPage();
+            showLuxuryBanner({
+                icon: '🗑️',
+                title: 'تم حذف الطلب',
+                sub: target ? `INQ: ${target.inquiry} — ${target.client}` : 'تمت إزالة السجل بنجاح',
+                accent: '#DC2626'
+            });
+        }
+
+        // WhatsApp & Image sharing
+        function buildClientWhatsAppText(o) {
+            const lines = [
+                `⚡ *تقرير زيارة ميدانية - قسم SP2*`,
+                `🔢 *INQ:* ${o.inquiry}`,
+                `${getStatusEmoji(o.status)} *حالة الطلب:* ${o.status} (${getStatusConfirmLabel(o.status)})`,
+                `📅 *تاريخ الزيارة:* ${o.date}`,
+                `⏰ *الوقت:* ${formatEnglish12HourTime(o.invoiceTime)}`,
+                `👤 *اسم العميل:* ${o.client}`,
+                `📱 *رقم الجوال:* ${o.phone}`,
+                `📍 *العنوان:* ${o.address}`,
+                `📝 *نوع الخدمة / تفاصيل العمل:* ${o.description}`,
+                `💰 *المبلغ / السعر:* ${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س`
+            ];
+            if (o.assignedTeam) lines.push(`👥 *الفريق المسند:* ${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})`);
+            if (o.paymentMethod) lines.push(`${getPaymentEmoji(o.paymentMethod)} *طريقة الدفع:* ${o.paymentMethod}`);
+            lines.push(`🛡️ تم بواسطة مشرف القسم`);
+            return lines.join('\n');
+        }
+
+        function normalizeWhatsAppPhone(phone) {
+            let digits = String(phone || '').replace(/[^0-9]/g, '');
+            if (digits.startsWith('00')) digits = digits.slice(2);
+            if (digits.startsWith('05') && digits.length === 10) digits = '966' + digits.slice(1);
+            return digits;
+        }
+
+        function shareWhatsAppClient(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            const text = encodeURIComponent(buildClientWhatsAppText(o));
+            const phone = normalizeWhatsAppPhone(o.phone);
+            window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, '_blank', 'noopener');
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth) {
+            const lines = [];
+            for (const para of String(text || '').split('\n')) {
+                const words = para.split(/\s+/).filter(Boolean);
+                if (!words.length) { lines.push(''); continue; }
+                let current = '';
+                for (const word of words) {
+                    const candidate = current ? current + ' ' + word : word;
+                    if (ctx.measureText(candidate).width <= maxWidth) current = candidate;
+                    else { if (current) lines.push(current); current = word; }
+                }
+                if (current) lines.push(current);
+            }
+            return lines.length ? lines : [''];
+        }
+
+        function buildClientImageCanvas(o) {
+            const width = 1120, height = 1520;
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            const theme = getStatusTheme(o.status);
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, width, height);
+
+            const pad = 36, boxX = pad, boxY = pad, boxW = width - pad * 2, boxH = height - pad * 2;
+            ctx.save(); ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.clip();
+
+            ctx.fillStyle = theme.main; ctx.fillRect(boxX, boxY, boxW, 165);
+            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(boxX + 42, boxY + 46, 136, 72, 18); ctx.fill();
+            ctx.fillStyle = theme.main; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = '900 34px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText('SP2', boxX + 110, boxY + 83);
+            ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'right'; ctx.font = '800 40px system-ui, Tahoma, Arial, sans-serif';
+            ctx.fillText('تقرير زيارة ميدانية - قسم SP2', boxX + boxW - 42, boxY + 83);
+
+            const pillY = boxY + 199;
+            ctx.textAlign = 'center'; ctx.font = '800 28px system-ui, Tahoma, Arial, sans-serif';
+            const pillW = Math.max(240, ctx.measureText(theme.pillLabel).width + 64);
+            ctx.fillStyle = theme.main; ctx.beginPath(); ctx.roundRect(boxX + boxW - 42 - pillW, pillY, pillW, 68, 34); ctx.fill();
+            ctx.fillStyle = '#FFFFFF'; ctx.fillText(theme.pillLabel, boxX + boxW - 42 - pillW / 2, pillY + 35);
+
+            const inqLabel = `INQ: ${o.inquiry || ''}`;
+            const inqW = Math.max(190, ctx.measureText(inqLabel).width + 58);
+            ctx.fillStyle = '#F1F5F9'; ctx.beginPath(); ctx.roundRect(boxX + 42, pillY, inqW, 68, 34); ctx.fill();
+            ctx.fillStyle = '#0F172A'; ctx.fillText(inqLabel, boxX + 42 + inqW / 2, pillY + 35);
+
+            const metaY = pillY + 112;
+            ctx.textAlign = 'right'; ctx.fillStyle = '#475569'; ctx.font = '700 26px system-ui, Tahoma, Arial, sans-serif';
+            ctx.fillText(`تاريخ الزيارة: ${o.date || getTodayKey()}  |  الوقت: ${formatEnglish12HourTime(o.invoiceTime)}`, boxX + boxW - 42, metaY);
+            ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(boxX + 42, metaY + 36); ctx.lineTo(boxX + boxW - 42, metaY + 36); ctx.stroke();
+
+            const rows = [
+                ['INQ', String(o.inquiry || '')],
+                ['حالة الطلب', formatTableStatusText(o.status)],
+                ['الفريق المسند', o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—'],
+                ['تاريخ الزيارة', String(o.date || '')],
+                ['اسم العميل', String(o.client || '')],
+                ['رقم الجوال', String(o.phone || '')],
+                ['العنوان', String(o.address || '')],
+                ['نوع الخدمة / تفاصيل العمل', String(o.description || '')],
+                ['المبلغ / السعر', `${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س`],
+                ['طريقة الدفع', String(o.paymentMethod || '—')]
+            ];
+
+            const tableX = boxX + 42, tableW = boxW - 84, labelW = 350;
+            let curY = metaY + 64;
+            ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+
+            for (const [label, value] of rows) {
+                ctx.font = '700 27px system-ui, Tahoma, Arial, sans-serif';
+                const valLines = wrapCanvasLines(ctx, value, tableW - labelW - 44);
+                const rowH = Math.max(78, valLines.length * 38 + 28);
+                ctx.fillStyle = '#F8FAFC'; ctx.fillRect(tableX + tableW - labelW, curY, labelW, rowH);
+                ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(tableX + tableW - labelW, curY, labelW, rowH);
+                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tableX, curY, tableW - labelW, rowH); ctx.strokeRect(tableX, curY, tableW - labelW, rowH);
+                ctx.fillStyle = '#0F172A'; ctx.font = '800 26px system-ui, Tahoma, Arial, sans-serif';
+                ctx.fillText(label, tableX + tableW - 22, curY + 22);
+                ctx.fillStyle = (label === 'المبلغ / السعر') ? theme.main : '#0F172A';
+                ctx.font = (label === 'INQ' || label === 'المبلغ / السعر') ? '800 27px system-ui, Tahoma, Arial, sans-serif' : '600 27px system-ui, Tahoma, Arial, sans-serif';
+                valLines.forEach((line, idx) => ctx.fillText(line, tableX + tableW - labelW - 22, curY + 22 + idx * 38));
+                curY += rowH;
+            }
+
+            ctx.restore();
+            ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.stroke();
+            return canvas;
+        }
+
+        async function sendClientImage(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            const canvas = buildClientImageCanvas(o);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            if (!blob) { showToast('⚠️ تعذر إنشاء الصورة'); return; }
+            const file = new File([blob], `SP2-INQ-${o.inquiry || 'client'}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file], title: `INQ: ${o.inquiry}` }); return; }
+                catch (err) { if (err && err.name === 'AbortError') return; }
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = file.name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('🖼️ تم حفظ الصورة بنفس مقاس الطباعة');
+        }
+
+        // Printing
+        function renderTablePrint(rows, inspectionDate = '') {
+            if (!rows.length) { showToast('⚠️ لا توجد طلبات مطابقة للطباعة'); return; }
+            const total = rows.reduce((s, o) => s + (Number(o.amount) || 0), 0);
+            const body = rows.map((o, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td dir="ltr">${escapeHtml(o.inquiry)}</td>
+                    <td>${escapeHtml(formatTableStatusText(o.status))}</td>
+                    <td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td>
+                    <td>${escapeHtml(o.client)}</td>
+                    <td dir="ltr">${escapeHtml(o.phone)}</td>
+                    <td>${escapeHtml(o.address)}</td>
+                    <td dir="ltr">${escapeHtml(o.date)}</td>
+                    <td>${escapeHtml(o.description)}</td>
+                    <td>${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</td>
+                </tr>
+            `).join('');
+
+            const singleStatus = rows.length === 1 ? rows[0].status : '';
+            const theme = getStatusTheme(singleStatus);
+            const headerHtml = buildPrintHeader({
+                inquiry: rows.length === 1 ? rows[0].inquiry : '',
+                inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : ''),
+                invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '',
+                status: singleStatus,
+                extraLeft: `العدد: ${rows.length} — الإجمالي: ${total.toLocaleString('en-US')} ر.س`
+            });
+
+            document.getElementById('printArea').innerHTML = `
+                <div class="receipt-box ${theme.cls}" style="max-width:100%;min-height:auto;">
+                    ${headerHtml}
+                    <div class="print-body-wrap">
+                        <table class="table-report">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th>
+                                    <th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>${body}</tbody>
+                        </table>
+                        <div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        function printAll() { renderTablePrint(orders); }
+        function printByMonth() {
+            if (!selectedMonthKey) { showToast('🗓️ اختر الشهر من التقويم أولاً'); return; }
+            renderTablePrint(orders.filter(o => (o.date || '').startsWith(selectedMonthKey)), selectedMonthKey);
+        }
+        function printByDay() {
+            if (!selectedDayKey) { showToast('📅 اختر اليوم من التقويم أولاً'); return; }
+            renderTablePrint(orders.filter(o => o.date === selectedDayKey), selectedDayKey);
+        }
+
+        function printClient(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            const theme = getStatusTheme(o.status);
+            const headerHtml = buildPrintHeader({ inquiry: o.inquiry, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
+            document.getElementById('printArea').innerHTML = `
+                <div class="receipt-box ${theme.cls}">
+                    <div>
+                        ${headerHtml}
+                        <div class="print-body-wrap">
+                            <table>
+                                <tbody>
+                                    <tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr>
+                                    <tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr>
+                                    <tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr>
+                                    <tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr>
+                                    <tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr>
+                                    <tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr>
+                                    <tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr>
+                                    <tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr>
+                                    <tr><th>المبلغ / السعر</th><td style="font-weight:800;color:${theme.main};">${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</td></tr>
+                                    <tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            window.print();
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupAppIcons();
+            loadOrders();
+            loadTeams();
+            document.getElementById('teamDateFilter').value = getTodayKey();
+            renderStats();
+            renderFilters();
+            renderOrders();
+        });
+    </script>
+</body>
+</html>
