@@ -11,6 +11,7 @@
     <link id="dynamicFavicon" rel="icon" type="image/png" href="icon-192.png">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png">
     <link id="dynamicManifest" rel="manifest" href="manifest.webmanifest">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
     <style>
         /* Design tokens & clean light theme */
         :root {
@@ -23,6 +24,9 @@
             --text-muted: #64748B;
             --primary: #2563EB;
             --primary-hover: #1D4ED8;
+            --blue-header-bg: #DBEAFE;
+            --blue-header-text: #1E3A8A;
+            --blue-header-border: #93C5FD;
             --teal: #0D9488;
             --teal-hover: #0F766E;
             --whatsapp: #16A34A;
@@ -47,11 +51,11 @@
             font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.55;
             padding-bottom: 56px;
         }
 
-        .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
         /* Header */
         .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
@@ -192,9 +196,11 @@
         .items-builder-box { margin-top: 14px; background: var(--surface-soft); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; }
         .draft-summary-bar { margin-top: 12px; background: var(--info-bg); border: 1px solid #99F6E4; color: var(--info-text); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
         .table-scroll { overflow-x: auto; }
-        .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 840px; }
-        .exp-table th, .exp-table td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; vertical-align: top; }
-        .exp-table th { background: var(--surface-soft); color: var(--text); font-weight: 800; white-space: nowrap; }
+        .exp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 960px; border: 1px solid var(--blue-header-border); border-radius: 12px; overflow: hidden; }
+        .exp-table th, .exp-table td { border-bottom: 1px solid var(--border); border-left: 1px solid #E2E8F0; padding: 10px 11px; text-align: right; vertical-align: top; white-space: nowrap; }
+        .exp-table th:last-child, .exp-table td:last-child { border-left: none; }
+        .exp-table th { background: var(--blue-header-bg); color: var(--blue-header-text); font-weight: 900; border-bottom: 2px solid var(--blue-header-border); }
+        .exp-table td.wrap-col { white-space: normal; min-width: 220px; }
         .items-mini-list { margin: 0; padding-right: 16px; display: grid; gap: 3px; }
 
         /* Modal */
@@ -227,39 +233,66 @@
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--text); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
         .toast.show { display: block; }
 
-        /* Print output matching reference report cards */
+        /* Unified Print & WhatsApp Image Sheet Styling */
         #printArea { display: none; }
+        .receipt-box {
+            --theme: #1D4ED8;
+            --theme-soft: #EFF6FF;
+            border: 1.5px solid #93C5FD;
+            border-radius: 18px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 580px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            color: #0F172A;
+            break-inside: avoid;
+        }
+        .receipt-box.is-sheet { max-width: 100%; border-radius: 14px; }
+        .receipt-box.status-done { --theme: #15803D; --theme-soft: #ECFDF5; }
+        .receipt-box.status-active { --theme: #1D4ED8; --theme-soft: #EFF6FF; }
+        .receipt-box.status-wait { --theme: #4F46E5; --theme-soft: #EEF2FF; }
+        .receipt-box.status-new { --theme: #1E40AF; --theme-soft: #DBEAFE; }
+        .receipt-box.status-maint { --theme: #B45309; --theme-soft: #FEF3C7; }
+        .receipt-box.status-quote { --theme: #6B21A8; --theme-soft: #F3E8FF; }
+        .receipt-box.status-home { --theme: #0369A1; --theme-soft: #E0F2FE; }
+        .print-brand-header { background: linear-gradient(135deg, #1E3A8A 0%, var(--theme) 100%); color: #FFFFFF; padding: 18px 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .print-logo-wrap { display: flex; align-items: center; gap: 10px; }
+        .print-logo-box { background: #FFFFFF; color: #1E3A8A; border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; line-height: 1.1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-center-title { font-size: 20px; font-weight: 800; color: #FFFFFF; }
+        .print-meta-bar { padding: 14px 20px 10px; background: #FFFFFF; }
+        .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+        .print-status-pill { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; border-radius: 999px; padding: 6px 16px; font-size: 13.5px; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-inq-box { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; border-radius: 999px; padding: 6px 16px; font-size: 13.5px; font-weight: 800; direction: ltr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: #334155; padding-bottom: 8px; border-bottom: 1.5px solid #BFDBFE; }
+        .print-body-wrap { padding: 6px 20px 18px; }
+        .receipt-box table { width: 100%; border-collapse: collapse; border: 1.5px solid #93C5FD; font-size: 13px; }
+        .receipt-box th, .receipt-box td { border: 1px solid #CBD5E1; padding: 10px 11px; text-align: right; vertical-align: top; }
+        .receipt-box th {
+            background: #DBEAFE !important;
+            color: #1E3A8A !important;
+            font-weight: 900;
+            white-space: nowrap;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .receipt-box tbody tr:nth-child(even) td { background: #F8FAFC; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .receipt-box.card-table th { width: 195px; }
+        .print-signature-footer { margin-top: 18px; padding: 12px 20px; border-top: 1.5px dashed #93C5FD; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .print-signature-pill { display: inline-flex; align-items: center; gap: 8px; background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; border-radius: 10px; padding: 7px 16px; font-size: 13px; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+        /* Snapshot Preview Modal */
+        .snapshot-preview-wrap { background: #F1F5F9; border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
+        .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16); }
+
         @media print {
-            @page { size: A4 portrait; margin: 10mm; }
+            @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
             .topbar, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner { display: none !important; }
             #printArea { display: block !important; padding: 0; }
-            .receipt-box { --theme: #1D4ED8; --theme-soft: #EFF6FF; border: 1.5px solid #CBD5E1; border-radius: 18px; overflow: hidden; width: 100%; max-width: 560px; min-height: 760px; margin: 0 auto; display: flex; flex-direction: column; justify-content: flex-start; background: #FFFFFF; }
-            .receipt-box.status-done { --theme: #15803D; --theme-soft: #ECFDF5; }
-            .receipt-box.status-active { --theme: #1D4ED8; --theme-soft: #EFF6FF; }
-            .receipt-box.status-wait { --theme: #4F46E5; --theme-soft: #EEF2FF; }
-            .receipt-box.status-new { --theme: #0F766E; --theme-soft: #F0FDFA; }
-            .receipt-box.status-maint { --theme: #B45309; --theme-soft: #FEF3C7; }
-            .receipt-box.status-quote { --theme: #6B21A8; --theme-soft: #F3E8FF; }
-            .receipt-box.status-home { --theme: #0369A1; --theme-soft: #E0F2FE; }
-            .print-brand-header { background: var(--theme); color: #FFFFFF; padding: 18px 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-            .print-logo-wrap { display: flex; align-items: center; gap: 10px; }
-            .print-logo-box { background: #FFFFFF; color: var(--theme); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; line-height: 1.1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-center-title { font-size: 21px; font-weight: 800; color: #FFFFFF; }
-            .print-meta-bar { padding: 16px 20px 12px; background: #FFFFFF; }
-            .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-            .print-status-pill { background: var(--theme); color: #FFFFFF; border-radius: 999px; padding: 7px 18px; font-size: 14px; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-inq-box { background: #F1F5F9; color: #0F172A; border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 800; direction: ltr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 700; color: #475569; padding-bottom: 8px; border-bottom: 1px solid #E2E8F0; }
-            .print-body-wrap { padding: 0 20px 20px; }
-            table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #CBD5E1; border-radius: 14px; overflow: hidden; font-size: 13.5px; }
-            th, td { border-bottom: 1px solid #E2E8F0; padding: 13px 14px; text-align: right; vertical-align: top; }
-            tr:last-child th, tr:last-child td { border-bottom: none; }
-            th { background: #F8FAFC !important; color: #0F172A; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 185px; border-left: 1px solid #E2E8F0; }
-            .table-report th { width: auto; text-align: right; }
-            .print-signature-footer { margin-top: 22px; padding: 14px 20px; border-top: 1.5px dashed #CBD5E1; display: flex; align-items: center; justify-content: flex-end; }
-            .print-signature-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--theme-soft); color: var(--theme); border: 1px solid #CBD5E1; border-radius: 10px; padding: 8px 18px; font-size: 13px; font-weight: 800; letter-spacing: 0.2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .receipt-box.is-sheet { max-width: 100%; }
+            .receipt-box th, .receipt-box td { white-space: normal; word-break: break-word; padding: 8px 9px; font-size: 12px; }
         }
     </style>
 </head>
@@ -299,7 +332,10 @@
             <section class="section stats-grid" id="statsGrid"></section>
 
             <section class="section card">
-                <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير</div>
+                <div class="teams-top-bar">
+                    <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير وإرسال الواتساب</div>
+                    <button type="button" class="btn-whatsapp btn-sm" onclick="sendOrdersSheetImageToWhatsApp()">📤 إرسال الشيت صورة للواتساب</button>
+                </div>
                 <div class="print-grid">
                     <div class="print-box">
                         <div class="print-box-title">📑 طباعة كاملة</div>
@@ -391,6 +427,7 @@
                         <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--text-muted);">🗓️ شهر التقرير:</label>
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
                         <button type="button" class="btn-teal btn-sm" onclick="exportExpensesCsv()">📊 تصدير CSV (Excel)</button>
+                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">📤 إرسال الشيت صورة للواتساب</button>
                         <button type="button" class="btn-dark btn-sm" onclick="printAllExpenses()">🖨️ طباعة الشهر</button>
                     </div>
                 </div>
@@ -400,7 +437,7 @@
 
                     <div class="form-grid form-grid-3">
                         <div>
-                            <label class="field-label" for="expDate">📅 التاريخ</label>
+                            <label class="field-label" for="expDate">📅 التاريخ (تلقائي)</label>
                             <input type="date" id="expDate" required>
                         </div>
                         <div>
@@ -456,7 +493,7 @@
                         </div>
 
                         <div class="table-scroll" style="margin-top:12px;">
-                            <table class="exp-table" style="min-width:600px;">
+                            <table class="exp-table" style="min-width:680px;">
                                 <thead>
                                     <tr>
                                         <th>#</th>
@@ -530,7 +567,7 @@
                 <input type="hidden" id="dateInput">
 
                 <div class="date-picker-wrap">
-                    <label class="field-label">📅 تاريخ الزيارة</label>
+                    <label class="field-label">📅 تاريخ الزيارة (تلقائي)</label>
                     <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)">
                         <span id="visitDateDisplay"></span>
                         <span>▾</span>
@@ -631,7 +668,7 @@
                 </div>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                     <button type="button" class="btn-primary" id="printSavedClientBtn">🖨️ طباعة بيانات العميل</button>
-                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">💬 واتساب</button>
+                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">📤 صورة للواتساب</button>
                     <button type="button" class="btn-soft" onclick="closeModal()">✖️ إغلاق</button>
                 </div>
             </div>
@@ -667,6 +704,24 @@
                     <button type="button" class="btn-soft" onclick="closeMemberModal()">إلغاء</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Image Preview Modal -->
+    <div class="modal-backdrop" id="snapshotModal">
+        <div class="modal-card" style="max-width:760px;">
+            <div class="modal-head">
+                <h2 class="modal-title" id="snapshotModalTitle">📤 معاينة صورة الواتساب (مطابقة للطباعة)</h2>
+                <button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()">✖️ إغلاق</button>
+            </div>
+            <div class="snapshot-preview-wrap" id="snapshotPreviewWrap">
+                <div style="padding:24px;font-weight:700;color:#64748B;">جاري تجهيز الصورة...</div>
+            </div>
+            <div class="modal-actions" style="flex-wrap:wrap;">
+                <button type="button" class="btn-whatsapp" style="flex:1;" id="shareSnapshotFileBtn">📤 مشاركة الصورة للواتساب</button>
+                <button type="button" class="btn-primary" id="downloadSnapshotBtn">⬇️ تحميل الصورة</button>
+                <button type="button" class="btn-soft" id="copySnapshotTextBtn">📋 نسخ النص</button>
+            </div>
         </div>
     </div>
 
@@ -712,7 +767,7 @@
             'مكتمل': { cls: 'status-done', main: '#15803D', pillLabel: '✅ الحالة: مكتمل' },
             'قيد التنفيذ': { cls: 'status-active', main: '#1D4ED8', pillLabel: '⚙️ الحالة: قيد التنفيذ' },
             'بانتظار التحويل': { cls: 'status-wait', main: '#4F46E5', pillLabel: '⏳ الحالة: بانتظار التحويل' },
-            'معاينة': { cls: 'status-new', main: '#0F766E', pillLabel: '🔍 الحالة: معاينة' },
+            'معاينة': { cls: 'status-new', main: '#1E40AF', pillLabel: '🔍 الحالة: معاينة' },
             'صيانة': { cls: 'status-maint', main: '#B45309', pillLabel: '🛠️ الحالة: صيانة' },
             'طلب عرض سعر': { cls: 'status-quote', main: '#6B21A8', pillLabel: '📋 الحالة: طلب عرض سعر' },
             'زيارة منزلية': { cls: 'status-home', main: '#0369A1', pillLabel: '🏠 الحالة: زيارة منزلية' }
@@ -766,13 +821,17 @@
         let currentPage = 'orders';
 
         const now = new Date();
-        let selectedMonthKey = '';
+        let selectedMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         let monthCalYear = now.getFullYear();
         let selectedDayKey = '';
         let dayCalYear = now.getFullYear();
         let dayCalMonth = now.getMonth();
         let visitCalYear = now.getFullYear();
         let visitCalMonth = now.getMonth();
+
+        let currentSnapshotBlob = null;
+        let currentSnapshotFilename = 'SP2_Report.png';
+        let currentSnapshotText = '';
 
         function pad2(n) { return String(n).padStart(2, '0'); }
         function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -818,13 +877,13 @@
                 });
                 const total = roundMoney(normalizedItems.reduce((s, it) => s + (Number(it.total) || 0), 0));
                 const qty = normalizedItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
-                return { ...e, items: normalizedItems, total, qty };
+                return { ...e, date: e.date || getTodayKey(), items: normalizedItems, total, qty };
             }
             const countNum = (e.count === '' || e.count === undefined) ? '' : Number(e.count);
             const priceNum = (e.price === '' || e.price === undefined) ? '' : Number(e.price);
             const total = (e.total !== '' && e.total !== undefined) ? roundMoney(e.total) : ((countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : 0);
             const singleItem = { name: e.material || 'بند مصروف', count: countNum, price: priceNum, total };
-            return { ...e, items: [singleItem], total, qty: Number(countNum) || 0 };
+            return { ...e, date: e.date || getTodayKey(), items: [singleItem], total, qty: Number(countNum) || 0 };
         }
 
         function loadExpenses() {
@@ -893,6 +952,87 @@
             `;
         }
 
+        // Unified WhatsApp Image Generator (matches print layout 1:1)
+        async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle = '📤 معاينة صورة الواتساب (مطابقة للطباعة)') {
+            const printArea = document.getElementById('printArea');
+            printArea.innerHTML = htmlContent;
+            const targetEl = printArea.firstElementChild;
+            if (!targetEl) return;
+
+            currentSnapshotBlob = null;
+            currentSnapshotFilename = filename;
+            currentSnapshotText = fallbackText || '';
+            document.getElementById('snapshotModalTitle').textContent = modalTitle;
+            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:24px;font-weight:700;color:#1E3A8A;">⏳ جاري توليد الصورة بنفس تنسيق الطباعة...</div>';
+            document.getElementById('snapshotModal').classList.add('open');
+
+            try {
+                if (typeof html2canvas !== 'function') throw new Error('html2canvas unavailable');
+                const prevDisplay = printArea.style.display;
+                printArea.style.display = 'block';
+                printArea.style.position = 'fixed';
+                printArea.style.left = '-99999px';
+                printArea.style.top = '0';
+                printArea.style.width = targetEl.classList.contains('is-sheet') ? '1120px' : '600px';
+                printArea.style.background = '#FFFFFF';
+                printArea.style.padding = '16px';
+
+                const canvas = await html2canvas(targetEl, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#FFFFFF'
+                });
+
+                printArea.style.display = prevDisplay;
+                printArea.style.position = '';
+                printArea.style.left = '';
+                printArea.style.top = '';
+                printArea.style.width = '';
+                printArea.style.background = '';
+                printArea.style.padding = '';
+
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 0.96));
+                currentSnapshotBlob = blob;
+                const url = URL.createObjectURL(blob);
+                document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${url}" alt="معاينة التقرير">`;
+            } catch (err) {
+                printArea.style.display = 'none';
+                document.getElementById('snapshotPreviewWrap').innerHTML = `<div style="padding:18px;color:#B45309;font-weight:700;">تعذر توليد الصورة تلقائياً، يمكنك استخدام الطباعة أو إرسال النص المباشر للواتساب.</div>`;
+            }
+        }
+
+        function closeSnapshotModal() {
+            document.getElementById('snapshotModal').classList.remove('open');
+        }
+
+        function downloadCurrentSnapshot() {
+            if (!currentSnapshotBlob) { showToast('⚠️ الصورة غير جاهزة بعد'); return; }
+            const url = URL.createObjectURL(currentSnapshotBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentSnapshotFilename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast('⬇️ تم تحميل الصورة');
+        }
+
+        async function shareCurrentSnapshotToWhatsApp(phoneDigits = '') {
+            if (currentSnapshotBlob && navigator.share && navigator.canShare) {
+                try {
+                    const file = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({ files: [file], title: 'تقرير SP2', text: currentSnapshotText });
+                        return;
+                    }
+                } catch (e) {}
+            }
+            if (currentSnapshotBlob) downloadCurrentSnapshot();
+            const encoded = encodeURIComponent(currentSnapshotText || 'تقرير SP2');
+            window.open(phoneDigits ? `https://wa.me/${phoneDigits}?text=${encoded}` : `https://wa.me/?text=${encoded}`, '_blank', 'noopener');
+        }
+
         function closeAllPopovers() {
             document.getElementById('monthPopover').classList.remove('open');
             document.getElementById('dayPopover').classList.remove('open');
@@ -933,7 +1073,7 @@
         function selectPrintDay(key) { selectedDayKey = key; document.getElementById('selectedDayLabel').textContent = key; renderDayCalendar(); closeAllPopovers(); }
         function toggleVisitPopover(e) {
             e.stopPropagation(); const pop = document.getElementById('visitPopover'); const open = pop.classList.contains('open'); closeAllPopovers();
-            if (!open) { const cur = document.getElementById('dateInput').value; if (/^\d{4}-\d{2}-\d{2}$/.test(cur)) { const [y, m] = cur.split('-').map(Number); visitCalYear = y; visitCalMonth = m - 1; } renderVisitCalendar(); pop.classList.add('open'); }
+            if (!open) { const cur = document.getElementById('dateInput').value || getTodayKey(); if (/^\d{4}-\d{2}-\d{2}$/.test(cur)) { const [y, m] = cur.split('-').map(Number); visitCalYear = y; visitCalMonth = m - 1; } renderVisitCalendar(); pop.classList.add('open'); }
         }
         function shiftVisitMonth(d) { const dt = new Date(visitCalYear, visitCalMonth + d, 1); visitCalYear = dt.getFullYear(); visitCalMonth = dt.getMonth(); renderVisitCalendar(); }
         function renderVisitCalendar() {
@@ -967,9 +1107,12 @@
         }
         function renderFilters() { document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${getStatusEmoji(f)} ${f}</button>`).join(''); }
         function setFilter(f) { activeFilter = f; renderFilters(); renderOrders(); }
+        function getFilteredOrders() {
+            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            return orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q)));
+        }
         function renderOrders() {
-            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-            const list = orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q)));
+            const list = getFilteredOrders();
             const grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState');
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
@@ -995,7 +1138,7 @@
                             </div>
                             <div class="order-actions">
                                 <button type="button" class="btn-soft" onclick="printClient('${o.id}')">🖨️ طباعة</button>
-                                <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">💬 واتساب</button>
+                                <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">📤 صورة واتساب</button>
                                 <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">✏️ تعديل</button>
                                 <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>
                             </div>
@@ -1050,7 +1193,7 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
 
-        // ==================== EXPENSES PAGE LOGIC (MANUAL ITEM TOTAL + DIGITS ONLY INQ) ====================
+        // ==================== EXPENSES PAGE LOGIC ====================
         function syncExpenseMonthFromToolbar() {
             document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value;
             renderExpenses();
@@ -1152,7 +1295,7 @@
                     return `
                         <tr>
                             <td>${idx + 1}</td>
-                            <td><strong>${escapeHtml(it.name)}</strong></td>
+                            <td class="wrap-col"><strong>${escapeHtml(it.name)}</strong></td>
                             <td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td>
                             <td dir="ltr">${it.price === '' || it.price === undefined ? '—' : `${formatMoney(it.price)} ر.س`}</td>
                             <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(itemTotal)} ر.س</td>
@@ -1205,7 +1348,7 @@
 
             const record = {
                 id: editId || ('exp-' + Date.now()),
-                date: document.getElementById('expDate').value,
+                date: document.getElementById('expDate').value || getTodayKey(),
                 booking,
                 paymentMethod: document.getElementById('expPayment').value || '',
                 invoiceNumber: document.getElementById('expInvoice').value.trim(),
@@ -1290,7 +1433,7 @@
                         <td dir="ltr">${escapeHtml(e.date)}</td>
                         <td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td>
                         <td>${escapeHtml(formatPaymentText(e.paymentMethod))}</td>
-                        <td>${itemsHtml}</td>
+                        <td class="wrap-col">${itemsHtml}</td>
                         <td dir="ltr">${formatQty(e.qty)}</td>
                         <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(e.total)} ر.س</td>
                         <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
@@ -1298,7 +1441,7 @@
                         <td>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;">
                                 <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">🖨️</button>
-                                <button type="button" class="btn-whatsapp btn-sm" onclick="shareExpenseWhatsApp('${e.id}')">💬</button>
+                                <button type="button" class="btn-whatsapp btn-sm" onclick="shareExpenseWhatsApp('${e.id}')">📤</button>
                                 <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">✏️</button>
                                 <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">🗑️</button>
                             </div>
@@ -1308,9 +1451,7 @@
             }).join('');
         }
 
-        function printExpense(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
+        function buildExpenseSingleSheetHtml(e) {
             const itemsRows = e.items.map((it, i) => `
                 <tr>
                     <td>${i + 1}</td>
@@ -1328,8 +1469,8 @@
                 badgeText: '💸 سند مصروفات',
                 title: 'تسجيل المصروفات - قسم SP2'
             });
-            document.getElementById('printArea').innerHTML = `
-                <div class="receipt-box status-new">
+            return `
+                <div class="receipt-box status-new card-table">
                     ${headerHtml}
                     <div class="print-body-wrap">
                         <table style="margin-bottom:14px;">
@@ -1339,30 +1480,29 @@
                                 <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
                                 <tr><th>رقم الفاتورة</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
                                 <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
-                                <tr><th>إجمالي البند</th><td dir="ltr" style="text-align:right;font-weight:900;color:#0F766E;">${formatMoney(e.total)} ر.س</td></tr>
+                                <tr><th>إجمالي السند</th><td dir="ltr" style="text-align:right;font-weight:900;color:#1E3A8A;">${formatMoney(e.total)} ر.س</td></tr>
                             </tbody>
                         </table>
-                        <table class="table-report">
+                        <table>
                             <thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>المبلغ</th><th>إجمالي البند</th></tr></thead>
                             <tbody>${itemsRows}</tbody>
                         </table>
-                        <div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div>
+                        <div class="print-signature-footer">
+                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
+                            <div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">الإجمالي: ${formatMoney(e.total)} ر.س</div>
+                        </div>
                     </div>
                 </div>
             `;
-            window.print();
         }
 
-        function printAllExpenses() {
-            const list = getFilteredExpenses();
-            if (!list.length) { showToast('⚠️ لا توجد مصروفات للطباعة في هذا الشهر'); return; }
-            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
+        function buildExpensesSheetHtml(list, monthLabel) {
             const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
             const rows = list.map((e, i) => `
                 <tr>
                     <td>${i + 1}</td>
                     <td dir="ltr">${escapeHtml(e.date)}</td>
-                    <td dir="ltr">${escapeHtml(e.booking)}</td>
+                    <td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td>
                     <td>${escapeHtml(e.paymentMethod || '—')}</td>
                     <td>${e.items.map(it => `${escapeHtml(it.name)} (${it.count === '' ? '—' : formatQty(it.count)} × ${it.price === '' ? '—' : formatMoney(it.price)} = ${formatMoney(it.total)})`).join('<br>')}</td>
                     <td dir="ltr"><strong>${formatMoney(e.total)}</strong></td>
@@ -1377,38 +1517,77 @@
                 badgeText: `🗓️ ${monthLabel}`,
                 extraLeft: `العدد: ${list.length} — الإجمالي: ${formatMoney(total)} ر.س`
             });
-            document.getElementById('printArea').innerHTML = `
-                <div class="receipt-box status-new" style="max-width:100%;min-height:auto;">
+            return `
+                <div class="receipt-box status-new is-sheet">
                     ${headerHtml}
                     <div class="print-body-wrap">
-                        <table class="table-report">
+                        <table>
                             <thead>
                                 <tr><th>#</th><th>التاريخ</th><th>INQ</th><th>الدفع</th><th>البنود / المواد</th><th>إجمالي البند</th><th>الفاتورة</th><th>المشرف</th></tr>
                             </thead>
                             <tbody>${rows}</tbody>
                         </table>
-                        <div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div>
+                        <div class="print-signature-footer">
+                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
+                            <div style="font-size:13px;font-weight:900;color:#1E3A8A;">إجمالي الشهر: ${formatMoney(total)} ر.س</div>
+                        </div>
                     </div>
                 </div>
             `;
+        }
+
+        function printExpense(id) {
+            const raw = expenses.find(x => x.id === id); if (!raw) return;
+            const e = normalizeExpenseRecord(raw);
+            document.getElementById('printArea').innerHTML = buildExpenseSingleSheetHtml(e);
             window.print();
         }
 
-        function shareExpenseWhatsApp(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
+        function printAllExpenses() {
+            const list = getFilteredExpenses();
+            if (!list.length) { showToast('⚠️ لا توجد مصروفات للطباعة في هذا الشهر'); return; }
+            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
+            document.getElementById('printArea').innerHTML = buildExpensesSheetHtml(list, monthLabel);
+            window.print();
+        }
+
+        function buildExpenseWhatsAppText(e) {
             const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي البند: ${formatMoney(it.total)}`);
-            const text = [
+            return [
                 `💸 *تسجيل المصروفات - قسم SP2*`,
                 `📅 *التاريخ:* ${e.date}`,
                 `🔢 *INQ:* ${e.booking}`,
                 e.paymentMethod ? `${getPaymentEmoji(e.paymentMethod)} *طريقة الدفع:* ${e.paymentMethod}` : '',
                 `📦 *البنود:*\n${itemsLines.join('\n')}`,
-                `🧮 *إجمالي البند:* ${formatMoney(e.total)} ر.س`,
+                `🧮 *إجمالي السند:* ${formatMoney(e.total)} ر.س`,
                 e.invoiceNumber ? `🧾 *رقم الفاتورة:* ${e.invoiceNumber}` : '',
                 e.supervisor ? `🛡️ *المشرف:* ${e.supervisor}` : ''
             ].filter(Boolean).join('\n');
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        }
+
+        function shareExpenseWhatsApp(id) {
+            const raw = expenses.find(x => x.id === id); if (!raw) return;
+            const e = normalizeExpenseRecord(raw);
+            openWhatsAppImageSheet(
+                buildExpenseSingleSheetHtml(e),
+                `SP2_Expense_${e.booking}_${e.date}.png`,
+                buildExpenseWhatsAppText(e),
+                `📤 معاينة سند المصروف (INQ: ${e.booking})`
+            );
+        }
+
+        function sendExpensesSheetImageToWhatsApp() {
+            const list = getFilteredExpenses();
+            if (!list.length) { showToast('⚠️ لا توجد مصروفات لإرسالها'); return; }
+            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
+            const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
+            const fallbackText = `💸 *تقرير المصروفات - قسم SP2 (${monthLabel})*\n📁 العدد: ${list.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
+            openWhatsAppImageSheet(
+                buildExpensesSheetHtml(list, monthLabel),
+                `SP2_Expenses_${monthLabel}.png`,
+                fallbackText,
+                `📤 معاينة شيت المصروفات (${monthLabel})`
+            );
         }
 
         function exportExpensesCsv() {
@@ -1419,7 +1598,8 @@
             const rows = [];
             for (const e of list) {
                 for (const it of e.items) {
-                    rows.push([e.date, e.booking, e.paymentMethod, it.name, it.count, it.price, roundMoney(it.total), roundMoney(e.total), e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+                    const safeDate = `="${e.date || ''}"`;
+                    rows.push([safeDate, e.booking, e.paymentMethod, it.name, it.count, it.price, roundMoney(it.total), roundMoney(e.total), e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
                 }
             }
             const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
@@ -1443,8 +1623,8 @@
             document.getElementById('modalTitle').textContent = '✏️ تعديل بيانات العميل';
             document.getElementById('editId').value = o.id; document.getElementById('inquiryInput').value = o.inquiry || '';
             document.getElementById('statusInput').value = o.status || ''; document.getElementById('teamInput').value = o.assignedTeam || '';
-            document.getElementById('clientInput').value = o.client || ''; document.getElementById('dateInput').value = o.date || '';
-            document.getElementById('visitDateDisplay').textContent = o.date || ''; document.getElementById('addressInput').value = o.address || '';
+            document.getElementById('clientInput').value = o.client || ''; document.getElementById('dateInput').value = o.date || getTodayKey();
+            document.getElementById('visitDateDisplay').textContent = o.date || getTodayKey(); document.getElementById('addressInput').value = o.address || '';
             document.getElementById('phoneInput').value = o.phone || ''; document.getElementById('descInput').value = o.description || '';
             document.getElementById('amountInput').value = o.amount ?? ''; document.getElementById('paymentInput').value = o.paymentMethod || '';
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none';
@@ -1461,7 +1641,7 @@
             const record = {
                 id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam,
                 teamConfirmed: teamChanged ? false : Boolean(existing && existing.teamConfirmed),
-                client: document.getElementById('clientInput').value.trim(), date: document.getElementById('dateInput').value.trim(),
+                client: document.getElementById('clientInput').value.trim(), date: (document.getElementById('dateInput').value || getTodayKey()).trim(),
                 address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(),
                 description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value),
                 paymentMethod: document.getElementById('paymentInput').value || '',
@@ -1494,24 +1674,117 @@
             lines.push(`🛡️ تم بواسطة مشرف القسم`); return lines.join('\n');
         }
         function normalizeWhatsAppPhone(phone) { let d = String(phone || '').replace(/[^0-9]/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('05') && d.length === 10) d = '966' + d.slice(1); return d; }
-        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (!o) return; const text = encodeURIComponent(buildClientWhatsAppText(o)), phone = normalizeWhatsAppPhone(o.phone); window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, '_blank', 'noopener'); }
+
+        function buildClientSheetHtml(o) {
+            const theme = getStatusTheme(o.status);
+            const headerHtml = buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
+            return `
+                <div class="receipt-box ${theme.cls} card-table">
+                    ${headerHtml}
+                    <div class="print-body-wrap">
+                        <table>
+                            <tbody>
+                                <tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr>
+                                <tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr>
+                                <tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr>
+                                <tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr>
+                                <tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr>
+                                <tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr>
+                                <tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr>
+                                <tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr>
+                                <tr><th>المبلغ / السعر</th><td dir="ltr" style="text-align:right;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</td></tr>
+                                <tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr>
+                            </tbody>
+                        </table>
+                        <div class="print-signature-footer">
+                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
+                            <div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function shareWhatsAppClient(id) {
+            const o = orders.find(x => x.id === id); if (!o) return;
+            const phone = normalizeWhatsAppPhone(o.phone);
+            openWhatsAppImageSheet(
+                buildClientSheetHtml(o),
+                `SP2_Client_${o.inquiry}_${o.date}.png`,
+                buildClientWhatsAppText(o),
+                `📤 معاينة تقرير العميل (INQ: ${o.inquiry})`
+            );
+            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp(phone);
+        }
+
+        function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const body = rows.map((o, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td dir="ltr"><strong>${escapeHtml(o.inquiry)}</strong></td>
+                    <td>${escapeHtml(formatTableStatusText(o.status))}</td>
+                    <td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td>
+                    <td>${escapeHtml(o.client)}</td>
+                    <td dir="ltr">${escapeHtml(o.phone)}</td>
+                    <td>${escapeHtml(o.address)}</td>
+                    <td dir="ltr">${escapeHtml(o.date)}</td>
+                    <td>${escapeHtml(o.description)}</td>
+                    <td dir="ltr"><strong>${formatMoney(o.amount)} ر.س</strong></td>
+                </tr>
+            `).join('');
+            const singleStatus = rows.length === 1 ? rows[0].status : '', theme = getStatusTheme(singleStatus);
+            const headerHtml = buildPrintHeader({
+                inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '',
+                inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : getTodayKey()),
+                invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '',
+                status: singleStatus,
+                extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س`
+            });
+            return `
+                <div class="receipt-box ${theme.cls} is-sheet">
+                    ${headerHtml}
+                    <div class="print-body-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr>
+                            </thead>
+                            <tbody>${body}</tbody>
+                        </table>
+                        <div class="print-signature-footer">
+                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
+                            <div style="font-size:13px;font-weight:900;color:#1E3A8A;">الإجمالي: ${formatMoney(total)} ر.س</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
 
         function renderTablePrint(rows, inspectionDate = '') {
             if (!rows.length) { showToast('⚠️ لا توجد طلبات مطابقة للطباعة'); return; }
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(formatTableStatusText(o.status))}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
-            const singleStatus = rows.length === 1 ? rows[0].status : '', theme = getStatusTheme(singleStatus);
-            const headerHtml = buildPrintHeader({ inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '', inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : ''), invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '', status: singleStatus, extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` });
-            document.getElementById('printArea').innerHTML = `<div class="receipt-box ${theme.cls}" style="max-width:100%;min-height:auto;">${headerHtml}<div class="print-body-wrap"><table class="table-report"><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div></div></div>`;
+            document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, inspectionDate);
             window.print();
         }
-        function printAll() { renderTablePrint(orders); }
+        function sendOrdersSheetImageToWhatsApp() {
+            const rows = getFilteredOrders();
+            if (!rows.length) { showToast('⚠️ لا توجد طلبات لإرسالها'); return; }
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const fallbackText = `📋 *شيت العملاء - قسم SP2*\n📊 العدد: ${rows.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
+            openWhatsAppImageSheet(
+                buildOrdersTableSheetHtml(rows, getTodayKey()),
+                `SP2_Orders_${getTodayKey()}.png`,
+                fallbackText,
+                '📤 معاينة شيت العملاء للواتساب'
+            );
+            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp('');
+        }
+
+        function printAll() { renderTablePrint(orders, getTodayKey()); }
         function printByMonth() { if (!selectedMonthKey) { showToast('🗓️ اختر الشهر من التقويم أولاً'); return; } renderTablePrint(orders.filter(o => (o.date || '').startsWith(selectedMonthKey)), selectedMonthKey); }
         function printByDay() { if (!selectedDayKey) { showToast('📅 اختر اليوم من التقويم أولاً'); return; } renderTablePrint(orders.filter(o => o.date === selectedDayKey), selectedDayKey); }
         function printClient(id) {
             const o = orders.find(x => x.id === id); if (!o) return;
-            const theme = getStatusTheme(o.status), headerHtml = buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
-            document.getElementById('printArea').innerHTML = `<div class="receipt-box ${theme.cls}"><div>${headerHtml}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr><tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ / السعر</th><td dir="ltr" style="text-align:right;font-weight:800;color:${theme.main};">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div></div></div></div>`;
+            document.getElementById('printArea').innerHTML = buildClientSheetHtml(o);
             window.print();
         }
 
@@ -1521,10 +1794,19 @@
         window.addEventListener('DOMContentLoaded', () => {
             setupAppIcons(); loadOrders(); loadTeams(); loadExpenses();
             const today = getTodayKey(), curMonth = today.slice(0, 7);
+            const [y, m] = curMonth.split('-').map(Number);
+            document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[m - 1]} ${y}`;
             document.getElementById('teamDateFilter').value = today;
             document.getElementById('expDate').value = today;
             document.getElementById('expToolbarMonth').value = curMonth;
             document.getElementById('expMonthFilter').value = curMonth;
+
+            document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
+            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp('');
+            document.getElementById('copySnapshotTextBtn').onclick = async () => {
+                try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('📋 تم نسخ النص'); } catch (e) { showToast('⚠️ تعذر النسخ'); }
+            };
+
             updateDraftLiveCalc();
             renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses();
         });
