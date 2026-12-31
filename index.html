@@ -10,35 +10,28 @@
     <title>قسم SP2 - إدارة المهام الميدانية</title>
     <link id="dynamicFavicon" rel="icon" type="image/png" href="icon-192.png">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png">
-    <link id="dynamicManifest" rel="manifest" href="manifest.webmanifest">
+    <link id="dynamicManifest" href="manifest.webmanifest">
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <style>
         :root {
-            --bg: #F4F6F9;
+            --bg: #F1F5F9;
             --surface: #FFFFFF;
             --surface-soft: #F8FAFC;
-            --border: #E2E8F0;
-            --border-strong: #CBD5E1;
+            --border: #DBEAFE;
+            --border-strong: #93C5FD;
             --text: #0F172A;
-            --text-muted: #64748B;
+            --text-muted: #475569;
+            --navy: #0F172A;
             --primary: #1E3A8A;
             --primary-hover: #172554;
-            --teal: #0D9488;
-            --teal-hover: #0F766E;
-            --whatsapp: #16A34A;
-            --whatsapp-hover: #15803D;
-            --danger: #DC2626;
+            --blue-mid: #1D4ED8;
+            --blue-soft: #EFF6FF;
+            --danger: #B91C1C;
             --danger-bg: #FEF2F2;
-            --warn-bg: #EEF2FF;
-            --warn-text: #4F46E5;
-            --info-bg: #F0FDFA;
-            --info-text: #0F766E;
-            --ok-bg: #ECFDF5;
-            --ok-text: #15803D;
             --radius: 14px;
-            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-            --popover-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+            --shadow: 0 6px 20px rgba(30, 58, 138, 0.06);
+            --popover-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
         }
 
         * { box-sizing: border-box; }
@@ -54,86 +47,140 @@
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-        .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+        }
         .topbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 0; }
         .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-badge { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--teal)); color: #FFFFFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .brand-title { margin: 0; font-size: 18px; font-weight: 800; }
+        .brand-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-hover), var(--blue-mid));
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 14px rgba(30, 58, 138, 0.22);
+        }
+        .brand-title { margin: 0; font-size: 18px; font-weight: 900; color: var(--primary-hover); }
         .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); font-weight: 600; }
         .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .nav-tabs { display: inline-flex; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 12px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-        .nav-tab { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 800; background: transparent; color: var(--text-muted); border: none; }
+        .nav-tabs { display: inline-flex; background: var(--blue-soft); border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+        .nav-tab { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 800; background: transparent; color: var(--primary); border: none; }
         .nav-tab.active { background: var(--primary); color: #FFFFFF; }
 
-        button { font-family: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 10px; font-weight: 700; font-size: 13px; padding: 10px 16px; transition: background-color 0.15s ease, transform 0.08s ease; }
+        button { font-family: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 10px; font-weight: 700; font-size: 13px; padding: 10px 16px; transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease; }
         button:active { transform: scale(0.98); }
         .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
-        .btn-primary { background: var(--primary); color: #FFFFFF; }
+        .btn-primary { background: var(--primary); color: #FFFFFF; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18); }
         .btn-primary:hover { background: var(--primary-hover); }
-        .btn-teal { background: var(--teal); color: #FFFFFF; }
-        .btn-teal:hover { background: var(--teal-hover); }
-        .btn-whatsapp { background: var(--whatsapp); color: #FFFFFF; }
-        .btn-whatsapp:hover { background: var(--whatsapp-hover); }
-        .btn-dark { background: var(--text); color: #FFFFFF; }
-        .btn-soft { background: var(--surface-soft); color: var(--text); border-color: var(--border-strong); }
-        .btn-soft:hover { background: #EEF2F6; }
+        .btn-blue { background: var(--blue-mid); color: #FFFFFF; }
+        .btn-blue:hover { background: var(--primary); }
+        .btn-navy { background: var(--primary-hover); color: #FFFFFF; }
+        .btn-navy:hover { background: var(--navy); }
+        .btn-soft { background: #FFFFFF; color: var(--primary-hover); border-color: var(--border-strong); }
+        .btn-soft:hover { background: var(--blue-soft); }
         .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
 
         .section { margin-top: 18px; }
         .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+
+        /* حركة سلسة لقسم سجل العملاء في نهاية الصفحة */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .archive-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 22px rgba(23, 37, 84, 0.18);
+        }
+        .archive-title { margin: 0; font-size: 17px; font-weight: 900; }
+        .archive-pill { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+
         .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
         .stat-box { border-top: 4px solid var(--border-strong); }
-        .stat-box.is-total { border-top-color: var(--text); }
-        .stat-box.is-active { border-top-color: var(--primary); }
-        .stat-box.is-done { border-top-color: var(--teal); }
-        .stat-box.is-amount { border-top-color: #0F766E; }
+        .stat-box.is-total { border-top-color: var(--primary-hover); }
+        .stat-box.is-active { border-top-color: var(--blue-mid); }
+        .stat-box.is-done { border-top-color: #3B82F6; }
+        .stat-box.is-amount { border-top-color: #1E40AF; }
         .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 700; }
-        .stat-value { margin-top: 6px; font-size: 22px; font-weight: 800; }
+        .stat-value { margin-top: 6px; font-size: 22px; font-weight: 800; color: var(--primary-hover); }
 
         .teams-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
         .teams-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
         @media (min-width: 900px) { .teams-grid { grid-template-columns: repeat(2, 1fr); } }
         .team-card { border-top: 5px solid var(--primary); }
-        .team-card.team-2 { border-top-color: var(--teal); }
+        .team-card.team-2 { border-top-color: var(--blue-mid); }
         .team-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-        .team-title { margin: 0; font-size: 18px; font-weight: 900; }
-        .team-lead { font-size: 13px; color: var(--text-muted); font-weight: 700; margin-top: 3px; }
-        .rating-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 900; background: var(--ok-bg); color: var(--ok-text); white-space: nowrap; }
-        .team-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
-        @media (min-width: 520px) { .team-stats { grid-template-columns: repeat(4, 1fr); } }
-        .team-mini-stat { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
-        .team-mini-label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
-        .team-mini-val { font-size: 15px; font-weight: 900; margin-top: 2px; }
-        .members-box { margin-top: 14px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-        .members-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-        .member-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
-        @media (min-width: 540px) { .member-list { grid-template-columns: repeat(2, 1fr); } }
-        .member-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; font-size: 12.5px; }
-        .member-role { font-weight: 800; color: var(--primary); }
+        .team-title { margin: 0; font-size: 18px; font-weight: 900; color: var(--primary-hover); }
+        .rating-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 900; background: var(--blue-soft); color: var(--primary); border: 1px solid var(--border-strong); white-space: nowrap; }
         .team-orders-list { margin-top: 14px; display: grid; gap: 10px; }
-        .team-order-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface); }
-        .team-order-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-        .confirm-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-        .confirm-yes { background: var(--ok-bg); color: var(--ok-text); }
-        .confirm-no { background: #FEF3C7; color: #B45309; }
-        .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #EFF6FF; color: #1D4ED8; margin-top: 6px; }
-        .team-badge.t2 { background: var(--info-bg); color: var(--info-text); }
+        .team-order-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-soft); }
+        .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary); margin-top: 6px; border: 1px solid var(--border); }
 
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
         @media (min-width: 768px) { .print-grid { grid-template-columns: repeat(3, 1fr); } }
         .print-box { position: relative; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-        .print-box-title { font-size: 13px; font-weight: 800; }
-        .selected-date-readout { min-height: 38px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .calendar-popover { position: absolute; top: calc(100% + 8px); right: 0; left: 0; z-index: 45; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--popover-shadow); padding: 14px; display: none; }
+        .print-box-title { font-size: 13px; font-weight: 800; color: var(--primary-hover); }
+        .selected-date-readout { min-height: 38px; padding: 8px 12px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--primary-hover); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+        .excel-export-bar {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: relative;
+        }
+        .excel-month-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+            min-width: 240px;
+        }
+        .excel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .calendar-popover { position: absolute; top: calc(100% + 8px); right: 0; left: 0; z-index: 45; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--popover-shadow); padding: 14px; display: none; min-width: 270px; }
         .calendar-popover.open { display: block; }
         .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-        .cal-title { font-size: 14px; font-weight: 800; }
-        .cal-nav-btn { padding: 6px 10px; font-size: 12px; border-radius: 8px; background: var(--surface-soft); border: 1px solid var(--border-strong); color: var(--text); }
+        .cal-title { font-size: 14px; font-weight: 800; color: var(--primary-hover); }
+        .cal-nav-btn { padding: 6px 10px; font-size: 12px; border-radius: 8px; background: var(--blue-soft); border: 1px solid var(--border-strong); color: var(--primary-hover); }
         .month-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .month-btn { padding: 10px 6px; font-size: 12px; font-weight: 700; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); position: relative; }
-        .month-btn.has-records { border-color: #99F6E4; background: var(--ok-bg); color: var(--ok-text); }
-        .month-btn.selected { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+        .month-btn { padding: 10px 6px; font-size: 12px; font-weight: 700; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--text); }
+        .month-btn.has-records { border-color: var(--border-strong); background: var(--blue-soft); color: var(--primary); }
+        .month-btn.selected { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
         .weekdays-grid, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
         .weekday-cell { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 4px 0; }
         .day-btn { height: 36px; padding: 0; font-size: 12px; font-weight: 700; border-radius: 9px; background: var(--surface-soft); border: 1px solid transparent; color: var(--text); position: relative; }
@@ -142,77 +189,10 @@
         .day-btn.selected { background: var(--primary); color: #FFFFFF; }
         .day-btn.selected::after { background: #FFFFFF; }
 
-        .excel-luxury-card {
-            border: 1.5px solid #1E3A8A;
-            border-radius: 16px;
-            background: #FFFFFF;
-            box-shadow: 0 10px 28px rgba(30, 58, 138, 0.09);
-            overflow: hidden;
-        }
-        .excel-luxury-head {
-            background: #1E3A8A;
-            color: #FFFFFF;
-            padding: 14px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .excel-luxury-title { margin: 0; font-size: 16px; font-weight: 900; }
-        .excel-luxury-sub { font-size: 12px; color: #DBEAFE; font-weight: 700; margin-top: 2px; }
-        .excel-controls-bar {
-            padding: 14px 18px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            background: #EFF6FF;
-            border-bottom: 1px solid #BFDBFE;
-        }
-        @media (min-width: 820px) {
-            .excel-controls-bar { grid-template-columns: 1.2fr 1.8fr; align-items: center; }
-        }
-        .excel-month-picker-box { position: relative; }
-        .excel-actions-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
-        .excel-table-wrap { padding: 14px 18px 18px; overflow-x: auto; }
-        .excel-luxury-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 1040px;
-            background: #FFFFFF;
-            border: 1.5px solid #1E3A8A;
-            font-size: 13px;
-        }
-        .excel-luxury-table th {
-            background: #1E3A8A;
-            color: #FFFFFF;
-            font-weight: 900;
-            padding: 12px 13px;
-            text-align: right;
-            border: 1px solid #172554;
-            white-space: nowrap;
-        }
-        .excel-luxury-table td {
-            padding: 11px 13px;
-            text-align: right;
-            border: 1px solid #CBD5E1;
-            vertical-align: top;
-            white-space: normal;
-            overflow-wrap: anywhere;
-            line-height: 1.55;
-        }
-        .excel-luxury-table tbody tr:nth-child(even) td { background: #F8FAFC; }
-        .excel-luxury-table tfoot td {
-            background: #DBEAFE;
-            color: #1E3A8A;
-            font-weight: 900;
-            border: 1.5px solid #1E3A8A;
-        }
-
         input, select, textarea { width: 100%; font-family: inherit; font-size: 14px; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; outline: none; }
-        input:focus, select:focus, textarea:focus { background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12); }
+        input:focus, select:focus, textarea:focus { background: #FFFFFF; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14); }
         textarea { resize: vertical; min-height: 84px; }
-        .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+        .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--primary-hover); margin-bottom: 6px; }
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 640px) {
             .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
@@ -223,80 +203,58 @@
         .date-picker-trigger { width: 100%; text-align: right; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-top: 12px; }
-        .chip { white-space: nowrap; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+        .chip { white-space: nowrap; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--blue-soft); color: var(--primary); border: 1px solid var(--border); }
         .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
         .orders-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
         @media (min-width: 820px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
         .order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-        .order-ref { font-size: 17px; font-weight: 800; }
+        .order-ref { font-size: 17px; font-weight: 800; color: var(--primary-hover); }
         .order-client { font-size: 14px; font-weight: 700; color: var(--primary); margin-top: 2px; }
-        .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-        .badge-new { background: var(--info-bg); color: var(--info-text); }
-        .badge-active { background: #EFF6FF; color: #1D4ED8; }
-        .badge-wait { background: var(--warn-bg); color: var(--warn-text); }
-        .badge-done { background: var(--ok-bg); color: var(--ok-text); }
-        .badge-maint { background: #FEF3C7; color: #B45309; }
-        .badge-quote { background: #F3E8FF; color: #6B21A8; }
-        .badge-home { background: #E0F2FE; color: #0369A1; }
+        .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: var(--blue-soft); color: var(--primary); border: 1px solid var(--border-strong); }
         .meta-list { margin-top: 10px; font-size: 13px; color: var(--text-muted); display: grid; gap: 4px; }
         .order-desc { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13px; color: var(--text); white-space: pre-wrap; }
         .order-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-        .order-amount { font-size: 15px; font-weight: 800; color: var(--teal); }
+        .order-amount { font-size: 15px; font-weight: 800; color: var(--primary-hover); }
         .order-payment { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
         .order-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .empty-box { text-align: center; padding: 44px 18px; color: var(--text-muted); font-size: 14px; font-weight: 700; }
 
-        .exp-toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-soft); border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; }
+        .exp-toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--blue-soft); border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; }
         .items-builder-box { margin-top: 14px; background: var(--surface-soft); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; }
-        .draft-summary-bar { margin-top: 12px; background: var(--info-bg); border: 1px solid #99F6E4; color: var(--info-text); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
+        .draft-summary-bar { margin-top: 12px; background: var(--blue-soft); border: 1px solid var(--border-strong); color: var(--primary-hover); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
         .table-scroll { overflow-x: auto; border-radius: 14px; }
-        .exp-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-            min-width: 960px;
-            background: #FFFFFF;
-            border: 1px solid #1E3A8A;
-        }
-        .exp-table th, .exp-table td {
-            border: 1px solid #CBD5E1;
-            padding: 11px 12px;
-            text-align: right;
-            vertical-align: middle;
-            white-space: nowrap;
-        }
-        .exp-table th { background: #1E3A8A; color: #FFFFFF; font-weight: 900; font-size: 12.5px; }
-        .exp-table tbody tr:nth-child(even) td { background: #F8FAFC; }
-        .exp-table td.wrap-col { white-space: normal; min-width: 220px; }
-        .items-mini-list { margin: 0; padding-right: 16px; display: grid; gap: 3px; }
+        .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 960px; background: #FFFFFF; border: 1px solid var(--primary); }
+        .exp-table th, .exp-table td { border: 1px solid #CBD5E1; padding: 11px 12px; text-align: right; vertical-align: middle; white-space: nowrap; }
+        .exp-table th { background: var(--primary); color: #FFFFFF; font-weight: 900; font-size: 12.5px; }
+        .exp-table tbody tr:nth-child(even) td { background: var(--surface-soft); }
 
-        .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.48); display: none; align-items: center; justify-content: center; padding: 14px; }
+        .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
-        .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22); padding: 20px; }
+        .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24); padding: 20px; }
         .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-        .modal-title { margin: 0; font-size: 16px; font-weight: 800; }
+        .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary-hover); }
         .modal-actions { display: flex; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 
         .success-box { text-align: center; padding: 16px 8px; }
-        .luxury-card { position: relative; overflow: hidden; border-radius: 20px; padding: 24px 20px; background: #0F172A; color: #FFFFFF; margin-bottom: 18px; }
-        .luxury-seal { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 2px solid rgba(255, 255, 255, 0.35); display: flex; align-items: center; justify-content: center; font-size: 30px; }
-        .luxury-kicker { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #E2E8F0; margin-bottom: 8px; }
+        .luxury-card { position: relative; overflow: hidden; border-radius: 20px; padding: 24px 20px; background: linear-gradient(135deg, var(--primary-hover), var(--primary)); color: #FFFFFF; margin-bottom: 18px; }
+        .luxury-seal { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 2px solid rgba(255, 255, 255, 0.45); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+        .luxury-kicker { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #EFF6FF; margin-bottom: 8px; }
         .success-title { margin: 0 0 8px; font-size: 22px; font-weight: 900; color: #FFFFFF; }
-        .luxury-status-line { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 800; background: #FFFFFF; color: #0F172A; margin: 4px 0 12px; }
+        .luxury-status-line { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 800; background: #FFFFFF; color: var(--primary-hover); margin: 4px 0 12px; }
         .luxury-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; text-align: right; }
-        .luxury-meta-item { background: rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: #F8FAFC; }
+        .luxury-meta-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: #FFFFFF; }
 
-        .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: #0F172A; color: #FFFFFF; border-radius: 18px; padding: 14px 18px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28); display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
+        .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: var(--primary-hover); color: #FFFFFF; border-radius: 18px; padding: 14px 18px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28); display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
         .lux-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-        .lux-banner-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+        .lux-banner-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
         .lux-banner-body { flex: 1; min-width: 0; }
         .lux-banner-title { font-size: 15px; font-weight: 900; }
-        .lux-banner-sub { font-size: 12.5px; font-weight: 700; color: #E2E8F0; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--text); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
+        .lux-banner-sub { font-size: 12.5px; font-weight: 700; color: #DBEAFE; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--primary-hover); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
         .toast.show { display: block; }
 
-        /* Print & Snapshot Sheet (Clean RTL, No Arabic Shaping Bugs) */
+        /* Print & Snapshot Sheet (Blue & White Luxury Only) */
         #printArea { display: none; }
         .receipt-box {
             --theme: #1E3A8A;
@@ -307,125 +265,28 @@
             max-width: 640px;
             margin: 0 auto;
             background: #FFFFFF;
-            color: #0F172A;
+            color: var(--navy);
             direction: rtl;
             unicode-bidi: isolate;
         }
         .receipt-box.is-sheet { max-width: 100%; }
-        .receipt-box.status-done { --theme: #15803D; }
-        .receipt-box.status-active { --theme: #1E3A8A; }
-        .receipt-box.status-wait { --theme: #4F46E5; }
-        .receipt-box.status-new { --theme: #1E3A8A; }
-        .receipt-box.status-maint { --theme: #B45309; }
-        .receipt-box.status-quote { --theme: #6B21A8; }
-        .receipt-box.status-home { --theme: #0369A1; }
-
-        .print-brand-header {
-            background: var(--theme);
-            color: #FFFFFF;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            direction: rtl;
-        }
-        .print-logo-box {
-            background: #FFFFFF;
-            color: var(--theme);
-            border-radius: 10px;
-            padding: 6px 14px;
-            font-weight: 900;
-            font-size: 18px;
-            direction: ltr;
-            unicode-bidi: isolate;
-        }
-        .print-center-title {
-            font-size: 19px;
-            font-weight: 900;
-            color: #FFFFFF;
-            direction: rtl;
-            unicode-bidi: isolate;
-        }
-        .print-meta-bar {
-            padding: 14px 20px 10px;
-            background: #F8FAFC;
-            border-bottom: 1px solid #CBD5E1;
-            direction: rtl;
-        }
-        .print-pills-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        .print-status-pill {
-            background: #EFF6FF;
-            color: var(--theme);
-            border: 1px solid #93C5FD;
-            border-radius: 999px;
-            padding: 5px 14px;
-            font-size: 13px;
-            font-weight: 800;
-        }
-        .print-inq-box {
-            background: var(--theme);
-            color: #FFFFFF;
-            border-radius: 999px;
-            padding: 5px 14px;
-            font-size: 13px;
-            font-weight: 900;
-            direction: ltr;
-            unicode-bidi: isolate;
-        }
-        .print-sub-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: #334155;
-        }
+        .print-brand-header { background: var(--theme); color: #FFFFFF; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; direction: rtl; }
+        .print-logo-box { background: #FFFFFF; color: var(--theme); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; direction: ltr; unicode-bidi: isolate; }
+        .print-center-title { font-size: 19px; font-weight: 900; color: #FFFFFF; direction: rtl; unicode-bidi: isolate; }
+        .print-meta-bar { padding: 14px 20px 10px; background: var(--blue-soft); border-bottom: 1px solid var(--border-strong); direction: rtl; }
+        .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+        .print-status-pill { background: #FFFFFF; color: var(--theme); border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; }
+        .print-inq-box { background: var(--theme); color: #FFFFFF; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 900; direction: ltr; unicode-bidi: isolate; }
+        .print-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--primary-hover); }
         .print-body-wrap { padding: 16px 20px 20px; direction: rtl; }
-        .receipt-box table {
-            width: 100%;
-            border-collapse: collapse;
-            border: 1.5px solid var(--theme);
-            font-size: 13px;
-        }
-        .receipt-box th, .receipt-box td {
-            border: 1px solid #CBD5E1;
-            padding: 10px 12px;
-            text-align: right;
-            vertical-align: middle;
-        }
-        .receipt-box th {
-            background: var(--theme);
-            color: #FFFFFF;
-            font-weight: 900;
-            white-space: nowrap;
-        }
-        .receipt-box tbody tr:nth-child(even) td { background: #F8FAFC; }
+        .receipt-box table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--theme); font-size: 13px; }
+        .receipt-box th, .receipt-box td { border: 1px solid #CBD5E1; padding: 10px 12px; text-align: right; vertical-align: middle; }
+        .receipt-box th { background: var(--theme); color: #FFFFFF; font-weight: 900; white-space: nowrap; }
+        .receipt-box tbody tr:nth-child(even) td { background: var(--surface-soft); }
         .receipt-box.card-table th { width: 200px; }
-        .print-signature-footer {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1.5px dashed var(--theme);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--theme);
-        }
+        .print-signature-footer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--theme); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--theme); }
 
-        .snapshot-preview-wrap { background: #F1F5F9; border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
+        .snapshot-preview-wrap { background: var(--blue-soft); border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
         .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
 
         @media print {
@@ -472,7 +333,7 @@
 
             <section class="section card">
                 <div class="teams-top-bar">
-                    <div style="font-size:14px;font-weight:800;">الطباعة والتقارير</div>
+                    <div style="font-size:14px;font-weight:800;color:var(--primary-hover);">الطباعة والتقارير</div>
                 </div>
                 <div class="print-grid">
                     <div class="print-box">
@@ -486,7 +347,7 @@
                             <span id="selectedMonthLabel">اختر الشهر</span>
                             <span>▾</span>
                         </div>
-                        <button type="button" class="btn-teal" id="printMonthBtn" onclick="printByMonth()">طباعة حسب الشهر</button>
+                        <button type="button" class="btn-blue" id="printMonthBtn" onclick="printByMonth()">طباعة حسب الشهر</button>
                         <div class="calendar-popover" id="monthPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
                                 <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)">السابق</button>
@@ -503,7 +364,7 @@
                             <span id="selectedDayLabel">اختر اليوم</span>
                             <span>▾</span>
                         </div>
-                        <button type="button" class="btn-dark" id="printDayBtn" onclick="printByDay()">طباعة حسب اليوم</button>
+                        <button type="button" class="btn-navy" id="printDayBtn" onclick="printByDay()">طباعة حسب اليوم</button>
                         <div class="calendar-popover" id="dayPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
                                 <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)">السابق</button>
@@ -518,28 +379,15 @@
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- Clean Excel Sheet Section -->
-            <section class="section excel-luxury-card">
-                <div class="excel-luxury-head">
-                    <div>
-                        <h2 class="excel-luxury-title">جدول بيانات العملاء (تصدير Excel مرتب)</h2>
-                        <div class="excel-luxury-sub" id="excelSheetSubtitle">الفترة: الشهر الحالي</div>
-                    </div>
-                    <div style="font-size:13px;font-weight:800;background:rgba(255,255,255,0.16);padding:6px 14px;border-radius:999px;" id="excelCountBadge">0 سجل</div>
-                </div>
-
-                <div class="excel-controls-bar">
-                    <div class="excel-month-picker-box" id="excelMonthBox">
-                        <label class="field-label" style="color:#1E3A8A;">اختيار شهر التصدير</label>
-                        <div style="display:flex;gap:8px;align-items:center;">
-                            <div class="selected-date-readout" style="flex:1;cursor:pointer;border-color:#1E3A8A;" onclick="toggleExcelMonthPopover(event)">
-                                <span id="excelSelectedMonthLabel">الشهر الحالي</span>
-                                <span>▾</span>
-                            </div>
-                            <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()">كل السجلات</button>
+                <!-- زر تصدير شيت إكسل + تقويم الشهور فقط + إرسال واتساب -->
+                <div class="excel-export-bar" id="excelMonthBox">
+                    <div class="excel-month-picker">
+                        <div class="selected-date-readout" style="flex:1;cursor:pointer;" onclick="toggleExcelMonthPopover(event)">
+                            <span id="excelSelectedMonthLabel">الشهر الحالي</span>
+                            <span>▾</span>
                         </div>
+                        <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()">كل الشهور</button>
                         <div class="calendar-popover" id="excelMonthPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
                                 <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)">السابق</button>
@@ -549,34 +397,10 @@
                             <div class="month-grid" id="excelMonthGrid"></div>
                         </div>
                     </div>
-
-                    <div class="excel-actions-row">
-                        <button type="button" class="btn-primary" onclick="openExcelPreviewModal()">معاينة الجدول</button>
-                        <button type="button" class="btn-teal" onclick="exportOrdersExcelXlsx()">تصدير Excel (.xlsx)</button>
-                        <button type="button" class="btn-whatsapp" onclick="sendOrdersExcelToWhatsApp()">إرسال للواتساب</button>
+                    <div class="excel-actions">
+                        <button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()">تصدير شيت إكسل</button>
+                        <button type="button" class="btn-blue" onclick="sendOrdersExcelToWhatsApp()">إرسال للواتساب</button>
                     </div>
-                </div>
-
-                <div class="excel-table-wrap">
-                    <table class="excel-luxury-table">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>INQ</th>
-                                <th>العميل</th>
-                                <th>الجوال</th>
-                                <th>العنوان</th>
-                                <th>تاريخ الزيارة</th>
-                                <th>الحالة</th>
-                                <th>الفريق</th>
-                                <th>الخدمة / التفاصيل</th>
-                                <th>الدفع</th>
-                                <th>المبلغ (ر.س)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="excelOrdersTableBody"></tbody>
-                        <tfoot id="excelOrdersTableFoot"></tfoot>
-                    </table>
                 </div>
             </section>
 
@@ -585,7 +409,12 @@
                 <div class="filters" id="filterChips"></div>
             </section>
 
-            <section class="section">
+            <!-- صفحة سجل العملاء في نهاية الصفحة بحركة سلسة -->
+            <section class="section reveal-section" id="clientsArchiveSection">
+                <div class="archive-header">
+                    <h2 class="archive-title">سجل العملاء</h2>
+                    <span class="archive-pill" id="archiveCountBadge">0 عميل</span>
+                </div>
                 <div class="orders-grid" id="ordersGrid"></div>
                 <div class="card empty-box" id="emptyState">لا توجد طلبات مسجلة</div>
             </section>
@@ -595,13 +424,13 @@
             <section class="section card">
                 <div class="teams-top-bar">
                     <div>
-                        <h2 style="margin:0;font-size:18px;font-weight:900;">فرق SP2 الميدانية</h2>
+                        <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);">فرق SP2 الميدانية</h2>
                         <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
                         <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()">عرض كل الأيام</button>
-                        <button type="button" class="btn-whatsapp btn-sm" onclick="shareTeamsDailySummary()">ملخص اليوم للجروب</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="shareTeamsDailySummary()">ملخص اليوم للجروب</button>
                     </div>
                 </div>
             </section>
@@ -614,12 +443,12 @@
 
             <section class="section card">
                 <div class="teams-top-bar" style="margin-bottom:14px;">
-                    <h2 style="margin:0;font-size:18px;font-weight:900;">تسجيل المصروفات</h2>
+                    <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);">تسجيل المصروفات</h2>
                     <div class="exp-toolbar-group">
-                        <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--text-muted);">شهر التقرير:</label>
+                        <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--primary-hover);">شهر التقرير:</label>
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
-                        <button type="button" class="btn-teal btn-sm" onclick="exportExpensesCsv()">تصدير CSV</button>
-                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">إرسال الشيت صورة</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="exportExpensesCsv()">تصدير CSV</button>
+                        <button type="button" class="btn-blue btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">إرسال الشيت صورة</button>
                     </div>
                 </div>
 
@@ -657,7 +486,7 @@
                     </div>
 
                     <div class="items-builder-box">
-                        <div style="font-size:13px;font-weight:900;margin-bottom:10px;">بنود الفاتورة</div>
+                        <div style="font-size:13px;font-weight:900;color:var(--primary-hover);margin-bottom:10px;">بنود الفاتورة</div>
                         <div class="form-grid form-grid-4">
                             <div>
                                 <label class="field-label" for="itemNameInput">المواد المستخدمة</label>
@@ -677,7 +506,7 @@
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                            <button type="button" class="btn-teal btn-sm" id="addDraftItemBtn" onclick="addDraftItem()">إضافة البند</button>
+                            <button type="button" class="btn-blue btn-sm" id="addDraftItemBtn" onclick="addDraftItem()">إضافة البند</button>
                             <button type="button" class="btn-soft btn-sm" id="cancelDraftEditBtn" style="display:none;" onclick="cancelDraftEdit()">إلغاء التعديل</button>
                         </div>
 
@@ -742,43 +571,6 @@
             </section>
         </div>
     </main>
-
-    <!-- Excel Preview Modal -->
-    <div class="modal-backdrop" id="excelPreviewModal">
-        <div class="modal-card" style="max-width:1040px;">
-            <div class="modal-head">
-                <h2 class="modal-title" id="excelPreviewTitle">معاينة جدول العملاء</h2>
-                <button type="button" class="btn-soft btn-sm" onclick="closeExcelPreviewModal()">إغلاق</button>
-            </div>
-            <div style="margin-bottom:12px;font-size:13px;font-weight:800;color:#1E3A8A;" id="excelPreviewMeta"></div>
-            <div class="table-scroll">
-                <table class="excel-luxury-table" style="min-width:960px;">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>INQ</th>
-                            <th>العميل</th>
-                            <th>الجوال</th>
-                            <th>العنوان</th>
-                            <th>تاريخ الزيارة</th>
-                            <th>الحالة</th>
-                            <th>الفريق</th>
-                            <th>الخدمة / التفاصيل</th>
-                            <th>الدفع</th>
-                            <th>المبلغ (ر.س)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="excelPreviewBody"></tbody>
-                    <tfoot id="excelPreviewFoot"></tfoot>
-                </table>
-            </div>
-            <div class="modal-actions" style="flex-wrap:wrap;">
-                <button type="button" class="btn-teal" style="flex:1;" onclick="exportOrdersExcelXlsx()">تحميل Excel (.xlsx)</button>
-                <button type="button" class="btn-whatsapp" onclick="sendOrdersExcelToWhatsApp()">إرسال للواتساب</button>
-                <button type="button" class="btn-soft" onclick="closeExcelPreviewModal()">إغلاق</button>
-            </div>
-        </div>
-    </div>
 
     <!-- Order Modal -->
     <div class="modal-backdrop" id="orderModal">
@@ -894,42 +686,11 @@
                 </div>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                     <button type="button" class="btn-primary" id="printSavedClientBtn">طباعة بيانات العميل</button>
-                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">صورة للواتساب</button>
-                    <button type="button" class="btn-teal" id="whatsappTextSavedClientBtn">إرسال كتابة</button>
+                    <button type="button" class="btn-blue" id="whatsappSavedClientBtn">صورة للواتساب</button>
+                    <button type="button" class="btn-navy" id="whatsappTextSavedClientBtn">إرسال كتابة</button>
                     <button type="button" class="btn-soft" onclick="closeModal()">إغلاق</button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Add Team Member Modal -->
-    <div class="modal-backdrop" id="memberModal">
-        <div class="modal-card" style="max-width:440px;">
-            <div class="modal-head">
-                <h2 class="modal-title">إضافة عضو للفريق</h2>
-                <button type="button" class="btn-soft btn-sm" onclick="closeMemberModal()">إغلاق</button>
-            </div>
-            <form onsubmit="handleAddMember(event)">
-                <input type="hidden" id="memberTeamId">
-                <div>
-                    <label class="field-label" for="memberRoleInput">الدور</label>
-                    <select id="memberRoleInput" required>
-                        <option value="مشرف القسم">مشرف القسم</option>
-                        <option value="الفني المختص">الفني المختص</option>
-                        <option value="مساعد الفني">مساعد الفني</option>
-                        <option value="عامل">عامل</option>
-                        <option value="سائق">سائق</option>
-                    </select>
-                </div>
-                <div style="margin-top:12px;">
-                    <label class="field-label" for="memberNameInput">الاسم</label>
-                    <input type="text" id="memberNameInput" required>
-                </div>
-                <div class="modal-actions">
-                    <button type="submit" class="btn-primary" style="flex:1;">حفظ</button>
-                    <button type="button" class="btn-soft" onclick="closeMemberModal()">إلغاء</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -942,9 +703,9 @@
             </div>
             <div class="snapshot-preview-wrap" id="snapshotPreviewWrap"></div>
             <div class="modal-actions" style="flex-wrap:wrap;">
-                <button type="button" class="btn-whatsapp" style="flex:1;" id="shareSnapshotFileBtn">إرسال الصورة</button>
-                <button type="button" class="btn-teal" id="shareSnapshotTextBtn">إرسال كتابة</button>
-                <button type="button" class="btn-primary" id="downloadSnapshotBtn">تحميل الصورة</button>
+                <button type="button" class="btn-primary" style="flex:1;" id="shareSnapshotFileBtn">إرسال الصورة</button>
+                <button type="button" class="btn-blue" id="shareSnapshotTextBtn">إرسال كتابة</button>
+                <button type="button" class="btn-navy" id="downloadSnapshotBtn">تحميل الصورة</button>
                 <button type="button" class="btn-soft" id="copySnapshotTextBtn">نسخ النص</button>
             </div>
         </div>
@@ -961,18 +722,8 @@
         const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
         const DEFAULT_TEAMS = {
-            team1: { id: 'team1', name: 'الفريق الأول (SP2 - T1)', lead: 'مشرف القسم', members: [{ id: 'm1', role: 'مشرف القسم', name: '' }, { id: 'm2', role: 'الفني المختص', name: '' }, { id: 'm3', role: 'مساعد الفني', name: '' }, { id: 'm4', role: 'عامل', name: '' }, { id: 'm5', role: 'سائق', name: '' }] },
-            team2: { id: 'team2', name: 'الفريق الثاني (SP2 - T2)', lead: 'مشرف القسم', members: [{ id: 'm21', role: 'مشرف القسم', name: '' }, { id: 'm22', role: 'الفني المختص', name: '' }, { id: 'm23', role: 'مساعد الفني', name: '' }, { id: 'm24', role: 'عامل', name: '' }, { id: 'm25', role: 'سائق', name: '' }] }
-        };
-
-        const STATUS_THEMES = {
-            'مكتمل': { cls: 'status-done', main: '#15803D', pillLabel: 'الحالة: مكتمل' },
-            'قيد التنفيذ': { cls: 'status-active', main: '#1E3A8A', pillLabel: 'الحالة: قيد التنفيذ' },
-            'بانتظار التحويل': { cls: 'status-wait', main: '#4F46E5', pillLabel: 'الحالة: بانتظار التحويل' },
-            'معاينة': { cls: 'status-new', main: '#1E3A8A', pillLabel: 'الحالة: معاينة' },
-            'صيانة': { cls: 'status-maint', main: '#B45309', pillLabel: 'الحالة: صيانة' },
-            'طلب عرض سعر': { cls: 'status-quote', main: '#6B21A8', pillLabel: 'الحالة: طلب عرض سعر' },
-            'زيارة منزلية': { cls: 'status-home', main: '#0369A1', pillLabel: 'الحالة: زيارة منزلية' }
+            team1: { id: 'team1', name: 'الفريق الأول (SP2 - T1)', lead: 'مشرف القسم', members: [] },
+            team2: { id: 'team2', name: 'الفريق الثاني (SP2 - T2)', lead: 'مشرف القسم', members: [] }
         };
 
         function pad2(n) { return String(n).padStart(2, '0'); }
@@ -981,7 +732,6 @@
         function formatMoney(val) { return roundMoney(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function formatQty(val) { const n = Number(val); return Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '0'; }
         function escapeHtml(val) { return String(val || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function getStatusTheme(status) { return STATUS_THEMES[status] || { cls: 'status-active', main: '#1E3A8A', pillLabel: status ? `الحالة: ${status}` : '' }; }
         function getTeamLabel(teamId) { return teamId === 'team1' ? 'الفريق 1' : teamId === 'team2' ? 'الفريق 2' : '—'; }
         function formatEnglish12HourTime(input) {
             const d = input ? new Date(input) : new Date();
@@ -996,7 +746,6 @@
         let editingDraftIndex = -1;
         let manualItemTotalTouched = false;
         let activeFilter = 'الكل';
-        let currentPage = 'orders';
 
         const now = new Date();
         const curMonthKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
@@ -1008,19 +757,16 @@
         let visitCalYear = now.getFullYear();
         let visitCalMonth = now.getMonth();
 
-        // الافتراضي: الشهر الحالي فقط (وليس كل الشهور) حتى لا يختلط الشيت
         let excelSelectedMonthKey = curMonthKey;
         let excelMonthCalYear = now.getFullYear();
 
         let currentSnapshotBlob = null;
         let currentSnapshotFilename = 'SP2_Report.png';
         let currentSnapshotText = '';
-        let currentSnapshotPhone = '';
 
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p : []; } catch (e) { orders = []; } }
         function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
         function loadTeams() { try { const p = JSON.parse(localStorage.getItem(TEAMS_KEY) || 'null'); if (p && p.team1 && p.team2) teams = p; } catch (e) {} }
-        function saveTeams() { localStorage.setItem(TEAMS_KEY, JSON.stringify(teams)); }
         function normalizeExpenseRecord(e) {
             if (Array.isArray(e.items) && e.items.length) {
                 const items = e.items.map(it => ({ name: it.name || 'بند', count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) }));
@@ -1038,23 +784,37 @@
             clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2400);
         }
 
-        function showLuxuryBanner({ icon = '✓', title = '', sub = '', accent = '#0D9488' }) {
+        function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) {
             const b = document.getElementById('luxBanner');
             document.getElementById('luxBannerIcon').textContent = icon;
             document.getElementById('luxBannerTitle').textContent = title;
             document.getElementById('luxBannerSub').textContent = sub;
-            b.style.background = accent; b.classList.add('show');
+            b.classList.add('show');
             clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800);
         }
 
+        function initArchiveMotion() {
+            const sec = document.getElementById('clientsArchiveSection');
+            if (!sec) return;
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } });
+                }, { threshold: 0.08 });
+                obs.observe(sec);
+            } else {
+                sec.classList.add('is-visible');
+            }
+            setTimeout(() => sec.classList.add('is-visible'), 250);
+        }
+
         function switchPage(page) {
-            currentPage = page;
             document.getElementById('ordersPage').style.display = page === 'orders' ? 'block' : 'none';
             document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
             document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
             document.getElementById('tabOrdersBtn').classList.toggle('active', page === 'orders');
             document.getElementById('tabTeamsBtn').classList.toggle('active', page === 'teams');
             document.getElementById('tabExpensesBtn').classList.toggle('active', page === 'expenses');
+            if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
         }
@@ -1094,8 +854,8 @@
                 return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${excelSelectedMonthKey === k ? 'selected' : ''}" onclick="selectExcelMonth('${k}')">${n}</button>`;
             }).join('');
         }
-        function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`; renderExcelSheetSection(); closeAllPopovers(); }
-        function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = 'كل السجلات'; renderExcelSheetSection(); }
+        function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`; closeAllPopovers(); }
+        function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = 'كل الشهور'; }
 
         function toggleDayPopover(e) { e.stopPropagation(); const p = document.getElementById('dayPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderDayCalendar(); p.classList.add('open'); } }
         function shiftDayMonth(d) { const dt = new Date(dayCalYear, dayCalMonth + d, 1); dayCalYear = dt.getFullYear(); dayCalMonth = dt.getMonth(); renderDayCalendar(); }
@@ -1136,8 +896,8 @@
             const sum = roundMoney(orders.reduce((a, o) => a + (Number(o.amount) || 0), 0));
             document.getElementById('statsGrid').innerHTML = `
                 <div class="card stat-box is-total"><div class="stat-label">إجمالي الطلبات</div><div class="stat-value">${total}</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">قيد التنفيذ</div><div class="stat-value" style="color:var(--primary)">${active}</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">المكتمل</div><div class="stat-value" style="color:var(--teal)">${done}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">قيد التنفيذ</div><div class="stat-value">${active}</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">المكتمل</div><div class="stat-value">${done}</div></div>
                 <div class="card stat-box is-amount"><div class="stat-label">إجمالي المبلغ</div><div class="stat-value">${formatMoney(sum)} ر.س</div></div>
             `;
         }
@@ -1159,72 +919,17 @@
         }
 
         function getExcelPeriodLabel() {
-            if (!excelSelectedMonthKey) return 'كل السجلات';
+            if (!excelSelectedMonthKey) return 'كل الشهور';
             const [y, m] = excelSelectedMonthKey.split('-');
             return `${MONTHS_AR[Number(m) - 1]} ${y}`;
         }
 
-        function renderExcelSheetSection() {
-            const rows = getExcelOrdersList();
-            const periodLabel = getExcelPeriodLabel();
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            document.getElementById('excelCountBadge').textContent = `${rows.length} سجل`;
-            document.getElementById('excelSheetSubtitle').textContent = `الفترة: ${periodLabel} • الإجمالي: ${formatMoney(total)} ر.س`;
-
-            const tbody = document.getElementById('excelOrdersTableBody');
-            const tfoot = document.getElementById('excelOrdersTableFoot');
-            if (!rows.length) {
-                tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:24px;color:#64748B;font-weight:800;">لا توجد بيانات عملاء ضمن (${escapeHtml(periodLabel)})</td></tr>`;
-                tfoot.innerHTML = '';
-                return;
-            }
-            tbody.innerHTML = rows.map((o, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td dir="ltr">${escapeHtml(o.inquiry)}</td>
-                    <td>${escapeHtml(o.client)}</td>
-                    <td dir="ltr">${escapeHtml(o.phone)}</td>
-                    <td>${escapeHtml(o.address)}</td>
-                    <td dir="ltr">${escapeHtml(o.date)}</td>
-                    <td>${escapeHtml(o.status)}</td>
-                    <td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td>
-                    <td>${escapeHtml(o.description)}</td>
-                    <td>${escapeHtml(o.paymentMethod || '—')}</td>
-                    <td dir="ltr">${formatMoney(o.amount)}</td>
-                </tr>
-            `).join('');
-            tfoot.innerHTML = `<tr><td colspan="10">الإجمالي (${escapeHtml(periodLabel)})</td><td dir="ltr">${formatMoney(total)}</td></tr>`;
-        }
-
-        function openExcelPreviewModal() {
-            const rows = getExcelOrdersList();
-            const periodLabel = getExcelPeriodLabel();
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            document.getElementById('excelPreviewTitle').textContent = `معاينة جدول العملاء (${periodLabel})`;
-            document.getElementById('excelPreviewMeta').textContent = `الفترة: ${periodLabel} | العدد: ${rows.length} | الإجمالي: ${formatMoney(total)} ر.س`;
-            document.getElementById('excelPreviewBody').innerHTML = rows.length ? rows.map((o, i) => `
-                <tr>
-                    <td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.client)}</td>
-                    <td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td>
-                    <td>${escapeHtml(o.status)}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td><td>${escapeHtml(o.description)}</td>
-                    <td>${escapeHtml(o.paymentMethod || '—')}</td><td dir="ltr">${formatMoney(o.amount)}</td>
-                </tr>
-            `).join('') : `<tr><td colspan="11" style="text-align:center;padding:20px;">لا توجد بيانات</td></tr>`;
-            document.getElementById('excelPreviewFoot').innerHTML = rows.length ? `<tr><td colspan="10">الإجمالي</td><td dir="ltr">${formatMoney(total)}</td></tr>` : '';
-            document.getElementById('excelPreviewModal').classList.add('open');
-        }
-        function closeExcelPreviewModal() { document.getElementById('excelPreviewModal').classList.remove('open'); }
-
-        // تصدير Excel نظيف: جدول واحد فقط بدون صفوف حشو وباتجاه RTL
         function exportOrdersExcelXlsx() {
             const rows = getExcelOrdersList();
             if (!rows.length) { showToast('لا توجد بيانات لتصديرها'); return; }
             const suffix = excelSelectedMonthKey || 'All';
-
             if (typeof XLSX !== 'undefined') {
-                const aoa = [
-                    ['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']
-                ];
+                const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
                 let total = 0;
                 rows.forEach((o, i) => {
                     const amt = roundMoney(o.amount);
@@ -1232,18 +937,17 @@
                     aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]);
                 });
                 aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
-
                 const wb = XLSX.utils.book_new();
                 const ws = XLSX.utils.aoa_to_sheet(aoa);
                 ws['!views'] = [{ rightToLeft: true }];
                 ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 28 }, { wch: 15 }, { wch: 16 }, { wch: 14 }, { wch: 34 }, { wch: 15 }, { wch: 15 }];
                 XLSX.utils.book_append_sheet(wb, ws, 'العملاء');
                 XLSX.writeFile(wb, `SP2_Clients_${suffix}.xlsx`);
-                showToast('تم تصدير ملف Excel المرتب');
-                return;
+                showToast('تم تصدير شيت إكسل');
             }
         }
 
+        // إرسال للواتساب بدون إجبار رقم العميل (لأي شخص أو جروب)
         function sendOrdersExcelToWhatsApp() {
             const rows = getExcelOrdersList();
             if (!rows.length) { showToast('لا توجد بيانات'); return; }
@@ -1251,13 +955,13 @@
             const lines = [`سجل عملاء SP2 (${getExcelPeriodLabel()})`, `العدد: ${rows.length} | الإجمالي: ${formatMoney(total)} ر.س`, '---'];
             rows.forEach((o, i) => lines.push(`${i + 1}. INQ ${o.inquiry} | ${o.client} | ${o.date} | ${o.status} | ${formatMoney(o.amount)} ر.س`));
             exportOrdersExcelXlsx();
-            window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+            sendWhatsAppTextOnly(lines.join('\n'));
         }
 
         function renderOrders() {
             const list = getFilteredOrders();
             const grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState');
-            renderExcelSheetSection();
+            document.getElementById('archiveCountBadge').textContent = `${list.length} عميل`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
             grid.innerHTML = list.map(o => `
@@ -1266,9 +970,9 @@
                         <div>
                             <div class="order-ref">INQ: ${escapeHtml(o.inquiry)}</div>
                             <div class="order-client">${escapeHtml(o.client)}</div>
-                            ${o.assignedTeam ? `<div class="team-badge ${o.assignedTeam === 'team2' ? 't2' : ''}">${getTeamLabel(o.assignedTeam)}</div>` : ''}
+                            ${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}
                         </div>
-                        <span class="badge badge-active">${escapeHtml(o.status)}</span>
+                        <span class="badge">${escapeHtml(o.status)}</span>
                     </div>
                     <div class="meta-list">
                         <div>الجوال: <span dir="ltr">${escapeHtml(o.phone)}</span></div>
@@ -1283,8 +987,8 @@
                         </div>
                         <div class="order-actions">
                             <button type="button" class="btn-soft" onclick="printClient('${o.id}')">طباعة</button>
-                            <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">صورة</button>
-                            <button type="button" class="btn-teal" onclick="shareWhatsAppClientText('${o.id}')">كتابة</button>
+                            <button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">صورة</button>
+                            <button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">كتابة</button>
                             <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">تعديل</button>
                             <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
                         </div>
@@ -1293,18 +997,16 @@
             `).join('');
         }
 
-        function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', badgeText = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
-            const theme = getStatusTheme(status);
-            const pill = badgeText || theme.pillLabel || '';
+        function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
             return `
-                <div class="print-brand-header" style="--theme:${theme.main}">
-                    <div class="print-logo-box" style="--theme:${theme.main}">SP2</div>
+                <div class="print-brand-header">
+                    <div class="print-logo-box">SP2</div>
                     <div class="print-center-title">${escapeHtml(title)}</div>
                 </div>
                 <div class="print-meta-bar">
                     <div class="print-pills-row">
-                        <div class="print-status-pill" style="--theme:${theme.main}">${escapeHtml(pill)}</div>
-                        <div class="print-inq-box" style="--theme:${theme.main}">${escapeHtml(inquiry)}</div>
+                        <div class="print-status-pill">الحالة: ${escapeHtml(status || '—')}</div>
+                        <div class="print-inq-box">${escapeHtml(inquiry)}</div>
                     </div>
                     <div class="print-sub-row">
                         <div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div>
@@ -1315,9 +1017,8 @@
         }
 
         function buildClientSheetHtml(o) {
-            const theme = getStatusTheme(o.status);
             return `
-                <div class="receipt-box ${theme.cls} card-table">
+                <div class="receipt-box card-table">
                     ${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}
                     <div class="print-body-wrap">
                         <table>
@@ -1343,16 +1044,15 @@
             `;
         }
 
-        async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle, phoneDigits = '') {
+        async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle) {
             const printArea = document.getElementById('printArea');
             printArea.innerHTML = htmlContent;
             const targetEl = printArea.firstElementChild;
             currentSnapshotBlob = null;
             currentSnapshotFilename = filename;
             currentSnapshotText = fallbackText || '';
-            currentSnapshotPhone = phoneDigits || '';
             document.getElementById('snapshotModalTitle').textContent = modalTitle;
-            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;">جاري تجهيز الصورة...</div>';
+            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#1E3A8A;">جاري تجهيز الصورة...</div>';
             document.getElementById('snapshotModal').classList.add('open');
 
             try {
@@ -1365,7 +1065,6 @@
                 printArea.style.padding = '12px';
 
                 const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF', letterRendering: false });
-
                 printArea.style.display = 'none';
                 printArea.style.position = '';
                 printArea.style.left = '';
@@ -1377,7 +1076,7 @@
                 document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="معاينة">`;
             } catch (e) {
                 printArea.style.display = 'none';
-                document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#B45309;font-weight:700;">تعذر توليد الصورة، استخدم زر الإرسال كتابة أو الطباعة.</div>';
+                document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#1E3A8A;font-weight:700;">تعذر توليد الصورة، استخدم زر الإرسال كتابة أو الطباعة.</div>';
             }
         }
 
@@ -1396,15 +1095,10 @@
             }
             downloadCurrentSnapshot();
         }
-        function sendWhatsAppTextOnly(text, phone = '') {
+        // إرسال نص للواتساب لأي شخص أو جروب بدون إجبار رقم العميل
+        function sendWhatsAppTextOnly(text) {
             if (!text) return;
-            window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-        }
-        function normalizeWhatsAppPhone(phone) {
-            let d = String(phone || '').replace(/[^0-9]/g, '');
-            if (d.startsWith('00')) d = d.slice(2);
-            if (d.startsWith('05') && d.length === 10) d = '966' + d.slice(1);
-            return d;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
         function buildClientWhatsAppText(o) {
             return [
@@ -1421,14 +1115,14 @@
             ].filter(Boolean).join('\n');
         }
 
-        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `معاينة تقرير العميل (${o.inquiry})`, normalizeWhatsAppPhone(o.phone)); }
-        function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o), normalizeWhatsAppPhone(o.phone)); }
+        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `معاينة تقرير العميل (${o.inquiry})`); }
+        function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
             const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
-            return `<div class="receipt-box status-active is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: 'قيد التنفيذ', extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
+            return `<div class="receipt-box is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: 'قيد التنفيذ', extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
         }
         function renderTablePrint(rows, d = '') { if (!rows.length) { showToast('لا توجد طلبات للطباعة'); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, d); window.print(); }
         function printAll() { renderTablePrint(orders, getTodayKey()); }
@@ -1490,26 +1184,23 @@
             };
             if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
             saveOrders(); renderStats(); renderOrders();
-            const theme = getStatusTheme(record.status);
             document.getElementById('luxuryMainTitle').textContent = editId ? 'تم تحديث الطلب' : 'تم تسجيل الطلب';
-            document.getElementById('luxuryStatusLine').textContent = theme.pillLabel;
-            document.getElementById('luxuryConfirmCard').style.background = theme.main;
+            document.getElementById('luxuryStatusLine').textContent = `الحالة: ${record.status}`;
             document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ر.س</div>`;
             document.getElementById('orderForm').style.display = 'none';
             document.getElementById('saveSuccessBox').style.display = 'block';
             document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
             document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
             document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
-            showLuxuryBanner({ icon: '✓', title: 'تم حفظ بيانات العميل', sub: `INQ: ${record.inquiry} - ${record.client}`, accent: theme.main });
+            showLuxuryBanner({ icon: '✓', title: 'تم حفظ بيانات العميل', sub: `INQ: ${record.inquiry} - ${record.client}` });
         }
         function deleteOrder(id) { orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); showToast('تم حذف الطلب'); }
 
-        // Teams & Expenses minimal sync
         function calcTeamMetrics(teamId, dateFilter = '') {
             const list = orders.filter(o => o.assignedTeam === teamId && (!dateFilter || o.date === dateFilter));
-            const total = list.length, confirmed = list.filter(o => o.teamConfirmed).length, completed = list.filter(o => o.status === 'مكتمل').length;
+            const total = list.length, completed = list.filter(o => o.status === 'مكتمل').length;
             const collected = roundMoney(list.filter(o => o.status === 'مكتمل' || ['كاش','شبكة','تحويل بنكي'].includes(o.paymentMethod)).reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            return { list, total, confirmed, completed, collected };
+            return { list, total, completed, collected };
         }
         function clearTeamDateFilter() { document.getElementById('teamDateFilter').value = ''; renderTeamsPage(); }
         function renderTeamsPage() {
@@ -1597,10 +1288,10 @@
 
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
             document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
-            document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText, currentSnapshotPhone);
+            document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
             document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('تم نسخ النص'); } catch (e) {} };
 
-            renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses();
+            renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses(); initArchiveMotion();
         });
     </script>
 </body>
