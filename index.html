@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2563EB">
+    <meta name="theme-color" content="#1E3A8A">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="قسم SP2">
@@ -12,6 +12,7 @@
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png">
     <link id="dynamicManifest" rel="manifest" href="manifest.webmanifest">
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
     <style>
         /* Design tokens & clean light theme */
         :root {
@@ -22,11 +23,11 @@
             --border-strong: #CBD5E1;
             --text: #0F172A;
             --text-muted: #64748B;
-            --primary: #2563EB;
-            --primary-hover: #1D4ED8;
-            --blue-header-bg: #DBEAFE;
-            --blue-header-text: #1E3A8A;
-            --blue-header-border: #93C5FD;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --blue-header-bg: #1E3A8A;
+            --blue-header-text: #FFFFFF;
+            --blue-header-border: #1D4ED8;
             --teal: #0D9488;
             --teal-hover: #0F766E;
             --whatsapp: #16A34A;
@@ -150,9 +151,85 @@
         .day-btn.selected { background: var(--primary); color: #FFFFFF; }
         .day-btn.selected::after { background: #FFFFFF; }
 
+        /* Luxury Excel Sheet Card for Orders */
+        .excel-luxury-card {
+            border: 1.5px solid #1E3A8A;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            box-shadow: 0 10px 28px rgba(30, 58, 138, 0.09);
+            overflow: hidden;
+        }
+        .excel-luxury-head {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, #1D4ED8 100%);
+            color: #FFFFFF;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .excel-luxury-title { margin: 0; font-size: 16px; font-weight: 900; }
+        .excel-luxury-sub { font-size: 12px; color: #DBEAFE; font-weight: 700; margin-top: 2px; }
+        .excel-controls-bar {
+            padding: 14px 18px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            background: #EFF6FF;
+            border-bottom: 1px solid #BFDBFE;
+        }
+        @media (min-width: 820px) {
+            .excel-controls-bar { grid-template-columns: 1.2fr 1.8fr; align-items: center; }
+        }
+        .excel-month-picker-box { position: relative; }
+        .excel-actions-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+        .excel-table-wrap { padding: 14px 18px 18px; overflow-x: auto; }
+        .excel-luxury-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 1120px;
+            background: #FFFFFF;
+            border: 1.5px solid #1E3A8A;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 13px;
+        }
+        .excel-luxury-table th {
+            background: linear-gradient(180deg, #1E3A8A 0%, #172554 100%);
+            color: #FFFFFF;
+            font-weight: 900;
+            padding: 13px 14px;
+            text-align: right;
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+        }
+        .excel-luxury-table th:last-child { border-left: none; }
+        .excel-luxury-table td {
+            padding: 12px 14px;
+            text-align: right;
+            border-bottom: 1px solid #DBEAFE;
+            border-left: 1px solid #E2E8F0;
+            vertical-align: top;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.55;
+        }
+        .excel-luxury-table td:last-child { border-left: none; }
+        .excel-luxury-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+        .excel-luxury-table tbody tr:hover td { background: #EFF6FF; }
+        .excel-luxury-table tfoot td {
+            background: #DBEAFE;
+            color: #1E3A8A;
+            font-weight: 900;
+            border-top: 2px solid #1E3A8A;
+            border-bottom: none;
+        }
+
         /* Inputs */
         input, select, textarea { width: 100%; font-family: inherit; font-size: 14px; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; outline: none; }
-        input:focus, select:focus, textarea:focus { background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        input:focus, select:focus, textarea:focus { background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12); }
         textarea { resize: vertical; min-height: 84px; }
         .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -203,10 +280,10 @@
             font-size: 13px;
             min-width: 960px;
             background: #FFFFFF;
-            border: 1px solid #BFDBFE;
+            border: 1px solid #1E3A8A;
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
         }
         .exp-table th, .exp-table td {
             border-bottom: 1px solid #E2E8F0;
@@ -221,12 +298,11 @@
         .exp-table tbody tr:hover td { background: #EFF6FF; transition: background-color 0.15s ease; }
         .exp-table th:last-child, .exp-table td:last-child { border-left: none; }
         .exp-table th {
-            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
-            color: #1E3A8A;
+            background: linear-gradient(180deg, #1E3A8A 0%, #172554 100%);
+            color: #FFFFFF;
             font-weight: 900;
             font-size: 12.5px;
             letter-spacing: 0.1px;
-            border-bottom: 2px solid #93C5FD;
         }
         .exp-table td.wrap-col { white-space: normal; min-width: 220px; }
         .items-mini-list { margin: 0; padding-right: 16px; display: grid; gap: 3px; }
@@ -261,12 +337,12 @@
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--text); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
         .toast.show { display: block; }
 
-        /* Unified Print & WhatsApp Image Sheet Styling (Same design, refined & luxurious) */
+        /* Unified Print & WhatsApp Image Sheet Styling */
         #printArea { display: none; }
         .receipt-box {
-            --theme: #1D4ED8;
+            --theme: #1E3A8A;
             --theme-soft: #EFF6FF;
-            border: 1.5px solid #93C5FD;
+            border: 1.5px solid #1E3A8A;
             border-radius: 20px;
             overflow: hidden;
             width: 100%;
@@ -279,14 +355,14 @@
         }
         .receipt-box.is-sheet { max-width: 100%; border-radius: 16px; }
         .receipt-box.status-done { --theme: #15803D; --theme-soft: #ECFDF5; }
-        .receipt-box.status-active { --theme: #1D4ED8; --theme-soft: #EFF6FF; }
+        .receipt-box.status-active { --theme: #1E3A8A; --theme-soft: #EFF6FF; }
         .receipt-box.status-wait { --theme: #4F46E5; --theme-soft: #EEF2FF; }
-        .receipt-box.status-new { --theme: #1E40AF; --theme-soft: #DBEAFE; }
+        .receipt-box.status-new { --theme: #1E3A8A; --theme-soft: #DBEAFE; }
         .receipt-box.status-maint { --theme: #B45309; --theme-soft: #FEF3C7; }
         .receipt-box.status-quote { --theme: #6B21A8; --theme-soft: #F3E8FF; }
         .receipt-box.status-home { --theme: #0369A1; --theme-soft: #E0F2FE; }
         .print-brand-header {
-            background: linear-gradient(135deg, #1E3A8A 0%, var(--theme) 100%);
+            background: linear-gradient(135deg, #0F172A 0%, var(--theme) 100%);
             color: #FFFFFF;
             padding: 20px 24px;
             border-bottom: 3px solid rgba(255, 255, 255, 0.22);
@@ -318,20 +394,17 @@
             padding: 7px 18px;
             font-size: 13.5px;
             font-weight: 800;
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
         .print-inq-box {
-            background: #EFF6FF;
-            color: #1E3A8A;
-            border: 1px solid #BFDBFE;
+            background: #1E3A8A;
+            color: #FFFFFF;
             border-radius: 999px;
             padding: 7px 18px;
             font-size: 13.5px;
             font-weight: 900;
             direction: ltr;
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.06);
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
@@ -352,11 +425,10 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            border: 1.5px solid #BFDBFE;
+            border: 1.5px solid #1E3A8A;
             border-radius: 12px;
             overflow: hidden;
             font-size: 13px;
-            box-shadow: 0 4px 14px rgba(30, 58, 138, 0.05);
         }
         .receipt-box th, .receipt-box td {
             border-bottom: 1px solid #E2E8F0;
@@ -370,8 +442,8 @@
         .receipt-box th:last-child,
         .receipt-box td:last-child { border-left: none; }
         .receipt-box th {
-            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%) !important;
-            color: #1E3A8A !important;
+            background: linear-gradient(180deg, #1E3A8A 0%, #172554 100%) !important;
+            color: #FFFFFF !important;
             font-weight: 900;
             white-space: nowrap;
             -webkit-print-color-adjust: exact;
@@ -382,7 +454,7 @@
         .print-signature-footer {
             margin-top: 18px;
             padding: 14px 4px 2px;
-            border-top: 1.5px dashed #93C5FD;
+            border-top: 1.5px dashed #1E3A8A;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -400,7 +472,6 @@
             padding: 8px 18px;
             font-size: 13px;
             font-weight: 800;
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
         }
@@ -457,10 +528,7 @@
 
             <section class="section card">
                 <div class="teams-top-bar">
-                    <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير وإرسال الواتساب</div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendOrdersSheetImageToWhatsApp()">📤 إرسال الشيت صورة فقط</button>
-                    </div>
+                    <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير</div>
                 </div>
                 <div class="print-grid">
                     <div class="print-box">
@@ -505,6 +573,66 @@
                             <div class="days-grid" id="dayGrid"></div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <!-- Luxury Excel Sheet Section for Orders + Month Calendar + Preview + WhatsApp -->
+            <section class="section excel-luxury-card">
+                <div class="excel-luxury-head">
+                    <div>
+                        <h2 class="excel-luxury-title">📊 شيت إكسل الفخم لسجل العملاء (SP2)</h2>
+                        <div class="excel-luxury-sub" id="excelSheetSubtitle">الأعمدة الأساسية متوافقة بالكامل مع سجل العملاء بدون اختناق</div>
+                    </div>
+                    <div style="font-size:13px;font-weight:800;background:rgba(255,255,255,0.14);padding:6px 14px;border-radius:999px;" id="excelCountBadge">0 سجل</div>
+                </div>
+
+                <div class="excel-controls-bar">
+                    <div class="excel-month-picker-box" id="excelMonthBox">
+                        <label class="field-label" style="color:#1E3A8A;">🗓️ تقويم اختيار الشهر للشيت</label>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <div class="selected-date-readout" style="flex:1;cursor:pointer;border-color:#1E3A8A;" onclick="toggleExcelMonthPopover(event)">
+                                <span id="excelSelectedMonthLabel">كل الأشهر</span>
+                                <span>▾</span>
+                            </div>
+                            <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()">الكل</button>
+                        </div>
+                        <div class="calendar-popover" id="excelMonthPopover" onclick="event.stopPropagation()">
+                            <div class="cal-head">
+                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)">السابق</button>
+                                <div class="cal-title" id="excelMonthCalYear"></div>
+                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(1)">التالي</button>
+                            </div>
+                            <div class="month-grid" id="excelMonthGrid"></div>
+                        </div>
+                    </div>
+
+                    <div class="excel-actions-row">
+                        <button type="button" class="btn-primary" onclick="openExcelPreviewModal()">👁️ معاينة قبل التصدير</button>
+                        <button type="button" class="btn-teal" onclick="exportOrdersExcelXlsx()">📥 تصدير Excel (.xlsx)</button>
+                        <button type="button" class="btn-whatsapp" onclick="sendOrdersExcelToWhatsApp()">💬 تصدير للواتساب</button>
+                    </div>
+                </div>
+
+                <div class="excel-table-wrap">
+                    <table class="excel-luxury-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>INQ</th>
+                                <th>العميل</th>
+                                <th>الجوال</th>
+                                <th>العنوان</th>
+                                <th>تاريخ الزيارة</th>
+                                <th>الحالة</th>
+                                <th>الفريق</th>
+                                <th>الخدمة / التفاصيل</th>
+                                <th>الدفع</th>
+                                <th>المبلغ (ر.س)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="excelOrdersTableBody"></tbody>
+                        <tfoot id="excelOrdersTableFoot"></tfoot>
+                    </table>
                 </div>
             </section>
 
@@ -678,6 +806,45 @@
             </section>
         </div>
     </main>
+
+    <!-- Excel Preview Modal before Export -->
+    <div class="modal-backdrop" id="excelPreviewModal">
+        <div class="modal-card" style="max-width:1040px;">
+            <div class="modal-head">
+                <h2 class="modal-title" id="excelPreviewTitle">👁️ معاينة شيت الإكسل قبل التصدير</h2>
+                <button type="button" class="btn-soft btn-sm" onclick="closeExcelPreviewModal()">✖️ إغلاق</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:13px;font-weight:800;color:#1E3A8A;">
+                <span id="excelPreviewMeta">الفترة: كل الأشهر | العدد: 0 | الإجمالي: 0.00 ر.س</span>
+            </div>
+            <div class="table-scroll">
+                <table class="excel-luxury-table" style="min-width:960px;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>INQ</th>
+                            <th>العميل</th>
+                            <th>الجوال</th>
+                            <th>العنوان</th>
+                            <th>تاريخ الزيارة</th>
+                            <th>الحالة</th>
+                            <th>الفريق</th>
+                            <th>الخدمة / التفاصيل</th>
+                            <th>الدفع</th>
+                            <th>المبلغ (ر.س)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="excelPreviewBody"></tbody>
+                    <tfoot id="excelPreviewFoot"></tfoot>
+                </table>
+            </div>
+            <div class="modal-actions" style="flex-wrap:wrap;">
+                <button type="button" class="btn-teal" style="flex:1;" onclick="exportOrdersExcelXlsx()">📥 تحميل ملف Excel (.xlsx)</button>
+                <button type="button" class="btn-whatsapp" onclick="sendOrdersExcelToWhatsApp()">💬 تصدير للواتساب</button>
+                <button type="button" class="btn-soft" onclick="closeExcelPreviewModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Create / Edit Order Modal -->
     <div class="modal-backdrop" id="orderModal">
@@ -892,9 +1059,9 @@
         const PAYMENT_EMOJIS = { 'كاش': '💵', 'تحويل بنكي': '🏦', 'شبكة': '💳' };
         const STATUS_THEMES = {
             'مكتمل': { cls: 'status-done', main: '#15803D', pillLabel: '✅ الحالة: مكتمل' },
-            'قيد التنفيذ': { cls: 'status-active', main: '#1D4ED8', pillLabel: '⚙️ الحالة: قيد التنفيذ' },
+            'قيد التنفيذ': { cls: 'status-active', main: '#1E3A8A', pillLabel: '⚙️ الحالة: قيد التنفيذ' },
             'بانتظار التحويل': { cls: 'status-wait', main: '#4F46E5', pillLabel: '⏳ الحالة: بانتظار التحويل' },
-            'معاينة': { cls: 'status-new', main: '#1E40AF', pillLabel: '🔍 الحالة: معاينة' },
+            'معاينة': { cls: 'status-new', main: '#1E3A8A', pillLabel: '🔍 الحالة: معاينة' },
             'صيانة': { cls: 'status-maint', main: '#B45309', pillLabel: '🛠️ الحالة: صيانة' },
             'طلب عرض سعر': { cls: 'status-quote', main: '#6B21A8', pillLabel: '📋 الحالة: طلب عرض سعر' },
             'زيارة منزلية': { cls: 'status-home', main: '#0369A1', pillLabel: '🏠 الحالة: زيارة منزلية' }
@@ -956,6 +1123,10 @@
         let visitCalYear = now.getFullYear();
         let visitCalMonth = now.getMonth();
 
+        // Excel Sheet Month Calendar State
+        let excelSelectedMonthKey = '';
+        let excelMonthCalYear = now.getFullYear();
+
         let currentSnapshotBlob = null;
         let currentSnapshotFilename = 'SP2_Report.png';
         let currentSnapshotText = '';
@@ -963,12 +1134,12 @@
 
         function pad2(n) { return String(n).padStart(2, '0'); }
         function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-        function getStatusTheme(status) { return STATUS_THEMES[status] || { cls: 'status-active', main: '#1D4ED8', pillLabel: status ? `${getStatusEmoji(status)} الحالة: ${status}` : '' }; }
+        function getStatusTheme(status) { return STATUS_THEMES[status] || { cls: 'status-active', main: '#1E3A8A', pillLabel: status ? `${getStatusEmoji(status)} الحالة: ${status}` : '' }; }
 
         function createPngIconDataUrl(size) {
             const canvas = document.createElement('canvas'); canvas.width = size; canvas.height = size;
             const ctx = canvas.getContext('2d'), grad = ctx.createLinearGradient(0, 0, size, size);
-            grad.addColorStop(0, '#2563EB'); grad.addColorStop(1, '#0D9488');
+            grad.addColorStop(0, '#1E3A8A'); grad.addColorStop(1, '#0D9488');
             const r = Math.round(size * 0.22); ctx.beginPath(); ctx.roundRect(0, 0, size, size, r); ctx.fillStyle = grad; ctx.fill();
             ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.font = `800 ${Math.round(size * 0.31)}px system-ui, Tahoma, Arial, sans-serif`; ctx.fillText('SP2', size / 2, size * 0.53);
@@ -982,7 +1153,7 @@
                 if (fav) fav.href = icon192; if (apple) apple.href = icon192;
                 const blob = new Blob([JSON.stringify({
                     name: 'قسم SP2 - إدارة المهام الميدانية', short_name: 'قسم SP2', start_url: './', scope: './', display: 'standalone',
-                    background_color: '#F4F6F9', theme_color: '#2563EB',
+                    background_color: '#F4F6F9', theme_color: '#1E3A8A',
                     icons: [{ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
                 })], { type: 'application/manifest+json' });
                 if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
@@ -1130,9 +1301,7 @@
             }
         }
 
-        function closeSnapshotModal() {
-            document.getElementById('snapshotModal').classList.remove('open');
-        }
+        function closeSnapshotModal() { document.getElementById('snapshotModal').classList.remove('open'); }
 
         function downloadCurrentSnapshot() {
             if (!currentSnapshotBlob) { showToast('⚠️ الصورة غير جاهزة بعد'); return; }
@@ -1147,7 +1316,6 @@
             showToast('⬇️ تم تحميل الصورة');
         }
 
-        // Send IMAGE ONLY (no text attached)
         async function shareCurrentSnapshotImageOnly() {
             if (!currentSnapshotBlob) { showToast('⚠️ الصورة غير جاهزة بعد'); return; }
             if (navigator.share && navigator.canShare) {
@@ -1163,7 +1331,6 @@
             showToast('⬇️ تم حفظ الصورة فقط — أرفقها مباشرة في الواتساب');
         }
 
-        // Send TEXT ONLY (separate button)
         function sendWhatsAppTextOnly(text, phoneDigits = '') {
             if (!text) { showToast('⚠️ لا يوجد نص للإرسال'); return; }
             const encoded = encodeURIComponent(text);
@@ -1174,6 +1341,7 @@
             document.getElementById('monthPopover').classList.remove('open');
             document.getElementById('dayPopover').classList.remove('open');
             document.getElementById('visitPopover').classList.remove('open');
+            document.getElementById('excelMonthPopover').classList.remove('open');
         }
         document.addEventListener('click', () => closeAllPopovers());
 
@@ -1190,6 +1358,40 @@
             }).join('');
         }
         function selectMonth(key) { selectedMonthKey = key; const [y, m] = key.split('-'); document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`; renderMonthCalendar(); closeAllPopovers(); }
+
+        // Excel Month Calendar
+        function toggleExcelMonthPopover(e) {
+            e.stopPropagation();
+            const pop = document.getElementById('excelMonthPopover');
+            const open = pop.classList.contains('open');
+            closeAllPopovers();
+            if (!open) { renderExcelMonthCalendar(); pop.classList.add('open'); }
+        }
+        function shiftExcelMonthYear(d) { excelMonthCalYear += d; renderExcelMonthCalendar(); }
+        function renderExcelMonthCalendar() {
+            document.getElementById('excelMonthCalYear').textContent = String(excelMonthCalYear);
+            const monthCounts = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
+            document.getElementById('excelMonthGrid').innerHTML = MONTHS_AR.map((name, idx) => {
+                const key = `${excelMonthCalYear}-${pad2(idx + 1)}`;
+                const cls = ['month-btn'];
+                if (monthCounts.has(key)) cls.push('has-records');
+                if (excelSelectedMonthKey === key) cls.push('selected');
+                return `<button type="button" class="${cls.join(' ')}" onclick="selectExcelMonth('${key}')">${name}</button>`;
+            }).join('');
+        }
+        function selectExcelMonth(key) {
+            excelSelectedMonthKey = key;
+            const [y, m] = key.split('-');
+            document.getElementById('excelSelectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`;
+            renderExcelSheetSection();
+            closeAllPopovers();
+        }
+        function clearExcelMonthFilter() {
+            excelSelectedMonthKey = '';
+            document.getElementById('excelSelectedMonthLabel').textContent = 'كل الأشهر';
+            renderExcelSheetSection();
+        }
+
         function toggleDayPopover(e) { e.stopPropagation(); const pop = document.getElementById('dayPopover'); const open = pop.classList.contains('open'); closeAllPopovers(); if (!open) { renderDayCalendar(); pop.classList.add('open'); } }
         function shiftDayMonth(d) { const dt = new Date(dayCalYear, dayCalMonth + d, 1); dayCalYear = dt.getFullYear(); dayCalMonth = dt.getMonth(); renderDayCalendar(); }
         function renderDayCalendar() {
@@ -1248,9 +1450,181 @@
             const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
             return orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q)));
         }
+
+        function getExcelOrdersList() {
+            const base = getFilteredOrders();
+            if (!excelSelectedMonthKey) return base;
+            return base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey));
+        }
+
+        function getExcelPeriodLabel() {
+            if (!excelSelectedMonthKey) return 'كل الأشهر';
+            const [y, m] = excelSelectedMonthKey.split('-');
+            return `${MONTHS_AR[Number(m) - 1]} ${y}`;
+        }
+
+        function renderExcelSheetSection() {
+            const rows = getExcelOrdersList();
+            const periodLabel = getExcelPeriodLabel();
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+
+            document.getElementById('excelCountBadge').textContent = `${rows.length} سجل`;
+            document.getElementById('excelSheetSubtitle').textContent = `الفترة: ${periodLabel} • الإجمالي: ${formatMoney(total)} ر.س`;
+
+            const tbody = document.getElementById('excelOrdersTableBody');
+            const tfoot = document.getElementById('excelOrdersTableFoot');
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:26px;font-weight:800;color:#64748B;">📭 لا توجد بيانات عملاء ضمن (${escapeHtml(periodLabel)})</td></tr>`;
+                tfoot.innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = rows.map((o, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td dir="ltr"><strong>${escapeHtml(o.inquiry)}</strong></td>
+                    <td><strong>${escapeHtml(o.client)}</strong></td>
+                    <td dir="ltr">${escapeHtml(o.phone)}</td>
+                    <td>${escapeHtml(o.address)}</td>
+                    <td dir="ltr">${escapeHtml(o.date)}</td>
+                    <td>${escapeHtml(formatStatusText(o.status))}</td>
+                    <td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td>
+                    <td>${escapeHtml(o.description)}</td>
+                    <td>${escapeHtml(o.paymentMethod || '—')}</td>
+                    <td dir="ltr"><strong>${formatMoney(o.amount)}</strong></td>
+                </tr>
+            `).join('');
+
+            tfoot.innerHTML = `
+                <tr>
+                    <td colspan="10">الإجمالي الكلي (${escapeHtml(periodLabel)})</td>
+                    <td dir="ltr">${formatMoney(total)} ر.س</td>
+                </tr>
+            `;
+        }
+
+        function openExcelPreviewModal() {
+            const rows = getExcelOrdersList();
+            const periodLabel = getExcelPeriodLabel();
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+
+            document.getElementById('excelPreviewTitle').textContent = `👁️ معاينة شيت الإكسل قبل التصدير (${periodLabel})`;
+            document.getElementById('excelPreviewMeta').textContent = `الفترة: ${periodLabel} | العدد: ${rows.length} | الإجمالي: ${formatMoney(total)} ر.س`;
+
+            const body = document.getElementById('excelPreviewBody');
+            const foot = document.getElementById('excelPreviewFoot');
+
+            if (!rows.length) {
+                body.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:24px;font-weight:800;color:#64748B;">لا توجد سجلات للمعاينة</td></tr>`;
+                foot.innerHTML = '';
+            } else {
+                body.innerHTML = rows.map((o, idx) => `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td dir="ltr"><strong>${escapeHtml(o.inquiry)}</strong></td>
+                        <td><strong>${escapeHtml(o.client)}</strong></td>
+                        <td dir="ltr">${escapeHtml(o.phone)}</td>
+                        <td>${escapeHtml(o.address)}</td>
+                        <td dir="ltr">${escapeHtml(o.date)}</td>
+                        <td>${escapeHtml(o.status)}</td>
+                        <td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td>
+                        <td>${escapeHtml(o.description)}</td>
+                        <td>${escapeHtml(o.paymentMethod || '—')}</td>
+                        <td dir="ltr"><strong>${formatMoney(o.amount)}</strong></td>
+                    </tr>
+                `).join('');
+                foot.innerHTML = `<tr><td colspan="10">الإجمالي الكلي</td><td dir="ltr">${formatMoney(total)} ر.س</td></tr>`;
+            }
+
+            document.getElementById('excelPreviewModal').classList.add('open');
+        }
+
+        function closeExcelPreviewModal() {
+            document.getElementById('excelPreviewModal').classList.remove('open');
+        }
+
+        function exportOrdersExcelXlsx() {
+            const rows = getExcelOrdersList();
+            if (!rows.length) { showToast('⚠️ لا توجد بيانات لتصديرها'); return; }
+            const periodLabel = getExcelPeriodLabel();
+            const suffix = excelSelectedMonthKey || 'All_Months';
+
+            if (typeof XLSX !== 'undefined') {
+                const aoa = [
+                    ['قسم SP2 - سجل العملاء', '', '', '', '', '', '', '', '', '', ''],
+                    ['الفترة', periodLabel, 'تاريخ التصدير', getTodayKey(), '', '', '', '', '', '', ''],
+                    ['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']
+                ];
+                let total = 0;
+                rows.forEach((o, i) => {
+                    const amt = roundMoney(o.amount);
+                    total = roundMoney(total + amt);
+                    aoa.push([
+                        i + 1,
+                        String(o.inquiry || ''),
+                        o.client || '',
+                        String(o.phone || ''),
+                        o.address || '',
+                        o.date || '',
+                        o.status || '',
+                        getTeamLabel(o.assignedTeam) || '—',
+                        o.description || '',
+                        o.paymentMethod || '—',
+                        amt
+                    ]);
+                });
+                aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
+
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.aoa_to_sheet(aoa);
+                ws['!cols'] = [
+                    { wch: 6 }, { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 30 },
+                    { wch: 15 }, { wch: 18 }, { wch: 14 }, { wch: 38 }, { wch: 15 }, { wch: 16 }
+                ];
+                XLSX.utils.book_append_sheet(wb, ws, 'سجل العملاء SP2');
+                XLSX.writeFile(wb, `SP2_Orders_${suffix}.xlsx`);
+                showToast('📥 تم تصدير ملف Excel (.xlsx)');
+                return;
+            }
+
+            // Fallback CSV with BOM
+            const headers = ['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)'];
+            const csvRows = rows.map((o, i) => [i + 1, o.inquiry, o.client, o.phone, o.address, `="${o.date || ''}"`, o.status, getTeamLabel(o.assignedTeam) || '—', o.description, o.paymentMethod || '—', roundMoney(o.amount)].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+            const blob = new Blob(['\uFEFF' + [headers.join(','), ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SP2_Orders_${suffix}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        function sendOrdersExcelToWhatsApp() {
+            const rows = getExcelOrdersList();
+            if (!rows.length) { showToast('⚠️ لا توجد بيانات لإرسالها للواتساب'); return; }
+            const periodLabel = getExcelPeriodLabel();
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const lines = [
+                `📊 *شيت سجل العملاء - قسم SP2*`,
+                `🗓️ *الفترة:* ${periodLabel}`,
+                `📁 *عدد السجلات:* ${rows.length}`,
+                `💰 *الإجمالي:* ${formatMoney(total)} ر.س`,
+                `──────────────`
+            ];
+            rows.forEach((o, i) => {
+                lines.push(`${i + 1}. *INQ:* ${o.inquiry} | *العميل:* ${o.client} | *الحالة:* ${o.status} | *التاريخ:* ${o.date} | *المبلغ:* ${formatMoney(o.amount)} ر.س`);
+            });
+            exportOrdersExcelXlsx();
+            window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+        }
+
         function renderOrders() {
             const list = getFilteredOrders();
             const grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState');
+            renderExcelSheetSection();
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
             grid.innerHTML = list.map(o => {
@@ -1320,431 +1694,142 @@
         function handleAddMember(e) { e.preventDefault(); const teamId = document.getElementById('memberTeamId').value; if (!teams[teamId]) return; teams[teamId].members.push({ id: 'm-' + Date.now(), role: document.getElementById('memberRoleInput').value, name: document.getElementById('memberNameInput').value.trim() }); saveTeams(); closeMemberModal(); renderTeamsPage(); showToast('✅ تمت إضافة العضو للفريق'); }
         function editMemberName(teamId, memberId) { const mem = (teams[teamId]?.members || []).find(m => m.id === memberId); if (!mem) return; const updated = prompt(`تعديل اسم (${mem.role}):`, mem.name || ''); if (updated === null) return; mem.name = updated.trim(); saveTeams(); renderTeamsPage(); }
         function removeMember(teamId, memberId) { if (!teams[teamId]) return; teams[teamId].members = teams[teamId].members.filter(m => m.id !== memberId); saveTeams(); renderTeamsPage(); }
-        function confirmTeamOrder(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = true; o.teamConfirmedAt = new Date().toISOString(); saveOrders(); renderOrders(); renderTeamsPage(); showLuxuryBanner({ icon: '✔️', title: 'تم تأكيد الطلب للفريق', sub: `INQ: ${o.inquiry} — ${getTeamLabel(o.assignedTeam)}`, accent: '#2563EB' }); }
+        function confirmTeamOrder(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = true; o.teamConfirmedAt = new Date().toISOString(); saveOrders(); renderOrders(); renderTeamsPage(); showLuxuryBanner({ icon: '✔️', title: 'تم تأكيد الطلب للفريق', sub: `INQ: ${o.inquiry} — ${getTeamLabel(o.assignedTeam)}`, accent: '#1E3A8A' }); }
         function completeTeamOrder(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = true; o.status = 'مكتمل'; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); showLuxuryBanner({ icon: '✅', title: 'تم إتمام الطلب', sub: `INQ: ${o.inquiry} — ${getTeamLabel(o.assignedTeam)}`, accent: '#15803D' }); }
         function switchOrderTeam(id, newTeamId) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = newTeamId; o.teamConfirmed = false; saveOrders(); renderOrders(); renderTeamsPage(); showToast(`🔄 تم نقل INQ ${o.inquiry} إلى ${getTeamLabel(newTeamId)}`); }
         function shareTeamsDailySummary() {
             const dateFilter = document.getElementById('teamDateFilter').value || getTodayKey();
             const m1 = calcTeamMetrics('team1', dateFilter), m2 = calcTeamMetrics('team2', dateFilter);
             const totalCollected = roundMoney(m1.collectedAmount + m2.collectedAmount);
-            const text = [`📊 *ملخص أداء فرق SP2 — التاريخ: ${dateFilter}*`, `🔵 *الفريق 1:* ${m1.total} طلب | مؤكد: ${m1.confirmed} | مكتمل: ${m1.completed} | محصّل: ${formatMoney(m1.collectedAmount)} ر.س | تقييم: ${m1.score}/100 (${m1.grade})`, `🟢 *الفريق 2:* ${m2.total} طلب | مؤكد: ${m2.confirmed} | مكتمل: ${m2.completed} | محصّل: ${formatMoney(m2.collectedAmount)} ر.س | تقييم: ${m2.score}/100 (${m2.grade})`, `💰 *إجمالي التحصيل:* ${formatMoney(totalCollected)} ر.س`].join('\n');
+            const text = [`📊 *ملخص أداء فرق SP2 — التاريخ: ${dateFilter}*`, `🔵 *الفريق 1:* ${m1.total} طلب | مؤكد: ${m1.confirmed} | مكتمل: ${m1.completed} | محصّل: ${formatMoney(m1.collectedAmount)} ر.س | تقييم: ${m1.score}/100 (${m1.grade})`, `🟢 *الفريق 2:* ${m2.total} طلب | مؤكد: ${m2.confirmed} | مكتمل: ${m2.completed} | محصّل: ${formatMoney(m2.collectedAmount)} ر.س | تقييم: ${m2.score}/100 (${m1.grade})`, `💰 *إجمالي التحصيل:* ${formatMoney(totalCollected)} ر.س`].join('\n');
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
 
         // ==================== EXPENSES PAGE LOGIC ====================
-        function syncExpenseMonthFromToolbar() {
-            document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value;
-            renderExpenses();
-        }
-        function syncExpenseMonthFromFilter() {
-            document.getElementById('expToolbarMonth').value = document.getElementById('expMonthFilter').value;
-            renderExpenses();
-        }
-        function clearExpenseMonthFilter() {
-            document.getElementById('expMonthFilter').value = '';
-            document.getElementById('expToolbarMonth').value = '';
-            renderExpenses();
-        }
-
-        function onManualItemTotalInput() {
-            const raw = document.getElementById('itemTotalInput').value;
-            manualItemTotalTouched = raw !== '';
-        }
-
+        function syncExpenseMonthFromToolbar() { document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value; renderExpenses(); }
+        function syncExpenseMonthFromFilter() { document.getElementById('expToolbarMonth').value = document.getElementById('expMonthFilter').value; renderExpenses(); }
+        function clearExpenseMonthFilter() { document.getElementById('expMonthFilter').value = ''; document.getElementById('expToolbarMonth').value = ''; renderExpenses(); }
+        function onManualItemTotalInput() { manualItemTotalTouched = document.getElementById('itemTotalInput').value !== ''; }
         function updateDraftLiveCalc() {
             if (manualItemTotalTouched) return;
-            const countRaw = document.getElementById('itemCountInput').value;
-            const priceRaw = document.getElementById('itemPriceInput').value;
-            if (countRaw === '' && priceRaw === '') {
-                document.getElementById('itemTotalInput').value = '';
-                return;
-            }
+            const countRaw = document.getElementById('itemCountInput').value, priceRaw = document.getElementById('itemPriceInput').value;
+            if (countRaw === '' && priceRaw === '') { document.getElementById('itemTotalInput').value = ''; return; }
             const calc = roundMoney((Number(countRaw) || 0) * (Number(priceRaw) || 0));
             document.getElementById('itemTotalInput').value = calc ? String(calc) : '';
         }
-
         function clearDraftInputs() {
-            document.getElementById('itemNameInput').value = '';
-            document.getElementById('itemCountInput').value = '';
-            document.getElementById('itemPriceInput').value = '';
-            document.getElementById('itemTotalInput').value = '';
-            manualItemTotalTouched = false;
-            editingDraftIndex = -1;
-            document.getElementById('addDraftItemBtn').textContent = '➕ إضافة البند للجدول';
-            document.getElementById('cancelDraftEditBtn').style.display = 'none';
+            document.getElementById('itemNameInput').value = ''; document.getElementById('itemCountInput').value = '';
+            document.getElementById('itemPriceInput').value = ''; document.getElementById('itemTotalInput').value = '';
+            manualItemTotalTouched = false; editingDraftIndex = -1;
+            document.getElementById('addDraftItemBtn').textContent = '➕ إضافة البند للجدول'; document.getElementById('cancelDraftEditBtn').style.display = 'none';
         }
-
         function addDraftItem() {
-            const name = document.getElementById('itemNameInput').value.trim();
-            const countRaw = document.getElementById('itemCountInput').value;
-            const priceRaw = document.getElementById('itemPriceInput').value;
-            const totalRaw = document.getElementById('itemTotalInput').value;
-
+            const name = document.getElementById('itemNameInput').value.trim(), countRaw = document.getElementById('itemCountInput').value, priceRaw = document.getElementById('itemPriceInput').value, totalRaw = document.getElementById('itemTotalInput').value;
             if (!name) { showToast('⚠️ اكتب المواد المستخدمة أولاً'); return; }
-            if (totalRaw === '' && (countRaw === '' || priceRaw === '')) {
-                showToast('⚠️ اكتب إجمالي البند أو الكمية والمبلغ');
-                return;
-            }
-
-            const count = countRaw === '' ? '' : Number(countRaw);
-            const price = priceRaw === '' ? '' : Number(priceRaw);
+            if (totalRaw === '' && (countRaw === '' || priceRaw === '')) { showToast('⚠️ اكتب إجمالي البند أو الكمية والمبلغ'); return; }
+            const count = countRaw === '' ? '' : Number(countRaw), price = priceRaw === '' ? '' : Number(priceRaw);
             const total = totalRaw !== '' ? roundMoney(totalRaw) : roundMoney((Number(countRaw) || 0) * (Number(priceRaw) || 0));
-
             const item = { name, count, price, total };
-
-            if (editingDraftIndex >= 0 && editingDraftIndex < draftItems.length) {
-                draftItems[editingDraftIndex] = item;
-                showToast('✏️ تم تعديل البند في الجدول');
-            } else {
-                draftItems.push(item);
-                showToast('➕ تمت إضافة البند للجدول');
-            }
-            clearDraftInputs();
-            renderDraftItems();
+            if (editingDraftIndex >= 0 && editingDraftIndex < draftItems.length) { draftItems[editingDraftIndex] = item; showToast('✏️ تم تعديل البند في الجدول'); } else { draftItems.push(item); showToast('➕ تمت إضافة البند للجدول'); }
+            clearDraftInputs(); renderDraftItems();
         }
-
         function editDraftItem(idx) {
             const it = draftItems[idx]; if (!it) return;
-            document.getElementById('itemNameInput').value = it.name || '';
-            document.getElementById('itemCountInput').value = it.count === '' ? '' : it.count;
-            document.getElementById('itemPriceInput').value = it.price === '' ? '' : it.price;
-            document.getElementById('itemTotalInput').value = it.total === '' || it.total === undefined ? '' : it.total;
-            manualItemTotalTouched = it.total !== '' && it.total !== undefined;
-            editingDraftIndex = idx;
-            document.getElementById('addDraftItemBtn').textContent = '💾 تحديث البند';
-            document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
+            document.getElementById('itemNameInput').value = it.name || ''; document.getElementById('itemCountInput').value = it.count === '' ? '' : it.count;
+            document.getElementById('itemPriceInput').value = it.price === '' ? '' : it.price; document.getElementById('itemTotalInput').value = it.total === '' || it.total === undefined ? '' : it.total;
+            manualItemTotalTouched = it.total !== '' && it.total !== undefined; editingDraftIndex = idx;
+            document.getElementById('addDraftItemBtn').textContent = '💾 تحديث البند'; document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
         }
-
         function cancelDraftEdit() { clearDraftInputs(); }
-
-        function removeDraftItem(idx) {
-            draftItems.splice(idx, 1);
-            if (editingDraftIndex === idx) clearDraftInputs();
-            renderDraftItems();
-        }
-
+        function removeDraftItem(idx) { draftItems.splice(idx, 1); if (editingDraftIndex === idx) clearDraftInputs(); renderDraftItems(); }
         function renderDraftItems() {
             const tbody = document.getElementById('draftItemsBody');
-            if (!draftItems.length) {
-                tbody.innerHTML = '';
-            } else {
-                tbody.innerHTML = draftItems.map((it, idx) => {
-                    const itemTotal = (it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(it.count) || 0) * (Number(it.price) || 0));
-                    return `
-                        <tr>
-                            <td>${idx + 1}</td>
-                            <td class="wrap-col"><strong>${escapeHtml(it.name)}</strong></td>
-                            <td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td>
-                            <td dir="ltr">${it.price === '' || it.price === undefined ? '—' : `${formatMoney(it.price)} ر.س`}</td>
-                            <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(itemTotal)} ر.س</td>
-                            <td>
-                                <div style="display:flex;gap:4px;">
-                                    <button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${idx})">✏️</button>
-                                    <button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${idx})">🗑️</button>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-            }
+            tbody.innerHTML = draftItems.map((it, idx) => {
+                const itemTotal = (it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(it.count) || 0) * (Number(it.price) || 0));
+                return `<tr><td>${idx + 1}</td><td class="wrap-col"><strong>${escapeHtml(it.name)}</strong></td><td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' || it.price === undefined ? '—' : `${formatMoney(it.price)} ر.س`}</td><td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(itemTotal)} ر.س</td><td><div style="display:flex;gap:4px;"><button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${idx})">✏️</button><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${idx})">🗑️</button></div></td></tr>`;
+            }).join('');
             const qtySum = draftItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
             const totalSum = roundMoney(draftItems.reduce((s, it) => s + ((it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(it.count) || 0) * (Number(it.price) || 0))), 0));
             document.getElementById('draftCountSummary').textContent = String(draftItems.length);
             document.getElementById('draftQtySummary').textContent = formatQty(qtySum);
             document.getElementById('draftTotalSummary').textContent = `${formatMoney(totalSum)} ر.س`;
         }
-
         function resetExpenseForm() {
-            document.getElementById('expenseForm').reset();
-            document.getElementById('expEditId').value = '';
-            document.getElementById('expDate').value = getTodayKey();
-            document.getElementById('expSubmitBtn').textContent = '💾 حفظ كل البيانات';
-            document.getElementById('expCancelEditBtn').style.display = 'none';
-            draftItems = [];
-            clearDraftInputs();
-            renderDraftItems();
+            document.getElementById('expenseForm').reset(); document.getElementById('expEditId').value = ''; document.getElementById('expDate').value = getTodayKey();
+            document.getElementById('expSubmitBtn').textContent = '💾 حفظ كل البيانات'; document.getElementById('expCancelEditBtn').style.display = 'none';
+            draftItems = []; clearDraftInputs(); renderDraftItems();
         }
-
         function handleSaveExpenseBatch(event) {
-            event.preventDefault();
-            const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
+            event.preventDefault(); const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking) { showToast('⚠️ INQ يجب أن يكون أرقاماً فقط'); return; }
-            if (!draftItems.length) {
-                showToast('⚠️ أضف بنداً واحداً في الجدول');
-                return;
-            }
-            const editId = document.getElementById('expEditId').value;
-            const existing = editId ? expenses.find(x => x.id === editId) : null;
+            if (!draftItems.length) { showToast('⚠️ أضف بنداً واحداً في الجدول'); return; }
+            const editId = document.getElementById('expEditId').value, existing = editId ? expenses.find(x => x.id === editId) : null;
             const itemsCopy = draftItems.map(it => {
-                const count = it.count === '' ? '' : Number(it.count);
-                const price = it.price === '' ? '' : Number(it.price);
+                const count = it.count === '' ? '' : Number(it.count), price = it.price === '' ? '' : Number(it.price);
                 const total = (it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(count) || 0) * (Number(price) || 0));
                 return { name: it.name, count, price, total };
             });
-            const total = roundMoney(itemsCopy.reduce((s, it) => s + (Number(it.total) || 0), 0));
-            const qty = itemsCopy.reduce((s, it) => s + (Number(it.count) || 0), 0);
-
-            const record = {
-                id: editId || ('exp-' + Date.now()),
-                date: document.getElementById('expDate').value || getTodayKey(),
-                booking,
-                paymentMethod: document.getElementById('expPayment').value || '',
-                invoiceNumber: document.getElementById('expInvoice').value.trim(),
-                supervisor: document.getElementById('expSupervisor').value.trim(),
-                items: itemsCopy,
-                total,
-                qty,
-                createdAt: existing?.createdAt || new Date().toISOString()
-            };
-
-            if (editId) {
-                const idx = expenses.findIndex(x => x.id === editId);
-                if (idx !== -1) expenses[idx] = record;
-            } else {
-                expenses.unshift(record);
-            }
-            saveExpenses();
-            renderExpenses();
-            resetExpenseForm();
-            showLuxuryBanner({
-                icon: '💸',
-                title: editId ? 'تم تحديث ملف المصروف' : 'تم حفظ كل البيانات',
-                sub: `INQ: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${formatMoney(total)} ر.س`,
-                accent: '#0D9488'
-            });
+            const total = roundMoney(itemsCopy.reduce((s, it) => s + (Number(it.total) || 0), 0)), qty = itemsCopy.reduce((s, it) => s + (Number(it.count) || 0), 0);
+            const record = { id: editId || ('exp-' + Date.now()), date: document.getElementById('expDate').value || getTodayKey(), booking, paymentMethod: document.getElementById('expPayment').value || '', invoiceNumber: document.getElementById('expInvoice').value.trim(), supervisor: document.getElementById('expSupervisor').value.trim(), items: itemsCopy, total, qty, createdAt: existing?.createdAt || new Date().toISOString() };
+            if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = record; } else expenses.unshift(record);
+            saveExpenses(); renderExpenses(); resetExpenseForm();
+            showLuxuryBanner({ icon: '💸', title: editId ? 'تم تحديث ملف المصروف' : 'تم حفظ كل البيانات', sub: `INQ: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${formatMoney(total)} ر.س`, accent: '#0D9488' });
         }
-
         function editExpense(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
-            document.getElementById('expEditId').value = e.id;
-            document.getElementById('expDate').value = e.date || getTodayKey();
-            document.getElementById('expBooking').value = String(e.booking || '').replace(/[^0-9]/g, '');
-            document.getElementById('expPayment').value = e.paymentMethod || '';
-            document.getElementById('expInvoice').value = e.invoiceNumber || '';
-            document.getElementById('expSupervisor').value = e.supervisor || '';
-            draftItems = e.items.map(it => ({ ...it }));
-            clearDraftInputs();
-            renderDraftItems();
-            document.getElementById('expSubmitBtn').textContent = '💾 تحديث كل البيانات';
-            document.getElementById('expCancelEditBtn').style.display = 'inline-block';
+            const raw = expenses.find(x => x.id === id); if (!raw) return; const e = normalizeExpenseRecord(raw);
+            document.getElementById('expEditId').value = e.id; document.getElementById('expDate').value = e.date || getTodayKey();
+            document.getElementById('expBooking').value = String(e.booking || '').replace(/[^0-9]/g, ''); document.getElementById('expPayment').value = e.paymentMethod || '';
+            document.getElementById('expInvoice').value = e.invoiceNumber || ''; document.getElementById('expSupervisor').value = e.supervisor || '';
+            draftItems = e.items.map(it => ({ ...it })); clearDraftInputs(); renderDraftItems();
+            document.getElementById('expSubmitBtn').textContent = '💾 تحديث كل البيانات'; document.getElementById('expCancelEditBtn').style.display = 'inline-block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        function deleteExpense(id) {
-            expenses = expenses.filter(x => x.id !== id);
-            saveExpenses(); renderExpenses(); showToast('🗑️ تم حذف السجل');
-        }
-
+        function deleteExpense(id) { expenses = expenses.filter(x => x.id !== id); saveExpenses(); renderExpenses(); showToast('🗑️ تم حذف السجل'); }
         function getFilteredExpenses() {
-            const q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
-            const m = document.getElementById('expMonthFilter')?.value || '';
-            return expenses.map(normalizeExpenseRecord).filter(e => {
-                if (m && !(e.date || '').startsWith(m)) return false;
-                if (!q) return true;
-                const itemsText = e.items.map(it => it.name).join(' ');
-                return [e.booking, itemsText, e.invoiceNumber, e.supervisor, e.paymentMethod].join(' ').toLowerCase().includes(q);
-            });
+            const q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase(), m = document.getElementById('expMonthFilter')?.value || '';
+            return expenses.map(normalizeExpenseRecord).filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.items.map(it => it.name).join(' '), e.invoiceNumber, e.supervisor, e.paymentMethod].join(' ').toLowerCase().includes(q)));
         }
-
         function renderExpenses() {
             const list = getFilteredExpenses();
-            const totalSum = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
-            const totalItems = list.reduce((s, e) => s + e.items.length, 0);
-            const totalQty = list.reduce((s, e) => s + (Number(e.qty) || 0), 0);
-
-            document.getElementById('expensesStatsGrid').innerHTML = `
-                <div class="card stat-box is-total"><div class="stat-label">📁 ملفات الحجوزات</div><div class="stat-value">${list.length}</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">📦 إجمالي البنود</div><div class="stat-value" style="color:var(--primary)">${totalItems}</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">🔢 مجموع الكميات</div><div class="stat-value" style="color:var(--teal)">${formatQty(totalQty)}</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">💸 إجمالي المصروفات</div><div class="stat-value">${formatMoney(totalSum)} ر.س</div></div>
-            `;
-
+            const totalSum = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0)), totalItems = list.reduce((s, e) => s + e.items.length, 0), totalQty = list.reduce((s, e) => s + (Number(e.qty) || 0), 0);
+            document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box is-total"><div class="stat-label">📁 ملفات الحجوزات</div><div class="stat-value">${list.length}</div></div><div class="card stat-box is-active"><div class="stat-label">📦 إجمالي البنود</div><div class="stat-value" style="color:var(--primary)">${totalItems}</div></div><div class="card stat-box is-done"><div class="stat-label">🔢 مجموع الكميات</div><div class="stat-value" style="color:var(--teal)">${formatQty(totalQty)}</div></div><div class="card stat-box is-amount"><div class="stat-label">💸 إجمالي المصروفات</div><div class="stat-value">${formatMoney(totalSum)} ر.س</div></div>`;
             const tbody = document.getElementById('expensesTableBody'), empty = document.getElementById('expensesEmptyState');
             if (!list.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            tbody.innerHTML = list.map((e, idx) => {
-                const itemsHtml = `<ul class="items-mini-list">${e.items.map(it => `<li><strong>${escapeHtml(it.name)}</strong>${it.count !== '' && it.count !== undefined ? ` (${formatQty(it.count)})` : ''}${it.price !== '' && it.price !== undefined ? ` × ${formatMoney(it.price)}` : ''} = <strong>${formatMoney(it.total)}</strong></li>`).join('')}</ul>`;
-                return `
-                    <tr>
-                        <td>${idx + 1}</td>
-                        <td dir="ltr">${escapeHtml(e.date)}</td>
-                        <td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td>
-                        <td>${escapeHtml(formatPaymentText(e.paymentMethod))}</td>
-                        <td class="wrap-col">${itemsHtml}</td>
-                        <td dir="ltr">${formatQty(e.qty)}</td>
-                        <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(e.total)} ر.س</td>
-                        <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
-                        <td>${escapeHtml(e.supervisor || '—')}</td>
-                        <td>
-                            <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                                <button type="button" class="btn-soft btn-sm" title="طباعة" onclick="printExpense('${e.id}')">🖨️</button>
-                                <button type="button" class="btn-whatsapp btn-sm" title="صورة فقط للواتساب" onclick="shareExpenseWhatsApp('${e.id}')">📤</button>
-                                <button type="button" class="btn-teal btn-sm" title="إرسال كتابة للواتساب" onclick="shareExpenseWhatsAppText('${e.id}')">💬</button>
-                                <button type="button" class="btn-soft btn-sm" title="تعديل" onclick="editExpense('${e.id}')">✏️</button>
-                                <button type="button" class="btn-danger btn-sm" title="حذف" onclick="deleteExpense('${e.id}')">🗑️</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            tbody.innerHTML = list.map((e, idx) => `<tr><td>${idx + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td><td>${escapeHtml(formatPaymentText(e.paymentMethod))}</td><td class="wrap-col"><ul class="items-mini-list">${e.items.map(it => `<li><strong>${escapeHtml(it.name)}</strong>${it.count !== '' && it.count !== undefined ? ` (${formatQty(it.count)})` : ''}${it.price !== '' && it.price !== undefined ? ` × ${formatMoney(it.price)}` : ''} = <strong>${formatMoney(it.total)}</strong></li>`).join('')}</ul></td><td dir="ltr">${formatQty(e.qty)}</td><td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(e.total)} ر.س</td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">🖨️</button><button type="button" class="btn-whatsapp btn-sm" onclick="shareExpenseWhatsApp('${e.id}')">📤</button><button type="button" class="btn-teal btn-sm" onclick="shareExpenseWhatsAppText('${e.id}')">💬</button><button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">✏️</button><button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">🗑️</button></div></td></tr>`).join('');
         }
-
         function buildExpenseSingleSheetHtml(e) {
-            const itemsRows = e.items.map((it, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td>${escapeHtml(it.name)}</td>
-                    <td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td>
-                    <td dir="ltr">${it.price === '' || it.price === undefined ? '—' : formatMoney(it.price)}</td>
-                    <td dir="ltr"><strong>${formatMoney(it.total)} ر.س</strong></td>
-                </tr>
-            `).join('');
-            const headerHtml = buildPrintHeader({
-                inquiry: `INQ: ${e.booking}`,
-                inspectionDate: e.date,
-                invoiceTime: e.createdAt,
-                status: 'معاينة',
-                badgeText: '💸 سند مصروفات',
-                title: 'تسجيل المصروفات - قسم SP2'
-            });
-            return `
-                <div class="receipt-box status-new card-table">
-                    ${headerHtml}
-                    <div class="print-body-wrap">
-                        <table style="margin-bottom:14px;">
-                            <tbody>
-                                <tr><th>التاريخ</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.date)}</td></tr>
-                                <tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(e.booking)}</td></tr>
-                                <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
-                                <tr><th>رقم الفاتورة</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
-                                <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
-                                <tr><th>إجمالي السند</th><td dir="ltr" style="text-align:right;font-weight:900;color:#1E3A8A;">${formatMoney(e.total)} ر.س</td></tr>
-                            </tbody>
-                        </table>
-                        <table>
-                            <thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>المبلغ</th><th>إجمالي البند</th></tr></thead>
-                            <tbody>${itemsRows}</tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
-                            <div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">الإجمالي: ${formatMoney(e.total)} ر.س</div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const itemsRows = e.items.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' || it.price === undefined ? '—' : formatMoney(it.price)}</td><td dir="ltr"><strong>${formatMoney(it.total)} ر.س</strong></td></tr>`).join('');
+            const headerHtml = buildPrintHeader({ inquiry: `INQ: ${e.booking}`, inspectionDate: e.date, invoiceTime: e.createdAt, status: 'معاينة', badgeText: '💸 سند مصروفات', title: 'تسجيل المصروفات - قسم SP2' });
+            return `<div class="receipt-box status-new card-table">${headerHtml}<div class="print-body-wrap"><table style="margin-bottom:14px;"><tbody><tr><th>التاريخ</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.date)}</td></tr><tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(e.booking)}</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr><tr><th>رقم الفاتورة</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr><tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr><tr><th>إجمالي السند</th><td dir="ltr" style="text-align:right;font-weight:900;color:#1E3A8A;">${formatMoney(e.total)} ر.س</td></tr></tbody></table><table><thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>المبلغ</th><th>إجمالي البند</th></tr></thead><tbody>${itemsRows}</tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div><div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">الإجمالي: ${formatMoney(e.total)} ر.س</div></div></div></div>`;
         }
-
         function buildExpensesSheetHtml(list, monthLabel) {
             const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
-            const rows = list.map((e, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td dir="ltr">${escapeHtml(e.date)}</td>
-                    <td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td>
-                    <td>${escapeHtml(e.paymentMethod || '—')}</td>
-                    <td>${e.items.map(it => `${escapeHtml(it.name)} (${it.count === '' ? '—' : formatQty(it.count)} × ${it.price === '' ? '—' : formatMoney(it.price)} = ${formatMoney(it.total)})`).join('<br>')}</td>
-                    <td dir="ltr"><strong>${formatMoney(e.total)}</strong></td>
-                    <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
-                    <td>${escapeHtml(e.supervisor || '—')}</td>
-                </tr>
-            `).join('');
-            const headerHtml = buildPrintHeader({
-                title: 'تقرير المصروفات - قسم SP2',
-                inspectionDate: monthLabel === 'كل الأشهر' ? getTodayKey() : `${monthLabel}-01`,
-                status: 'معاينة',
-                badgeText: `🗓️ ${monthLabel}`,
-                extraLeft: `العدد: ${list.length} — الإجمالي: ${formatMoney(total)} ر.س`
-            });
-            return `
-                <div class="receipt-box status-new is-sheet">
-                    ${headerHtml}
-                    <div class="print-body-wrap">
-                        <table>
-                            <thead>
-                                <tr><th>#</th><th>التاريخ</th><th>INQ</th><th>الدفع</th><th>البنود / المواد</th><th>إجمالي البند</th><th>الفاتورة</th><th>المشرف</th></tr>
-                            </thead>
-                            <tbody>${rows}</tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
-                            <div style="font-size:13px;font-weight:900;color:#1E3A8A;">إجمالي الشهر: ${formatMoney(total)} ر.س</div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const rows = list.map((e, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td><td>${escapeHtml(e.paymentMethod || '—')}</td><td>${e.items.map(it => `${escapeHtml(it.name)} (${it.count === '' ? '—' : formatQty(it.count)} × ${it.price === '' ? '—' : formatMoney(it.price)} = ${formatMoney(it.total)})`).join('<br>')}</td><td dir="ltr"><strong>${formatMoney(e.total)}</strong></td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td></tr>`).join('');
+            const headerHtml = buildPrintHeader({ title: 'تقرير المصروفات - قسم SP2', inspectionDate: monthLabel === 'كل الأشهر' ? getTodayKey() : `${monthLabel}-01`, status: 'معاينة', badgeText: `🗓️ ${monthLabel}`, extraLeft: `العدد: ${list.length} — الإجمالي: ${formatMoney(total)} ر.س` });
+            return `<div class="receipt-box status-new is-sheet">${headerHtml}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>التاريخ</th><th>INQ</th><th>الدفع</th><th>البنود / المواد</th><th>إجمالي البند</th><th>الفاتورة</th><th>المشرف</th></tr></thead><tbody>${rows}</tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div><div style="font-size:13px;font-weight:900;color:#1E3A8A;">إجمالي الشهر: ${formatMoney(total)} ر.س</div></div></div></div>`;
         }
-
-        function printExpense(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
-            document.getElementById('printArea').innerHTML = buildExpenseSingleSheetHtml(e);
-            window.print();
-        }
-
+        function printExpense(id) { const raw = expenses.find(x => x.id === id); if (!raw) return; document.getElementById('printArea').innerHTML = buildExpenseSingleSheetHtml(normalizeExpenseRecord(raw)); window.print(); }
         function buildExpenseWhatsAppText(e) {
             const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي البند: ${formatMoney(it.total)}`);
-            return [
-                `💸 *تسجيل المصروفات - قسم SP2*`,
-                `📅 *التاريخ:* ${e.date}`,
-                `🔢 *INQ:* ${e.booking}`,
-                e.paymentMethod ? `${getPaymentEmoji(e.paymentMethod)} *طريقة الدفع:* ${e.paymentMethod}` : '',
-                `📦 *البنود:*\n${itemsLines.join('\n')}`,
-                `🧮 *إجمالي السند:* ${formatMoney(e.total)} ر.س`,
-                e.invoiceNumber ? `🧾 *رقم الفاتورة:* ${e.invoiceNumber}` : '',
-                e.supervisor ? `🛡️ *المشرف:* ${e.supervisor}` : ''
-            ].filter(Boolean).join('\n');
+            return [`💸 *تسجيل المصروفات - قسم SP2*`, `📅 *التاريخ:* ${e.date}`, `🔢 *INQ:* ${e.booking}`, e.paymentMethod ? `${getPaymentEmoji(e.paymentMethod)} *طريقة الدفع:* ${e.paymentMethod}` : '', `📦 *البنود:*\n${itemsLines.join('\n')}`, `🧮 *إجمالي السند:* ${formatMoney(e.total)} ر.س`, e.invoiceNumber ? `🧾 *رقم الفاتورة:* ${e.invoiceNumber}` : '', e.supervisor ? `🛡️ *المشرف:* ${e.supervisor}` : ''].filter(Boolean).join('\n');
         }
-
-        function shareExpenseWhatsApp(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
-            openWhatsAppImageSheet(
-                buildExpenseSingleSheetHtml(e),
-                `SP2_Expense_${e.booking}_${e.date}.png`,
-                buildExpenseWhatsAppText(e),
-                `📤 معاينة سند المصروف (INQ: ${e.booking})`,
-                ''
-            );
-        }
-
-        function shareExpenseWhatsAppText(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const e = normalizeExpenseRecord(raw);
-            sendWhatsAppTextOnly(buildExpenseWhatsAppText(e), '');
-        }
-
+        function shareExpenseWhatsApp(id) { const raw = expenses.find(x => x.id === id); if (!raw) return; const e = normalizeExpenseRecord(raw); openWhatsAppImageSheet(buildExpenseSingleSheetHtml(e), `SP2_Expense_${e.booking}_${e.date}.png`, buildExpenseWhatsAppText(e), `📤 معاينة سند المصروف (INQ: ${e.booking})`, ''); }
+        function shareExpenseWhatsAppText(id) { const raw = expenses.find(x => x.id === id); if (!raw) return; sendWhatsAppTextOnly(buildExpenseWhatsAppText(normalizeExpenseRecord(raw)), ''); }
         function sendExpensesSheetImageToWhatsApp() {
-            const list = getFilteredExpenses();
-            if (!list.length) { showToast('⚠️ لا توجد مصروفات لإرسالها'); return; }
+            const list = getFilteredExpenses(); if (!list.length) { showToast('⚠️ لا توجد مصروفات لإرسالها'); return; }
             const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
             const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
-            const fallbackText = `💸 *تقرير المصروفات - قسم SP2 (${monthLabel})*\n📁 العدد: ${list.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
-            openWhatsAppImageSheet(
-                buildExpensesSheetHtml(list, monthLabel),
-                `SP2_Expenses_${monthLabel}.png`,
-                fallbackText,
-                `📤 معاينة شيت المصروفات (${monthLabel})`,
-                ''
-            );
+            openWhatsAppImageSheet(buildExpensesSheetHtml(list, monthLabel), `SP2_Expenses_${monthLabel}.png`, `💸 *تقرير المصروفات - قسم SP2 (${monthLabel})*\n📁 العدد: ${list.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`, `📤 معاينة شيت المصروفات (${monthLabel})`, '');
         }
-
         function exportExpensesCsv() {
-            const list = getFilteredExpenses();
-            if (!list.length) { showToast('⚠️ لا توجد مصروفات لتصديرها في هذا الشهر'); return; }
+            const list = getFilteredExpenses(); if (!list.length) { showToast('⚠️ لا توجد مصروفات لتصديرها في هذا الشهر'); return; }
             const monthSuffix = document.getElementById('expMonthFilter')?.value || 'All';
             const headers = ['التاريخ', 'INQ', 'طريقة الدفع', 'المواد المستخدمة', 'الكمية', 'المبلغ', 'إجمالي البند', 'إجمالي السند', 'رقم الفاتورة', 'المشرف'];
             const rows = [];
-            for (const e of list) {
-                for (const it of e.items) {
-                    const safeDate = `="${e.date || ''}"`;
-                    rows.push([safeDate, e.booking, e.paymentMethod, it.name, it.count, it.price, roundMoney(it.total), roundMoney(e.total), e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
-                }
-            }
-            const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Expenses_${monthSuffix}.csv`;
-            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+            for (const e of list) for (const it of e.items) rows.push([`="${e.date || ''}"`, e.booking, e.paymentMethod, it.name, it.count, it.price, roundMoney(it.total), roundMoney(e.total), e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+            const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Expenses_${monthSuffix}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
         // Orders Modal CRUD & Printing
@@ -1771,25 +1856,13 @@
         }
         function closeModal() { closeAllPopovers(); document.getElementById('orderModal').classList.remove('open'); }
         function handleSaveOrder(event) {
-            event.preventDefault(); const editId = document.getElementById('editId').value;
-            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
+            event.preventDefault(); const editId = document.getElementById('editId').value, inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
             if (!inquiry) { showToast('⚠️ INQ يجب أن يكون أرقاماً فقط'); return; }
-            const existing = editId ? orders.find(x => x.id === editId) : null;
-            const assignedTeam = document.getElementById('teamInput').value || '';
-            const teamChanged = existing ? existing.assignedTeam !== assignedTeam : Boolean(assignedTeam);
-            const record = {
-                id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam,
-                teamConfirmed: teamChanged ? false : Boolean(existing && existing.teamConfirmed),
-                client: document.getElementById('clientInput').value.trim(), date: (document.getElementById('dateInput').value || getTodayKey()).trim(),
-                address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(),
-                description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value),
-                paymentMethod: document.getElementById('paymentInput').value || '',
-                invoiceTime: existing && existing.invoiceTime ? existing.invoiceTime : new Date().toISOString()
-            };
+            const existing = editId ? orders.find(x => x.id === editId) : null, assignedTeam = document.getElementById('teamInput').value || '', teamChanged = existing ? existing.assignedTeam !== assignedTeam : Boolean(assignedTeam);
+            const record = { id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam, teamConfirmed: teamChanged ? false : Boolean(existing && existing.teamConfirmed), client: document.getElementById('clientInput').value.trim(), date: (document.getElementById('dateInput').value || getTodayKey()).trim(), address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(), description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '', invoiceTime: existing && existing.invoiceTime ? existing.invoiceTime : new Date().toISOString() };
             const isUpdate = Boolean(editId);
             if (isUpdate) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
             saveOrders(); renderStats(); renderOrders(); if (currentPage === 'teams') renderTeamsPage();
-
             const theme = getStatusTheme(record.status), emoji = getStatusEmoji(record.status), confirmText = getStatusConfirmLabel(record.status), mainTitle = isUpdate ? 'تم تحديث الطلب' : 'تم تسجيل الطلب', teamText = getTeamLabel(record.assignedTeam);
             document.getElementById('luxurySeal').textContent = emoji; document.getElementById('luxuryMainTitle').textContent = mainTitle;
             document.getElementById('luxuryStatusLine').textContent = `${emoji} ${confirmText}${teamText ? ` • ${teamText}` : ''}`;
@@ -1816,146 +1889,43 @@
         function normalizeWhatsAppPhone(phone) { let d = String(phone || '').replace(/[^0-9]/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('05') && d.length === 10) d = '966' + d.slice(1); return d; }
 
         function buildClientSheetHtml(o) {
-            const theme = getStatusTheme(o.status);
-            const headerHtml = buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
-            return `
-                <div class="receipt-box ${theme.cls} card-table">
-                    ${headerHtml}
-                    <div class="print-body-wrap">
-                        <table>
-                            <tbody>
-                                <tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr>
-                                <tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr>
-                                <tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr>
-                                <tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr>
-                                <tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr>
-                                <tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr>
-                                <tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr>
-                                <tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr>
-                                <tr><th>المبلغ / السعر</th><td dir="ltr" style="text-align:right;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</td></tr>
-                                <tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr>
-                            </tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
-                            <div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const theme = getStatusTheme(o.status), headerHtml = buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
+            return `<div class="receipt-box ${theme.cls} card-table">${headerHtml}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr><tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ / السعر</th><td dir="ltr" style="text-align:right;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div><div style="font-size:12.5px;font-weight:800;color:#1E3A8A;">${formatMoney(o.amount)} ر.س</div></div></div></div>`;
         }
 
-        function shareWhatsAppClient(id) {
-            const o = orders.find(x => x.id === id); if (!o) return;
-            const phone = normalizeWhatsAppPhone(o.phone);
-            openWhatsAppImageSheet(
-                buildClientSheetHtml(o),
-                `SP2_Client_${o.inquiry}_${o.date}.png`,
-                buildClientWhatsAppText(o),
-                `📤 معاينة تقرير العميل (INQ: ${o.inquiry})`,
-                phone
-            );
-        }
-
-        function shareWhatsAppClientText(id) {
-            const o = orders.find(x => x.id === id); if (!o) return;
-            const phone = normalizeWhatsAppPhone(o.phone);
-            sendWhatsAppTextOnly(buildClientWhatsAppText(o), phone);
-        }
+        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (!o) return; openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_Client_${o.inquiry}_${o.date}.png`, buildClientWhatsAppText(o), `📤 معاينة تقرير العميل (INQ: ${o.inquiry})`, normalizeWhatsAppPhone(o.phone)); }
+        function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (!o) return; sendWhatsAppTextOnly(buildClientWhatsAppText(o), normalizeWhatsAppPhone(o.phone)); }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const body = rows.map((o, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td dir="ltr"><strong>${escapeHtml(o.inquiry)}</strong></td>
-                    <td>${escapeHtml(formatTableStatusText(o.status))}</td>
-                    <td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td>
-                    <td>${escapeHtml(o.client)}</td>
-                    <td dir="ltr">${escapeHtml(o.phone)}</td>
-                    <td>${escapeHtml(o.address)}</td>
-                    <td dir="ltr">${escapeHtml(o.date)}</td>
-                    <td>${escapeHtml(o.description)}</td>
-                    <td dir="ltr"><strong>${formatMoney(o.amount)} ر.س</strong></td>
-                </tr>
-            `).join('');
+            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr"><strong>${escapeHtml(o.inquiry)}</strong></td><td>${escapeHtml(formatTableStatusText(o.status))}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr"><strong>${formatMoney(o.amount)} ر.س</strong></td></tr>`).join('');
             const singleStatus = rows.length === 1 ? rows[0].status : '', theme = getStatusTheme(singleStatus);
-            const headerHtml = buildPrintHeader({
-                inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '',
-                inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : getTodayKey()),
-                invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '',
-                status: singleStatus,
-                extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س`
-            });
-            return `
-                <div class="receipt-box ${theme.cls} is-sheet">
-                    ${headerHtml}
-                    <div class="print-body-wrap">
-                        <table>
-                            <thead>
-                                <tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr>
-                            </thead>
-                            <tbody>${body}</tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <div class="print-signature-pill">تم بواسطة مشرف القسم</div>
-                            <div style="font-size:13px;font-weight:900;color:#1E3A8A;">الإجمالي: ${formatMoney(total)} ر.س</div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const headerHtml = buildPrintHeader({ inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '', inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : getTodayKey()), invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '', status: singleStatus, extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` });
+            return `<div class="receipt-box ${theme.cls} is-sheet">${headerHtml}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div><div style="font-size:13px;font-weight:900;color:#1E3A8A;">الإجمالي: ${formatMoney(total)} ر.س</div></div></div></div>`;
         }
 
-        function renderTablePrint(rows, inspectionDate = '') {
-            if (!rows.length) { showToast('⚠️ لا توجد طلبات مطابقة للطباعة'); return; }
-            document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, inspectionDate);
-            window.print();
-        }
-        function sendOrdersSheetImageToWhatsApp() {
-            const rows = getFilteredOrders();
-            if (!rows.length) { showToast('⚠️ لا توجد طلبات لإرسالها'); return; }
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const fallbackText = `📋 *شيت العملاء - قسم SP2*\n📊 العدد: ${rows.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
-            openWhatsAppImageSheet(
-                buildOrdersTableSheetHtml(rows, getTodayKey()),
-                `SP2_Orders_${getTodayKey()}.png`,
-                fallbackText,
-                '📤 معاينة شيت العملاء للواتساب',
-                ''
-            );
-        }
-
+        function renderTablePrint(rows, inspectionDate = '') { if (!rows.length) { showToast('⚠️ لا توجد طلبات مطابقة للطباعة'); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, inspectionDate); window.print(); }
         function printAll() { renderTablePrint(orders, getTodayKey()); }
         function printByMonth() { if (!selectedMonthKey) { showToast('🗓️ اختر الشهر من التقويم أولاً'); return; } renderTablePrint(orders.filter(o => (o.date || '').startsWith(selectedMonthKey)), selectedMonthKey); }
         function printByDay() { if (!selectedDayKey) { showToast('📅 اختر اليوم من التقويم أولاً'); return; } renderTablePrint(orders.filter(o => o.date === selectedDayKey), selectedDayKey); }
-        function printClient(id) {
-            const o = orders.find(x => x.id === id); if (!o) return;
-            document.getElementById('printArea').innerHTML = buildClientSheetHtml(o);
-            window.print();
-        }
+        function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
 
         let toastTimeout = null;
         function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.remove('show'), 2400); }
 
         window.addEventListener('DOMContentLoaded', () => {
             setupAppIcons(); loadOrders(); loadTeams(); loadExpenses();
-            const today = getTodayKey(), curMonth = today.slice(0, 7);
-            const [y, m] = curMonth.split('-').map(Number);
+            const today = getTodayKey(), curMonth = today.slice(0, 7), [y, m] = curMonth.split('-').map(Number);
             document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[m - 1]} ${y}`;
-            document.getElementById('teamDateFilter').value = today;
-            document.getElementById('expDate').value = today;
-            document.getElementById('expToolbarMonth').value = curMonth;
-            document.getElementById('expMonthFilter').value = curMonth;
+            document.getElementById('teamDateFilter').value = today; document.getElementById('expDate').value = today;
+            document.getElementById('expToolbarMonth').value = curMonth; document.getElementById('expMonthFilter').value = curMonth;
 
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
             document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText, currentSnapshotPhone);
-            document.getElementById('copySnapshotTextBtn').onclick = async () => {
-                try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('📋 تم نسخ النص'); } catch (e) { showToast('⚠️ تعذر النسخ'); }
-            };
+            document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('📋 تم نسخ النص'); } catch (e) { showToast('⚠️ تعذر النسخ'); } };
 
-            updateDraftLiveCalc();
-            renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses();
+            updateDraftLiveCalc(); renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses();
         });
     </script>
 </body>
