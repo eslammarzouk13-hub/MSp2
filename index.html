@@ -999,7 +999,7 @@
                             <option value="معاينة" data-i18n="stInspection">معاينة</option>
                             <option value="صيانة" data-i18n="stMaintenance">صيانة</option>
                             <option value="طلب عرض سعر" data-i18n="stQuote">طلب عرض سعر</option>
-                            <option value="زيارة منزلية" data-i18n="stHomeVisit">زيارة منزلية</option>
+                            <option value="طلب الغاء" data-i18n="stCancelRequest">طلب الغاء</option>
                         </select>
                     </div>
                 </div>
@@ -1099,7 +1099,7 @@
         const TEAMS_KEY = 'sp2_teams_v1';
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
-        const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'زيارة منزلية'];
+        const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
         const I18N = {
             ar: {
@@ -1147,7 +1147,7 @@
                 snapshotTitle: 'معاينة صورة الواتساب', luxuryKicker: 'SP2 • تأكيد فوري',
                 optOptional: '-- اختياري --', payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
                 stAll: 'الكل', stInProgress: 'قيد التنفيذ', stCompleted: 'مكتمل', stPendingTransfer: 'بانتظار التحويل',
-                stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stHomeVisit: 'زيارة منزلية',
+                stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stCancelRequest: 'طلب الغاء',
                 teamUnassigned: 'غير محوّل', team1Short: 'الفريق 1', team2Short: 'الفريق 2',
                 team1Full: 'الفريق الأول (SP2 - T1)', team2Full: 'الفريق الثاني (SP2 - T2)',
                 statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل', statTotalAmount: 'إجمالي المبلغ',
@@ -1215,7 +1215,7 @@
                 snapshotTitle: 'WhatsApp Image Preview', luxuryKicker: 'SP2 • Instant Confirmation',
                 optOptional: '-- Optional --', payCash: 'Cash', payBank: 'Bank Transfer', payCard: 'Card/POS', payUnknown: 'Unspecified',
                 stAll: 'All', stInProgress: 'In Progress', stCompleted: 'Completed', stPendingTransfer: 'Pending Transfer',
-                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote Request', stHomeVisit: 'Home Visit',
+                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote Request', stCancelRequest: 'Cancellation Request',
                 teamUnassigned: 'Unassigned', team1Short: 'Team 1', team2Short: 'Team 2',
                 team1Full: 'First Team (SP2 - T1)', team2Full: 'Second Team (SP2 - T2)',
                 statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed', statTotalAmount: 'Total Amount',
@@ -1283,7 +1283,7 @@
                 snapshotTitle: 'واٹس ایپ تصویر کا پیش منظر', luxuryKicker: 'SP2 • فوری تصدیق',
                 optOptional: '-- اختیاری --', payCash: 'نقد', payBank: 'بینک ٹرانسفر', payCard: 'کارڈ', payUnknown: 'غير متعین',
                 stAll: 'سب', stInProgress: 'جاری', stCompleted: 'مکمل', stPendingTransfer: 'ٹرانسفر کا انتظار',
-                stInspection: 'معائنہ', stMaintenance: 'مرمت', stQuote: 'کوٹیشن کی درخواست', stHomeVisit: 'ہوم وزٹ',
+                stInspection: 'معائنہ', stMaintenance: 'مرمت', stQuote: 'کوٹیشن کی درخواست', stCancelRequest: 'منسوخی کی درخواست',
                 teamUnassigned: 'غير تفویض شدہ', team1Short: 'ٹیم 1', team2Short: 'ٹیم 2',
                 team1Full: 'پہلی ٹیم (SP2 - T1)', team2Full: 'دوسری ٹیم (SP2 - T2)',
                 statTotalOrders: 'کل آرڈرز', statActiveOrders: 'جاری', statDoneOrders: 'مکمل', statTotalAmount: 'کل رقم',
@@ -1351,7 +1351,7 @@
                 snapshotTitle: 'Aperçu WhatsApp', luxuryKicker: 'SP2 • Confirmation Instantanée',
                 optOptional: '-- Optionnel --', payCash: 'Espèces', payBank: 'Virement', payCard: 'Carte', payUnknown: 'Non spécifié',
                 stAll: 'Tout', stInProgress: 'En cours', stCompleted: 'Terminé', stPendingTransfer: 'En attente',
-                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Devis', stHomeVisit: 'Visite domicile',
+                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Devis', stCancelRequest: 'Demande d’annulation',
                 teamUnassigned: 'Non assigné', team1Short: 'Équipe 1', team2Short: 'Équipe 2',
                 team1Full: 'Équipe 1 (SP2 - T1)', team2Full: 'Équipe 2 (SP2 - T2)',
                 statTotalOrders: 'Total Commandes', statActiveOrders: 'En cours', statDoneOrders: 'Terminées', statTotalAmount: 'Montant Total',
@@ -1419,7 +1419,7 @@
                 snapshotTitle: 'WhatsApp-Vorschau', luxuryKicker: 'SP2 • Sofortbestätigung',
                 optOptional: '-- Optional --', payCash: 'Bar', payBank: 'Überweisung', payCard: 'Karte', payUnknown: 'Nicht angegeben',
                 stAll: 'Alle', stInProgress: 'In Arbeit', stCompleted: 'Erledigt', stPendingTransfer: 'Warten auf Transfer',
-                stInspection: 'Inspektion', stMaintenance: 'Wartung', stQuote: 'Angebot', stHomeVisit: 'Hausbesuch',
+                stInspection: 'Inspektion', stMaintenance: 'Wartung', stQuote: 'Angebot', stCancelRequest: 'Stornierungsanfrage',
                 teamUnassigned: 'Nicht zugewiesen', team1Short: 'Team 1', team2Short: 'Team 2',
                 team1Full: 'Team 1 (SP2 - T1)', team2Full: 'Team 2 (SP2 - T2)',
                 statTotalOrders: 'Aufträge Gesamt', statActiveOrders: 'In Arbeit', statDoneOrders: 'Erledigt', statTotalAmount: 'Gesamtbetrag',
@@ -1452,7 +1452,7 @@
             const map = {
                 'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted',
                 'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection',
-                'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'زيارة منزلية': 'stHomeVisit'
+                'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'طلب الغاء': 'stCancelRequest'
             };
             return map[val] ? t(map[val]) : val;
         }
