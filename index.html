@@ -95,7 +95,6 @@
         .section { margin-top: 18px; }
         .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
 
-        /* حركة سلسة لقسم سجل العملاء في نهاية الصفحة */
         .reveal-section {
             opacity: 0;
             transform: translateY(22px);
@@ -229,13 +228,13 @@
         .draft-summary-bar { margin-top: 12px; background: var(--blue-soft); border: 1px solid var(--border-strong); color: var(--primary-hover); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
         .table-scroll { overflow-x: auto; border-radius: 14px; }
         .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1040px; background: #FFFFFF; border: 1px solid var(--primary); }
-        .exp-table th, .exp-table td { border: 1px solid #CBD5E1; padding: 11px 12px; text-align: right; vertical-align: middle; white-space: nowrap; }
+        .exp-table th, .exp-table td { border: 1px solid #CBD5E1; padding: 11px 12px; text-align: start; vertical-align: middle; white-space: nowrap; }
         .exp-table th { background: var(--primary); color: #FFFFFF; font-weight: 900; font-size: 12.5px; }
         .exp-table tbody tr:nth-child(even) td { background: var(--surface-soft); }
         .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
         .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; white-space: nowrap; }
 
-        /* تنسيق صفحة الإحصائيات الجديدة (متناسق 100% مع ألوان وهوية التطبيق) */
+        /* تنسيق صفحة الإحصائيات */
         .analytics-hero {
             display: flex;
             align-items: center;
@@ -386,6 +385,89 @@
         }
         .mode-btn.active { background: var(--primary); color: #FFFFFF; }
 
+        /* تنسيق صفحة الإعدادات الجديدة */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        @media (min-width: 820px) {
+            .settings-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .lang-btn {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--primary-hover);
+            font-weight: 800;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
+        }
+        .backup-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .backup-stat-item {
+            background: var(--blue-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+        .backup-stat-num {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-hover);
+        }
+        .backup-stat-lbl {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .designer-credit-wrap {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+        }
+        .designer-credit-box {
+            display: inline-block;
+            text-align: center;
+            padding: 14px 28px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #FFFFFF, var(--blue-soft));
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.08);
+            color: var(--primary-hover);
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.75;
+            direction: ltr;
+        }
+        .designer-credit-box strong {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
         .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24); padding: 20px; }
@@ -399,7 +481,7 @@
         .luxury-kicker { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #EFF6FF; margin-bottom: 8px; }
         .success-title { margin: 0 0 8px; font-size: 22px; font-weight: 900; color: #FFFFFF; }
         .luxury-status-line { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 800; background: #FFFFFF; color: var(--primary-hover); margin: 4px 0 12px; }
-        .luxury-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; text-align: right; }
+        .luxury-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; text-align: start; }
         .luxury-meta-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: #FFFFFF; }
 
         .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: var(--primary-hover); color: #FFFFFF; border-radius: 18px; padding: 14px 18px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28); display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
@@ -461,18 +543,19 @@
             <div class="brand">
                 <div class="brand-badge">SP2</div>
                 <div>
-                    <h1 class="brand-title">قسم SP2</h1>
-                    <p class="brand-sub">إدارة ومتابعة العملاء والفرق والمصروفات</p>
+                    <h1 class="brand-title" data-i18n="brandTitle">قسم SP2</h1>
+                    <p class="brand-sub" data-i18n="brandSub">إدارة ومتابعة العملاء والفرق والمصروفات</p>
                 </div>
             </div>
             <div class="header-actions">
                 <div class="nav-tabs" role="tablist">
-                    <button type="button" class="nav-tab active" id="tabOrdersBtn" onclick="switchPage('orders')">سجل العملاء</button>
-                    <button type="button" class="nav-tab" id="tabTeamsBtn" onclick="switchPage('teams')">فرق SP2</button>
-                    <button type="button" class="nav-tab" id="tabExpensesBtn" onclick="switchPage('expenses')">المصروفات</button>
-                    <button type="button" class="nav-tab" id="tabAnalyticsBtn" onclick="switchPage('analytics')">إحصائيات</button>
+                    <button type="button" class="nav-tab active" id="tabOrdersBtn" onclick="switchPage('orders')" data-i18n="tabOrders">سجل العملاء</button>
+                    <button type="button" class="nav-tab" id="tabTeamsBtn" onclick="switchPage('teams')" data-i18n="tabTeams">فرق SP2</button>
+                    <button type="button" class="nav-tab" id="tabExpensesBtn" onclick="switchPage('expenses')" data-i18n="tabExpenses">المصروفات</button>
+                    <button type="button" class="nav-tab" id="tabAnalyticsBtn" onclick="switchPage('analytics')" data-i18n="tabAnalytics">إحصائيات</button>
+                    <button type="button" class="nav-tab" id="tabSettingsBtn" onclick="switchPage('settings')" data-i18n="tabSettings">الإعدادات</button>
                 </div>
-                <button type="button" class="btn-primary" onclick="openCreateModal()">تسجيل عميل جديد</button>
+                <button type="button" class="btn-primary" onclick="openCreateModal()" data-i18n="newClientBtn">تسجيل عميل جديد</button>
             </div>
         </div>
     </header>
@@ -491,43 +574,43 @@
 
             <section class="section card">
                 <div class="teams-top-bar">
-                    <div style="font-size:14px;font-weight:800;color:var(--primary-hover);">الطباعة والتقارير</div>
+                    <div style="font-size:14px;font-weight:800;color:var(--primary-hover);" data-i18n="printReportsTitle">الطباعة والتقارير</div>
                 </div>
                 <div class="print-grid">
                     <div class="print-box">
-                        <div class="print-box-title">طباعة كاملة</div>
-                        <button type="button" class="btn-primary" onclick="printAll()">طباعة كاملة</button>
+                        <div class="print-box-title" data-i18n="printAll">طباعة كاملة</div>
+                        <button type="button" class="btn-primary" onclick="printAll()" data-i18n="printAll">طباعة كاملة</button>
                     </div>
 
                     <div class="print-box" id="monthPrintBox">
-                        <div class="print-box-title">طباعة حسب الشهر</div>
+                        <div class="print-box-title" data-i18n="printByMonth">طباعة حسب الشهر</div>
                         <div class="selected-date-readout" onclick="toggleMonthPopover(event)" style="cursor:pointer;">
                             <span id="selectedMonthLabel">اختر الشهر</span>
                             <span>▾</span>
                         </div>
-                        <button type="button" class="btn-blue" id="printMonthBtn" onclick="printByMonth()">طباعة حسب الشهر</button>
+                        <button type="button" class="btn-blue" id="printMonthBtn" onclick="printByMonth()" data-i18n="printByMonth">طباعة حسب الشهر</button>
                         <div class="calendar-popover" id="monthPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)">السابق</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)" data-i18n="prev">السابق</button>
                                 <div class="cal-title" id="monthCalYear"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(1)">التالي</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(1)" data-i18n="next">التالي</button>
                             </div>
                             <div class="month-grid" id="monthGrid"></div>
                         </div>
                     </div>
 
                     <div class="print-box" id="dayPrintBox">
-                        <div class="print-box-title">طباعة حسب اليوم</div>
+                        <div class="print-box-title" data-i18n="printByDay">طباعة حسب اليوم</div>
                         <div class="selected-date-readout" onclick="toggleDayPopover(event)" style="cursor:pointer;">
                             <span id="selectedDayLabel">اختر اليوم</span>
                             <span>▾</span>
                         </div>
-                        <button type="button" class="btn-navy" id="printDayBtn" onclick="printByDay()">طباعة حسب اليوم</button>
+                        <button type="button" class="btn-navy" id="printDayBtn" onclick="printByDay()" data-i18n="printByDay">طباعة حسب اليوم</button>
                         <div class="calendar-popover" id="dayPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)">السابق</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)" data-i18n="prev">السابق</button>
                                 <div class="cal-title" id="dayCalTitle"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)">التالي</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)" data-i18n="next">التالي</button>
                             </div>
                             <div class="weekdays-grid">
                                 <div class="weekday-cell">أحد</div><div class="weekday-cell">إثنين</div><div class="weekday-cell">ثلاثاء</div>
@@ -538,25 +621,24 @@
                     </div>
                 </div>
 
-                <!-- زر تصدير شيت إكسل + تقويم الشهور فقط -->
                 <div class="excel-export-bar" id="excelMonthBox">
                     <div class="excel-month-picker">
                         <div class="selected-date-readout" style="flex:1;cursor:pointer;" onclick="toggleExcelMonthPopover(event)">
                             <span id="excelSelectedMonthLabel">الشهر الحالي</span>
                             <span>▾</span>
                         </div>
-                        <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()">كل الشهور</button>
+                        <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()" data-i18n="allMonths">كل الشهور</button>
                         <div class="calendar-popover" id="excelMonthPopover" onclick="event.stopPropagation()">
                             <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)">السابق</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)" data-i18n="prev">السابق</button>
                                 <div class="cal-title" id="excelMonthCalYear"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(1)">التالي</button>
+                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(1)" data-i18n="next">التالي</button>
                             </div>
                             <div class="month-grid" id="excelMonthGrid"></div>
                         </div>
                     </div>
                     <div class="excel-actions">
-                        <button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()">تصدير شيت إكسل</button>
+                        <button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()" data-i18n="exportExcelBtn">تصدير شيت إكسل</button>
                     </div>
                 </div>
             </section>
@@ -566,14 +648,13 @@
                 <div class="filters" id="filterChips"></div>
             </section>
 
-            <!-- صفحة سجل العملاء في نهاية الصفحة بحركة سلسة -->
             <section class="section reveal-section" id="clientsArchiveSection">
                 <div class="archive-header">
-                    <h2 class="archive-title">سجل العملاء</h2>
+                    <h2 class="archive-title" data-i18n="clientsArchiveTitle">سجل العملاء</h2>
                     <span class="archive-pill" id="archiveCountBadge">0 عميل</span>
                 </div>
                 <div class="orders-grid" id="ordersGrid"></div>
-                <div class="card empty-box" id="emptyState">لا توجد طلبات مسجلة</div>
+                <div class="card empty-box" id="emptyState" data-i18n="noOrdersMsg">لا توجد طلبات مسجلة</div>
             </section>
         </div>
 
@@ -581,14 +662,14 @@
             <section class="section card">
                 <div class="teams-top-bar">
                     <div>
-                        <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);">فرق SP2 الميدانية</h2>
-                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
+                        <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);" data-i18n="teamsPageTitle">فرق SP2 الميدانية</h2>
+                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px;" data-i18n="teamsPageSub">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
-                        <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()">عرض كل الأيام</button>
-                        <button type="button" class="btn-primary btn-sm" onclick="shareTeamsDailySummary()">ملخص اليوم للجروب</button>
+                        <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()" data-i18n="showAllDays">عرض كل الأيام</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="shareTeamsDailySummary()" data-i18n="dailySummaryBtn">ملخص اليوم للجروب</button>
                     </div>
                 </div>
             </section>
@@ -601,11 +682,11 @@
 
             <section class="section card">
                 <div class="teams-top-bar" style="margin-bottom:14px;">
-                    <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);">تسجيل المصروفات</h2>
+                    <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--primary-hover);" data-i18n="expensesFormTitle">تسجيل المصروفات</h2>
                     <div class="exp-toolbar-group">
-                        <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--primary-hover);">شهر التقرير:</label>
+                        <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--primary-hover);" data-i18n="reportMonthLbl">شهر التقرير:</label>
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
-                        <button type="button" class="btn-primary btn-sm" onclick="exportExpensesCsv()">تصدير CSV</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="exportExpensesCsv()" data-i18n="exportCsvBtn">تصدير CSV</button>
                     </div>
                 </div>
 
@@ -613,7 +694,7 @@
                     <input type="hidden" id="expEditId">
                     <div class="form-grid form-grid-3">
                         <div>
-                            <label class="field-label" for="expDate">التاريخ</label>
+                            <label class="field-label" for="expDate" data-i18n="dateLbl">التاريخ</label>
                             <input type="date" id="expDate" required>
                         </div>
                         <div>
@@ -621,7 +702,7 @@
                             <input type="text" id="expBooking" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
                         </div>
                         <div>
-                            <label class="field-label" for="expPayment">طريقة الدفع</label>
+                            <label class="field-label" for="expPayment" data-i18n="paymentLbl">طريقة الدفع</label>
                             <select id="expPayment">
                                 <option value="">-- اختياري --</option>
                                 <option value="كاش">كاش</option>
@@ -633,38 +714,38 @@
 
                     <div class="form-grid form-grid-2" style="margin-top:12px;">
                         <div>
-                            <label class="field-label" for="expInvoice">رقم الفاتورة</label>
+                            <label class="field-label" for="expInvoice" data-i18n="invoiceLbl">رقم الفاتورة</label>
                             <input type="text" id="expInvoice" dir="ltr">
                         </div>
                         <div>
-                            <label class="field-label" for="expSupervisor">اسم المشرف</label>
+                            <label class="field-label" for="expSupervisor" data-i18n="supervisorLbl">اسم المشرف</label>
                             <input type="text" id="expSupervisor">
                         </div>
                     </div>
 
                     <div class="items-builder-box">
-                        <div style="font-size:13px;font-weight:900;color:var(--primary-hover);margin-bottom:10px;">بنود الفاتورة</div>
+                        <div style="font-size:13px;font-weight:900;color:var(--primary-hover);margin-bottom:10px;" data-i18n="invoiceItemsTitle">بنود الفاتورة</div>
                         <div class="form-grid form-grid-4">
                             <div>
-                                <label class="field-label" for="itemNameInput">المواد المستخدمة</label>
+                                <label class="field-label" for="itemNameInput" data-i18n="materialLbl">المواد المستخدمة</label>
                                 <input type="text" id="itemNameInput">
                             </div>
                             <div>
-                                <label class="field-label" for="itemCountInput">الكمية</label>
+                                <label class="field-label" for="itemCountInput" data-i18n="qtyLbl">الكمية</label>
                                 <input type="number" id="itemCountInput" step="any" min="0" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
-                                <label class="field-label" for="itemPriceInput">سعر الوحدة</label>
+                                <label class="field-label" for="itemPriceInput" data-i18n="unitPriceLbl">سعر الوحدة</label>
                                 <input type="number" id="itemPriceInput" step="any" min="0" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
-                                <label class="field-label" for="itemTotalInput">إجمالي البند</label>
+                                <label class="field-label" for="itemTotalInput" data-i18n="itemTotalLbl">إجمالي البند</label>
                                 <input type="number" id="itemTotalInput" step="any" min="0" oninput="onManualItemTotalInput()">
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                            <button type="button" class="btn-blue btn-sm" id="addDraftItemBtn" onclick="addDraftItem()">إضافة البند</button>
-                            <button type="button" class="btn-soft btn-sm" id="cancelDraftEditBtn" style="display:none;" onclick="cancelDraftEdit()">إلغاء التعديل</button>
+                            <button type="button" class="btn-blue btn-sm" id="addDraftItemBtn" onclick="addDraftItem()" data-i18n="addItemBtn">إضافة البند</button>
+                            <button type="button" class="btn-soft btn-sm" id="cancelDraftEditBtn" style="display:none;" onclick="cancelDraftEdit()" data-i18n="cancelEditBtn">إلغاء التعديل</button>
                         </div>
 
                         <div class="table-scroll" style="margin-top:12px;">
@@ -672,11 +753,11 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>المواد المستخدمة</th>
-                                        <th>الكمية</th>
-                                        <th>السعر</th>
-                                        <th>إجمالي البند</th>
-                                        <th>إجراء</th>
+                                        <th data-i18n="materialLbl">المواد المستخدمة</th>
+                                        <th data-i18n="qtyLbl">الكمية</th>
+                                        <th data-i18n="priceLbl">السعر</th>
+                                        <th data-i18n="itemTotalLbl">إجمالي البند</th>
+                                        <th data-i18n="actionLbl">إجراء</th>
                                     </tr>
                                 </thead>
                                 <tbody id="draftItemsBody"></tbody>
@@ -684,15 +765,15 @@
                         </div>
 
                         <div class="draft-summary-bar">
-                            <span>عدد البنود: <span id="draftCountSummary">0</span></span>
-                            <span>مجموع الكميات: <span id="draftQtySummary">0</span></span>
-                            <span>إجمالي السند: <span id="draftTotalSummary">0.00 ر.س</span></span>
+                            <span><span data-i18n="itemsCountLbl">عدد البنود</span>: <span id="draftCountSummary">0</span></span>
+                            <span><span data-i18n="totalQtyLbl">مجموع الكميات</span>: <span id="draftQtySummary">0</span></span>
+                            <span><span data-i18n="voucherTotalLbl">إجمالي السند</span>: <span id="draftTotalSummary">0.00 ر.س</span></span>
                         </div>
                     </div>
 
                     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-                        <button type="submit" class="btn-primary" id="expSubmitBtn">حفظ كل البيانات</button>
-                        <button type="button" class="btn-soft" id="expCancelEditBtn" style="display:none;" onclick="resetExpenseForm()">إلغاء التعديل</button>
+                        <button type="submit" class="btn-primary" id="expSubmitBtn" data-i18n="saveAllBtn">حفظ كل البيانات</button>
+                        <button type="button" class="btn-soft" id="expCancelEditBtn" style="display:none;" onclick="resetExpenseForm()" data-i18n="cancelEditBtn">إلغاء التعديل</button>
                     </div>
                 </form>
             </section>
@@ -702,7 +783,7 @@
                     <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="ابحث بـ INQ، المادة، الفاتورة، أو المشرف..." style="max-width:360px;">
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="month" id="expMonthFilter" onchange="syncExpenseMonthFromFilter()" style="width:auto;min-width:170px;">
-                        <button type="button" class="btn-soft btn-sm" onclick="clearExpenseMonthFilter()">كل الأشهر</button>
+                        <button type="button" class="btn-soft btn-sm" onclick="clearExpenseMonthFilter()" data-i18n="allMonths">كل الأشهر</button>
                     </div>
                 </div>
                 <div class="table-scroll">
@@ -710,21 +791,21 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>التاريخ</th>
+                                <th data-i18n="dateLbl">التاريخ</th>
                                 <th>INQ</th>
-                                <th>الدفع</th>
-                                <th>البنود</th>
-                                <th>الكميات</th>
-                                <th>الإجمالي</th>
-                                <th>الفاتورة</th>
-                                <th>المشرف</th>
-                                <th>إجراءات</th>
+                                <th data-i18n="payShortLbl">الدفع</th>
+                                <th data-i18n="itemsShortLbl">البنود</th>
+                                <th data-i18n="qtyLbl">الكميات</th>
+                                <th data-i18n="totalLbl">الإجمالي</th>
+                                <th data-i18n="invoiceShortLbl">الفاتورة</th>
+                                <th data-i18n="supervisorShortLbl">المشرف</th>
+                                <th data-i18n="actionsLbl">إجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="expensesTableBody"></tbody>
                     </table>
                 </div>
-                <div class="empty-box" id="expensesEmptyState" style="display:none;">لا توجد مصروفات مسجلة</div>
+                <div class="empty-box" id="expensesEmptyState" style="display:none;" data-i18n="noExpensesMsg">لا توجد مصروفات مسجلة</div>
             </section>
         </div>
 
@@ -732,55 +813,109 @@
         <div id="analyticsPage" style="display:none;">
             <section class="section analytics-hero">
                 <div>
-                    <h2 class="analytics-hero-title">إحصائيات قسم SP2</h2>
-                    <p class="analytics-hero-sub">تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق</p>
+                    <h2 class="analytics-hero-title" data-i18n="analyticsTitle">إحصائيات قسم SP2</h2>
+                    <p class="analytics-hero-sub" data-i18n="analyticsSub">تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق</p>
                 </div>
                 <div class="analytics-controls">
-                    <label for="analyticsMonthFilter" style="font-size:12px;font-weight:800;color:#EFF6FF;">الشهر:</label>
+                    <label for="analyticsMonthFilter" style="font-size:12px;font-weight:800;color:#EFF6FF;" data-i18n="monthLbl">الشهر:</label>
                     <input type="month" id="analyticsMonthFilter" onchange="renderAnalyticsPage()">
-                    <button type="button" class="btn-soft btn-sm" onclick="clearAnalyticsMonth()">الكل</button>
+                    <button type="button" class="btn-soft btn-sm" onclick="clearAnalyticsMonth()" data-i18n="allBtn">الكل</button>
                 </div>
             </section>
 
             <section class="section stats-grid" id="analyticsKpiGrid"></section>
 
             <section class="analytics-grid">
-                <!-- الرسم البياني الأول: المبيعات (منحنى مساحي فاخر متدرّج) -->
+                <!-- الرسم البياني الأول: المبيعات (أعمدة ملونة مرتبطة ببيانات العملاء المسجلين) -->
                 <article class="chart-card">
                     <div class="chart-head">
                         <div>
-                            <h3 class="chart-title">مؤشر المبيعات والإيرادات</h3>
-                            <p class="chart-sub" id="salesChartSub">منحنى انسيابي متدرّج لحركة المبيعات</p>
+                            <h3 class="chart-title" data-i18n="salesChartTitle">مؤشر المبيعات والإيرادات</h3>
+                            <p class="chart-sub" id="salesChartSub">أعمدة ملونة تلقائية مرتبطة ببيانات العملاء المسجلين</p>
                         </div>
                         <div class="mode-switch">
-                            <button type="button" class="mode-btn active" id="salesModeDailyBtn" onclick="setSalesChartMode('daily')">يومي</button>
-                            <button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')">شهري</button>
+                            <button type="button" class="mode-btn active" id="salesModeDailyBtn" onclick="setSalesChartMode('daily')" data-i18n="dailyBtn">يومي</button>
+                            <button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')" data-i18n="monthlyBtn">شهري</button>
                         </div>
                     </div>
                     <div class="chart-canvas-wrap">
-                        <canvas id="salesAreaChart"></canvas>
+                        <canvas id="salesBarChart"></canvas>
                     </div>
                 </article>
 
-                <!-- الرسم البياني الثاني: المصروفات (مخطط حلقي Doughnut بتصميم مختلف كلياً) -->
+                <!-- الرسم البياني الثاني: المصروفات (مخطط حلقي Doughnut كما هو دون تعديل) -->
                 <article class="chart-card expenses-card">
                     <div class="chart-head">
                         <div>
-                            <h3 class="chart-title">توزيع المصروفات</h3>
-                            <p class="chart-sub">مخطط حلقي حسب طريقة الدفع</p>
+                            <h3 class="chart-title" data-i18n="expensesChartTitle">توزيع المصروفات</h3>
+                            <p class="chart-sub" data-i18n="expensesChartSub">مخطط حلقي حسب طريقة الدفع</p>
                         </div>
                         <span class="chart-pill" id="expensesCountPill">0 سند</span>
                     </div>
                     <div class="doughnut-wrap">
                         <canvas id="expensesDoughnutChart"></canvas>
                         <div class="doughnut-center">
-                            <div class="doughnut-center-label">إجمالي المصروفات</div>
+                            <div class="doughnut-center-label" data-i18n="totalExpensesLbl">إجمالي المصروفات</div>
                             <div class="doughnut-center-val" id="doughnutTotalCenter">0.00 ر.س</div>
                         </div>
                     </div>
                     <div class="chart-legend-grid" id="expensesLegendGrid"></div>
                 </article>
             </section>
+        </div>
+
+        <!-- صفحة الإعدادات الجديدة -->
+        <div id="settingsPage" style="display:none;">
+            <section class="section analytics-hero">
+                <div>
+                    <h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2>
+                    <p class="analytics-hero-sub" data-i18n="settingsSub">تخصيص لغة التطبيق والنسخ الاحتياطي الكامل للبيانات</p>
+                </div>
+            </section>
+
+            <section class="settings-grid">
+                <!-- قسم تغيير اللغة -->
+                <article class="card">
+                    <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--primary-hover);" data-i18n="langCardTitle">لغة التطبيق</h3>
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="langCardSub">اختر اللغة المفضلة وسيتم تطبيقها فوراً على التطبيق</p>
+                    <div class="lang-grid" id="langGrid">
+                        <button type="button" class="lang-btn active" data-lang="ar" onclick="setAppLanguage('ar')">العربية</button>
+                        <button type="button" class="lang-btn" data-lang="en" onclick="setAppLanguage('en')">English</button>
+                        <button type="button" class="lang-btn" data-lang="ur" onclick="setAppLanguage('ur')">اردو</button>
+                        <button type="button" class="lang-btn" data-lang="fr" onclick="setAppLanguage('fr')">Français</button>
+                        <button type="button" class="lang-btn" data-lang="de" onclick="setAppLanguage('de')">Deutsch</button>
+                    </div>
+                </article>
+
+                <!-- قسم تسجيل وحفظ كافة البيانات وتصديرها إكسل -->
+                <article class="card">
+                    <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--primary-hover);" data-i18n="backupCardTitle">النسخ الاحتياطي وتصدير كافة البيانات</h3>
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">تصدير جميع بيانات العملاء والمصروفات والفرق في ملف Excel واحد لحمايتها من الحذف</p>
+                    <div class="backup-stats">
+                        <div class="backup-stat-item">
+                            <div class="backup-stat-num" id="backupClientsCount">0</div>
+                            <div class="backup-stat-lbl" data-i18n="clientsLbl">العملاء</div>
+                        </div>
+                        <div class="backup-stat-item">
+                            <div class="backup-stat-num" id="backupExpensesCount">0</div>
+                            <div class="backup-stat-lbl" data-i18n="expensesLbl">المصروفات</div>
+                        </div>
+                        <div class="backup-stat-item">
+                            <div class="backup-stat-num" id="backupTotalCount">0</div>
+                            <div class="backup-stat-lbl" data-i18n="totalRecordsLbl">إجمالي السجلات</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary" style="width:100%;" onclick="exportFullAppBackupExcel()" data-i18n="exportFullBackupBtn">تسجيل وتصدير كافة البيانات (Excel)</button>
+                </article>
+            </section>
+
+            <!-- مربع حقوق التصميم في آخر صفحة الإعدادات -->
+            <div class="designer-credit-wrap">
+                <div class="designer-credit-box">
+                    <div>App Designer: <strong>Eslam Ahmed</strong></div>
+                    <div>Copyright © 2026. All Rights Reserved.</div>
+                </div>
+            </div>
         </div>
     </main>
 
@@ -789,7 +924,7 @@
         <div class="modal-card">
             <div class="modal-head">
                 <h2 class="modal-title" id="modalTitle">تسجيل عميل جديد</h2>
-                <button type="button" class="btn-soft" onclick="closeModal()">إغلاق</button>
+                <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button>
             </div>
 
             <form id="orderForm" onsubmit="handleSaveOrder(event)">
@@ -797,16 +932,16 @@
                 <input type="hidden" id="dateInput">
 
                 <div class="date-picker-wrap">
-                    <label class="field-label">تاريخ الزيارة</label>
+                    <label class="field-label" data-i18n="visitDateLbl">تاريخ الزيارة</label>
                     <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)">
                         <span id="visitDateDisplay"></span>
                         <span>▾</span>
                     </button>
                     <div class="calendar-popover" id="visitPopover" onclick="event.stopPropagation()">
                         <div class="cal-head">
-                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)">السابق</button>
+                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)" data-i18n="prev">السابق</button>
                             <div class="cal-title" id="visitCalTitle"></div>
-                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)">التالي</button>
+                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)" data-i18n="next">التالي</button>
                         </div>
                         <div class="weekdays-grid">
                             <div class="weekday-cell">أحد</div><div class="weekday-cell">إثنين</div><div class="weekday-cell">ثلاثاء</div>
@@ -822,7 +957,7 @@
                         <input type="text" id="inquiryInput" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
                     </div>
                     <div>
-                        <label class="field-label" for="statusInput">حالة الطلب</label>
+                        <label class="field-label" for="statusInput" data-i18n="statusLbl">حالة الطلب</label>
                         <select id="statusInput" required>
                             <option value=""></option>
                             <option value="قيد التنفيذ">قيد التنفيذ</option>
@@ -837,7 +972,7 @@
                 </div>
 
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
-                    <label class="field-label" for="teamInput">تحويل الطلب إلى فريق (اختياري)</label>
+                    <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
                     <select id="teamInput">
                         <option value="">غير محوّل</option>
                         <option value="team1">الفريق 1</option>
@@ -847,32 +982,32 @@
 
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div>
-                        <label class="field-label" for="clientInput">اسم العميل</label>
+                        <label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label>
                         <input type="text" id="clientInput" required>
                     </div>
                     <div>
-                        <label class="field-label" for="phoneInput">رقم الجوال</label>
+                        <label class="field-label" for="phoneInput" data-i18n="phoneLbl">رقم الجوال</label>
                         <input type="tel" id="phoneInput" dir="ltr" required>
                     </div>
                 </div>
 
                 <div style="margin-top:12px;">
-                    <label class="field-label" for="addressInput">العنوان</label>
+                    <label class="field-label" for="addressInput" data-i18n="addressLbl">العنوان</label>
                     <input type="text" id="addressInput" required>
                 </div>
 
                 <div style="margin-top:12px;">
-                    <label class="field-label" for="descInput">نوع الخدمة / تفاصيل العمل</label>
+                    <label class="field-label" for="descInput" data-i18n="serviceDescLbl">نوع الخدمة / تفاصيل العمل</label>
                     <textarea id="descInput" required></textarea>
                 </div>
 
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div>
-                        <label class="field-label" for="amountInput">المبلغ / السعر</label>
+                        <label class="field-label" for="amountInput" data-i18n="amountLbl">المبلغ / السعر</label>
                         <input type="number" id="amountInput" step="any" min="0" required>
                     </div>
                     <div>
-                        <label class="field-label" for="paymentInput">طريقة الدفع (اختياري)</label>
+                        <label class="field-label" for="paymentInput" data-i18n="paymentOptLbl">طريقة الدفع (اختياري)</label>
                         <select id="paymentInput">
                             <option value="">-- اختياري --</option>
                             <option value="كاش">كاش</option>
@@ -883,8 +1018,8 @@
                 </div>
 
                 <div class="modal-actions">
-                    <button type="submit" class="btn-primary" style="flex:1;">حفظ البيانات</button>
-                    <button type="button" class="btn-soft" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn-primary" style="flex:1;" data-i18n="saveBtn">حفظ البيانات</button>
+                    <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="cancelBtn">إلغاء</button>
                 </div>
             </form>
 
@@ -897,10 +1032,10 @@
                     <div class="luxury-meta" id="luxuryMetaGrid"></div>
                 </div>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                    <button type="button" class="btn-primary" id="printSavedClientBtn">طباعة بيانات العميل</button>
-                    <button type="button" class="btn-blue" id="whatsappSavedClientBtn">صورة للواتساب</button>
-                    <button type="button" class="btn-navy" id="whatsappTextSavedClientBtn">إرسال كتابة</button>
-                    <button type="button" class="btn-soft" onclick="closeModal()">إغلاق</button>
+                    <button type="button" class="btn-primary" id="printSavedClientBtn" data-i18n="printClientBtn">طباعة بيانات العميل</button>
+                    <button type="button" class="btn-blue" id="whatsappSavedClientBtn" data-i18n="waImageBtn">صورة للواتساب</button>
+                    <button type="button" class="btn-navy" id="whatsappTextSavedClientBtn" data-i18n="waTextBtn">إرسال كتابة</button>
+                    <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button>
                 </div>
             </div>
         </div>
@@ -911,14 +1046,14 @@
         <div class="modal-card" style="max-width:760px;">
             <div class="modal-head">
                 <h2 class="modal-title" id="snapshotModalTitle">معاينة صورة الواتساب</h2>
-                <button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()">إغلاق</button>
+                <button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()" data-i18n="closeBtn">إغلاق</button>
             </div>
             <div class="snapshot-preview-wrap" id="snapshotPreviewWrap"></div>
             <div class="modal-actions" style="flex-wrap:wrap;">
-                <button type="button" class="btn-primary" style="flex:1;" id="shareSnapshotFileBtn">إرسال الصورة</button>
-                <button type="button" class="btn-blue" id="shareSnapshotTextBtn">إرسال كتابة</button>
-                <button type="button" class="btn-navy" id="downloadSnapshotBtn">تحميل الصورة</button>
-                <button type="button" class="btn-soft" id="copySnapshotTextBtn">نسخ النص</button>
+                <button type="button" class="btn-primary" style="flex:1;" id="shareSnapshotFileBtn" data-i18n="sendImageBtn">إرسال الصورة</button>
+                <button type="button" class="btn-blue" id="shareSnapshotTextBtn" data-i18n="waTextBtn">إرسال كتابة</button>
+                <button type="button" class="btn-navy" id="downloadSnapshotBtn" data-i18n="downloadImageBtn">تحميل الصورة</button>
+                <button type="button" class="btn-soft" id="copySnapshotTextBtn" data-i18n="copyTextBtn">نسخ النص</button>
             </div>
         </div>
     </div>
@@ -930,8 +1065,196 @@
         const STORAGE_KEY = 'sp2_orders_v1';
         const TEAMS_KEY = 'sp2_teams_v1';
         const EXPENSES_KEY = 'sp2_expenses_v1';
+        const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'زيارة منزلية'];
         const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        /* قاموس اللغات الخمسة المفعّلة */
+        const I18N = {
+            ar: {
+                dir: 'rtl', brandTitle: 'قسم SP2', brandSub: 'إدارة ومتابعة العملاء والفرق والمصروفات',
+                tabOrders: 'سجل العملاء', tabTeams: 'فرق SP2', tabExpenses: 'المصروفات', tabAnalytics: 'إحصائيات', tabSettings: 'الإعدادات',
+                newClientBtn: 'تسجيل عميل جديد', printReportsTitle: 'الطباعة والتقارير', printAll: 'طباعة كاملة',
+                printByMonth: 'طباعة حسب الشهر', printByDay: 'طباعة حسب اليوم', prev: 'السابق', next: 'التالي',
+                allMonths: 'كل الشهور', exportExcelBtn: 'تصدير شيت إكسل', clientsArchiveTitle: 'سجل العملاء',
+                noOrdersMsg: 'لا توجد طلبات مسجلة', teamsPageTitle: 'فرق SP2 الميدانية',
+                teamsPageSub: 'إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي', showAllDays: 'عرض كل الأيام',
+                dailySummaryBtn: 'ملخص اليوم للجروب', expensesFormTitle: 'تسجيل المصروفات', reportMonthLbl: 'شهر التقرير:',
+                exportCsvBtn: 'تصدير CSV', dateLbl: 'التاريخ', paymentLbl: 'طريقة الدفع', invoiceLbl: 'رقم الفاتورة',
+                supervisorLbl: 'اسم المشرف', invoiceItemsTitle: 'بنود الفاتورة', materialLbl: 'المواد المستخدمة',
+                qtyLbl: 'الكمية', unitPriceLbl: 'سعر الوحدة', itemTotalLbl: 'إجمالي البند', addItemBtn: 'إضافة البند',
+                cancelEditBtn: 'إلغاء التعديل', priceLbl: 'السعر', actionLbl: 'إجراء', itemsCountLbl: 'عدد البنود',
+                totalQtyLbl: 'مجموع الكميات', voucherTotalLbl: 'إجمالي السند', saveAllBtn: 'حفظ كل البيانات',
+                payShortLbl: 'الدفع', itemsShortLbl: 'البنود', totalLbl: 'الإجمالي', invoiceShortLbl: 'الفاتورة',
+                supervisorShortLbl: 'المشرف', actionsLbl: 'إجراءات', noExpensesMsg: 'لا توجد مصروفات مسجلة',
+                analyticsTitle: 'إحصائيات قسم SP2', analyticsSub: 'تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق',
+                monthLbl: 'الشهر:', allBtn: 'الكل', salesChartTitle: 'مؤشر المبيعات والإيرادات', dailyBtn: 'يومي',
+                monthlyBtn: 'شهري', expensesChartTitle: 'توزيع المصروفات', expensesChartSub: 'مخطط حلقي حسب طريقة الدفع',
+                totalExpensesLbl: 'إجمالي المصروفات', settingsTitle: 'الإعدادات',
+                settingsSub: 'تخصيص لغة التطبيق والنسخ الاحتياطي الكامل للبيانات', langCardTitle: 'لغة التطبيق',
+                langCardSub: 'اختر اللغة المفضلة وسيتم تطبيقها فوراً على التطبيق',
+                backupCardTitle: 'النسخ الاحتياطي وتصدير كافة البيانات',
+                backupCardSub: 'تصدير جميع بيانات العملاء والمصروفات والفرق في ملف Excel واحد لحمايتها من الحذف',
+                clientsLbl: 'العملاء', expensesLbl: 'المصروفات', totalRecordsLbl: 'إجمالي السجلات',
+                exportFullBackupBtn: 'تسجيل وتصدير كافة البيانات (Excel)', closeBtn: 'إغلاق', visitDateLbl: 'تاريخ الزيارة',
+                statusLbl: 'حالة الطلب', assignTeamLbl: 'تحويل الطلب إلى فريق (اختياري)', clientNameLbl: 'اسم العميل',
+                phoneLbl: 'رقم الجوال', addressLbl: 'العنوان', serviceDescLbl: 'نوع الخدمة / تفاصيل العمل',
+                amountLbl: 'المبلغ / السعر', paymentOptLbl: 'طريقة الدفع (اختياري)', saveBtn: 'حفظ البيانات',
+                cancelBtn: 'إلغاء', printClientBtn: 'طباعة بيانات العميل', waImageBtn: 'صورة للواتساب',
+                waTextBtn: 'إرسال كتابة', sendImageBtn: 'إرسال الصورة', downloadImageBtn: 'تحميل الصورة', copyTextBtn: 'نسخ النص'
+            },
+            en: {
+                dir: 'ltr', brandTitle: 'SP2 Department', brandSub: 'Clients, Teams & Expenses Management',
+                tabOrders: 'Clients', tabTeams: 'SP2 Teams', tabExpenses: 'Expenses', tabAnalytics: 'Analytics', tabSettings: 'Settings',
+                newClientBtn: 'New Client', printReportsTitle: 'Print & Reports', printAll: 'Print All',
+                printByMonth: 'Print by Month', printByDay: 'Print by Day', prev: 'Prev', next: 'Next',
+                allMonths: 'All Months', exportExcelBtn: 'Export Excel', clientsArchiveTitle: 'Clients Archive',
+                noOrdersMsg: 'No orders recorded', teamsPageTitle: 'SP2 Field Teams',
+                teamsPageSub: 'Complete orders by INQ, confirm assignment & auto rating', showAllDays: 'All Days',
+                dailySummaryBtn: 'Daily Summary', expensesFormTitle: 'Record Expenses', reportMonthLbl: 'Report Month:',
+                exportCsvBtn: 'Export CSV', dateLbl: 'Date', paymentLbl: 'Payment Method', invoiceLbl: 'Invoice No.',
+                supervisorLbl: 'Supervisor', invoiceItemsTitle: 'Invoice Items', materialLbl: 'Material Used',
+                qtyLbl: 'Quantity', unitPriceLbl: 'Unit Price', itemTotalLbl: 'Item Total', addItemBtn: 'Add Item',
+                cancelEditBtn: 'Cancel Edit', priceLbl: 'Price', actionLbl: 'Action', itemsCountLbl: 'Items Count',
+                totalQtyLbl: 'Total Qty', voucherTotalLbl: 'Voucher Total', saveAllBtn: 'Save All Data',
+                payShortLbl: 'Payment', itemsShortLbl: 'Items', totalLbl: 'Total', invoiceShortLbl: 'Invoice',
+                supervisorShortLbl: 'Supervisor', actionsLbl: 'Actions', noExpensesMsg: 'No expenses recorded',
+                analyticsTitle: 'SP2 Analytics', analyticsSub: 'Live sales, expenses and net profit analysis',
+                monthLbl: 'Month:', allBtn: 'All', salesChartTitle: 'Sales & Revenue Index', dailyBtn: 'Daily',
+                monthlyBtn: 'Monthly', expensesChartTitle: 'Expenses Distribution', expensesChartSub: 'Doughnut chart by payment method',
+                totalExpensesLbl: 'Total Expenses', settingsTitle: 'Settings',
+                settingsSub: 'Customize app language and full data backup', langCardTitle: 'App Language',
+                langCardSub: 'Choose your preferred language to apply immediately',
+                backupCardTitle: 'Backup & Export All Data',
+                backupCardSub: 'Export all clients, expenses and teams into one Excel file to protect your data',
+                clientsLbl: 'Clients', expensesLbl: 'Expenses', totalRecordsLbl: 'Total Records',
+                exportFullBackupBtn: 'Save & Export All Data (Excel)', closeBtn: 'Close', visitDateLbl: 'Visit Date',
+                statusLbl: 'Order Status', assignTeamLbl: 'Assign to Team (Optional)', clientNameLbl: 'Client Name',
+                phoneLbl: 'Phone Number', addressLbl: 'Address', serviceDescLbl: 'Service / Work Details',
+                amountLbl: 'Amount / Price', paymentOptLbl: 'Payment Method (Optional)', saveBtn: 'Save Data',
+                cancelBtn: 'Cancel', printClientBtn: 'Print Client', waImageBtn: 'WhatsApp Image',
+                waTextBtn: 'Send Text', sendImageBtn: 'Send Image', downloadImageBtn: 'Download Image', copyTextBtn: 'Copy Text'
+            },
+            ur: {
+                dir: 'rtl', brandTitle: 'شعبہ SP2', brandSub: 'کلائنٹس، ٹیموں اور اخراجات کا انتظام',
+                tabOrders: 'کلائنٹ ریکارڈ', tabTeams: 'SP2 ٹیمیں', tabExpenses: 'اخراجات', tabAnalytics: 'اعداد و شمار', tabSettings: 'ترتیبات',
+                newClientBtn: 'نیا کلائنٹ', printReportsTitle: 'پرنٹ اور رپورٹس', printAll: 'مکمل پرنٹ',
+                printByMonth: 'مہینے کے لحاظ سے پرنٹ', printByDay: 'دن کے لحاظ سے پرنٹ', prev: 'پچھلا', next: 'اگلا',
+                allMonths: 'تمام مہینے', exportExcelBtn: 'ایکسل ایکسپورٹ', clientsArchiveTitle: 'کلائنٹ ریکارڈ',
+                noOrdersMsg: 'کوئی آرڈر درج نہیں ہے', teamsPageTitle: 'SP2 فیلڈ ٹیمیں',
+                teamsPageSub: 'INQ کے ذریعے آرڈر مکمل کریں اور خودکار ریٹنگ دیکھیں', showAllDays: 'تمام دن',
+                dailySummaryBtn: 'آج کا خلاصہ', expensesFormTitle: 'اخراجات درج کریں', reportMonthLbl: 'رپورٹ کا مہینہ:',
+                exportCsvBtn: 'CSV ایکسپورٹ', dateLbl: 'تاریخ', paymentLbl: 'ادائیگی کا طریقہ', invoiceLbl: 'انوائس نمبر',
+                supervisorLbl: 'سپروائزر', invoiceItemsTitle: 'انوائس آئٹمز', materialLbl: 'استعمال شدہ سامان',
+                qtyLbl: 'مقدار', unitPriceLbl: 'فی یونٹ قیمت', itemTotalLbl: 'کل رقم', addItemBtn: 'آئٹم شامل کریں',
+                cancelEditBtn: 'ترمیم منسوخ', priceLbl: 'قیمت', actionLbl: 'عمل', itemsCountLbl: 'کل آئٹمز',
+                totalQtyLbl: 'کل مقدار', voucherTotalLbl: 'کل واؤچر', saveAllBtn: 'تمام ڈیٹا محفوظ کریں',
+                payShortLbl: 'ادائیگی', itemsShortLbl: 'آئٹمز', totalLbl: 'کل', invoiceShortLbl: 'انوائس',
+                supervisorShortLbl: 'سپروائزر', actionsLbl: 'اقدامات', noExpensesMsg: 'کوئی اخراجات درج نہیں',
+                analyticsTitle: 'SP2 اعداد و شمار', analyticsSub: 'فروخت اور اخراجات کا فوری تجزیہ',
+                monthLbl: 'مہینہ:', allBtn: 'سب', salesChartTitle: 'فروخت اور آمدنی کا گراف', dailyBtn: 'روزانہ',
+                monthlyBtn: 'ماہانہ', expensesChartTitle: 'اخراجات کی تقسیم', expensesChartSub: 'ادائیگی کے طریقے کے لحاظ سے',
+                totalExpensesLbl: 'کل اخراجات', settingsTitle: 'ترتیبات',
+                settingsSub: 'ایپ کی زبان اور مکمل ڈیٹا بیک اپ', langCardTitle: 'ایپ کی زبان',
+                langCardSub: 'اپنی پسندیدہ زبان منتخب کریں',
+                backupCardTitle: 'مکمل ڈیٹا بیک اپ (Excel)',
+                backupCardSub: 'تمام کلائنٹس اور اخراجات کو محفوظ رکھنے کے لیے ایکسل میں ایکسپورٹ کریں',
+                clientsLbl: 'کلائنٹس', expensesLbl: 'اخراجات', totalRecordsLbl: 'کل ریکارڈ',
+                exportFullBackupBtn: 'تمام ڈیٹا محفوظ اور ایکسپورٹ کریں (Excel)', closeBtn: 'بند کریں', visitDateLbl: 'وزٹ کی تاریخ',
+                statusLbl: 'آرڈر کی حالت', assignTeamLbl: 'ٹیم کو تفویض کریں', clientNameLbl: 'کلائنٹ کا نام',
+                phoneLbl: 'فون نمبر', addressLbl: 'پتہ', serviceDescLbl: 'سروس کی تفصیل',
+                amountLbl: 'رقم', paymentOptLbl: 'ادائیگی کا طریقہ', saveBtn: 'محفوظ کریں',
+                cancelBtn: 'منسوخ', printClientBtn: 'پرنٹ کلائنٹ', waImageBtn: 'واٹس ایپ تصویر',
+                waTextBtn: 'ٹیکسٹ بھیجیں', sendImageBtn: 'تصویر بھیجیں', downloadImageBtn: 'تصویر ڈاؤن لوڈ', copyTextBtn: 'ٹیکسٹ کاپی'
+            },
+            fr: {
+                dir: 'ltr', brandTitle: 'Département SP2', brandSub: 'Gestion Clients, Équipes & Dépenses',
+                tabOrders: 'Clients', tabTeams: 'Équipes SP2', tabExpenses: 'Dépenses', tabAnalytics: 'Statistiques', tabSettings: 'Paramètres',
+                newClientBtn: 'Nouveau Client', printReportsTitle: 'Impression & Rapports', printAll: 'Tout imprimer',
+                printByMonth: 'Par mois', printByDay: 'Par jour', prev: 'Préc.', next: 'Suiv.',
+                allMonths: 'Tous les mois', exportExcelBtn: 'Exporter Excel', clientsArchiveTitle: 'Archive Clients',
+                noOrdersMsg: 'Aucune commande enregistrée', teamsPageTitle: 'Équipes SP2',
+                teamsPageSub: 'Suivi INQ, confirmation et évaluation automatique', showAllDays: 'Tous les jours',
+                dailySummaryBtn: 'Résumé du jour', expensesFormTitle: 'Saisir les Dépenses', reportMonthLbl: 'Mois:',
+                exportCsvBtn: 'Exporter CSV', dateLbl: 'Date', paymentLbl: 'Mode de paiement', invoiceLbl: 'N° Facture',
+                supervisorLbl: 'Superviseur', invoiceItemsTitle: 'Lignes de facture', materialLbl: 'Matériel utilisé',
+                qtyLbl: 'Quantité', unitPriceLbl: 'Prix unitaire', itemTotalLbl: 'Total ligne', addItemBtn: 'Ajouter',
+                cancelEditBtn: 'Annuler', priceLbl: 'Prix', actionLbl: 'Action', itemsCountLbl: 'Articles',
+                totalQtyLbl: 'Qté totale', voucherTotalLbl: 'Total bon', saveAllBtn: 'Tout enregistrer',
+                payShortLbl: 'Paiement', itemsShortLbl: 'Articles', totalLbl: 'Total', invoiceShortLbl: 'Facture',
+                supervisorShortLbl: 'Superviseur', actionsLbl: 'Actions', noExpensesMsg: 'Aucune dépense enregistrée',
+                analyticsTitle: 'Statistiques SP2', analyticsSub: 'Analyse en temps réel des ventes et dépenses',
+                monthLbl: 'Mois:', allBtn: 'Tout', salesChartTitle: 'Indice des Ventes', dailyBtn: 'Jour',
+                monthlyBtn: 'Mois', expensesChartTitle: 'Répartition des Dépenses', expensesChartSub: 'Graphique par mode de paiement',
+                totalExpensesLbl: 'Total Dépenses', settingsTitle: 'Paramètres',
+                settingsSub: 'Langue de l’application et sauvegarde complète', langCardTitle: 'Langue de l’application',
+                langCardSub: 'Choisissez votre langue préférée',
+                backupCardTitle: 'Sauvegarde & Export Excel Complet',
+                backupCardSub: 'Exporter tous les clients, dépenses et équipes dans un fichier Excel',
+                clientsLbl: 'Clients', expensesLbl: 'Dépenses', totalRecordsLbl: 'Total',
+                exportFullBackupBtn: 'Exporter toutes les données (Excel)', closeBtn: 'Fermer', visitDateLbl: 'Date de visite',
+                statusLbl: 'Statut', assignTeamLbl: 'Assigner à une équipe', clientNameLbl: 'Nom du client',
+                phoneLbl: 'Téléphone', addressLbl: 'Adresse', serviceDescLbl: 'Service / Détails',
+                amountLbl: 'Montant', paymentOptLbl: 'Mode de paiement', saveBtn: 'Enregistrer',
+                cancelBtn: 'Annuler', printClientBtn: 'Imprimer', waImageBtn: 'Image WhatsApp',
+                waTextBtn: 'Envoyer texte', sendImageBtn: 'Envoyer image', downloadImageBtn: 'Télécharger', copyTextBtn: 'Copier'
+            },
+            de: {
+                dir: 'ltr', brandTitle: 'Abteilung SP2', brandSub: 'Kunden-, Team- & Ausgabenverwaltung',
+                tabOrders: 'Kunden', tabTeams: 'SP2 Teams', tabExpenses: 'Ausgaben', tabAnalytics: 'Statistiken', tabSettings: 'Einstellungen',
+                newClientBtn: 'Neuer Kunde', printReportsTitle: 'Druck & Berichte', printAll: 'Alle drucken',
+                printByMonth: 'Nach Monat', printByDay: 'Nach Tag', prev: 'Zurück', next: 'Weiter',
+                allMonths: 'Alle Monate', exportExcelBtn: 'Excel Export', clientsArchiveTitle: 'Kundenarchiv',
+                noOrdersMsg: 'Keine Aufträge vorhanden', teamsPageTitle: 'SP2 Teams',
+                teamsPageSub: 'INQ-Abschluss, Bestätigung und automatische Bewertung', showAllDays: 'Alle Tage',
+                dailySummaryBtn: 'Tagesübersicht', expensesFormTitle: 'Ausgaben erfassen', reportMonthLbl: 'Monat:',
+                exportCsvBtn: 'CSV Export', dateLbl: 'Datum', paymentLbl: 'Zahlungsart', invoiceLbl: 'Rechnungsnr.',
+                supervisorLbl: 'Vorgesetzter', invoiceItemsTitle: 'Rechnungsposten', materialLbl: 'Material',
+                qtyLbl: 'Menge', unitPriceLbl: 'Einzelpreis', itemTotalLbl: 'Gesamt', addItemBtn: 'Hinzufügen',
+                cancelEditBtn: 'Abbrechen', priceLbl: 'Preis', actionLbl: 'Aktion', itemsCountLbl: 'Positionen',
+                totalQtyLbl: 'Gesamtmenge', voucherTotalLbl: 'Belegsumme', saveAllBtn: 'Alles speichern',
+                payShortLbl: 'Zahlung', itemsShortLbl: 'Posten', totalLbl: 'Gesamt', invoiceShortLbl: 'Rechnung',
+                supervisorShortLbl: 'Leiter', actionsLbl: 'Aktionen', noExpensesMsg: 'Keine Ausgaben vorhanden',
+                analyticsTitle: 'SP2 Statistiken', analyticsSub: 'Echtzeit-Analyse von Umsatz und Ausgaben',
+                monthLbl: 'Monat:', allBtn: 'Alle', salesChartTitle: 'Umsatzindex', dailyBtn: 'Täglich',
+                monthlyBtn: 'Monatlich', expensesChartTitle: 'Ausgabenverteilung', expensesChartSub: 'Kreisdiagramm nach Zahlungsart',
+                totalExpensesLbl: 'Gesamtausgaben', settingsTitle: 'Einstellungen',
+                settingsSub: 'Sprache anpassen und vollständiges Backup', langCardTitle: 'App-Sprache',
+                langCardSub: 'Wählen Sie Ihre bevorzugte Sprache',
+                backupCardTitle: 'Komplettes Daten-Backup (Excel)',
+                backupCardSub: 'Alle Kunden, Ausgaben und Teams in einer Excel-Datei sichern',
+                clientsLbl: 'Kunden', expensesLbl: 'Ausgaben', totalRecordsLbl: 'Einträge',
+                exportFullBackupBtn: 'Alle Daten sichern & exportieren (Excel)', closeBtn: 'Schließen', visitDateLbl: 'Besuchsdatum',
+                statusLbl: 'Status', assignTeamLbl: 'Team zuweisen', clientNameLbl: 'Kundenname',
+                phoneLbl: 'Telefon', addressLbl: 'Adresse', serviceDescLbl: 'Leistung / Details',
+                amountLbl: 'Betrag', paymentOptLbl: 'Zahlungsart', saveBtn: 'Speichern',
+                cancelBtn: 'Abbrechen', printClientBtn: 'Drucken', waImageBtn: 'WhatsApp Bild',
+                waTextBtn: 'Text senden', sendImageBtn: 'Bild senden', downloadImageBtn: 'Herunterladen', copyTextBtn: 'Kopieren'
+            }
+        };
+
+        let currentLang = 'ar';
+        function setAppLanguage(lang) {
+            if (!I18N[lang]) lang = 'ar';
+            currentLang = lang;
+            localStorage.setItem(LANG_KEY, lang);
+            const dict = I18N[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = dict.dir;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            renderExpenses();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            showToast(lang === 'ar' ? 'تم تغيير اللغة إلى العربية' : `Language set to ${lang.toUpperCase()}`);
+        }
 
         const DEFAULT_TEAMS = {
             team1: { id: 'team1', name: 'الفريق الأول (SP2 - T1)', lead: 'مشرف القسم', members: [] },
@@ -976,13 +1299,12 @@
         let currentSnapshotFilename = 'SP2_Report.png';
         let currentSnapshotText = '';
 
-        /* متغيرات صفحة الإحصائيات الجديدة */
         let salesChartMode = 'daily';
         let salesChartInstance = null;
         let expensesChartInstance = null;
 
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p : []; } catch (e) { orders = []; } }
-        function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+        function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); }
         function loadTeams() { try { const p = JSON.parse(localStorage.getItem(TEAMS_KEY) || 'null'); if (p && p.team1 && p.team2) teams = p; } catch (e) {} }
         function normalizeExpenseRecord(e) {
             if (Array.isArray(e.items) && e.items.length) {
@@ -993,7 +1315,67 @@
             return { ...e, date: e.date || getTodayKey(), items: [{ name: e.material || 'بند', count: e.count ?? '', price: e.price ?? '', total }], total, qty: Number(e.count) || 0 };
         }
         function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord) : []; } catch (e) { expenses = []; } }
-        function saveExpenses() { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); }
+        function saveExpenses() { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts(); }
+
+        function updateBackupCounts() {
+            const c = document.getElementById('backupClientsCount');
+            const ex = document.getElementById('backupExpensesCount');
+            const tot = document.getElementById('backupTotalCount');
+            if (c) c.textContent = orders.length;
+            if (ex) ex.textContent = expenses.length;
+            if (tot) tot.textContent = orders.length + expenses.length;
+        }
+
+        function exportFullAppBackupExcel() {
+            if (typeof XLSX === 'undefined') { showToast('مكتبة Excel قيد التحميل، حاول بعد لحظة'); return; }
+            const wb = XLSX.utils.book_new();
+
+            /* ورقة العملاء */
+            const ordersAoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
+            let ordersTotal = 0;
+            orders.forEach((o, i) => {
+                const amt = roundMoney(o.amount);
+                ordersTotal = roundMoney(ordersTotal + amt);
+                ordersAoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]);
+            });
+            ordersAoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', ordersTotal]);
+            const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa);
+            wsOrders['!views'] = [{ rightToLeft: true }];
+            wsOrders['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 26 }, { wch: 14 }, { wch: 16 }, { wch: 12 }, { wch: 30 }, { wch: 14 }, { wch: 14 }];
+            XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
+
+            /* ورقة المصروفات */
+            const expAoa = [['#', 'التاريخ', 'INQ', 'طريقة الدفع', 'البنود', 'الكميات', 'الإجمالي (ر.س)', 'رقم الفاتورة', 'المشرف']];
+            let expTotal = 0;
+            expenses.forEach((e, i) => {
+                const t = roundMoney(e.total);
+                expTotal = roundMoney(expTotal + t);
+                expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, t, e.invoiceNumber || '—', e.supervisor || '—']);
+            });
+            expAoa.push(['', '', '', '', '', 'الإجمالي', expTotal, '', '']);
+            const wsExp = XLSX.utils.aoa_to_sheet(expAoa);
+            wsExp['!views'] = [{ rightToLeft: true }];
+            wsExp['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 32 }, { wch: 10 }, { wch: 15 }, { wch: 16 }, { wch: 18 }];
+            XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
+
+            /* ورقة ملخص عام */
+            const sumAoa = [
+                ['البند', 'القيمة'],
+                ['إجمالي عدد العملاء', orders.length],
+                ['إجمالي المبيعات (ر.س)', ordersTotal],
+                ['إجمالي عدد سندات المصروفات', expenses.length],
+                ['إجمالي المصروفات (ر.س)', expTotal],
+                ['صافي الربح (ر.س)', roundMoney(ordersTotal - expTotal)],
+                ['تاريخ النسخة الاحتياطية', getTodayKey()]
+            ];
+            const wsSum = XLSX.utils.aoa_to_sheet(sumAoa);
+            wsSum['!views'] = [{ rightToLeft: true }];
+            wsSum['!cols'] = [{ wch: 28 }, { wch: 20 }];
+            XLSX.utils.book_append_sheet(wb, wsSum, 'الملخص');
+
+            XLSX.writeFile(wb, `SP2_Full_Backup_${getTodayKey()}.xlsx`);
+            showToast('تم تصدير النسخة الاحتياطية الكاملة بنجاح');
+        }
 
         function showToast(msg) {
             const el = document.getElementById('toast');
@@ -1029,14 +1411,17 @@
             document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
             document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
             document.getElementById('analyticsPage').style.display = page === 'analytics' ? 'block' : 'none';
+            document.getElementById('settingsPage').style.display = page === 'settings' ? 'block' : 'none';
             document.getElementById('tabOrdersBtn').classList.toggle('active', page === 'orders');
             document.getElementById('tabTeamsBtn').classList.toggle('active', page === 'teams');
             document.getElementById('tabExpensesBtn').classList.toggle('active', page === 'expenses');
             document.getElementById('tabAnalyticsBtn').classList.toggle('active', page === 'analytics');
+            document.getElementById('tabSettingsBtn').classList.toggle('active', page === 'settings');
             if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
+            if (page === 'settings') updateBackupCounts();
         }
 
         function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
@@ -1419,7 +1804,7 @@
         function openCreateModal() {
             closeAllPopovers();
             const today = getTodayKey();
-            document.getElementById('modalTitle').textContent = 'تسجيل عميل جديد';
+            document.getElementById('modalTitle').textContent = I18N[currentLang].newClientBtn;
             document.getElementById('orderForm').reset();
             document.getElementById('editId').value = '';
             document.getElementById('dateInput').value = today;
@@ -1471,6 +1856,7 @@
             };
             if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
             saveOrders(); renderStats(); renderOrders();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
             document.getElementById('luxuryMainTitle').textContent = editId ? 'تم تحديث الطلب' : 'تم تسجيل الطلب';
             document.getElementById('luxuryStatusLine').textContent = `الحالة: ${record.status}`;
             document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ر.س</div>`;
@@ -1481,7 +1867,12 @@
             document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
             showLuxuryBanner({ icon: '✓', title: 'تم حفظ بيانات العميل', sub: `INQ: ${record.inquiry} - ${record.client}` });
         }
-        function deleteOrder(id) { orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); showToast('تم حذف الطلب'); }
+        function deleteOrder(id) {
+            orders = orders.filter(x => x.id !== id);
+            saveOrders(); renderStats(); renderOrders();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            showToast('تم حذف الطلب');
+        }
 
         function calcTeamMetrics(teamId, dateFilter = '', inqFilter = '') {
             const q = String(inqFilter || '').trim().toLowerCase();
@@ -1601,7 +1992,7 @@
             const c = document.getElementById('itemCountInput').value, p = document.getElementById('itemPriceInput').value;
             document.getElementById('itemTotalInput').value = (c === '' && p === '') ? '' : String(roundMoney((Number(c) || 0) * (Number(p) || 0)) || '');
         }
-        function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = 'إضافة البند'; document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
+        function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = I18N[currentLang].addItemBtn; document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
         function cancelDraftEdit() { clearDraftInputs(); }
         function addDraftItem() {
             const name = document.getElementById('itemNameInput').value.trim();
@@ -1640,7 +2031,7 @@
             document.getElementById('expenseForm').reset();
             document.getElementById('expEditId').value = '';
             document.getElementById('expDate').value = getTodayKey();
-            document.getElementById('expSubmitBtn').textContent = 'حفظ كل البيانات';
+            document.getElementById('expSubmitBtn').textContent = I18N[currentLang].saveAllBtn;
             document.getElementById('expCancelEditBtn').style.display = 'none';
             draftItems = [];
             clearDraftInputs();
@@ -1692,11 +2083,14 @@
                 showToast('تم حفظ المصروف');
             }
             saveExpenses(); renderExpenses(); resetExpenseForm();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
         }
         function deleteExpense(id) {
             if (document.getElementById('expEditId').value === id) resetExpenseForm();
             expenses = expenses.filter(x => x.id !== id);
-            saveExpenses(); renderExpenses(); showToast('تم حذف المصروف');
+            saveExpenses(); renderExpenses();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            showToast('تم حذف المصروف');
         }
         function renderExpenses() {
             const m = document.getElementById('expMonthFilter')?.value || '';
@@ -1734,14 +2128,14 @@
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'SP2_Expenses.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
-        /* ================= دوال صفحة الإحصائيات الجديدة ================= */
+        /* ================= دوال صفحة الإحصائيات ================= */
         function setSalesChartMode(mode) {
             salesChartMode = mode;
             document.getElementById('salesModeDailyBtn').classList.toggle('active', mode === 'daily');
             document.getElementById('salesModeMonthlyBtn').classList.toggle('active', mode === 'monthly');
             document.getElementById('salesChartSub').textContent = mode === 'daily'
-                ? 'منحنى انسيابي متدرّج للمبيعات اليومية'
-                : 'منحنى انسيابي متدرّج للمبيعات الشهرية';
+                ? 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء اليومية'
+                : 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء الشهرية';
             renderAnalyticsPage();
         }
 
@@ -1773,7 +2167,7 @@
 
             if (typeof Chart === 'undefined') return;
 
-            /* 1) الرسم البياني الأول: المبيعات (Area Spline Gradient Chart) */
+            /* 1) مؤشر المبيعات والإيرادات: أعمدة ملونة تلقائية مرتبطة ببيانات العملاء المسجلين */
             const salesMap = new Map();
             const countMap = new Map();
             filteredOrders.forEach(o => {
@@ -1793,32 +2187,25 @@
             }) : ['لا توجد بيانات'];
             const salesValues = sortedKeys.length ? sortedKeys.map(k => salesMap.get(k)) : [0];
 
-            const salesCanvas = document.getElementById('salesAreaChart');
+            const barPalette = ['#1E3A8A', '#1D4ED8', '#2563EB', '#3B82F6', '#0EA5E9', '#172554', '#0284C7', '#60A5FA'];
+            const barColors = salesValues.map((_, idx) => sortedKeys.length ? barPalette[idx % barPalette.length] : '#CBD5E1');
+
+            const salesCanvas = document.getElementById('salesBarChart');
             const sCtx = salesCanvas.getContext('2d');
             if (salesChartInstance) salesChartInstance.destroy();
 
-            const areaGrad = sCtx.createLinearGradient(0, 0, 0, 310);
-            areaGrad.addColorStop(0, 'rgba(29, 78, 216, 0.38)');
-            areaGrad.addColorStop(0.55, 'rgba(59, 130, 246, 0.14)');
-            areaGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
-
             salesChartInstance = new Chart(sCtx, {
-                type: 'line',
+                type: 'bar',
                 data: {
                     labels: salesLabels,
                     datasets: [{
                         label: 'المبيعات (ر.س)',
                         data: salesValues,
-                        borderColor: '#1E3A8A',
-                        borderWidth: 3.5,
-                        backgroundColor: areaGrad,
-                        fill: true,
-                        tension: 0.42,
-                        pointRadius: sortedKeys.length > 15 ? 3 : 5.5,
-                        pointHoverRadius: 8,
-                        pointBackgroundColor: '#FFFFFF',
-                        pointBorderColor: '#1D4ED8',
-                        pointBorderWidth: 3
+                        backgroundColor: barColors,
+                        hoverBackgroundColor: '#0F172A',
+                        borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 },
+                        borderSkipped: 'bottom',
+                        maxBarThickness: 56
                     }]
                 },
                 options: {
@@ -1828,7 +2215,7 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            rtl: true,
+                            rtl: document.documentElement.dir === 'rtl',
                             backgroundColor: '#0F172A',
                             titleColor: '#FFFFFF',
                             bodyColor: '#DBEAFE',
@@ -1841,7 +2228,7 @@
                                     const cnt = rawKey ? (countMap.get(rawKey) || 0) : 0;
                                     return [
                                         `المبلغ: ${formatMoney(ctx.parsed.y)} ر.س`,
-                                        `عدد الطلبات: ${cnt}`
+                                        `عدد العملاء / الطلبات: ${cnt}`
                                     ];
                                 }
                             }
@@ -1858,14 +2245,14 @@
                             ticks: {
                                 color: '#475569',
                                 font: { family: 'Cairo', weight: '700', size: 11 },
-                                callback: val => val.toLocaleString('en-US')
+                                callback: val => Number(val).toLocaleString('en-US')
                             }
                         }
                     }
                 }
             });
 
-            /* 2) الرسم البياني الثاني: المصروفات (Doughnut Chart مختلف كلياً) */
+            /* 2) توزيع المصروفات: يبقى كما هو (Doughnut Chart) ومترابط مع المصروفات */
             const payBuckets = [
                 { key: 'كاش', color: '#1E3A8A' },
                 { key: 'تحويل بنكي', color: '#1D4ED8' },
@@ -1910,7 +2297,7 @@
                         legend: { display: false },
                         tooltip: {
                             enabled: hasExpData,
-                            rtl: true,
+                            rtl: document.documentElement.dir === 'rtl',
                             backgroundColor: '#0F172A',
                             padding: 11,
                             cornerRadius: 12,
@@ -1953,6 +2340,21 @@
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
             document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('تم نسخ النص'); } catch (e) {} };
 
+            const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
+            if (I18N[savedLang]) {
+                currentLang = savedLang;
+                document.documentElement.lang = savedLang;
+                document.documentElement.dir = I18N[savedLang].dir;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (I18N[savedLang][key]) el.textContent = I18N[savedLang][key];
+                });
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-lang') === savedLang);
+                });
+            }
+
+            updateBackupCounts();
             renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses(); initArchiveMotion();
         });
     </script>
