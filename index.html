@@ -157,7 +157,6 @@
             .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
             .form-grid-4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
         }
-        .auto-total-box { min-height: 42px; padding: 10px 12px; border-radius: 10px; background: var(--info-bg); border: 1px solid #99F6E4; color: var(--info-text); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; }
         .date-picker-wrap { position: relative; }
         .date-picker-trigger { width: 100%; text-align: right; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
@@ -386,10 +385,7 @@
             <section class="section card">
                 <div class="teams-top-bar" style="margin-bottom:14px;">
                     <div>
-                        <h2 style="margin:0;font-size:18px;font-weight:900;">💸 تسجيل المصروفات (Material List - Form 1)</h2>
-                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
-                            أضف بنود الفاتورة في الجدول أدناه، ثم اضغط «حفظ كل البيانات» لتسجيلها في ملف الحجز
-                        </div>
+                        <h2 style="margin:0;font-size:18px;font-weight:900;">💸 تسجيل المصروفات</h2>
                     </div>
                     <div class="exp-toolbar-group">
                         <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--text-muted);">🗓️ شهر التقرير:</label>
@@ -404,12 +400,12 @@
 
                     <div class="form-grid form-grid-3">
                         <div>
-                            <label class="field-label" for="expDate">📅 التاريخ (Date)</label>
+                            <label class="field-label" for="expDate">📅 التاريخ</label>
                             <input type="date" id="expDate" required>
                         </div>
                         <div>
-                            <label class="field-label" for="expBooking">🔢 رقم الحجز / ملف العميل (Booking N)</label>
-                            <input type="text" id="expBooking" dir="ltr" placeholder="مثال: 1024 أو INQ-55" required>
+                            <label class="field-label" for="expBooking">🔢 INQ</label>
+                            <input type="text" id="expBooking" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
                         </div>
                         <div>
                             <label class="field-label" for="expPayment">💳 طريقة الدفع (اختياري)</label>
@@ -424,12 +420,12 @@
 
                     <div class="form-grid form-grid-2" style="margin-top:12px;">
                         <div>
-                            <label class="field-label" for="expInvoice">🧾 رقم الفاتورة (Invoice Number)</label>
-                            <input type="text" id="expInvoice" dir="ltr" placeholder="رقم الفاتورة">
+                            <label class="field-label" for="expInvoice">🧾 رقم الفاتورة</label>
+                            <input type="text" id="expInvoice" dir="ltr">
                         </div>
                         <div>
                             <label class="field-label" for="expSupervisor">🛡️ اسم المشرف</label>
-                            <input type="text" id="expSupervisor" placeholder="اسم المشرف">
+                            <input type="text" id="expSupervisor">
                         </div>
                     </div>
 
@@ -438,20 +434,20 @@
                         <div style="font-size:13px;font-weight:900;margin-bottom:10px;">📦 بنود الفاتورة</div>
                         <div class="form-grid form-grid-4">
                             <div>
-                                <label class="field-label" for="itemNameInput">اسم المادة / القطعة</label>
-                                <input type="text" id="itemNameInput" placeholder="مثال: فلتر هواء">
+                                <label class="field-label" for="itemNameInput">المواد المستخدمة</label>
+                                <input type="text" id="itemNameInput">
                             </div>
                             <div>
                                 <label class="field-label" for="itemCountInput">الكمية</label>
-                                <input type="number" id="itemCountInput" step="any" min="0" placeholder="مثال: 5" oninput="updateDraftLiveCalc()">
+                                <input type="number" id="itemCountInput" step="any" min="0" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
                                 <label class="field-label" for="itemPriceInput">المبلغ / سعر الوحدة</label>
-                                <input type="number" id="itemPriceInput" step="any" min="0" placeholder="0.00" oninput="updateDraftLiveCalc()">
+                                <input type="number" id="itemPriceInput" step="any" min="0" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
-                                <label class="field-label">إجمالي البند (تلقائي)</label>
-                                <div class="auto-total-box" id="draftItemAutoTotal">0.00 ر.س</div>
+                                <label class="field-label" for="itemTotalInput">إجمالي البند</label>
+                                <input type="number" id="itemTotalInput" step="any" min="0" oninput="onManualItemTotalInput()">
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
@@ -464,17 +460,16 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>المادة / القطعة</th>
+                                        <th>المواد المستخدمة</th>
                                         <th>الكمية</th>
                                         <th>المبلغ</th>
-                                        <th>الإجمالي</th>
+                                        <th>إجمالي البند</th>
                                         <th>إجراء</th>
                                     </tr>
                                 </thead>
                                 <tbody id="draftItemsBody"></tbody>
                             </table>
                         </div>
-                        <div class="empty-box" id="draftEmptyState" style="padding:16px;">أضف بنداً واحداً على الأقل في الجدول قبل حفظ البيانات.</div>
 
                         <div class="draft-summary-bar">
                             <span>🧮 عدد البنود: <span id="draftCountSummary">0</span></span>
@@ -492,7 +487,7 @@
 
             <section class="section card">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                    <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="🔍 ابحث برقم الحجز، المادة، الفاتورة، أو المشرف..." style="max-width:360px;">
+                    <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="🔍 ابحث بـ INQ، المادة، الفاتورة، أو المشرف..." style="max-width:360px;">
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="month" id="expMonthFilter" onchange="syncExpenseMonthFromFilter()" style="width:auto;min-width:170px;">
                         <button type="button" class="btn-soft btn-sm" onclick="clearExpenseMonthFilter()">كل الأشهر</button>
@@ -504,11 +499,11 @@
                             <tr>
                                 <th>#</th>
                                 <th>التاريخ</th>
-                                <th>رقم الحجز</th>
+                                <th>INQ</th>
                                 <th>طريقة الدفع</th>
                                 <th>البنود / المواد المستخدمة</th>
                                 <th>الكميات</th>
-                                <th>الإجمالي</th>
+                                <th>إجمالي البند</th>
                                 <th>رقم الفاتورة</th>
                                 <th>المشرف</th>
                                 <th>إجراءات</th>
@@ -766,6 +761,7 @@
         let expenses = [];
         let draftItems = [];
         let editingDraftIndex = -1;
+        let manualItemTotalTouched = false;
         let activeFilter = 'الكل';
         let currentPage = 'orders';
 
@@ -816,8 +812,9 @@
                 const normalizedItems = e.items.map(it => {
                     const countNum = (it.count === '' || it.count === undefined || it.count === null) ? '' : Number(it.count);
                     const priceNum = (it.price === '' || it.price === undefined || it.price === null) ? '' : Number(it.price);
-                    const autoTotal = (countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : roundMoney(it.total);
-                    return { name: it.name || 'بند مصروف', count: countNum, price: priceNum, total: autoTotal };
+                    const hasExplicitTotal = it.total !== '' && it.total !== undefined && it.total !== null && Number.isFinite(Number(it.total));
+                    const itemTotal = hasExplicitTotal ? roundMoney(it.total) : ((countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : 0);
+                    return { name: it.name || 'بند مصروف', count: countNum, price: priceNum, total: itemTotal };
                 });
                 const total = roundMoney(normalizedItems.reduce((s, it) => s + (Number(it.total) || 0), 0));
                 const qty = normalizedItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
@@ -825,7 +822,7 @@
             }
             const countNum = (e.count === '' || e.count === undefined) ? '' : Number(e.count);
             const priceNum = (e.price === '' || e.price === undefined) ? '' : Number(e.price);
-            const total = (countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : roundMoney(e.total);
+            const total = (e.total !== '' && e.total !== undefined) ? roundMoney(e.total) : ((countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : 0);
             const singleItem = { name: e.material || 'بند مصروف', count: countNum, price: priceNum, total };
             return { ...e, items: [singleItem], total, qty: Number(countNum) || 0 };
         }
@@ -1053,7 +1050,7 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
 
-        // ==================== EXPENSES PAGE LOGIC (AUTO ITEM TOTAL + DECIMALS) ====================
+        // ==================== EXPENSES PAGE LOGIC (MANUAL ITEM TOTAL + DIGITS ONLY INQ) ====================
         function syncExpenseMonthFromToolbar() {
             document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value;
             renderExpenses();
@@ -1068,39 +1065,49 @@
             renderExpenses();
         }
 
-        function computeDraftItemTotal() {
-            const countRaw = document.getElementById('itemCountInput').value;
-            const priceRaw = document.getElementById('itemPriceInput').value;
-            if (countRaw === '' || priceRaw === '') return 0;
-            return roundMoney(Number(countRaw) * Number(priceRaw));
+        function onManualItemTotalInput() {
+            const raw = document.getElementById('itemTotalInput').value;
+            manualItemTotalTouched = raw !== '';
         }
 
         function updateDraftLiveCalc() {
-            const total = computeDraftItemTotal();
-            document.getElementById('draftItemAutoTotal').textContent = `${formatMoney(total)} ر.س`;
+            if (manualItemTotalTouched) return;
+            const countRaw = document.getElementById('itemCountInput').value;
+            const priceRaw = document.getElementById('itemPriceInput').value;
+            if (countRaw === '' && priceRaw === '') {
+                document.getElementById('itemTotalInput').value = '';
+                return;
+            }
+            const calc = roundMoney((Number(countRaw) || 0) * (Number(priceRaw) || 0));
+            document.getElementById('itemTotalInput').value = calc ? String(calc) : '';
         }
 
         function clearDraftInputs() {
             document.getElementById('itemNameInput').value = '';
             document.getElementById('itemCountInput').value = '';
             document.getElementById('itemPriceInput').value = '';
+            document.getElementById('itemTotalInput').value = '';
+            manualItemTotalTouched = false;
             editingDraftIndex = -1;
             document.getElementById('addDraftItemBtn').textContent = '➕ إضافة البند للجدول';
             document.getElementById('cancelDraftEditBtn').style.display = 'none';
-            updateDraftLiveCalc();
         }
 
         function addDraftItem() {
             const name = document.getElementById('itemNameInput').value.trim();
             const countRaw = document.getElementById('itemCountInput').value;
             const priceRaw = document.getElementById('itemPriceInput').value;
+            const totalRaw = document.getElementById('itemTotalInput').value;
 
-            if (!name) { showToast('⚠️ اكتب اسم المادة أو القطعة أولاً'); return; }
-            if (countRaw === '' || priceRaw === '') { showToast('⚠️ اكتب الكمية والمبلغ / سعر الوحدة'); return; }
+            if (!name) { showToast('⚠️ اكتب المواد المستخدمة أولاً'); return; }
+            if (totalRaw === '' && (countRaw === '' || priceRaw === '')) {
+                showToast('⚠️ اكتب إجمالي البند أو الكمية والمبلغ');
+                return;
+            }
 
-            const count = Number(countRaw);
-            const price = Number(priceRaw);
-            const total = roundMoney(count * price);
+            const count = countRaw === '' ? '' : Number(countRaw);
+            const price = priceRaw === '' ? '' : Number(priceRaw);
+            const total = totalRaw !== '' ? roundMoney(totalRaw) : roundMoney((Number(countRaw) || 0) * (Number(priceRaw) || 0));
 
             const item = { name, count, price, total };
 
@@ -1120,10 +1127,11 @@
             document.getElementById('itemNameInput').value = it.name || '';
             document.getElementById('itemCountInput').value = it.count === '' ? '' : it.count;
             document.getElementById('itemPriceInput').value = it.price === '' ? '' : it.price;
+            document.getElementById('itemTotalInput').value = it.total === '' || it.total === undefined ? '' : it.total;
+            manualItemTotalTouched = it.total !== '' && it.total !== undefined;
             editingDraftIndex = idx;
             document.getElementById('addDraftItemBtn').textContent = '💾 تحديث البند';
             document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
-            updateDraftLiveCalc();
         }
 
         function cancelDraftEdit() { clearDraftInputs(); }
@@ -1136,14 +1144,11 @@
 
         function renderDraftItems() {
             const tbody = document.getElementById('draftItemsBody');
-            const empty = document.getElementById('draftEmptyState');
             if (!draftItems.length) {
                 tbody.innerHTML = '';
-                empty.style.display = 'block';
             } else {
-                empty.style.display = 'none';
                 tbody.innerHTML = draftItems.map((it, idx) => {
-                    const itemTotal = (it.count !== '' && it.price !== '') ? roundMoney(Number(it.count) * Number(it.price)) : roundMoney(it.total);
+                    const itemTotal = (it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(it.count) || 0) * (Number(it.price) || 0));
                     return `
                         <tr>
                             <td>${idx + 1}</td>
@@ -1162,7 +1167,7 @@
                 }).join('');
             }
             const qtySum = draftItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
-            const totalSum = roundMoney(draftItems.reduce((s, it) => s + ((it.count !== '' && it.price !== '') ? roundMoney(Number(it.count) * Number(it.price)) : roundMoney(it.total)), 0));
+            const totalSum = roundMoney(draftItems.reduce((s, it) => s + ((it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(it.count) || 0) * (Number(it.price) || 0))), 0));
             document.getElementById('draftCountSummary').textContent = String(draftItems.length);
             document.getElementById('draftQtySummary').textContent = formatQty(qtySum);
             document.getElementById('draftTotalSummary').textContent = `${formatMoney(totalSum)} ر.س`;
@@ -1181,8 +1186,10 @@
 
         function handleSaveExpenseBatch(event) {
             event.preventDefault();
+            const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
+            if (!booking) { showToast('⚠️ INQ يجب أن يكون أرقاماً فقط'); return; }
             if (!draftItems.length) {
-                showToast('⚠️ أضف بنداً واحداً على الأقل في الجدول قبل الحفظ');
+                showToast('⚠️ أضف بنداً واحداً في الجدول');
                 return;
             }
             const editId = document.getElementById('expEditId').value;
@@ -1190,7 +1197,7 @@
             const itemsCopy = draftItems.map(it => {
                 const count = it.count === '' ? '' : Number(it.count);
                 const price = it.price === '' ? '' : Number(it.price);
-                const total = (count !== '' && price !== '') ? roundMoney(count * price) : roundMoney(it.total);
+                const total = (it.total !== '' && it.total !== undefined) ? roundMoney(it.total) : roundMoney((Number(count) || 0) * (Number(price) || 0));
                 return { name: it.name, count, price, total };
             });
             const total = roundMoney(itemsCopy.reduce((s, it) => s + (Number(it.total) || 0), 0));
@@ -1199,7 +1206,7 @@
             const record = {
                 id: editId || ('exp-' + Date.now()),
                 date: document.getElementById('expDate').value,
-                booking: document.getElementById('expBooking').value.trim(),
+                booking,
                 paymentMethod: document.getElementById('expPayment').value || '',
                 invoiceNumber: document.getElementById('expInvoice').value.trim(),
                 supervisor: document.getElementById('expSupervisor').value.trim(),
@@ -1221,7 +1228,7 @@
             showLuxuryBanner({
                 icon: '💸',
                 title: editId ? 'تم تحديث ملف المصروف' : 'تم حفظ كل البيانات',
-                sub: `حجز: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${formatMoney(total)} ر.س`,
+                sub: `INQ: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${formatMoney(total)} ر.س`,
                 accent: '#0D9488'
             });
         }
@@ -1231,7 +1238,7 @@
             const e = normalizeExpenseRecord(raw);
             document.getElementById('expEditId').value = e.id;
             document.getElementById('expDate').value = e.date || getTodayKey();
-            document.getElementById('expBooking').value = e.booking || '';
+            document.getElementById('expBooking').value = String(e.booking || '').replace(/[^0-9]/g, '');
             document.getElementById('expPayment').value = e.paymentMethod || '';
             document.getElementById('expInvoice').value = e.invoiceNumber || '';
             document.getElementById('expSupervisor').value = e.supervisor || '';
@@ -1314,12 +1321,12 @@
                 </tr>
             `).join('');
             const headerHtml = buildPrintHeader({
-                inquiry: `Booking: ${e.booking}`,
+                inquiry: `INQ: ${e.booking}`,
                 inspectionDate: e.date,
                 invoiceTime: e.createdAt,
                 status: 'معاينة',
                 badgeText: '💸 سند مصروفات',
-                title: 'سند مصروفات (Material List) - قسم SP2'
+                title: 'تسجيل المصروفات - قسم SP2'
             });
             document.getElementById('printArea').innerHTML = `
                 <div class="receipt-box status-new">
@@ -1327,16 +1334,16 @@
                     <div class="print-body-wrap">
                         <table style="margin-bottom:14px;">
                             <tbody>
-                                <tr><th>التاريخ (Date)</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.date)}</td></tr>
-                                <tr><th>رقم الحجز (Booking N)</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(e.booking)}</td></tr>
+                                <tr><th>التاريخ</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.date)}</td></tr>
+                                <tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(e.booking)}</td></tr>
                                 <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
-                                <tr><th>رقم الفاتورة (Invoice N)</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
+                                <tr><th>رقم الفاتورة</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
                                 <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
-                                <tr><th>الإجمالي الكلي</th><td dir="ltr" style="text-align:right;font-weight:900;color:#0F766E;">${formatMoney(e.total)} ر.س</td></tr>
+                                <tr><th>إجمالي البند</th><td dir="ltr" style="text-align:right;font-weight:900;color:#0F766E;">${formatMoney(e.total)} ر.س</td></tr>
                             </tbody>
                         </table>
                         <table class="table-report">
-                            <thead><tr><th>#</th><th>المادة / القطعة</th><th>الكمية</th><th>المبلغ</th><th>الإجمالي</th></tr></thead>
+                            <thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>المبلغ</th><th>إجمالي البند</th></tr></thead>
                             <tbody>${itemsRows}</tbody>
                         </table>
                         <div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div>
@@ -1376,7 +1383,7 @@
                     <div class="print-body-wrap">
                         <table class="table-report">
                             <thead>
-                                <tr><th>#</th><th>التاريخ</th><th>الحجز</th><th>الدفع</th><th>البنود / المواد</th><th>الإجمالي</th><th>الفاتورة</th><th>المشرف</th></tr>
+                                <tr><th>#</th><th>التاريخ</th><th>INQ</th><th>الدفع</th><th>البنود / المواد</th><th>إجمالي البند</th><th>الفاتورة</th><th>المشرف</th></tr>
                             </thead>
                             <tbody>${rows}</tbody>
                         </table>
@@ -1390,14 +1397,14 @@
         function shareExpenseWhatsApp(id) {
             const raw = expenses.find(x => x.id === id); if (!raw) return;
             const e = normalizeExpenseRecord(raw);
-            const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي: ${formatMoney(it.total)}`);
+            const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي البند: ${formatMoney(it.total)}`);
             const text = [
-                `💸 *سند مصروفات (Material List) - قسم SP2*`,
+                `💸 *تسجيل المصروفات - قسم SP2*`,
                 `📅 *التاريخ:* ${e.date}`,
-                `🔢 *رقم الحجز:* ${e.booking}`,
+                `🔢 *INQ:* ${e.booking}`,
                 e.paymentMethod ? `${getPaymentEmoji(e.paymentMethod)} *طريقة الدفع:* ${e.paymentMethod}` : '',
                 `📦 *البنود:*\n${itemsLines.join('\n')}`,
-                `🧮 *الإجمالي الكلي:* ${formatMoney(e.total)} ر.س`,
+                `🧮 *إجمالي البند:* ${formatMoney(e.total)} ر.س`,
                 e.invoiceNumber ? `🧾 *رقم الفاتورة:* ${e.invoiceNumber}` : '',
                 e.supervisor ? `🛡️ *المشرف:* ${e.supervisor}` : ''
             ].filter(Boolean).join('\n');
@@ -1408,7 +1415,7 @@
             const list = getFilteredExpenses();
             if (!list.length) { showToast('⚠️ لا توجد مصروفات لتصديرها في هذا الشهر'); return; }
             const monthSuffix = document.getElementById('expMonthFilter')?.value || 'All';
-            const headers = ['التاريخ', 'رقم الحجز', 'طريقة الدفع', 'اسم البند', 'الكمية', 'المبلغ', 'إجمالي البند', 'إجمالي السند', 'رقم الفاتورة', 'المشرف'];
+            const headers = ['التاريخ', 'INQ', 'طريقة الدفع', 'المواد المستخدمة', 'الكمية', 'المبلغ', 'إجمالي البند', 'إجمالي السند', 'رقم الفاتورة', 'المشرف'];
             const rows = [];
             for (const e of list) {
                 for (const it of e.items) {
