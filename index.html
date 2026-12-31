@@ -203,7 +203,7 @@
             .form-grid-4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
         }
         .date-picker-wrap { position: relative; }
-        .date-picker-trigger { width: 100%; text-align: right; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+        .date-picker-trigger { width: 100%; text-align: start; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-top: 12px; }
         .chip { white-space: nowrap; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--blue-soft); color: var(--primary); border: 1px solid var(--border); }
@@ -385,7 +385,7 @@
         }
         .mode-btn.active { background: var(--primary); color: #FFFFFF; }
 
-        /* تنسيق صفحة الإعدادات الجديدة */
+        /* تنسيق صفحة الإعدادات وقائمة اللغات المنسدلة */
         .settings-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -395,30 +395,65 @@
         @media (min-width: 820px) {
             .settings-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        .lang-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 10px;
+        .lang-dropdown-wrap {
+            position: relative;
             margin-top: 12px;
         }
-        .lang-btn {
-            padding: 12px 14px;
+        .lang-dropdown-toggle {
+            width: 100%;
+            padding: 12px 16px;
             border-radius: 12px;
-            border: 1.5px solid var(--border);
+            border: 1.5px solid var(--border-strong);
+            background: var(--blue-soft);
+            color: var(--primary-hover);
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .lang-dropdown-toggle:hover {
+            background: #DBEAFE;
+        }
+        .lang-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            left: 0;
+            z-index: 40;
+            background: var(--surface);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 14px;
+            box-shadow: var(--popover-shadow);
+            padding: 8px;
+            display: none;
+            gap: 6px;
+        }
+        .lang-dropdown-menu.open {
+            display: grid;
+        }
+        .lang-option-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
             background: var(--surface-soft);
             color: var(--primary-hover);
             font-weight: 800;
             font-size: 13.5px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            justify-content: space-between;
         }
-        .lang-btn.active {
+        .lang-option-btn:hover {
+            background: var(--blue-soft);
+            border-color: var(--border-strong);
+        }
+        .lang-option-btn.active {
             background: var(--primary);
             color: #FFFFFF;
             border-color: var(--primary);
-            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
         }
         .backup-stats {
             display: grid;
@@ -531,7 +566,7 @@
         @media print {
             @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
-            .topbar, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner { display: none !important; }
+            .topbar, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu { display: none !important; }
             #printArea { display: block !important; padding: 0; }
             .receipt-box th, .receipt-box td { white-space: normal; word-break: break-word; padding: 8px 9px; font-size: 12px; }
         }
@@ -612,10 +647,7 @@
                                 <div class="cal-title" id="dayCalTitle"></div>
                                 <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)" data-i18n="next">التالي</button>
                             </div>
-                            <div class="weekdays-grid">
-                                <div class="weekday-cell">أحد</div><div class="weekday-cell">إثنين</div><div class="weekday-cell">ثلاثاء</div>
-                                <div class="weekday-cell">أربعاء</div><div class="weekday-cell">خميس</div><div class="weekday-cell">جمعة</div><div class="weekday-cell">سبت</div>
-                            </div>
+                            <div class="weekdays-grid" id="dayWeekdaysGrid"></div>
                             <div class="days-grid" id="dayGrid"></div>
                         </div>
                     </div>
@@ -644,7 +676,7 @@
             </section>
 
             <section class="section card">
-                <input type="text" id="searchInput" oninput="renderOrders()" placeholder="ابحث بالعميل، الجوال، العنوان، أو رقم INQ..." aria-label="بحث">
+                <input type="text" id="searchInput" oninput="renderOrders()" placeholder="ابحث بالعميل، الجوال، العنوان، أو رقم INQ..." data-i18n-placeholder="searchOrdersPlaceholder" aria-label="بحث">
                 <div class="filters" id="filterChips"></div>
             </section>
 
@@ -666,7 +698,7 @@
                         <div style="font-size:13px;color:var(--text-muted);margin-top:2px;" data-i18n="teamsPageSub">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
+                        <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." data-i18n-placeholder="searchInqPlaceholder" style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
                         <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()" data-i18n="showAllDays">عرض كل الأيام</button>
                         <button type="button" class="btn-primary btn-sm" onclick="shareTeamsDailySummary()" data-i18n="dailySummaryBtn">ملخص اليوم للجروب</button>
@@ -704,10 +736,10 @@
                         <div>
                             <label class="field-label" for="expPayment" data-i18n="paymentLbl">طريقة الدفع</label>
                             <select id="expPayment">
-                                <option value="">-- اختياري --</option>
-                                <option value="كاش">كاش</option>
-                                <option value="تحويل بنكي">تحويل بنكي</option>
-                                <option value="شبكة">شبكة</option>
+                                <option value="" data-i18n="optOptional">-- اختياري --</option>
+                                <option value="كاش" data-i18n="payCash">كاش</option>
+                                <option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option>
+                                <option value="شبكة" data-i18n="payCard">شبكة</option>
                             </select>
                         </div>
                     </div>
@@ -780,7 +812,7 @@
 
             <section class="section card">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                    <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="ابحث بـ INQ، المادة، الفاتورة، أو المشرف..." style="max-width:360px;">
+                    <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="ابحث بـ INQ، المادة، الفاتورة، أو المشرف..." data-i18n-placeholder="searchExpPlaceholder" style="max-width:360px;">
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="month" id="expMonthFilter" onchange="syncExpenseMonthFromFilter()" style="width:auto;min-width:170px;">
                         <button type="button" class="btn-soft btn-sm" onclick="clearExpenseMonthFilter()" data-i18n="allMonths">كل الأشهر</button>
@@ -826,7 +858,7 @@
             <section class="section stats-grid" id="analyticsKpiGrid"></section>
 
             <section class="analytics-grid">
-                <!-- الرسم البياني الأول: المبيعات (أعمدة ملونة مرتبطة ببيانات العملاء المسجلين) -->
+                <!-- الرسم البياني الأول: المبيعات -->
                 <article class="chart-card">
                     <div class="chart-head">
                         <div>
@@ -843,7 +875,7 @@
                     </div>
                 </article>
 
-                <!-- الرسم البياني الثاني: المصروفات (مخطط حلقي Doughnut كما هو دون تعديل) -->
+                <!-- الرسم البياني الثاني: المصروفات -->
                 <article class="chart-card expenses-card">
                     <div class="chart-head">
                         <div>
@@ -864,26 +896,30 @@
             </section>
         </div>
 
-        <!-- صفحة الإعدادات الجديدة -->
+        <!-- صفحة الإعدادات المعدلة -->
         <div id="settingsPage" style="display:none;">
             <section class="section analytics-hero">
                 <div>
                     <h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2>
-                    <p class="analytics-hero-sub" data-i18n="settingsSub">تخصيص لغة التطبيق والنسخ الاحتياطي الكامل للبيانات</p>
                 </div>
             </section>
 
             <section class="settings-grid">
-                <!-- قسم تغيير اللغة -->
+                <!-- قسم تغيير اللغة (قائمة تظهر وتختفي) -->
                 <article class="card">
-                    <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--primary-hover);" data-i18n="langCardTitle">لغة التطبيق</h3>
-                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="langCardSub">اختر اللغة المفضلة وسيتم تطبيقها فوراً على التطبيق</p>
-                    <div class="lang-grid" id="langGrid">
-                        <button type="button" class="lang-btn active" data-lang="ar" onclick="setAppLanguage('ar')">العربية</button>
-                        <button type="button" class="lang-btn" data-lang="en" onclick="setAppLanguage('en')">English</button>
-                        <button type="button" class="lang-btn" data-lang="ur" onclick="setAppLanguage('ur')">اردو</button>
-                        <button type="button" class="lang-btn" data-lang="fr" onclick="setAppLanguage('fr')">Français</button>
-                        <button type="button" class="lang-btn" data-lang="de" onclick="setAppLanguage('de')">Deutsch</button>
+                    <h3 style="margin:0;font-size:16px;font-weight:900;color:var(--primary-hover);" data-i18n="langCardTitle">لغة التطبيق</h3>
+                    <div class="lang-dropdown-wrap" id="langDropdownWrap">
+                        <button type="button" class="lang-dropdown-toggle" id="langDropdownToggle" onclick="toggleLangDropdown(event)">
+                            <span id="currentLangDisplay">العربية</span>
+                            <span id="langDropdownArrow">▾</span>
+                        </button>
+                        <div class="lang-dropdown-menu" id="langDropdownMenu" onclick="event.stopPropagation()">
+                            <button type="button" class="lang-option-btn active" data-lang="ar" onclick="selectAppLanguage('ar')"><span>العربية</span><span>AR</span></button>
+                            <button type="button" class="lang-option-btn" data-lang="en" onclick="selectAppLanguage('en')"><span>English</span><span>EN</span></button>
+                            <button type="button" class="lang-option-btn" data-lang="ur" onclick="selectAppLanguage('ur')"><span>اردو</span><span>UR</span></button>
+                            <button type="button" class="lang-option-btn" data-lang="fr" onclick="selectAppLanguage('fr')"><span>Français</span><span>FR</span></button>
+                            <button type="button" class="lang-option-btn" data-lang="de" onclick="selectAppLanguage('de')"><span>Deutsch</span><span>DE</span></button>
+                        </div>
                     </div>
                 </article>
 
@@ -923,7 +959,7 @@
     <div class="modal-backdrop" id="orderModal">
         <div class="modal-card">
             <div class="modal-head">
-                <h2 class="modal-title" id="modalTitle">تسجيل عميل جديد</h2>
+                <h2 class="modal-title" id="modalTitle" data-i18n="newClientBtn">تسجيل عميل جديد</h2>
                 <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button>
             </div>
 
@@ -943,10 +979,7 @@
                             <div class="cal-title" id="visitCalTitle"></div>
                             <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)" data-i18n="next">التالي</button>
                         </div>
-                        <div class="weekdays-grid">
-                            <div class="weekday-cell">أحد</div><div class="weekday-cell">إثنين</div><div class="weekday-cell">ثلاثاء</div>
-                            <div class="weekday-cell">أربعاء</div><div class="weekday-cell">خميس</div><div class="weekday-cell">جمعة</div><div class="weekday-cell">سبت</div>
-                        </div>
+                        <div class="weekdays-grid" id="visitWeekdaysGrid"></div>
                         <div class="days-grid" id="visitGrid"></div>
                     </div>
                 </div>
@@ -960,13 +993,13 @@
                         <label class="field-label" for="statusInput" data-i18n="statusLbl">حالة الطلب</label>
                         <select id="statusInput" required>
                             <option value=""></option>
-                            <option value="قيد التنفيذ">قيد التنفيذ</option>
-                            <option value="مكتمل">مكتمل</option>
-                            <option value="بانتظار التحويل">بانتظار التحويل</option>
-                            <option value="معاينة">معاينة</option>
-                            <option value="صيانة">صيانة</option>
-                            <option value="طلب عرض سعر">طلب عرض سعر</option>
-                            <option value="زيارة منزلية">زيارة منزلية</option>
+                            <option value="قيد التنفيذ" data-i18n="stInProgress">قيد التنفيذ</option>
+                            <option value="مكتمل" data-i18n="stCompleted">مكتمل</option>
+                            <option value="بانتظار التحويل" data-i18n="stPendingTransfer">بانتظار التحويل</option>
+                            <option value="معاينة" data-i18n="stInspection">معاينة</option>
+                            <option value="صيانة" data-i18n="stMaintenance">صيانة</option>
+                            <option value="طلب عرض سعر" data-i18n="stQuote">طلب عرض سعر</option>
+                            <option value="زيارة منزلية" data-i18n="stHomeVisit">زيارة منزلية</option>
                         </select>
                     </div>
                 </div>
@@ -974,9 +1007,9 @@
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
                     <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
                     <select id="teamInput">
-                        <option value="">غير محوّل</option>
-                        <option value="team1">الفريق 1</option>
-                        <option value="team2">الفريق 2</option>
+                        <option value="" data-i18n="teamUnassigned">غير محوّل</option>
+                        <option value="team1" data-i18n="team1Short">الفريق 1</option>
+                        <option value="team2" data-i18n="team2Short">الفريق 2</option>
                     </select>
                 </div>
 
@@ -1009,10 +1042,10 @@
                     <div>
                         <label class="field-label" for="paymentInput" data-i18n="paymentOptLbl">طريقة الدفع (اختياري)</label>
                         <select id="paymentInput">
-                            <option value="">-- اختياري --</option>
-                            <option value="كاش">كاش</option>
-                            <option value="تحويل بنكي">تحويل بنكي</option>
-                            <option value="شبكة">شبكة</option>
+                            <option value="" data-i18n="optOptional">-- اختياري --</option>
+                            <option value="كاش" data-i18n="payCash">كاش</option>
+                            <option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option>
+                            <option value="شبكة" data-i18n="payCard">شبكة</option>
                         </select>
                     </div>
                 </div>
@@ -1026,7 +1059,7 @@
             <div class="success-box" id="saveSuccessBox" style="display:none;">
                 <div class="luxury-card" id="luxuryConfirmCard">
                     <div class="luxury-seal" id="luxurySeal">✓</div>
-                    <div class="luxury-kicker">SP2 • تأكيد فوري</div>
+                    <div class="luxury-kicker" data-i18n="luxuryKicker">SP2 • تأكيد فوري</div>
                     <h3 class="success-title" id="luxuryMainTitle">تم تسجيل الطلب</h3>
                     <div class="luxury-status-line" id="luxuryStatusLine">تم التسجيل</div>
                     <div class="luxury-meta" id="luxuryMetaGrid"></div>
@@ -1045,7 +1078,7 @@
     <div class="modal-backdrop" id="snapshotModal">
         <div class="modal-card" style="max-width:760px;">
             <div class="modal-head">
-                <h2 class="modal-title" id="snapshotModalTitle">معاينة صورة الواتساب</h2>
+                <h2 class="modal-title" id="snapshotModalTitle" data-i18n="snapshotTitle">معاينة صورة الواتساب</h2>
                 <button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()" data-i18n="closeBtn">إغلاق</button>
             </div>
             <div class="snapshot-preview-wrap" id="snapshotPreviewWrap"></div>
@@ -1067,32 +1100,41 @@
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'زيارة منزلية'];
-        const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
-        /* قاموس اللغات الخمسة المفعّلة */
         const I18N = {
             ar: {
-                dir: 'rtl', brandTitle: 'قسم SP2', brandSub: 'إدارة ومتابعة العملاء والفرق والمصروفات',
+                dir: 'rtl', langName: 'العربية', currency: 'ر.س',
+                months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
+                appTitle: 'قسم SP2 - إدارة المهام الميدانية',
+                brandTitle: 'قسم SP2', brandSub: 'إدارة ومتابعة العملاء والفرق والمصروفات',
                 tabOrders: 'سجل العملاء', tabTeams: 'فرق SP2', tabExpenses: 'المصروفات', tabAnalytics: 'إحصائيات', tabSettings: 'الإعدادات',
-                newClientBtn: 'تسجيل عميل جديد', printReportsTitle: 'الطباعة والتقارير', printAll: 'طباعة كاملة',
+                newClientBtn: 'تسجيل عميل جديد', editClientTitle: 'تعديل بيانات العميل',
+                printReportsTitle: 'الطباعة والتقارير', printAll: 'طباعة كاملة',
                 printByMonth: 'طباعة حسب الشهر', printByDay: 'طباعة حسب اليوم', prev: 'السابق', next: 'التالي',
+                chooseMonth: 'اختر الشهر', chooseDay: 'اختر اليوم',
                 allMonths: 'كل الشهور', exportExcelBtn: 'تصدير شيت إكسل', clientsArchiveTitle: 'سجل العملاء',
-                noOrdersMsg: 'لا توجد طلبات مسجلة', teamsPageTitle: 'فرق SP2 الميدانية',
+                clientUnit: 'عميل', noOrdersMsg: 'لا توجد طلبات مسجلة',
+                searchOrdersPlaceholder: 'ابحث بالعميل، الجوال، العنوان، أو رقم INQ...',
+                searchInqPlaceholder: 'بحث برقم INQ...',
+                searchExpPlaceholder: 'ابحث بـ INQ، المادة، الفاتورة، أو المشرف...',
+                teamsPageTitle: 'فرق SP2 الميدانية',
                 teamsPageSub: 'إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي', showAllDays: 'عرض كل الأيام',
                 dailySummaryBtn: 'ملخص اليوم للجروب', expensesFormTitle: 'تسجيل المصروفات', reportMonthLbl: 'شهر التقرير:',
                 exportCsvBtn: 'تصدير CSV', dateLbl: 'التاريخ', paymentLbl: 'طريقة الدفع', invoiceLbl: 'رقم الفاتورة',
                 supervisorLbl: 'اسم المشرف', invoiceItemsTitle: 'بنود الفاتورة', materialLbl: 'المواد المستخدمة',
                 qtyLbl: 'الكمية', unitPriceLbl: 'سعر الوحدة', itemTotalLbl: 'إجمالي البند', addItemBtn: 'إضافة البند',
-                cancelEditBtn: 'إلغاء التعديل', priceLbl: 'السعر', actionLbl: 'إجراء', itemsCountLbl: 'عدد البنود',
-                totalQtyLbl: 'مجموع الكميات', voucherTotalLbl: 'إجمالي السند', saveAllBtn: 'حفظ كل البيانات',
+                updateItemBtn: 'تحديث البند', cancelEditBtn: 'إلغاء التعديل', priceLbl: 'السعر', actionLbl: 'إجراء',
+                itemsCountLbl: 'عدد البنود', totalQtyLbl: 'مجموع الكميات', voucherTotalLbl: 'إجمالي السند',
+                saveAllBtn: 'حفظ كل البيانات', saveEditsBtn: 'حفظ التعديلات',
                 payShortLbl: 'الدفع', itemsShortLbl: 'البنود', totalLbl: 'الإجمالي', invoiceShortLbl: 'الفاتورة',
                 supervisorShortLbl: 'المشرف', actionsLbl: 'إجراءات', noExpensesMsg: 'لا توجد مصروفات مسجلة',
                 analyticsTitle: 'إحصائيات قسم SP2', analyticsSub: 'تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق',
                 monthLbl: 'الشهر:', allBtn: 'الكل', salesChartTitle: 'مؤشر المبيعات والإيرادات', dailyBtn: 'يومي',
                 monthlyBtn: 'شهري', expensesChartTitle: 'توزيع المصروفات', expensesChartSub: 'مخطط حلقي حسب طريقة الدفع',
-                totalExpensesLbl: 'إجمالي المصروفات', settingsTitle: 'الإعدادات',
-                settingsSub: 'تخصيص لغة التطبيق والنسخ الاحتياطي الكامل للبيانات', langCardTitle: 'لغة التطبيق',
-                langCardSub: 'اختر اللغة المفضلة وسيتم تطبيقها فوراً على التطبيق',
+                totalExpensesLbl: 'إجمالي المصروفات', salesSubDaily: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء اليومية',
+                salesSubMonthly: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء الشهرية',
+                settingsTitle: 'الإعدادات', langCardTitle: 'لغة التطبيق',
                 backupCardTitle: 'النسخ الاحتياطي وتصدير كافة البيانات',
                 backupCardSub: 'تصدير جميع بيانات العملاء والمصروفات والفرق في ملف Excel واحد لحمايتها من الحذف',
                 clientsLbl: 'العملاء', expensesLbl: 'المصروفات', totalRecordsLbl: 'إجمالي السجلات',
@@ -1101,30 +1143,66 @@
                 phoneLbl: 'رقم الجوال', addressLbl: 'العنوان', serviceDescLbl: 'نوع الخدمة / تفاصيل العمل',
                 amountLbl: 'المبلغ / السعر', paymentOptLbl: 'طريقة الدفع (اختياري)', saveBtn: 'حفظ البيانات',
                 cancelBtn: 'إلغاء', printClientBtn: 'طباعة بيانات العميل', waImageBtn: 'صورة للواتساب',
-                waTextBtn: 'إرسال كتابة', sendImageBtn: 'إرسال الصورة', downloadImageBtn: 'تحميل الصورة', copyTextBtn: 'نسخ النص'
+                waTextBtn: 'إرسال كتابة', sendImageBtn: 'إرسال الصورة', downloadImageBtn: 'تحميل الصورة', copyTextBtn: 'نسخ النص',
+                snapshotTitle: 'معاينة صورة الواتساب', luxuryKicker: 'SP2 • تأكيد فوري',
+                optOptional: '-- اختياري --', payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
+                stAll: 'الكل', stInProgress: 'قيد التنفيذ', stCompleted: 'مكتمل', stPendingTransfer: 'بانتظار التحويل',
+                stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stHomeVisit: 'زيارة منزلية',
+                teamUnassigned: 'غير محوّل', team1Short: 'الفريق 1', team2Short: 'الفريق 2',
+                team1Full: 'الفريق الأول (SP2 - T1)', team2Full: 'الفريق الثاني (SP2 - T2)',
+                statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل', statTotalAmount: 'إجمالي المبلغ',
+                statTotalTeamTasks: 'إجمالي مهام الفرق', statTeam1Collected: 'محصّل الفريق 1', statTeam2Collected: 'محصّل الفريق 2',
+                statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح', statExpRatio: 'نسبة المصروفات / المبيعات',
+                voucherUnit: 'سند', noData: 'لا توجد بيانات', noExpensesPeriod: 'لا توجد مصروفات مسجلة في هذه الفترة',
+                printShort: 'طباعة', imgShort: 'صورة', textShort: 'كتابة', editShort: 'تعديل', deleteShort: 'حذف',
+                phoneColon: 'الجوال:', addressColon: 'العنوان:', dateColon: 'التاريخ:', statusColon: 'الحالة:', amountColon: 'المبلغ:',
+                assignmentColon: 'الإسناد:', confirmedLbl: 'مؤكد', awaitingConfirmLbl: 'بانتظار التأكيد',
+                confirmAssignBtn: 'تأكيد الإسناد', cancelConfirmBtn: 'إلغاء التأكيد', completeOrderBtn: 'إتمام الطلب',
+                transferToLbl: 'تحويل إلى', noAssignedOrders: 'لا توجد طلبات مسندة',
+                confirmRateLbl: 'تأكيد الإسناد:', completionRateLbl: 'الإنجاز:',
+                ratingWaiting: 'بانتظار مهام', ratingExcellent: 'ممتاز', ratingVeryGood: 'جيد جداً', ratingAverage: 'متوسط', ratingFollowUp: 'يحتاج متابعة',
+                orderSavedTitle: 'تم تسجيل الطلب', orderUpdatedTitle: 'تم تحديث الطلب', orderSavedBanner: 'تم حفظ بيانات العميل',
+                langChangedToast: 'تم تغيير اللغة إلى العربية', orderDeletedToast: 'تم حذف الطلب',
+                expSavedToast: 'تم حفظ المصروف', expUpdatedToast: 'تم تحديث المصروف', expDeletedToast: 'تم حذف المصروف',
+                copiedToast: 'تم نسخ النص', excelExportedToast: 'تم تصدير شيت إكسل', backupExportedToast: 'تم تصدير النسخة الاحتياطية الكاملة بنجاح',
+                xlsxLoadingToast: 'مكتبة Excel قيد التحميل، حاول بعد لحظة', noExportDataToast: 'لا توجد بيانات لتصديرها',
+                noPrintOrdersToast: 'لا توجد طلبات للطباعة', enterInqToast: 'أدخل رقم INQ صحيح',
+                enterMaterialToast: 'اكتب اسم المادة', enterExpReqToast: 'أدخل INQ وأضف بنداً واحداً على الأقل',
+                loadedForEditToast: 'تم تحميل السند للتعديل', ordersCountTooltip: 'عدد العملاء / الطلبات:'
             },
             en: {
-                dir: 'ltr', brandTitle: 'SP2 Department', brandSub: 'Clients, Teams & Expenses Management',
+                dir: 'ltr', langName: 'English', currency: 'SAR',
+                months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                appTitle: 'SP2 Department - Field Operations',
+                brandTitle: 'SP2 Department', brandSub: 'Clients, Teams & Expenses Management',
                 tabOrders: 'Clients', tabTeams: 'SP2 Teams', tabExpenses: 'Expenses', tabAnalytics: 'Analytics', tabSettings: 'Settings',
-                newClientBtn: 'New Client', printReportsTitle: 'Print & Reports', printAll: 'Print All',
+                newClientBtn: 'New Client', editClientTitle: 'Edit Client Details',
+                printReportsTitle: 'Print & Reports', printAll: 'Print All',
                 printByMonth: 'Print by Month', printByDay: 'Print by Day', prev: 'Prev', next: 'Next',
+                chooseMonth: 'Select Month', chooseDay: 'Select Day',
                 allMonths: 'All Months', exportExcelBtn: 'Export Excel', clientsArchiveTitle: 'Clients Archive',
-                noOrdersMsg: 'No orders recorded', teamsPageTitle: 'SP2 Field Teams',
+                clientUnit: 'clients', noOrdersMsg: 'No orders recorded',
+                searchOrdersPlaceholder: 'Search by client, phone, address, or INQ...',
+                searchInqPlaceholder: 'Search by INQ...',
+                searchExpPlaceholder: 'Search by INQ, material, invoice, or supervisor...',
+                teamsPageTitle: 'SP2 Field Teams',
                 teamsPageSub: 'Complete orders by INQ, confirm assignment & auto rating', showAllDays: 'All Days',
                 dailySummaryBtn: 'Daily Summary', expensesFormTitle: 'Record Expenses', reportMonthLbl: 'Report Month:',
                 exportCsvBtn: 'Export CSV', dateLbl: 'Date', paymentLbl: 'Payment Method', invoiceLbl: 'Invoice No.',
                 supervisorLbl: 'Supervisor', invoiceItemsTitle: 'Invoice Items', materialLbl: 'Material Used',
                 qtyLbl: 'Quantity', unitPriceLbl: 'Unit Price', itemTotalLbl: 'Item Total', addItemBtn: 'Add Item',
-                cancelEditBtn: 'Cancel Edit', priceLbl: 'Price', actionLbl: 'Action', itemsCountLbl: 'Items Count',
-                totalQtyLbl: 'Total Qty', voucherTotalLbl: 'Voucher Total', saveAllBtn: 'Save All Data',
+                updateItemBtn: 'Update Item', cancelEditBtn: 'Cancel Edit', priceLbl: 'Price', actionLbl: 'Action',
+                itemsCountLbl: 'Items Count', totalQtyLbl: 'Total Qty', voucherTotalLbl: 'Voucher Total',
+                saveAllBtn: 'Save All Data', saveEditsBtn: 'Save Changes',
                 payShortLbl: 'Payment', itemsShortLbl: 'Items', totalLbl: 'Total', invoiceShortLbl: 'Invoice',
                 supervisorShortLbl: 'Supervisor', actionsLbl: 'Actions', noExpensesMsg: 'No expenses recorded',
                 analyticsTitle: 'SP2 Analytics', analyticsSub: 'Live sales, expenses and net profit analysis',
                 monthLbl: 'Month:', allBtn: 'All', salesChartTitle: 'Sales & Revenue Index', dailyBtn: 'Daily',
                 monthlyBtn: 'Monthly', expensesChartTitle: 'Expenses Distribution', expensesChartSub: 'Doughnut chart by payment method',
-                totalExpensesLbl: 'Total Expenses', settingsTitle: 'Settings',
-                settingsSub: 'Customize app language and full data backup', langCardTitle: 'App Language',
-                langCardSub: 'Choose your preferred language to apply immediately',
+                totalExpensesLbl: 'Total Expenses', salesSubDaily: 'Daily colored bars linked to client records',
+                salesSubMonthly: 'Monthly colored bars linked to client records',
+                settingsTitle: 'Settings', langCardTitle: 'App Language',
                 backupCardTitle: 'Backup & Export All Data',
                 backupCardSub: 'Export all clients, expenses and teams into one Excel file to protect your data',
                 clientsLbl: 'Clients', expensesLbl: 'Expenses', totalRecordsLbl: 'Total Records',
@@ -1133,30 +1211,66 @@
                 phoneLbl: 'Phone Number', addressLbl: 'Address', serviceDescLbl: 'Service / Work Details',
                 amountLbl: 'Amount / Price', paymentOptLbl: 'Payment Method (Optional)', saveBtn: 'Save Data',
                 cancelBtn: 'Cancel', printClientBtn: 'Print Client', waImageBtn: 'WhatsApp Image',
-                waTextBtn: 'Send Text', sendImageBtn: 'Send Image', downloadImageBtn: 'Download Image', copyTextBtn: 'Copy Text'
+                waTextBtn: 'Send Text', sendImageBtn: 'Send Image', downloadImageBtn: 'Download Image', copyTextBtn: 'Copy Text',
+                snapshotTitle: 'WhatsApp Image Preview', luxuryKicker: 'SP2 • Instant Confirmation',
+                optOptional: '-- Optional --', payCash: 'Cash', payBank: 'Bank Transfer', payCard: 'Card/POS', payUnknown: 'Unspecified',
+                stAll: 'All', stInProgress: 'In Progress', stCompleted: 'Completed', stPendingTransfer: 'Pending Transfer',
+                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote Request', stHomeVisit: 'Home Visit',
+                teamUnassigned: 'Unassigned', team1Short: 'Team 1', team2Short: 'Team 2',
+                team1Full: 'First Team (SP2 - T1)', team2Full: 'Second Team (SP2 - T2)',
+                statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed', statTotalAmount: 'Total Amount',
+                statTotalTeamTasks: 'Total Team Tasks', statTeam1Collected: 'Team 1 Collected', statTeam2Collected: 'Team 2 Collected',
+                statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit', statExpRatio: 'Expenses / Sales Ratio',
+                voucherUnit: 'vouchers', noData: 'No Data', noExpensesPeriod: 'No expenses recorded in this period',
+                printShort: 'Print', imgShort: 'Image', textShort: 'Text', editShort: 'Edit', deleteShort: 'Delete',
+                phoneColon: 'Phone:', addressColon: 'Address:', dateColon: 'Date:', statusColon: 'Status:', amountColon: 'Amount:',
+                assignmentColon: 'Assignment:', confirmedLbl: 'Confirmed', awaitingConfirmLbl: 'Awaiting Confirmation',
+                confirmAssignBtn: 'Confirm Assignment', cancelConfirmBtn: 'Cancel Confirmation', completeOrderBtn: 'Complete Order',
+                transferToLbl: 'Transfer to', noAssignedOrders: 'No assigned orders',
+                confirmRateLbl: 'Confirmed:', completionRateLbl: 'Completion:',
+                ratingWaiting: 'Waiting', ratingExcellent: 'Excellent', ratingVeryGood: 'Very Good', ratingAverage: 'Average', ratingFollowUp: 'Follow Up',
+                orderSavedTitle: 'Order Recorded', orderUpdatedTitle: 'Order Updated', orderSavedBanner: 'Client data saved',
+                langChangedToast: 'Language changed to English', orderDeletedToast: 'Order deleted',
+                expSavedToast: 'Expense saved', expUpdatedToast: 'Expense updated', expDeletedToast: 'Expense deleted',
+                copiedToast: 'Text copied', excelExportedToast: 'Excel file exported', backupExportedToast: 'Full backup exported successfully',
+                xlsxLoadingToast: 'Excel library is loading, please try again', noExportDataToast: 'No data to export',
+                noPrintOrdersToast: 'No orders to print', enterInqToast: 'Enter a valid INQ number',
+                enterMaterialToast: 'Enter material name', enterExpReqToast: 'Enter INQ and add at least one item',
+                loadedForEditToast: 'Voucher loaded for editing', ordersCountTooltip: 'Clients / Orders:'
             },
             ur: {
-                dir: 'rtl', brandTitle: 'شعبہ SP2', brandSub: 'کلائنٹس، ٹیموں اور اخراجات کا انتظام',
+                dir: 'rtl', langName: 'اردو', currency: 'ر.س',
+                months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+                weekdays: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+                appTitle: 'شعبہ SP2 - فیلڈ آپریشنز',
+                brandTitle: 'شعبہ SP2', brandSub: 'کلائنٹس، ٹیموں اور اخراجات کا انتظام',
                 tabOrders: 'کلائنٹ ریکارڈ', tabTeams: 'SP2 ٹیمیں', tabExpenses: 'اخراجات', tabAnalytics: 'اعداد و شمار', tabSettings: 'ترتیبات',
-                newClientBtn: 'نیا کلائنٹ', printReportsTitle: 'پرنٹ اور رپورٹس', printAll: 'مکمل پرنٹ',
+                newClientBtn: 'نیا کلائنٹ', editClientTitle: 'کلائنٹ کی تفصیلات میں ترمیم',
+                printReportsTitle: 'پرنٹ اور رپورٹس', printAll: 'مکمل پرنٹ',
                 printByMonth: 'مہینے کے لحاظ سے پرنٹ', printByDay: 'دن کے لحاظ سے پرنٹ', prev: 'پچھلا', next: 'اگلا',
+                chooseMonth: 'مہینہ منتخب کریں', chooseDay: 'دن منتخب کریں',
                 allMonths: 'تمام مہینے', exportExcelBtn: 'ایکسل ایکسپورٹ', clientsArchiveTitle: 'کلائنٹ ریکارڈ',
-                noOrdersMsg: 'کوئی آرڈر درج نہیں ہے', teamsPageTitle: 'SP2 فیلڈ ٹیمیں',
+                clientUnit: 'کلائنٹس', noOrdersMsg: 'کوئی آرڈر درج نہیں ہے',
+                searchOrdersPlaceholder: 'نام، فون، پتہ، یا INQ سے تلاش کریں...',
+                searchInqPlaceholder: 'INQ سے تلاش کریں...',
+                searchExpPlaceholder: 'INQ، سامان، انوائس، یا سپروائزر سے تلاش کریں...',
+                teamsPageTitle: 'SP2 فیلڈ ٹیمیں',
                 teamsPageSub: 'INQ کے ذریعے آرڈر مکمل کریں اور خودکار ریٹنگ دیکھیں', showAllDays: 'تمام دن',
                 dailySummaryBtn: 'آج کا خلاصہ', expensesFormTitle: 'اخراجات درج کریں', reportMonthLbl: 'رپورٹ کا مہینہ:',
                 exportCsvBtn: 'CSV ایکسپورٹ', dateLbl: 'تاریخ', paymentLbl: 'ادائیگی کا طریقہ', invoiceLbl: 'انوائس نمبر',
                 supervisorLbl: 'سپروائزر', invoiceItemsTitle: 'انوائس آئٹمز', materialLbl: 'استعمال شدہ سامان',
                 qtyLbl: 'مقدار', unitPriceLbl: 'فی یونٹ قیمت', itemTotalLbl: 'کل رقم', addItemBtn: 'آئٹم شامل کریں',
-                cancelEditBtn: 'ترمیم منسوخ', priceLbl: 'قیمت', actionLbl: 'عمل', itemsCountLbl: 'کل آئٹمز',
-                totalQtyLbl: 'کل مقدار', voucherTotalLbl: 'کل واؤچر', saveAllBtn: 'تمام ڈیٹا محفوظ کریں',
+                updateItemBtn: 'آئٹم اپڈیٹ کریں', cancelEditBtn: 'ترمیم منسوخ', priceLbl: 'قیمت', actionLbl: 'عمل',
+                itemsCountLbl: 'کل آئٹمز', totalQtyLbl: 'کل مقدار', voucherTotalLbl: 'کل واؤچر',
+                saveAllBtn: 'تمام ڈیٹا محفوظ کریں', saveEditsBtn: 'تبدیلیاں محفوظ کریں',
                 payShortLbl: 'ادائیگی', itemsShortLbl: 'آئٹمز', totalLbl: 'کل', invoiceShortLbl: 'انوائس',
                 supervisorShortLbl: 'سپروائزر', actionsLbl: 'اقدامات', noExpensesMsg: 'کوئی اخراجات درج نہیں',
                 analyticsTitle: 'SP2 اعداد و شمار', analyticsSub: 'فروخت اور اخراجات کا فوری تجزیہ',
                 monthLbl: 'مہینہ:', allBtn: 'سب', salesChartTitle: 'فروخت اور آمدنی کا گراف', dailyBtn: 'روزانہ',
                 monthlyBtn: 'ماہانہ', expensesChartTitle: 'اخراجات کی تقسیم', expensesChartSub: 'ادائیگی کے طریقے کے لحاظ سے',
-                totalExpensesLbl: 'کل اخراجات', settingsTitle: 'ترتیبات',
-                settingsSub: 'ایپ کی زبان اور مکمل ڈیٹا بیک اپ', langCardTitle: 'ایپ کی زبان',
-                langCardSub: 'اپنی پسندیدہ زبان منتخب کریں',
+                totalExpensesLbl: 'کل اخراجات', salesSubDaily: 'روزانہ کلائنٹس کے مطابق گراف',
+                salesSubMonthly: 'ماہانہ کلائنٹس کے مطابق گراف',
+                settingsTitle: 'ترتیبات', langCardTitle: 'ایپ کی زبان',
                 backupCardTitle: 'مکمل ڈیٹا بیک اپ (Excel)',
                 backupCardSub: 'تمام کلائنٹس اور اخراجات کو محفوظ رکھنے کے لیے ایکسل میں ایکسپورٹ کریں',
                 clientsLbl: 'کلائنٹس', expensesLbl: 'اخراجات', totalRecordsLbl: 'کل ریکارڈ',
@@ -1165,30 +1279,66 @@
                 phoneLbl: 'فون نمبر', addressLbl: 'پتہ', serviceDescLbl: 'سروس کی تفصیل',
                 amountLbl: 'رقم', paymentOptLbl: 'ادائیگی کا طریقہ', saveBtn: 'محفوظ کریں',
                 cancelBtn: 'منسوخ', printClientBtn: 'پرنٹ کلائنٹ', waImageBtn: 'واٹس ایپ تصویر',
-                waTextBtn: 'ٹیکسٹ بھیجیں', sendImageBtn: 'تصویر بھیجیں', downloadImageBtn: 'تصویر ڈاؤن لوڈ', copyTextBtn: 'ٹیکسٹ کاپی'
+                waTextBtn: 'ٹیکسٹ بھیجیں', sendImageBtn: 'تصویر بھیجیں', downloadImageBtn: 'تصویر ڈاؤن لوڈ', copyTextBtn: 'ٹیکسٹ کاپی',
+                snapshotTitle: 'واٹس ایپ تصویر کا پیش منظر', luxuryKicker: 'SP2 • فوری تصدیق',
+                optOptional: '-- اختیاری --', payCash: 'نقد', payBank: 'بینک ٹرانسفر', payCard: 'کارڈ', payUnknown: 'غير متعین',
+                stAll: 'سب', stInProgress: 'جاری', stCompleted: 'مکمل', stPendingTransfer: 'ٹرانسفر کا انتظار',
+                stInspection: 'معائنہ', stMaintenance: 'مرمت', stQuote: 'کوٹیشن کی درخواست', stHomeVisit: 'ہوم وزٹ',
+                teamUnassigned: 'غير تفویض شدہ', team1Short: 'ٹیم 1', team2Short: 'ٹیم 2',
+                team1Full: 'پہلی ٹیم (SP2 - T1)', team2Full: 'دوسری ٹیم (SP2 - T2)',
+                statTotalOrders: 'کل آرڈرز', statActiveOrders: 'جاری', statDoneOrders: 'مکمل', statTotalAmount: 'کل رقم',
+                statTotalTeamTasks: 'کل ٹیم ٹاسکس', statTeam1Collected: 'ٹیم 1 وصولی', statTeam2Collected: 'ٹیم 2 وصولی',
+                statRecords: 'ریکارڈ', statTotalSales: 'کل فروخت', statNetProfit: 'خالص منافع', statExpRatio: 'اخراجات کا تناسب',
+                voucherUnit: 'واؤچر', noData: 'کوئی ڈیٹا نہیں', noExpensesPeriod: 'اس مدت میں کوئی اخراجات نہیں',
+                printShort: 'پرنٹ', imgShort: 'تصویر', textShort: 'ٹیکسٹ', editShort: 'ترمیم', deleteShort: 'حذف',
+                phoneColon: 'فون:', addressColon: 'پتہ:', dateColon: 'تاریخ:', statusColon: 'حالت:', amountColon: 'رقم:',
+                assignmentColon: 'تفویض:', confirmedLbl: 'تصدیق شدہ', awaitingConfirmLbl: 'تصدیق کا انتظار',
+                confirmAssignBtn: 'تفویض کی تصدیق', cancelConfirmBtn: 'تصدیق منسوخ', completeOrderBtn: 'آرڈر مکمل کریں',
+                transferToLbl: 'منتقل کریں', noAssignedOrders: 'کوئی تفویض شدہ آرڈر نہیں',
+                confirmRateLbl: 'تصدیق:', completionRateLbl: 'تکمیل:',
+                ratingWaiting: 'انتظار میں', ratingExcellent: 'بہترین', ratingVeryGood: 'بہت اچھا', ratingAverage: 'اوسط', ratingFollowUp: 'فالو اپ',
+                orderSavedTitle: 'آرڈر درج ہو گیا', orderUpdatedTitle: 'آرڈر اپڈیٹ ہو گیا', orderSavedBanner: 'کلائنٹ کا ڈیٹا محفوظ ہو گیا',
+                langChangedToast: 'زبان اردو میں تبدیل ہو گئی', orderDeletedToast: 'آرڈر حذف کر دیا گیا',
+                expSavedToast: 'خرچہ محفوظ ہو گیا', expUpdatedToast: 'خرچہ اپڈیٹ ہو گیا', expDeletedToast: 'خرچہ حذف ہو گیا',
+                copiedToast: 'ٹیکسٹ کاپی ہو گیا', excelExportedToast: 'ایکسل فائل ایکسپورٹ ہو گئی', backupExportedToast: 'مکمل بیک اپ ایکسپورٹ ہو گیا',
+                xlsxLoadingToast: 'ایکسل لائبریری لوڈ ہو رہی ہے', noExportDataToast: 'ایکسپورٹ کے لیے کوئی ڈیٹا نہیں',
+                noPrintOrdersToast: 'پرنٹ کے لیے کوئی آرڈر نہیں', enterInqToast: 'درست INQ نمبر درج کریں',
+                enterMaterialToast: 'سامان کا نام لکھیں', enterExpReqToast: 'INQ درج کریں اور کم از کم ایک آئٹم شامل کریں',
+                loadedForEditToast: 'واؤچر ترمیم کے لیے لوڈ ہو گیا', ordersCountTooltip: 'کلائنٹس / آرڈرز:'
             },
             fr: {
-                dir: 'ltr', brandTitle: 'Département SP2', brandSub: 'Gestion Clients, Équipes & Dépenses',
+                dir: 'ltr', langName: 'Français', currency: 'SAR',
+                months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+                weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+                appTitle: 'Département SP2 - Gestion Terrain',
+                brandTitle: 'Département SP2', brandSub: 'Gestion Clients, Équipes & Dépenses',
                 tabOrders: 'Clients', tabTeams: 'Équipes SP2', tabExpenses: 'Dépenses', tabAnalytics: 'Statistiques', tabSettings: 'Paramètres',
-                newClientBtn: 'Nouveau Client', printReportsTitle: 'Impression & Rapports', printAll: 'Tout imprimer',
+                newClientBtn: 'Nouveau Client', editClientTitle: 'Modifier le Client',
+                printReportsTitle: 'Impression & Rapports', printAll: 'Tout imprimer',
                 printByMonth: 'Par mois', printByDay: 'Par jour', prev: 'Préc.', next: 'Suiv.',
+                chooseMonth: 'Choisir le mois', chooseDay: 'Choisir le jour',
                 allMonths: 'Tous les mois', exportExcelBtn: 'Exporter Excel', clientsArchiveTitle: 'Archive Clients',
-                noOrdersMsg: 'Aucune commande enregistrée', teamsPageTitle: 'Équipes SP2',
+                clientUnit: 'clients', noOrdersMsg: 'Aucune commande enregistrée',
+                searchOrdersPlaceholder: 'Rechercher par client, tél., adresse ou INQ...',
+                searchInqPlaceholder: 'Rechercher par INQ...',
+                searchExpPlaceholder: 'Rechercher par INQ, matériel, facture...',
+                teamsPageTitle: 'Équipes SP2',
                 teamsPageSub: 'Suivi INQ, confirmation et évaluation automatique', showAllDays: 'Tous les jours',
                 dailySummaryBtn: 'Résumé du jour', expensesFormTitle: 'Saisir les Dépenses', reportMonthLbl: 'Mois:',
                 exportCsvBtn: 'Exporter CSV', dateLbl: 'Date', paymentLbl: 'Mode de paiement', invoiceLbl: 'N° Facture',
                 supervisorLbl: 'Superviseur', invoiceItemsTitle: 'Lignes de facture', materialLbl: 'Matériel utilisé',
                 qtyLbl: 'Quantité', unitPriceLbl: 'Prix unitaire', itemTotalLbl: 'Total ligne', addItemBtn: 'Ajouter',
-                cancelEditBtn: 'Annuler', priceLbl: 'Prix', actionLbl: 'Action', itemsCountLbl: 'Articles',
-                totalQtyLbl: 'Qté totale', voucherTotalLbl: 'Total bon', saveAllBtn: 'Tout enregistrer',
+                updateItemBtn: 'Mettre à jour', cancelEditBtn: 'Annuler', priceLbl: 'Prix', actionLbl: 'Action',
+                itemsCountLbl: 'Articles', totalQtyLbl: 'Qté totale', voucherTotalLbl: 'Total bon',
+                saveAllBtn: 'Tout enregistrer', saveEditsBtn: 'Enregistrer',
                 payShortLbl: 'Paiement', itemsShortLbl: 'Articles', totalLbl: 'Total', invoiceShortLbl: 'Facture',
                 supervisorShortLbl: 'Superviseur', actionsLbl: 'Actions', noExpensesMsg: 'Aucune dépense enregistrée',
                 analyticsTitle: 'Statistiques SP2', analyticsSub: 'Analyse en temps réel des ventes et dépenses',
                 monthLbl: 'Mois:', allBtn: 'Tout', salesChartTitle: 'Indice des Ventes', dailyBtn: 'Jour',
                 monthlyBtn: 'Mois', expensesChartTitle: 'Répartition des Dépenses', expensesChartSub: 'Graphique par mode de paiement',
-                totalExpensesLbl: 'Total Dépenses', settingsTitle: 'Paramètres',
-                settingsSub: 'Langue de l’application et sauvegarde complète', langCardTitle: 'Langue de l’application',
-                langCardSub: 'Choisissez votre langue préférée',
+                totalExpensesLbl: 'Total Dépenses', salesSubDaily: 'Barres quotidiennes liées aux clients',
+                salesSubMonthly: 'Barres mensuelles liées aux clients',
+                settingsTitle: 'Paramètres', langCardTitle: 'Langue de l’application',
                 backupCardTitle: 'Sauvegarde & Export Excel Complet',
                 backupCardSub: 'Exporter tous les clients, dépenses et équipes dans un fichier Excel',
                 clientsLbl: 'Clients', expensesLbl: 'Dépenses', totalRecordsLbl: 'Total',
@@ -1197,30 +1347,66 @@
                 phoneLbl: 'Téléphone', addressLbl: 'Adresse', serviceDescLbl: 'Service / Détails',
                 amountLbl: 'Montant', paymentOptLbl: 'Mode de paiement', saveBtn: 'Enregistrer',
                 cancelBtn: 'Annuler', printClientBtn: 'Imprimer', waImageBtn: 'Image WhatsApp',
-                waTextBtn: 'Envoyer texte', sendImageBtn: 'Envoyer image', downloadImageBtn: 'Télécharger', copyTextBtn: 'Copier'
+                waTextBtn: 'Envoyer texte', sendImageBtn: 'Envoyer image', downloadImageBtn: 'Télécharger', copyTextBtn: 'Copier',
+                snapshotTitle: 'Aperçu WhatsApp', luxuryKicker: 'SP2 • Confirmation Instantanée',
+                optOptional: '-- Optionnel --', payCash: 'Espèces', payBank: 'Virement', payCard: 'Carte', payUnknown: 'Non spécifié',
+                stAll: 'Tout', stInProgress: 'En cours', stCompleted: 'Terminé', stPendingTransfer: 'En attente',
+                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Devis', stHomeVisit: 'Visite domicile',
+                teamUnassigned: 'Non assigné', team1Short: 'Équipe 1', team2Short: 'Équipe 2',
+                team1Full: 'Équipe 1 (SP2 - T1)', team2Full: 'Équipe 2 (SP2 - T2)',
+                statTotalOrders: 'Total Commandes', statActiveOrders: 'En cours', statDoneOrders: 'Terminées', statTotalAmount: 'Montant Total',
+                statTotalTeamTasks: 'Tâches Équipes', statTeam1Collected: 'Collecté Éq. 1', statTeam2Collected: 'Collecté Éq. 2',
+                statRecords: 'Dossiers', statTotalSales: 'Total Ventes', statNetProfit: 'Bénéfice Net', statExpRatio: 'Ratio Dépenses',
+                voucherUnit: 'bons', noData: 'Aucune donnée', noExpensesPeriod: 'Aucune dépense sur cette période',
+                printShort: 'Imprimer', imgShort: 'Image', textShort: 'Texte', editShort: 'Modifier', deleteShort: 'Supprimer',
+                phoneColon: 'Tél.:', addressColon: 'Adresse:', dateColon: 'Date:', statusColon: 'Statut:', amountColon: 'Montant:',
+                assignmentColon: 'Assignation:', confirmedLbl: 'Confirmé', awaitingConfirmLbl: 'En attente',
+                confirmAssignBtn: 'Confirmer', cancelConfirmBtn: 'Annuler conf.', completeOrderBtn: 'Terminer',
+                transferToLbl: 'Transférer vers', noAssignedOrders: 'Aucune commande assignée',
+                confirmRateLbl: 'Confirmé:', completionRateLbl: 'Réalisé:',
+                ratingWaiting: 'En attente', ratingExcellent: 'Excellent', ratingVeryGood: 'Très bien', ratingAverage: 'Moyen', ratingFollowUp: 'À suivre',
+                orderSavedTitle: 'Commande enregistrée', orderUpdatedTitle: 'Commande mise à jour', orderSavedBanner: 'Données enregistrées',
+                langChangedToast: 'Langue changée en Français', orderDeletedToast: 'Commande supprimée',
+                expSavedToast: 'Dépense enregistrée', expUpdatedToast: 'Dépense mise à jour', expDeletedToast: 'Dépense supprimée',
+                copiedToast: 'Texte copié', excelExportedToast: 'Excel exporté', backupExportedToast: 'Sauvegarde complète exportée',
+                xlsxLoadingToast: 'Chargement Excel...', noExportDataToast: 'Aucune donnée à exporter',
+                noPrintOrdersToast: 'Aucune commande à imprimer', enterInqToast: 'Entrez un INQ valide',
+                enterMaterialToast: 'Entrez le nom du matériel', enterExpReqToast: 'Entrez INQ et au moins un article',
+                loadedForEditToast: 'Bon chargé pour modification', ordersCountTooltip: 'Clients / Commandes:'
             },
             de: {
-                dir: 'ltr', brandTitle: 'Abteilung SP2', brandSub: 'Kunden-, Team- & Ausgabenverwaltung',
+                dir: 'ltr', langName: 'Deutsch', currency: 'SAR',
+                months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+                appTitle: 'Abteilung SP2 - Außendienst',
+                brandTitle: 'Abteilung SP2', brandSub: 'Kunden-, Team- & Ausgabenverwaltung',
                 tabOrders: 'Kunden', tabTeams: 'SP2 Teams', tabExpenses: 'Ausgaben', tabAnalytics: 'Statistiken', tabSettings: 'Einstellungen',
-                newClientBtn: 'Neuer Kunde', printReportsTitle: 'Druck & Berichte', printAll: 'Alle drucken',
+                newClientBtn: 'Neuer Kunde', editClientTitle: 'Kunde bearbeiten',
+                printReportsTitle: 'Druck & Berichte', printAll: 'Alle drucken',
                 printByMonth: 'Nach Monat', printByDay: 'Nach Tag', prev: 'Zurück', next: 'Weiter',
+                chooseMonth: 'Monat wählen', chooseDay: 'Tag wählen',
                 allMonths: 'Alle Monate', exportExcelBtn: 'Excel Export', clientsArchiveTitle: 'Kundenarchiv',
-                noOrdersMsg: 'Keine Aufträge vorhanden', teamsPageTitle: 'SP2 Teams',
+                clientUnit: 'Kunden', noOrdersMsg: 'Keine Aufträge vorhanden',
+                searchOrdersPlaceholder: 'Suche nach Kunde, Telefon, Adresse oder INQ...',
+                searchInqPlaceholder: 'Nach INQ suchen...',
+                searchExpPlaceholder: 'Suche nach INQ, Material, Rechnung...',
+                teamsPageTitle: 'SP2 Teams',
                 teamsPageSub: 'INQ-Abschluss, Bestätigung und automatische Bewertung', showAllDays: 'Alle Tage',
                 dailySummaryBtn: 'Tagesübersicht', expensesFormTitle: 'Ausgaben erfassen', reportMonthLbl: 'Monat:',
                 exportCsvBtn: 'CSV Export', dateLbl: 'Datum', paymentLbl: 'Zahlungsart', invoiceLbl: 'Rechnungsnr.',
                 supervisorLbl: 'Vorgesetzter', invoiceItemsTitle: 'Rechnungsposten', materialLbl: 'Material',
                 qtyLbl: 'Menge', unitPriceLbl: 'Einzelpreis', itemTotalLbl: 'Gesamt', addItemBtn: 'Hinzufügen',
-                cancelEditBtn: 'Abbrechen', priceLbl: 'Preis', actionLbl: 'Aktion', itemsCountLbl: 'Positionen',
-                totalQtyLbl: 'Gesamtmenge', voucherTotalLbl: 'Belegsumme', saveAllBtn: 'Alles speichern',
+                updateItemBtn: 'Aktualisieren', cancelEditBtn: 'Abbrechen', priceLbl: 'Preis', actionLbl: 'Aktion',
+                itemsCountLbl: 'Positionen', totalQtyLbl: 'Gesamtmenge', voucherTotalLbl: 'Belegsumme',
+                saveAllBtn: 'Alles speichern', saveEditsBtn: 'Änderungen speichern',
                 payShortLbl: 'Zahlung', itemsShortLbl: 'Posten', totalLbl: 'Gesamt', invoiceShortLbl: 'Rechnung',
                 supervisorShortLbl: 'Leiter', actionsLbl: 'Aktionen', noExpensesMsg: 'Keine Ausgaben vorhanden',
                 analyticsTitle: 'SP2 Statistiken', analyticsSub: 'Echtzeit-Analyse von Umsatz und Ausgaben',
                 monthLbl: 'Monat:', allBtn: 'Alle', salesChartTitle: 'Umsatzindex', dailyBtn: 'Täglich',
                 monthlyBtn: 'Monatlich', expensesChartTitle: 'Ausgabenverteilung', expensesChartSub: 'Kreisdiagramm nach Zahlungsart',
-                totalExpensesLbl: 'Gesamtausgaben', settingsTitle: 'Einstellungen',
-                settingsSub: 'Sprache anpassen und vollständiges Backup', langCardTitle: 'App-Sprache',
-                langCardSub: 'Wählen Sie Ihre bevorzugte Sprache',
+                totalExpensesLbl: 'Gesamtausgaben', salesSubDaily: 'Tägliche Balken verknüpft mit Kunden',
+                salesSubMonthly: 'Monatliche Balken verknüpft mit Kunden',
+                settingsTitle: 'Einstellungen', langCardTitle: 'App-Sprache',
                 backupCardTitle: 'Komplettes Daten-Backup (Excel)',
                 backupCardSub: 'Alle Kunden, Ausgaben und Teams in einer Excel-Datei sichern',
                 clientsLbl: 'Kunden', expensesLbl: 'Ausgaben', totalRecordsLbl: 'Einträge',
@@ -1229,37 +1415,131 @@
                 phoneLbl: 'Telefon', addressLbl: 'Adresse', serviceDescLbl: 'Leistung / Details',
                 amountLbl: 'Betrag', paymentOptLbl: 'Zahlungsart', saveBtn: 'Speichern',
                 cancelBtn: 'Abbrechen', printClientBtn: 'Drucken', waImageBtn: 'WhatsApp Bild',
-                waTextBtn: 'Text senden', sendImageBtn: 'Bild senden', downloadImageBtn: 'Herunterladen', copyTextBtn: 'Kopieren'
+                waTextBtn: 'Text senden', sendImageBtn: 'Bild senden', downloadImageBtn: 'Herunterladen', copyTextBtn: 'Kopieren',
+                snapshotTitle: 'WhatsApp-Vorschau', luxuryKicker: 'SP2 • Sofortbestätigung',
+                optOptional: '-- Optional --', payCash: 'Bar', payBank: 'Überweisung', payCard: 'Karte', payUnknown: 'Nicht angegeben',
+                stAll: 'Alle', stInProgress: 'In Arbeit', stCompleted: 'Erledigt', stPendingTransfer: 'Warten auf Transfer',
+                stInspection: 'Inspektion', stMaintenance: 'Wartung', stQuote: 'Angebot', stHomeVisit: 'Hausbesuch',
+                teamUnassigned: 'Nicht zugewiesen', team1Short: 'Team 1', team2Short: 'Team 2',
+                team1Full: 'Team 1 (SP2 - T1)', team2Full: 'Team 2 (SP2 - T2)',
+                statTotalOrders: 'Aufträge Gesamt', statActiveOrders: 'In Arbeit', statDoneOrders: 'Erledigt', statTotalAmount: 'Gesamtbetrag',
+                statTotalTeamTasks: 'Team-Aufgaben', statTeam1Collected: 'Team 1 Umsatz', statTeam2Collected: 'Team 2 Umsatz',
+                statRecords: 'Einträge', statTotalSales: 'Gesamtumsatz', statNetProfit: 'Reingewinn', statExpRatio: 'Ausgabenquote',
+                voucherUnit: 'Belege', noData: 'Keine Daten', noExpensesPeriod: 'Keine Ausgaben in diesem Zeitraum',
+                printShort: 'Drucken', imgShort: 'Bild', textShort: 'Text', editShort: 'Bearbeiten', deleteShort: 'Löschen',
+                phoneColon: 'Tel.:', addressColon: 'Adresse:', dateColon: 'Datum:', statusColon: 'Status:', amountColon: 'Betrag:',
+                assignmentColon: 'Zuweisung:', confirmedLbl: 'Bestätigt', awaitingConfirmLbl: 'Ausstehend',
+                confirmAssignBtn: 'Bestätigen', cancelConfirmBtn: 'Aufheben', completeOrderBtn: 'Abschließen',
+                transferToLbl: 'Übertragen an', noAssignedOrders: 'Keine zugewiesenen Aufträge',
+                confirmRateLbl: 'Bestätigt:', completionRateLbl: 'Abschluss:',
+                ratingWaiting: 'Wartend', ratingExcellent: 'Ausgezeichnet', ratingVeryGood: 'Sehr gut', ratingAverage: 'Mittel', ratingFollowUp: 'Prüfen',
+                orderSavedTitle: 'Auftrag gespeichert', orderUpdatedTitle: 'Auftrag aktualisiert', orderSavedBanner: 'Kundendaten gespeichert',
+                langChangedToast: 'Sprache zu Deutsch geändert', orderDeletedToast: 'Auftrag gelöscht',
+                expSavedToast: 'Ausgabe gespeichert', expUpdatedToast: 'Ausgabe aktualisiert', expDeletedToast: 'Ausgabe gelöscht',
+                copiedToast: 'Text kopiert', excelExportedToast: 'Excel exportiert', backupExportedToast: 'Vollständiges Backup exportiert',
+                xlsxLoadingToast: 'Excel wird geladen...', noExportDataToast: 'Keine Daten zum Export',
+                noPrintOrdersToast: 'Keine Aufträge zum Drucken', enterInqToast: 'Gültige INQ eingeben',
+                enterMaterialToast: 'Materialname eingeben', enterExpReqToast: 'INQ eingeben und mind. einen Posten hinzufügen',
+                loadedForEditToast: 'Beleg zum Bearbeiten geladen', ordersCountTooltip: 'Kunden / Aufträge:'
             }
         };
 
         let currentLang = 'ar';
-        function setAppLanguage(lang) {
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key);
+        }
+        function trStatus(val) {
+            const map = {
+                'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted',
+                'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection',
+                'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'زيارة منزلية': 'stHomeVisit'
+            };
+            return map[val] ? t(map[val]) : val;
+        }
+        function trPayment(val) {
+            const map = { 'كاش': 'payCash', 'تحويل بنكي': 'payBank', 'شبكة': 'payCard', 'غير محدد': 'payUnknown' };
+            return map[val] ? t(map[val]) : (val || '—');
+        }
+        function renderWeekdays() {
+            const html = t('weekdays').map(d => `<div class="weekday-cell">${d}</div>`).join('');
+            const dEl = document.getElementById('dayWeekdaysGrid');
+            const vEl = document.getElementById('visitWeekdaysGrid');
+            if (dEl) dEl.innerHTML = html;
+            if (vEl) vEl.innerHTML = html;
+        }
+
+        /* قائمة اللغات المنسدلة */
+        function toggleLangDropdown(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('langDropdownMenu');
+            const open = menu.classList.contains('open');
+            closeAllPopovers();
+            if (!open) {
+                menu.classList.add('open');
+                document.getElementById('langDropdownArrow').textContent = '▴';
+            }
+        }
+        function selectAppLanguage(lang) {
+            setAppLanguage(lang);
+            closeAllPopovers();
+        }
+
+        function setAppLanguage(lang, silent = false) {
             if (!I18N[lang]) lang = 'ar';
             currentLang = lang;
             localStorage.setItem(LANG_KEY, lang);
             const dict = I18N[lang];
+
             document.documentElement.lang = lang;
             document.documentElement.dir = dict.dir;
+            document.title = dict.appTitle;
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (dict[key]) el.textContent = dict[key];
+                if (dict[key] !== undefined) el.textContent = dict[key];
             });
-            document.querySelectorAll('.lang-btn').forEach(btn => {
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+            });
+
+            document.getElementById('currentLangDisplay').textContent = dict.langName;
+            document.querySelectorAll('.lang-option-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
             });
+
+            // تحديث نصوص الأشهر المختارة
+            const months = dict.months;
+            if (selectedMonthKey) {
+                const [y, m] = selectedMonthKey.split('-');
+                document.getElementById('selectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`;
+            } else {
+                document.getElementById('selectedMonthLabel').textContent = dict.chooseMonth;
+            }
+            if (excelSelectedMonthKey) {
+                const [y, m] = excelSelectedMonthKey.split('-');
+                document.getElementById('excelSelectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`;
+            } else {
+                document.getElementById('excelSelectedMonthLabel').textContent = dict.allMonths;
+            }
+            if (!selectedDayKey) {
+                document.getElementById('selectedDayLabel').textContent = dict.chooseDay;
+            }
+
+            // تحديث نص العنوان الفرعي للرسم البياني
+            document.getElementById('salesChartSub').textContent = salesChartMode === 'daily' ? dict.salesSubDaily : dict.salesSubMonthly;
+
+            renderWeekdays();
             renderStats();
+            renderFilters();
             renderOrders();
             renderTeamsPage();
+            renderDraftItems();
             renderExpenses();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            showToast(lang === 'ar' ? 'تم تغيير اللغة إلى العربية' : `Language set to ${lang.toUpperCase()}`);
-        }
 
-        const DEFAULT_TEAMS = {
-            team1: { id: 'team1', name: 'الفريق الأول (SP2 - T1)', lead: 'مشرف القسم', members: [] },
-            team2: { id: 'team2', name: 'الفريق الثاني (SP2 - T2)', lead: 'مشرف القسم', members: [] }
-        };
+            if (!silent) showToast(dict.langChangedToast);
+        }
 
         function pad2(n) { return String(n).padStart(2, '0'); }
         function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -1267,7 +1547,7 @@
         function formatMoney(val) { return roundMoney(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function formatQty(val) { const n = Number(val); return Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '0'; }
         function escapeHtml(val) { return String(val || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function getTeamLabel(teamId) { return teamId === 'team1' ? 'الفريق 1' : teamId === 'team2' ? 'الفريق 2' : '—'; }
+        function getTeamLabel(teamId) { return teamId === 'team1' ? t('team1Short') : teamId === 'team2' ? t('team2Short') : '—'; }
         function formatEnglish12HourTime(input) {
             const d = input ? new Date(input) : new Date();
             if (Number.isNaN(d.getTime())) return '12:00 PM';
@@ -1275,7 +1555,6 @@
         }
 
         let orders = [];
-        let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
         let expenses = [];
         let draftItems = [];
         let editingDraftIndex = -1;
@@ -1305,7 +1584,7 @@
 
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p : []; } catch (e) { orders = []; } }
         function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); }
-        function loadTeams() { try { const p = JSON.parse(localStorage.getItem(TEAMS_KEY) || 'null'); if (p && p.team1 && p.team2) teams = p; } catch (e) {} }
+        function loadTeams() {}
         function normalizeExpenseRecord(e) {
             if (Array.isArray(e.items) && e.items.length) {
                 const items = e.items.map(it => ({ name: it.name || 'بند', count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) }));
@@ -1327,10 +1606,9 @@
         }
 
         function exportFullAppBackupExcel() {
-            if (typeof XLSX === 'undefined') { showToast('مكتبة Excel قيد التحميل، حاول بعد لحظة'); return; }
+            if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
             const wb = XLSX.utils.book_new();
 
-            /* ورقة العملاء */
             const ordersAoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
             let ordersTotal = 0;
             orders.forEach((o, i) => {
@@ -1344,13 +1622,12 @@
             wsOrders['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 26 }, { wch: 14 }, { wch: 16 }, { wch: 12 }, { wch: 30 }, { wch: 14 }, { wch: 14 }];
             XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
 
-            /* ورقة المصروفات */
             const expAoa = [['#', 'التاريخ', 'INQ', 'طريقة الدفع', 'البنود', 'الكميات', 'الإجمالي (ر.س)', 'رقم الفاتورة', 'المشرف']];
             let expTotal = 0;
             expenses.forEach((e, i) => {
-                const t = roundMoney(e.total);
-                expTotal = roundMoney(expTotal + t);
-                expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, t, e.invoiceNumber || '—', e.supervisor || '—']);
+                const tot = roundMoney(e.total);
+                expTotal = roundMoney(expTotal + tot);
+                expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, tot, e.invoiceNumber || '—', e.supervisor || '—']);
             });
             expAoa.push(['', '', '', '', '', 'الإجمالي', expTotal, '', '']);
             const wsExp = XLSX.utils.aoa_to_sheet(expAoa);
@@ -1358,7 +1635,6 @@
             wsExp['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 32 }, { wch: 10 }, { wch: 15 }, { wch: 16 }, { wch: 18 }];
             XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
 
-            /* ورقة ملخص عام */
             const sumAoa = [
                 ['البند', 'القيمة'],
                 ['إجمالي عدد العملاء', orders.length],
@@ -1374,7 +1650,7 @@
             XLSX.utils.book_append_sheet(wb, wsSum, 'الملخص');
 
             XLSX.writeFile(wb, `SP2_Full_Backup_${getTodayKey()}.xlsx`);
-            showToast('تم تصدير النسخة الاحتياطية الكاملة بنجاح');
+            showToast(t('backupExportedToast'));
         }
 
         function showToast(msg) {
@@ -1433,7 +1709,9 @@
         }
 
         function closeAllPopovers() {
-            ['monthPopover', 'dayPopover', 'visitPopover', 'excelMonthPopover'].forEach(id => document.getElementById(id)?.classList.remove('open'));
+            ['monthPopover', 'dayPopover', 'visitPopover', 'excelMonthPopover', 'langDropdownMenu'].forEach(id => document.getElementById(id)?.classList.remove('open'));
+            const arrow = document.getElementById('langDropdownArrow');
+            if (arrow) arrow.textContent = '▾';
         }
         document.addEventListener('click', closeAllPopovers);
 
@@ -1442,30 +1720,30 @@
         function renderMonthCalendar() {
             document.getElementById('monthCalYear').textContent = String(monthCalYear);
             const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
-            document.getElementById('monthGrid').innerHTML = MONTHS_AR.map((n, i) => {
+            document.getElementById('monthGrid').innerHTML = t('months').map((n, i) => {
                 const k = `${monthCalYear}-${pad2(i + 1)}`;
                 return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${selectedMonthKey === k ? 'selected' : ''}" onclick="selectMonth('${k}')">${n}</button>`;
             }).join('');
         }
-        function selectMonth(k) { selectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`; closeAllPopovers(); }
+        function selectMonth(k) { selectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('selectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
 
         function toggleExcelMonthPopover(e) { e.stopPropagation(); const p = document.getElementById('excelMonthPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderExcelMonthCalendar(); p.classList.add('open'); } }
         function shiftExcelMonthYear(d) { excelMonthCalYear += d; renderExcelMonthCalendar(); }
         function renderExcelMonthCalendar() {
             document.getElementById('excelMonthCalYear').textContent = String(excelMonthCalYear);
             const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
-            document.getElementById('excelMonthGrid').innerHTML = MONTHS_AR.map((n, i) => {
+            document.getElementById('excelMonthGrid').innerHTML = t('months').map((n, i) => {
                 const k = `${excelMonthCalYear}-${pad2(i + 1)}`;
                 return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${excelSelectedMonthKey === k ? 'selected' : ''}" onclick="selectExcelMonth('${k}')">${n}</button>`;
             }).join('');
         }
-        function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${MONTHS_AR[Number(m) - 1]} ${y}`; closeAllPopovers(); }
-        function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = 'كل الشهور'; }
+        function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
+        function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = t('allMonths'); }
 
         function toggleDayPopover(e) { e.stopPropagation(); const p = document.getElementById('dayPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderDayCalendar(); p.classList.add('open'); } }
         function shiftDayMonth(d) { const dt = new Date(dayCalYear, dayCalMonth + d, 1); dayCalYear = dt.getFullYear(); dayCalMonth = dt.getMonth(); renderDayCalendar(); }
         function renderDayCalendar() {
-            document.getElementById('dayCalTitle').textContent = `${MONTHS_AR[dayCalMonth]} ${dayCalYear}`;
+            document.getElementById('dayCalTitle').textContent = `${t('months')[dayCalMonth]} ${dayCalYear}`;
             const set = new Set(orders.map(o => o.date).filter(Boolean));
             const first = new Date(dayCalYear, dayCalMonth, 1).getDay(), days = new Date(dayCalYear, dayCalMonth + 1, 0).getDate(), prev = new Date(dayCalYear, dayCalMonth, 0).getDate();
             const cells = [];
@@ -1481,7 +1759,7 @@
         function toggleVisitPopover(e) { e.stopPropagation(); const p = document.getElementById('visitPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderVisitCalendar(); p.classList.add('open'); } }
         function shiftVisitMonth(d) { const dt = new Date(visitCalYear, visitCalMonth + d, 1); visitCalYear = dt.getFullYear(); visitCalMonth = dt.getMonth(); renderVisitCalendar(); }
         function renderVisitCalendar() {
-            document.getElementById('visitCalTitle').textContent = `${MONTHS_AR[visitCalMonth]} ${visitCalYear}`;
+            document.getElementById('visitCalTitle').textContent = `${t('months')[visitCalMonth]} ${visitCalYear}`;
             const sel = document.getElementById('dateInput').value;
             const first = new Date(visitCalYear, visitCalMonth, 1).getDay(), days = new Date(visitCalYear, visitCalMonth + 1, 0).getDate(), prev = new Date(visitCalYear, visitCalMonth, 0).getDate();
             const cells = [];
@@ -1499,16 +1777,17 @@
             const active = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length;
             const done = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length;
             const sum = roundMoney(orders.reduce((a, o) => a + (Number(o.amount) || 0), 0));
+            const cur = t('currency');
             document.getElementById('statsGrid').innerHTML = `
-                <div class="card stat-box is-total"><div class="stat-label">إجمالي الطلبات</div><div class="stat-value">${total}</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">قيد التنفيذ</div><div class="stat-value">${active}</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">المكتمل</div><div class="stat-value">${done}</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">إجمالي المبلغ</div><div class="stat-value">${formatMoney(sum)} ر.س</div></div>
+                <div class="card stat-box is-total"><div class="stat-label">${t('statTotalOrders')}</div><div class="stat-value">${total}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">${t('statActiveOrders')}</div><div class="stat-value">${active}</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">${t('statDoneOrders')}</div><div class="stat-value">${done}</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">${t('statTotalAmount')}</div><div class="stat-value">${formatMoney(sum)} ${cur}</div></div>
             `;
         }
 
         function renderFilters() {
-            document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${f}</button>`).join('');
+            document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${trStatus(f)}</button>`).join('');
         }
         function setFilter(f) { activeFilter = f; renderFilters(); renderOrders(); }
 
@@ -1525,7 +1804,7 @@
 
         function exportOrdersExcelXlsx() {
             const rows = getExcelOrdersList();
-            if (!rows.length) { showToast('لا توجد بيانات لتصديرها'); return; }
+            if (!rows.length) { showToast(t('noExportDataToast')); return; }
             const suffix = excelSelectedMonthKey || 'All';
             if (typeof XLSX !== 'undefined') {
                 const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
@@ -1542,14 +1821,15 @@
                 ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 28 }, { wch: 15 }, { wch: 16 }, { wch: 14 }, { wch: 34 }, { wch: 15 }, { wch: 15 }];
                 XLSX.utils.book_append_sheet(wb, ws, 'العملاء');
                 XLSX.writeFile(wb, `SP2_Clients_${suffix}.xlsx`);
-                showToast('تم تصدير شيت إكسل');
+                showToast(t('excelExportedToast'));
             }
         }
 
         function renderOrders() {
             const list = getFilteredOrders();
             const grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState');
-            document.getElementById('archiveCountBadge').textContent = `${list.length} عميل`;
+            const cur = t('currency');
+            document.getElementById('archiveCountBadge').textContent = `${list.length} ${t('clientUnit')}`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
             grid.innerHTML = list.map(o => `
@@ -1560,25 +1840,25 @@
                             <div class="order-client">${escapeHtml(o.client)}</div>
                             ${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}
                         </div>
-                        <span class="badge">${escapeHtml(o.status)}</span>
+                        <span class="badge">${escapeHtml(trStatus(o.status))}</span>
                     </div>
                     <div class="meta-list">
-                        <div>الجوال: <span dir="ltr">${escapeHtml(o.phone)}</span></div>
-                        <div>العنوان: ${escapeHtml(o.address)}</div>
-                        <div>التاريخ: <span dir="ltr">${escapeHtml(o.date)}</span></div>
+                        <div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span></div>
+                        <div>${t('addressColon')} ${escapeHtml(o.address)}</div>
+                        <div>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div>
                     </div>
                     <div class="order-desc">${escapeHtml(o.description)}</div>
                     <div class="order-footer">
                         <div>
-                            <div class="order-amount">${formatMoney(o.amount)} ر.س</div>
-                            ${o.paymentMethod ? `<div class="order-payment">${escapeHtml(o.paymentMethod)}</div>` : ''}
+                            <div class="order-amount">${formatMoney(o.amount)} ${cur}</div>
+                            ${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}
                         </div>
                         <div class="order-actions">
-                            <button type="button" class="btn-soft" onclick="printClient('${o.id}')">طباعة</button>
-                            <button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">صورة</button>
-                            <button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">كتابة</button>
-                            <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">تعديل</button>
-                            <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">حذف</button>
+                            <button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button>
+                            <button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button>
+                            <button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>
+                            <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button>
+                            <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>
                         </div>
                     </div>
                 </article>
@@ -1613,7 +1893,7 @@
                             <tbody>
                                 <tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr>
                                 <tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr>
-                                <tr><th>الفريق</th><td>${escapeHtml(o.assignedTeam ? getTeamLabel(o.assignedTeam) : '—')}</td></tr>
+                                <tr><th>الفريق</th><td>${escapeHtml(o.assignedTeam ? (o.assignedTeam === 'team1' ? 'الفريق 1' : 'الفريق 2') : '—')}</td></tr>
                                 <tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr>
                                 <tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr>
                                 <tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr>
@@ -1708,7 +1988,7 @@
             currentSnapshotFilename = filename;
             currentSnapshotText = fallbackText || '';
             document.getElementById('snapshotModalTitle').textContent = modalTitle;
-            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#1E3A8A;">جاري تجهيز الصورة...</div>';
+            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#1E3A8A;">...</div>';
             document.getElementById('snapshotModal').classList.add('open');
 
             try {
@@ -1729,10 +2009,10 @@
 
                 const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96));
                 currentSnapshotBlob = blob;
-                document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="معاينة">`;
+                document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="Preview">`;
             } catch (e) {
                 printArea.style.display = 'none';
-                document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#1E3A8A;font-weight:700;">تعذر توليد الصورة، استخدم زر الإرسال كتابة أو الطباعة.</div>';
+                document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#1E3A8A;font-weight:700;">Error</div>';
             }
         }
 
@@ -1770,7 +2050,7 @@
             ].filter(Boolean).join('\n');
         }
 
-        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `معاينة تقرير العميل (${o.inquiry})`); }
+        function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `${t('snapshotTitle')} (${o.inquiry})`); }
         function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
 
@@ -1783,7 +2063,7 @@
         function shareWhatsAppExpense(id) {
             const e = expenses.find(x => x.id === id);
             if (!e) return;
-            openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `معاينة سند مصروف (${e.booking})`);
+            openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `${t('snapshotTitle')} (${e.booking})`);
         }
         function shareWhatsAppExpenseText(id) {
             const e = expenses.find(x => x.id === id);
@@ -1793,10 +2073,10 @@
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
+            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(o.assignedTeam === 'team1' ? 'الفريق 1' : o.assignedTeam === 'team2' ? 'الفريق 2' : '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
             return `<div class="receipt-box is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: '' })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
         }
-        function renderTablePrint(rows, d = '') { if (!rows.length) { showToast('لا توجد طلبات للطباعة'); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, d); window.print(); }
+        function renderTablePrint(rows, d = '') { if (!rows.length) { showToast(t('noPrintOrdersToast')); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, d); window.print(); }
         function printAll() { renderTablePrint(orders, getTodayKey()); }
         function printByMonth() { if (!selectedMonthKey) return; renderTablePrint(orders.filter(o => (o.date || '').startsWith(selectedMonthKey)), selectedMonthKey); }
         function printByDay() { if (!selectedDayKey) return; renderTablePrint(orders.filter(o => o.date === selectedDayKey), selectedDayKey); }
@@ -1804,7 +2084,7 @@
         function openCreateModal() {
             closeAllPopovers();
             const today = getTodayKey();
-            document.getElementById('modalTitle').textContent = I18N[currentLang].newClientBtn;
+            document.getElementById('modalTitle').textContent = t('newClientBtn');
             document.getElementById('orderForm').reset();
             document.getElementById('editId').value = '';
             document.getElementById('dateInput').value = today;
@@ -1815,7 +2095,7 @@
         }
         function editOrder(id) {
             const o = orders.find(x => x.id === id); if (!o) return;
-            document.getElementById('modalTitle').textContent = 'تعديل بيانات العميل';
+            document.getElementById('modalTitle').textContent = t('editClientTitle');
             document.getElementById('editId').value = o.id;
             document.getElementById('inquiryInput').value = o.inquiry || '';
             document.getElementById('statusInput').value = o.status || '';
@@ -1837,7 +2117,7 @@
             e.preventDefault();
             const editId = document.getElementById('editId').value;
             const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
-            if (!inquiry) { showToast('أدخل رقم INQ صحيح'); return; }
+            if (!inquiry) { showToast(t('enterInqToast')); return; }
             const existing = editId ? orders.find(x => x.id === editId) : null;
             const record = {
                 id: editId || ('ord-' + Date.now()),
@@ -1857,21 +2137,21 @@
             if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
             saveOrders(); renderStats(); renderOrders();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            document.getElementById('luxuryMainTitle').textContent = editId ? 'تم تحديث الطلب' : 'تم تسجيل الطلب';
-            document.getElementById('luxuryStatusLine').textContent = `الحالة: ${record.status}`;
-            document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ر.س</div>`;
+            document.getElementById('luxuryMainTitle').textContent = editId ? t('orderUpdatedTitle') : t('orderSavedTitle');
+            document.getElementById('luxuryStatusLine').textContent = `${t('statusColon')} ${trStatus(record.status)}`;
+            document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ${t('currency')}</div>`;
             document.getElementById('orderForm').style.display = 'none';
             document.getElementById('saveSuccessBox').style.display = 'block';
             document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
             document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
             document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
-            showLuxuryBanner({ icon: '✓', title: 'تم حفظ بيانات العميل', sub: `INQ: ${record.inquiry} - ${record.client}` });
+            showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
         }
         function deleteOrder(id) {
             orders = orders.filter(x => x.id !== id);
             saveOrders(); renderStats(); renderOrders();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            showToast('تم حذف الطلب');
+            showToast(t('orderDeletedToast'));
         }
 
         function calcTeamMetrics(teamId, dateFilter = '', inqFilter = '') {
@@ -1888,7 +2168,7 @@
             const completionRate = total ? Math.round((completed / total) * 100) : 0;
             const confirmRate = total ? Math.round((confirmed / total) * 100) : 0;
             const score = total ? Math.round(completionRate * 0.7 + confirmRate * 0.3) : 0;
-            const ratingLabel = !total ? 'بانتظار مهام' : score >= 85 ? 'ممتاز' : score >= 65 ? 'جيد جداً' : score >= 40 ? 'متوسط' : 'يحتاج متابعة';
+            const ratingLabel = !total ? t('ratingWaiting') : score >= 85 ? t('ratingExcellent') : score >= 65 ? t('ratingVeryGood') : score >= 40 ? t('ratingAverage') : t('ratingFollowUp');
             return { list, total, completed, confirmed, collected, completionRate, confirmRate, ratingLabel };
         }
         function toggleTeamConfirm(id) {
@@ -1897,7 +2177,7 @@
             o.teamConfirmed = !o.teamConfirmed;
             saveOrders();
             renderTeamsPage();
-            showToast(o.teamConfirmed ? `تم تأكيد إسناد INQ ${o.inquiry}` : `تم إلغاء تأكيد INQ ${o.inquiry}`);
+            showToast(`${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')} — INQ ${o.inquiry}`);
         }
         function completeTeamOrderByInq(id) {
             const o = orders.find(x => x.id === id);
@@ -1908,7 +2188,7 @@
             renderStats();
             renderOrders();
             renderTeamsPage();
-            showToast(`تم إتمام الطلب INQ ${o.inquiry}`);
+            showToast(`${t('stCompleted')} — INQ ${o.inquiry}`);
         }
         function reassignTeamOrder(id, targetTeam) {
             const o = orders.find(x => x.id === id);
@@ -1919,7 +2199,7 @@
             renderStats();
             renderOrders();
             renderTeamsPage();
-            showToast(targetTeam ? `تم تحويل INQ ${o.inquiry} إلى ${getTeamLabel(targetTeam)}` : `تم إلغاء إسناد INQ ${o.inquiry}`);
+            showToast(`${t('transferToLbl')} ${getTeamLabel(targetTeam)} — INQ ${o.inquiry}`);
         }
         function clearTeamDateFilter() {
             document.getElementById('teamDateFilter').value = '';
@@ -1930,21 +2210,23 @@
             const d = document.getElementById('teamDateFilter')?.value || '';
             const q = document.getElementById('teamInqSearch')?.value || '';
             const m1 = calcTeamMetrics('team1', d, q), m2 = calcTeamMetrics('team2', d, q);
+            const cur = t('currency');
             document.getElementById('teamsSummaryStats').innerHTML = `
-                <div class="card stat-box is-total"><div class="stat-label">إجمالي مهام الفرق</div><div class="stat-value">${m1.total + m2.total}</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">محصّل الفريق 1</div><div class="stat-value">${formatMoney(m1.collected)} ر.س</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">محصّل الفريق 2</div><div class="stat-value">${formatMoney(m2.collected)} ر.س</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">الإجمالي</div><div class="stat-value">${formatMoney(m1.collected + m2.collected)} ر.س</div></div>
+                <div class="card stat-box is-total"><div class="stat-label">${t('statTotalTeamTasks')}</div><div class="stat-value">${m1.total + m2.total}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">${t('statTeam1Collected')}</div><div class="stat-value">${formatMoney(m1.collected)} ${cur}</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">${t('statTeam2Collected')}</div><div class="stat-value">${formatMoney(m2.collected)} ${cur}</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">${t('totalLbl')}</div><div class="stat-value">${formatMoney(m1.collected + m2.collected)} ${cur}</div></div>
             `;
             document.getElementById('teamsGrid').innerHTML = ['team1', 'team2'].map(id => {
-                const t = teams[id], m = id === 'team1' ? m1 : m2;
+                const m = id === 'team1' ? m1 : m2;
+                const tName = id === 'team1' ? t('team1Full') : t('team2Full');
                 const otherTeam = id === 'team1' ? 'team2' : 'team1';
                 return `
                     <article class="card team-card ${id === 'team2' ? 'team-2' : ''}">
                         <div class="team-head">
                             <div>
-                                <h3 class="team-title">${escapeHtml(t.name)}</h3>
-                                <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">تأكيد الإسناد: ${m.confirmed}/${m.total} (${m.confirmRate}%) • الإنجاز: ${m.completionRate}%</div>
+                                <h3 class="team-title">${escapeHtml(tName)}</h3>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('confirmRateLbl')} ${m.confirmed}/${m.total} (${m.confirmRate}%) • ${t('completionRateLbl')} ${m.completionRate}%</div>
                             </div>
                             <div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div>
                         </div>
@@ -1955,23 +2237,23 @@
                                         <div>
                                             <strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}
                                             <div class="team-order-meta">
-                                                <span>الحالة: <strong>${escapeHtml(o.status)}</strong></span>
-                                                <span>التاريخ: <span dir="ltr">${escapeHtml(o.date)}</span></span>
-                                                <span>المبلغ: <strong>${formatMoney(o.amount)} ر.س</strong></span>
-                                                <span>الإسناد: <strong>${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'}</strong></span>
+                                                <span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span>
+                                                <span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span>
+                                                <span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span>
+                                                <span>${t('assignmentColon')} <strong>${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')}</strong></span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="team-order-actions">
-                                        <button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? 'إلغاء التأكيد' : 'تأكيد الإسناد'}</button>
-                                        ${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">إتمام الطلب</button>` : ''}
-                                        <button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">تحويل إلى ${getTeamLabel(otherTeam)}</button>
-                                        <button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">طباعة</button>
-                                        <button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">صورة</button>
-                                        <button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">كتابة</button>
+                                        <button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? t('cancelConfirmBtn') : t('confirmAssignBtn')}</button>
+                                        ${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}
+                                        <button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">${t('transferToLbl')} ${getTeamLabel(otherTeam)}</button>
+                                        <button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button>
+                                        <button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button>
+                                        <button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>
                                     </div>
                                 </div>
-                            `).join('') : '<div class="empty-box">لا توجد طلبات مسندة</div>'}
+                            `).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}
                         </div>
                     </article>
                 `;
@@ -1980,7 +2262,7 @@
         function shareTeamsDailySummary() {
             const d = document.getElementById('teamDateFilter').value || getTodayKey();
             const m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d);
-            sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} طلب | مكتمل ${m1.completed} | مؤكد ${m1.confirmed} | تقييم: ${m1.ratingLabel} (${formatMoney(m1.collected)} ر.س)\nالفريق 2: ${m2.total} طلب | مكتمل ${m2.completed} | مؤكد ${m2.confirmed} | تقييم: ${m2.ratingLabel} (${formatMoney(m2.collected)} ر.س)`);
+            sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nالفريق 2: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`);
         }
 
         function syncExpenseMonthFromToolbar() { document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value; renderExpenses(); }
@@ -1992,11 +2274,11 @@
             const c = document.getElementById('itemCountInput').value, p = document.getElementById('itemPriceInput').value;
             document.getElementById('itemTotalInput').value = (c === '' && p === '') ? '' : String(roundMoney((Number(c) || 0) * (Number(p) || 0)) || '');
         }
-        function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = I18N[currentLang].addItemBtn; document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
+        function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = t('addItemBtn'); document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
         function cancelDraftEdit() { clearDraftInputs(); }
         function addDraftItem() {
             const name = document.getElementById('itemNameInput').value.trim();
-            if (!name) { showToast('اكتب اسم المادة'); return; }
+            if (!name) { showToast(t('enterMaterialToast')); return; }
             const count = document.getElementById('itemCountInput').value === '' ? '' : Number(document.getElementById('itemCountInput').value);
             const price = document.getElementById('itemPriceInput').value === '' ? '' : Number(document.getElementById('itemPriceInput').value);
             const total = document.getElementById('itemTotalInput').value !== '' ? roundMoney(document.getElementById('itemTotalInput').value) : roundMoney((Number(count) || 0) * (Number(price) || 0));
@@ -2013,7 +2295,7 @@
             document.getElementById('itemPriceInput').value = it.price ?? '';
             document.getElementById('itemTotalInput').value = it.total ?? '';
             manualItemTotalTouched = true;
-            document.getElementById('addDraftItemBtn').textContent = 'تحديث البند';
+            document.getElementById('addDraftItemBtn').textContent = t('updateItemBtn');
             document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
         }
         function removeDraftItem(i) {
@@ -2022,16 +2304,17 @@
             renderDraftItems();
         }
         function renderDraftItems() {
-            document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${i})">تعديل</button><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${i})">حذف</button></div></td></tr>`).join('');
+            const cur = t('currency');
+            document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ${cur}</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${i})">${t('editShort')}</button><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${i})">${t('deleteShort')}</button></div></td></tr>`).join('');
             document.getElementById('draftCountSummary').textContent = String(draftItems.length);
             document.getElementById('draftQtySummary').textContent = formatQty(draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0));
-            document.getElementById('draftTotalSummary').textContent = `${formatMoney(draftItems.reduce((s, x) => s + (Number(x.total) || 0), 0))} ر.س`;
+            document.getElementById('draftTotalSummary').textContent = `${formatMoney(draftItems.reduce((s, x) => s + (Number(x.total) || 0), 0))} ${cur}`;
         }
         function resetExpenseForm() {
             document.getElementById('expenseForm').reset();
             document.getElementById('expEditId').value = '';
             document.getElementById('expDate').value = getTodayKey();
-            document.getElementById('expSubmitBtn').textContent = I18N[currentLang].saveAllBtn;
+            document.getElementById('expSubmitBtn').textContent = t('saveAllBtn');
             document.getElementById('expCancelEditBtn').style.display = 'none';
             draftItems = [];
             clearDraftInputs();
@@ -2049,16 +2332,16 @@
             draftItems = (e.items || []).map(it => ({ ...it }));
             clearDraftInputs();
             renderDraftItems();
-            document.getElementById('expSubmitBtn').textContent = 'حفظ التعديلات';
+            document.getElementById('expSubmitBtn').textContent = t('saveEditsBtn');
             document.getElementById('expCancelEditBtn').style.display = 'inline-block';
             document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            showToast('تم تحميل السند للتعديل');
+            showToast(t('loadedForEditToast'));
         }
         function handleSaveExpenseBatch(e) {
             e.preventDefault();
             const editId = document.getElementById('expEditId').value;
             const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
-            if (!booking || !draftItems.length) { showToast('أدخل INQ وأضف بنداً واحداً على الأقل'); return; }
+            if (!booking || !draftItems.length) { showToast(t('enterExpReqToast')); return; }
             const existing = editId ? expenses.find(x => x.id === editId) : null;
             const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
             const rec = {
@@ -2077,10 +2360,10 @@
                 const idx = expenses.findIndex(x => x.id === editId);
                 if (idx !== -1) expenses[idx] = rec;
                 else expenses.unshift(rec);
-                showToast('تم تحديث المصروف');
+                showToast(t('expUpdatedToast'));
             } else {
                 expenses.unshift(rec);
-                showToast('تم حفظ المصروف');
+                showToast(t('expSavedToast'));
             }
             saveExpenses(); renderExpenses(); resetExpenseForm();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
@@ -2090,32 +2373,33 @@
             expenses = expenses.filter(x => x.id !== id);
             saveExpenses(); renderExpenses();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            showToast('تم حذف المصروف');
+            showToast(t('expDeletedToast'));
         }
         function renderExpenses() {
             const m = document.getElementById('expMonthFilter')?.value || '';
             const q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
             const list = expenses.filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.invoiceNumber, e.supervisor, ...(e.items || []).map(it => it.name)].join(' ').toLowerCase().includes(q)));
             const sum = roundMoney(list.reduce((s, e) => s + e.total, 0));
-            document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box is-total"><div class="stat-label">السجلات</div><div class="stat-value">${list.length}</div></div><div class="card stat-box is-amount"><div class="stat-label">الإجمالي</div><div class="stat-value">${formatMoney(sum)} ر.س</div></div>`;
+            const cur = t('currency');
+            document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box is-total"><div class="stat-label">${t('statRecords')}</div><div class="stat-value">${list.length}</div></div><div class="card stat-box is-amount"><div class="stat-label">${t('totalLbl')}</div><div class="stat-value">${formatMoney(sum)} ${cur}</div></div>`;
             document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `
                 <tr>
                     <td>${i + 1}</td>
                     <td dir="ltr">${escapeHtml(e.date)}</td>
                     <td dir="ltr">${escapeHtml(e.booking)}</td>
-                    <td>${escapeHtml(e.paymentMethod || '—')}</td>
+                    <td>${escapeHtml(trPayment(e.paymentMethod))}</td>
                     <td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td>
                     <td dir="ltr">${formatQty(e.qty)}</td>
-                    <td dir="ltr">${formatMoney(e.total)} ر.س</td>
+                    <td dir="ltr">${formatMoney(e.total)} ${cur}</td>
                     <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
                     <td>${escapeHtml(e.supervisor || '—')}</td>
                     <td>
                         <div class="exp-row-actions">
-                            <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">طباعة</button>
-                            <button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">صورة</button>
-                            <button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">كتابة</button>
-                            <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">تعديل</button>
-                            <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">حذف</button>
+                            <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">${t('printShort')}</button>
+                            <button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">${t('imgShort')}</button>
+                            <button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">${t('textShort')}</button>
+                            <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">${t('editShort')}</button>
+                            <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">${t('deleteShort')}</button>
                         </div>
                     </td>
                 </tr>
@@ -2133,9 +2417,7 @@
             salesChartMode = mode;
             document.getElementById('salesModeDailyBtn').classList.toggle('active', mode === 'daily');
             document.getElementById('salesModeMonthlyBtn').classList.toggle('active', mode === 'monthly');
-            document.getElementById('salesChartSub').textContent = mode === 'daily'
-                ? 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء اليومية'
-                : 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء الشهرية';
+            document.getElementById('salesChartSub').textContent = mode === 'daily' ? t('salesSubDaily') : t('salesSubMonthly');
             renderAnalyticsPage();
         }
 
@@ -2154,20 +2436,20 @@
             const totalExpenses = roundMoney(filteredExpenses.reduce((s, e) => s + (Number(e.total) || 0), 0));
             const netProfit = roundMoney(totalSales - totalExpenses);
             const expenseRatio = totalSales > 0 ? Math.round((totalExpenses / totalSales) * 100) : 0;
+            const cur = t('currency');
 
             document.getElementById('analyticsKpiGrid').innerHTML = `
-                <div class="card stat-box is-total"><div class="stat-label">إجمالي المبيعات</div><div class="stat-value">${formatMoney(totalSales)} ر.س</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">إجمالي المصروفات</div><div class="stat-value">${formatMoney(totalExpenses)} ر.س</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">صافي الربح</div><div class="stat-value">${formatMoney(netProfit)} ر.س</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">نسبة المصروفات / المبيعات</div><div class="stat-value">${expenseRatio}%</div></div>
+                <div class="card stat-box is-total"><div class="stat-label">${t('statTotalSales')}</div><div class="stat-value">${formatMoney(totalSales)} ${cur}</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">${t('totalExpensesLbl')}</div><div class="stat-value">${formatMoney(totalExpenses)} ${cur}</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">${t('statNetProfit')}</div><div class="stat-value">${formatMoney(netProfit)} ${cur}</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">${t('statExpRatio')}</div><div class="stat-value">${expenseRatio}%</div></div>
             `;
 
-            document.getElementById('expensesCountPill').textContent = `${filteredExpenses.length} سند`;
-            document.getElementById('doughnutTotalCenter').textContent = `${formatMoney(totalExpenses)} ر.س`;
+            document.getElementById('expensesCountPill').textContent = `${filteredExpenses.length} ${t('voucherUnit')}`;
+            document.getElementById('doughnutTotalCenter').textContent = `${formatMoney(totalExpenses)} ${cur}`;
 
             if (typeof Chart === 'undefined') return;
 
-            /* 1) مؤشر المبيعات والإيرادات: أعمدة ملونة تلقائية مرتبطة ببيانات العملاء المسجلين */
             const salesMap = new Map();
             const countMap = new Map();
             filteredOrders.forEach(o => {
@@ -2181,10 +2463,10 @@
             const salesLabels = sortedKeys.length ? sortedKeys.map(k => {
                 if (salesChartMode === 'monthly' && k.includes('-')) {
                     const [y, m] = k.split('-');
-                    return `${MONTHS_AR[Number(m) - 1] || m} ${y}`;
+                    return `${t('months')[Number(m) - 1] || m} ${y}`;
                 }
                 return k.slice(5);
-            }) : ['لا توجد بيانات'];
+            }) : [t('noData')];
             const salesValues = sortedKeys.length ? sortedKeys.map(k => salesMap.get(k)) : [0];
 
             const barPalette = ['#1E3A8A', '#1D4ED8', '#2563EB', '#3B82F6', '#0EA5E9', '#172554', '#0284C7', '#60A5FA'];
@@ -2199,7 +2481,7 @@
                 data: {
                     labels: salesLabels,
                     datasets: [{
-                        label: 'المبيعات (ر.س)',
+                        label: `${t('statTotalSales')} (${cur})`,
                         data: salesValues,
                         backgroundColor: barColors,
                         hoverBackgroundColor: '#0F172A',
@@ -2227,8 +2509,8 @@
                                     const rawKey = sortedKeys[ctx.dataIndex];
                                     const cnt = rawKey ? (countMap.get(rawKey) || 0) : 0;
                                     return [
-                                        `المبلغ: ${formatMoney(ctx.parsed.y)} ر.س`,
-                                        `عدد العملاء / الطلبات: ${cnt}`
+                                        `${t('amountColon')} ${formatMoney(ctx.parsed.y)} ${cur}`,
+                                        `${t('ordersCountTooltip')} ${cnt}`
                                     ];
                                 }
                             }
@@ -2252,7 +2534,6 @@
                 }
             });
 
-            /* 2) توزيع المصروفات: يبقى كما هو (Doughnut Chart) ومترابط مع المصروفات */
             const payBuckets = [
                 { key: 'كاش', color: '#1E3A8A' },
                 { key: 'تحويل بنكي', color: '#1D4ED8' },
@@ -2268,7 +2549,7 @@
 
             const activeBuckets = payBuckets.filter(b => bucketTotals.get(b.key) > 0);
             const hasExpData = activeBuckets.length > 0;
-            const dLabels = hasExpData ? activeBuckets.map(b => b.key) : ['لا توجد مصروفات'];
+            const dLabels = hasExpData ? activeBuckets.map(b => trPayment(b.key)) : [t('noExpensesMsg')];
             const dValues = hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1];
             const dColors = hasExpData ? activeBuckets.map(b => b.color) : ['#E2E8F0'];
 
@@ -2304,7 +2585,7 @@
                             callbacks: {
                                 label: ctx => {
                                     const pct = totalExpenses > 0 ? Math.round((ctx.parsed / totalExpenses) * 100) : 0;
-                                    return `${ctx.label}: ${formatMoney(ctx.parsed)} ر.س (${pct}%)`;
+                                    return `${ctx.label}: ${formatMoney(ctx.parsed)} ${cur} (${pct}%)`;
                                 }
                             }
                         }
@@ -2317,18 +2598,16 @@
                     const val = bucketTotals.get(b.key);
                     const pct = totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0;
                     return `<div class="legend-item">
-                        <span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(b.key)}</span>
+                        <span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(trPayment(b.key))}</span>
                         <span dir="ltr" style="color:var(--primary-hover);">${pct}%</span>
                     </div>`;
                 }).join('')
-                : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">لا توجد مصروفات مسجلة في هذه الفترة</div>`;
+                : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">${t('noExpensesPeriod')}</div>`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadOrders(); loadTeams(); loadExpenses();
-            const today = getTodayKey(), [y, m] = curMonthKey.split('-').map(Number);
-            document.getElementById('selectedMonthLabel').textContent = `${MONTHS_AR[m - 1]} ${y}`;
-            document.getElementById('excelSelectedMonthLabel').textContent = `${MONTHS_AR[m - 1]} ${y}`;
+            const today = getTodayKey();
             document.getElementById('teamDateFilter').value = today;
             document.getElementById('expDate').value = today;
             document.getElementById('expToolbarMonth').value = curMonthKey;
@@ -2338,24 +2617,12 @@
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
             document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
-            document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('تم نسخ النص'); } catch (e) {} };
+            document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast(t('copiedToast')); } catch (e) {} };
 
             const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
-            if (I18N[savedLang]) {
-                currentLang = savedLang;
-                document.documentElement.lang = savedLang;
-                document.documentElement.dir = I18N[savedLang].dir;
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (I18N[savedLang][key]) el.textContent = I18N[savedLang][key];
-                });
-                document.querySelectorAll('.lang-btn').forEach(btn => {
-                    btn.classList.toggle('active', btn.getAttribute('data-lang') === savedLang);
-                });
-            }
-
+            setAppLanguage(savedLang, true);
             updateBackupCounts();
-            renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses(); initArchiveMotion();
+            initArchiveMotion();
         });
     </script>
 </body>
