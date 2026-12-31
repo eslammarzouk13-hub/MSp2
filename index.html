@@ -135,11 +135,14 @@
         @media (min-width: 900px) { .teams-grid { grid-template-columns: repeat(2, 1fr); } }
         .team-card { border-top: 5px solid var(--primary); }
         .team-card.team-2 { border-top-color: var(--blue-mid); }
-        .team-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+        .team-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
         .team-title { margin: 0; font-size: 18px; font-weight: 900; color: var(--primary-hover); }
         .rating-pill { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 900; background: var(--blue-soft); color: var(--primary); border: 1px solid var(--border-strong); white-space: nowrap; }
         .team-orders-list { margin-top: 14px; display: grid; gap: 10px; }
         .team-order-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-soft); }
+        .team-order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .team-order-meta { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; }
+        .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary); margin-top: 6px; border: 1px solid var(--border); }
 
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
@@ -429,6 +432,7 @@
                         <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
                         <button type="button" class="btn-soft btn-sm" onclick="clearTeamDateFilter()">عرض كل الأيام</button>
                         <button type="button" class="btn-primary btn-sm" onclick="shareTeamsDailySummary()">ملخص اليوم للجروب</button>
@@ -1263,16 +1267,62 @@
         }
         function deleteOrder(id) { orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); showToast('تم حذف الطلب'); }
 
-        function calcTeamMetrics(teamId, dateFilter = '') {
-            const list = orders.filter(o => o.assignedTeam === teamId && (!dateFilter || o.date === dateFilter));
-            const total = list.length, completed = list.filter(o => o.status === 'مكتمل').length;
+        function calcTeamMetrics(teamId, dateFilter = '', inqFilter = '') {
+            const q = String(inqFilter || '').trim().toLowerCase();
+            const list = orders.filter(o =>
+                o.assignedTeam === teamId &&
+                (!dateFilter || o.date === dateFilter) &&
+                (!q || String(o.inquiry || '').toLowerCase().includes(q))
+            );
+            const total = list.length;
+            const completed = list.filter(o => o.status === 'مكتمل').length;
+            const confirmed = list.filter(o => Boolean(o.teamConfirmed)).length;
             const collected = roundMoney(list.filter(o => o.status === 'مكتمل' || ['كاش','شبكة','تحويل بنكي'].includes(o.paymentMethod)).reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            return { list, total, completed, collected };
+            const completionRate = total ? Math.round((completed / total) * 100) : 0;
+            const confirmRate = total ? Math.round((confirmed / total) * 100) : 0;
+            const score = total ? Math.round(completionRate * 0.7 + confirmRate * 0.3) : 0;
+            const ratingLabel = !total ? 'بانتظار مهام' : score >= 85 ? 'ممتاز' : score >= 65 ? 'جيد جداً' : score >= 40 ? 'متوسط' : 'يحتاج متابعة';
+            return { list, total, completed, confirmed, collected, completionRate, confirmRate, ratingLabel };
         }
-        function clearTeamDateFilter() { document.getElementById('teamDateFilter').value = ''; renderTeamsPage(); }
+        function toggleTeamConfirm(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.teamConfirmed = !o.teamConfirmed;
+            saveOrders();
+            renderTeamsPage();
+            showToast(o.teamConfirmed ? `تم تأكيد إسناد INQ ${o.inquiry}` : `تم إلغاء تأكيد INQ ${o.inquiry}`);
+        }
+        function completeTeamOrderByInq(id) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.status = 'مكتمل';
+            o.teamConfirmed = true;
+            saveOrders();
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            showToast(`تم إتمام الطلب INQ ${o.inquiry}`);
+        }
+        function reassignTeamOrder(id, targetTeam) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            o.assignedTeam = targetTeam || '';
+            o.teamConfirmed = false;
+            saveOrders();
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            showToast(targetTeam ? `تم تحويل INQ ${o.inquiry} إلى ${getTeamLabel(targetTeam)}` : `تم إلغاء إسناد INQ ${o.inquiry}`);
+        }
+        function clearTeamDateFilter() {
+            document.getElementById('teamDateFilter').value = '';
+            document.getElementById('teamInqSearch').value = '';
+            renderTeamsPage();
+        }
         function renderTeamsPage() {
             const d = document.getElementById('teamDateFilter')?.value || '';
-            const m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d);
+            const q = document.getElementById('teamInqSearch')?.value || '';
+            const m1 = calcTeamMetrics('team1', d, q), m2 = calcTeamMetrics('team2', d, q);
             document.getElementById('teamsSummaryStats').innerHTML = `
                 <div class="card stat-box is-total"><div class="stat-label">إجمالي مهام الفرق</div><div class="stat-value">${m1.total + m2.total}</div></div>
                 <div class="card stat-box is-active"><div class="stat-label">محصّل الفريق 1</div><div class="stat-value">${formatMoney(m1.collected)} ر.س</div></div>
@@ -1281,13 +1331,49 @@
             `;
             document.getElementById('teamsGrid').innerHTML = ['team1', 'team2'].map(id => {
                 const t = teams[id], m = id === 'team1' ? m1 : m2;
-                return `<article class="card team-card ${id === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(t.name)}</h3></div><div class="rating-pill">مكتمل: ${m.completed}/${m.total}</div></div><div class="team-orders-list">${m.list.length ? m.list.map(o => `<div class="team-order-row"><strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)} (${escapeHtml(o.status)})</div>`).join('') : '<div class="empty-box">لا توجد طلبات مسندة</div>'}</div></article>`;
+                const otherTeam = id === 'team1' ? 'team2' : 'team1';
+                return `
+                    <article class="card team-card ${id === 'team2' ? 'team-2' : ''}">
+                        <div class="team-head">
+                            <div>
+                                <h3 class="team-title">${escapeHtml(t.name)}</h3>
+                                <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">تأكيد الإسناد: ${m.confirmed}/${m.total} (${m.confirmRate}%) • الإنجاز: ${m.completionRate}%</div>
+                            </div>
+                            <div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div>
+                        </div>
+                        <div class="team-orders-list">
+                            ${m.list.length ? m.list.map(o => `
+                                <div class="team-order-row">
+                                    <div class="team-order-top">
+                                        <div>
+                                            <strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}
+                                            <div class="team-order-meta">
+                                                <span>الحالة: <strong>${escapeHtml(o.status)}</strong></span>
+                                                <span>التاريخ: <span dir="ltr">${escapeHtml(o.date)}</span></span>
+                                                <span>المبلغ: <strong>${formatMoney(o.amount)} ر.س</strong></span>
+                                                <span>الإسناد: <strong>${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'}</strong></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="team-order-actions">
+                                        <button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? 'إلغاء التأكيد' : 'تأكيد الإسناد'}</button>
+                                        ${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">إتمام الطلب</button>` : ''}
+                                        <button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">تحويل إلى ${getTeamLabel(otherTeam)}</button>
+                                        <button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">طباعة</button>
+                                        <button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">صورة</button>
+                                        <button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">كتابة</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<div class="empty-box">لا توجد طلبات مسندة</div>'}
+                        </div>
+                    </article>
+                `;
             }).join('');
         }
         function shareTeamsDailySummary() {
             const d = document.getElementById('teamDateFilter').value || getTodayKey();
             const m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d);
-            sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} طلب (${formatMoney(m1.collected)} ر.س)\nالفريق 2: ${m2.total} طلب (${formatMoney(m2.collected)} ر.س)`);
+            sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} طلب | مكتمل ${m1.completed} | مؤكد ${m1.confirmed} | تقييم: ${m1.ratingLabel} (${formatMoney(m1.collected)} ر.س)\nالفريق 2: ${m2.total} طلب | مكتمل ${m2.completed} | مؤكد ${m2.confirmed} | تقييم: ${m2.ratingLabel} (${formatMoney(m2.collected)} ر.س)`);
         }
 
         function syncExpenseMonthFromToolbar() { document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value; renderExpenses(); }
