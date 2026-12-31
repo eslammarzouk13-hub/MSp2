@@ -380,7 +380,7 @@
                     </div>
                 </div>
 
-                <!-- زر تصدير شيت إكسل + تقويم الشهور فقط + إرسال واتساب -->
+                <!-- زر تصدير شيت إكسل + تقويم الشهور فقط -->
                 <div class="excel-export-bar" id="excelMonthBox">
                     <div class="excel-month-picker">
                         <div class="selected-date-readout" style="flex:1;cursor:pointer;" onclick="toggleExcelMonthPopover(event)">
@@ -399,7 +399,6 @@
                     </div>
                     <div class="excel-actions">
                         <button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()">تصدير شيت إكسل</button>
-                        <button type="button" class="btn-blue" onclick="sendOrdersExcelToWhatsApp()">إرسال للواتساب</button>
                     </div>
                 </div>
             </section>
@@ -918,12 +917,6 @@
             return base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey));
         }
 
-        function getExcelPeriodLabel() {
-            if (!excelSelectedMonthKey) return 'كل الشهور';
-            const [y, m] = excelSelectedMonthKey.split('-');
-            return `${MONTHS_AR[Number(m) - 1]} ${y}`;
-        }
-
         function exportOrdersExcelXlsx() {
             const rows = getExcelOrdersList();
             if (!rows.length) { showToast('لا توجد بيانات لتصديرها'); return; }
@@ -945,17 +938,6 @@
                 XLSX.writeFile(wb, `SP2_Clients_${suffix}.xlsx`);
                 showToast('تم تصدير شيت إكسل');
             }
-        }
-
-        // إرسال للواتساب بدون إجبار رقم العميل (لأي شخص أو جروب)
-        function sendOrdersExcelToWhatsApp() {
-            const rows = getExcelOrdersList();
-            if (!rows.length) { showToast('لا توجد بيانات'); return; }
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const lines = [`سجل عملاء SP2 (${getExcelPeriodLabel()})`, `العدد: ${rows.length} | الإجمالي: ${formatMoney(total)} ر.س`, '---'];
-            rows.forEach((o, i) => lines.push(`${i + 1}. INQ ${o.inquiry} | ${o.client} | ${o.date} | ${o.status} | ${formatMoney(o.amount)} ر.س`));
-            exportOrdersExcelXlsx();
-            sendWhatsAppTextOnly(lines.join('\n'));
         }
 
         function renderOrders() {
@@ -998,16 +980,16 @@
         }
 
         function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
+            const statusHtml = status ? `<div class="print-status-pill">الحالة: ${escapeHtml(status)}</div>` : '';
+            const inqHtml = inquiry ? `<div class="print-inq-box">${escapeHtml(inquiry)}</div>` : '';
+            const pillsRow = (statusHtml || inqHtml) ? `<div class="print-pills-row">${statusHtml}${inqHtml}</div>` : '';
             return `
                 <div class="print-brand-header">
                     <div class="print-logo-box">SP2</div>
                     <div class="print-center-title">${escapeHtml(title)}</div>
                 </div>
                 <div class="print-meta-bar">
-                    <div class="print-pills-row">
-                        <div class="print-status-pill">الحالة: ${escapeHtml(status || '—')}</div>
-                        <div class="print-inq-box">${escapeHtml(inquiry)}</div>
-                    </div>
+                    ${pillsRow}
                     <div class="print-sub-row">
                         <div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div>
                         <div>${escapeHtml(extraLeft)}</div>
@@ -1095,7 +1077,6 @@
             }
             downloadCurrentSnapshot();
         }
-        // إرسال نص للواتساب لأي شخص أو جروب بدون إجبار رقم العميل
         function sendWhatsAppTextOnly(text) {
             if (!text) return;
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
@@ -1122,7 +1103,7 @@
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
             const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
-            return `<div class="receipt-box is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: 'قيد التنفيذ', extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
+            return `<div class="receipt-box is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: '' })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
         }
         function renderTablePrint(rows, d = '') { if (!rows.length) { showToast('لا توجد طلبات للطباعة'); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, d); window.print(); }
         function printAll() { renderTablePrint(orders, getTodayKey()); }
