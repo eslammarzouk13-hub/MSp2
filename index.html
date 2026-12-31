@@ -157,6 +157,7 @@
             .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
             .form-grid-4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
         }
+        .auto-total-box { min-height: 42px; padding: 10px 12px; border-radius: 10px; background: var(--info-bg); border: 1px solid #99F6E4; color: var(--info-text); font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; }
         .date-picker-wrap { position: relative; }
         .date-picker-trigger { width: 100%; text-align: right; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
@@ -387,7 +388,7 @@
                     <div>
                         <h2 style="margin:0;font-size:18px;font-weight:900;">💸 تسجيل المصروفات (Material List - Form 1)</h2>
                         <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">
-                            أضف كل قطعة/بند في الجدول أدناه، ثم اضغط «حفظ كل البيانات» لتسجيلها في ملف الحجز بسجل المصروفات
+                            أضف بنود الفاتورة في الجدول أدناه، ثم اضغط «حفظ كل البيانات» لتسجيلها في ملف الحجز
                         </div>
                     </div>
                     <div class="exp-toolbar-group">
@@ -434,23 +435,23 @@
 
                     <!-- Draft Multi-Item Builder -->
                     <div class="items-builder-box">
-                        <div style="font-size:13px;font-weight:900;margin-bottom:10px;">📦 إضافة بنود / قطع المصروف (أضف كل قطعة ثم احفظ الكل من تحت)</div>
+                        <div style="font-size:13px;font-weight:900;margin-bottom:10px;">📦 بنود الفاتورة</div>
                         <div class="form-grid form-grid-4">
                             <div>
                                 <label class="field-label" for="itemNameInput">اسم المادة / القطعة</label>
                                 <input type="text" id="itemNameInput" placeholder="مثال: فلتر هواء">
                             </div>
                             <div>
-                                <label class="field-label" for="itemCountInput">الكمية (يدوي)</label>
-                                <input type="number" id="itemCountInput" step="0.01" min="0" placeholder="مثال: 5">
+                                <label class="field-label" for="itemCountInput">الكمية</label>
+                                <input type="number" id="itemCountInput" step="any" min="0" placeholder="مثال: 5" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
-                                <label class="field-label" for="itemPriceInput">المبلغ / سعر الوحدة (يدوي)</label>
-                                <input type="number" id="itemPriceInput" step="0.01" min="0" placeholder="0.00">
+                                <label class="field-label" for="itemPriceInput">المبلغ / سعر الوحدة</label>
+                                <input type="number" id="itemPriceInput" step="any" min="0" placeholder="0.00" oninput="updateDraftLiveCalc()">
                             </div>
                             <div>
-                                <label class="field-label" for="itemTotalInput">إجمالي البند (يدوي)</label>
-                                <input type="number" id="itemTotalInput" step="0.01" min="0" placeholder="0.00">
+                                <label class="field-label">إجمالي البند (تلقائي)</label>
+                                <div class="auto-total-box" id="draftItemAutoTotal">0.00 ر.س</div>
                             </div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
@@ -606,7 +607,7 @@
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div>
                         <label class="field-label" for="amountInput">💰 المبلغ / السعر</label>
-                        <input type="number" id="amountInput" step="0.01" min="0" required>
+                        <input type="number" id="amountInput" step="any" min="0" required>
                     </div>
                     <div>
                         <label class="field-label" for="paymentInput">💳 طريقة الدفع (اختياري)</label>
@@ -636,7 +637,6 @@
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                     <button type="button" class="btn-primary" id="printSavedClientBtn">🖨️ طباعة بيانات العميل</button>
                     <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">💬 واتساب</button>
-                    <button type="button" class="btn-teal" id="imageSavedClientBtn">🖼️ إرسال صورة</button>
                     <button type="button" class="btn-soft" onclick="closeModal()">✖️ إغلاق</button>
                 </div>
             </div>
@@ -735,6 +735,20 @@
             return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
         }
 
+        function roundMoney(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return 0;
+            return Math.round((n + Number.EPSILON) * 100) / 100;
+        }
+        function formatMoney(val) {
+            return roundMoney(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function formatQty(val) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return '0';
+            return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+        }
+
         let luxBannerTimeout = null;
         function showLuxuryBanner({ icon = '👑', title = 'تم تسجيل الطلب', sub = '', accent = '#0D9488' }) {
             const banner = document.getElementById('luxBanner');
@@ -799,17 +813,21 @@
 
         function normalizeExpenseRecord(e) {
             if (Array.isArray(e.items) && e.items.length) {
-                const total = e.items.reduce((s, it) => s + (Number(it.total) || 0), 0);
-                const qty = e.items.reduce((s, it) => s + (Number(it.count) || 0), 0);
-                return { ...e, items: e.items, total, qty };
+                const normalizedItems = e.items.map(it => {
+                    const countNum = (it.count === '' || it.count === undefined || it.count === null) ? '' : Number(it.count);
+                    const priceNum = (it.price === '' || it.price === undefined || it.price === null) ? '' : Number(it.price);
+                    const autoTotal = (countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : roundMoney(it.total);
+                    return { name: it.name || 'بند مصروف', count: countNum, price: priceNum, total: autoTotal };
+                });
+                const total = roundMoney(normalizedItems.reduce((s, it) => s + (Number(it.total) || 0), 0));
+                const qty = normalizedItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
+                return { ...e, items: normalizedItems, total, qty };
             }
-            const singleItem = {
-                name: e.material || 'بند مصروف',
-                count: e.count === '' || e.count === undefined ? '' : Number(e.count),
-                price: e.price === '' || e.price === undefined ? '' : Number(e.price),
-                total: Number(e.total) || 0
-            };
-            return { ...e, items: [singleItem], total: Number(e.total) || 0, qty: Number(e.count) || 0 };
+            const countNum = (e.count === '' || e.count === undefined) ? '' : Number(e.count);
+            const priceNum = (e.price === '' || e.price === undefined) ? '' : Number(e.price);
+            const total = (countNum !== '' && priceNum !== '') ? roundMoney(countNum * priceNum) : roundMoney(e.total);
+            const singleItem = { name: e.material || 'بند مصروف', count: countNum, price: priceNum, total };
+            return { ...e, items: [singleItem], total, qty: Number(countNum) || 0 };
         }
 
         function loadExpenses() {
@@ -942,12 +960,12 @@
         function renderStats() {
             const total = orders.length, inProgress = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length;
             const completed = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length;
-            const sum = orders.reduce((acc, o) => acc + (Number(o.amount) || 0), 0);
+            const sum = roundMoney(orders.reduce((acc, o) => acc + (Number(o.amount) || 0), 0));
             document.getElementById('statsGrid').innerHTML = `
                 <div class="card stat-box is-total"><div class="stat-label">📊 إجمالي الطلبات</div><div class="stat-value">${total}</div></div>
                 <div class="card stat-box is-active"><div class="stat-label">⚙️ قيد التنفيذ</div><div class="stat-value" style="color:var(--primary)">${inProgress}</div></div>
                 <div class="card stat-box is-done"><div class="stat-label">✅ المكتمل</div><div class="stat-value" style="color:var(--teal)">${completed}</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي المبلغ</div><div class="stat-value">${sum.toLocaleString('en-US')} ر.س</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي المبلغ</div><div class="stat-value">${formatMoney(sum)} ر.س</div></div>
             `;
         }
         function renderFilters() { document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${getStatusEmoji(f)} ${f}</button>`).join(''); }
@@ -975,13 +993,12 @@
                         <div class="order-desc">📝 ${escapeHtml(o.description)}</div>
                         <div class="order-footer">
                             <div>
-                                <div class="order-amount">💰 ${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</div>
+                                <div class="order-amount">💰 ${formatMoney(o.amount)} ر.س</div>
                                 ${o.paymentMethod ? `<div class="order-payment">${escapeHtml(formatPaymentText(o.paymentMethod))}</div>` : ''}
                             </div>
                             <div class="order-actions">
                                 <button type="button" class="btn-soft" onclick="printClient('${o.id}')">🖨️ طباعة</button>
                                 <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">💬 واتساب</button>
-                                <button type="button" class="btn-teal" onclick="sendClientImage('${o.id}')">🖼️ صورة</button>
                                 <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">✏️ تعديل</button>
                                 <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>
                             </div>
@@ -995,8 +1012,8 @@
         function calcTeamMetrics(teamId, dateFilter = '') {
             const teamOrders = orders.filter(o => o.assignedTeam === teamId && (!dateFilter || o.date === dateFilter));
             const total = teamOrders.length, confirmed = teamOrders.filter(o => o.teamConfirmed).length, completed = teamOrders.filter(o => o.status === 'مكتمل').length;
-            const collectedAmount = teamOrders.filter(o => o.status === 'مكتمل' || ['كاش','شبكة','تحويل بنكي'].includes(o.paymentMethod)).reduce((s, o) => s + (Number(o.amount) || 0), 0);
-            const totalAmount = teamOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0);
+            const collectedAmount = roundMoney(teamOrders.filter(o => o.status === 'مكتمل' || ['كاش','شبكة','تحويل بنكي'].includes(o.paymentMethod)).reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const totalAmount = roundMoney(teamOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0));
             const score = total ? Math.round(((completed / total) * 45 + (confirmed / total) * 20 + (totalAmount ? collectedAmount / totalAmount : 0) * 35)) : 0;
             const grade = total > 0 ? (score >= 90 ? 'ممتاز (A+)' : score >= 75 ? 'جيد جداً (A)' : score >= 55 ? 'جيد (B)' : 'يحتاج متابعة (C)') : '—';
             return { teamOrders, total, confirmed, completed, collectedAmount, totalAmount, score, grade };
@@ -1005,17 +1022,18 @@
         function renderTeamsPage() {
             const selectedDate = document.getElementById('teamDateFilter')?.value || '';
             const m1 = calcTeamMetrics('team1', selectedDate), m2 = calcTeamMetrics('team2', selectedDate);
+            const totalCollected = roundMoney(m1.collectedAmount + m2.collectedAmount);
             document.getElementById('teamsSummaryStats').innerHTML = `
                 <div class="card stat-box is-total"><div class="stat-label">👥 إجمالي مهام الفرق</div><div class="stat-value">${m1.total + m2.total}</div></div>
-                <div class="card stat-box is-active"><div class="stat-label">🔵 محصّل الفريق 1</div><div class="stat-value" style="color:var(--primary)">${m1.collectedAmount.toLocaleString('en-US')} ر.س</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">🟢 محصّل الفريق 2</div><div class="stat-value" style="color:var(--teal)">${m2.collectedAmount.toLocaleString('en-US')} ر.س</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي التحصيل</div><div class="stat-value">${(m1.collectedAmount + m2.collectedAmount).toLocaleString('en-US')} ر.س</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">🔵 محصّل الفريق 1</div><div class="stat-value" style="color:var(--primary)">${formatMoney(m1.collectedAmount)} ر.س</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">🟢 محصّل الفريق 2</div><div class="stat-value" style="color:var(--teal)">${formatMoney(m2.collectedAmount)} ر.س</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">💰 إجمالي التحصيل</div><div class="stat-value">${formatMoney(totalCollected)} ر.س</div></div>
             `;
             const renderCard = (teamId, m) => {
                 const t = teams[teamId];
                 const membersHtml = (t.members || []).map(mem => `<div class="member-item"><div><span class="member-role">${escapeHtml(mem.role)}:</span> <span>${escapeHtml(mem.name || 'غير محدد')}</span></div><div style="display:flex;gap:4px;"><button type="button" class="btn-soft btn-sm" onclick="editMemberName('${teamId}','${mem.id}')">✏️</button><button type="button" class="btn-danger btn-sm" onclick="removeMember('${teamId}','${mem.id}')">✖</button></div></div>`).join('');
-                const ordersHtml = m.teamOrders.length ? m.teamOrders.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>🔢 INQ: ${escapeHtml(o.inquiry)}</strong> — <span>${escapeHtml(o.client)}</span> <span class="${getBadgeClass(o.status)}" style="margin-right:6px;">${escapeHtml(formatStatusText(o.status))}</span></div><span class="confirm-badge ${o.teamConfirmed ? 'confirm-yes' : 'confirm-no'}">${o.teamConfirmed ? '✅ مؤكد للفريق' : '⏳ بانتظار التأكيد'}</span></div><div class="meta-list" style="margin-top:6px;"><div>📍 ${escapeHtml(o.address)} | 📅 <span dir="ltr">${escapeHtml(o.date)}</span> | 💰 <strong>${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</strong></div></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${!o.teamConfirmed ? `<button type="button" class="btn-primary btn-sm" onclick="confirmTeamOrder('${o.id}')">✔️ تأكيد الطلب</button>` : ''}${o.status !== 'مكتمل' ? `<button type="button" class="btn-teal btn-sm" onclick="completeTeamOrder('${o.id}')">✅ إتمام الطلب</button>` : ''}<button type="button" class="btn-soft btn-sm" onclick="switchOrderTeam('${o.id}','${teamId === 'team1' ? 'team2' : 'team1'}')">🔄 نقل لـ ${teamId === 'team1' ? 'فريق 2' : 'فريق 1'}</button><button type="button" class="btn-soft btn-sm" onclick="editOrder('${o.id}')">✏️ تعديل</button></div></div>`).join('') : `<div class="empty-box" style="padding:20px;">لا توجد طلبات مسندة لهذا الفريق ${selectedDate ? 'في هذا التاريخ' : ''}.</div>`;
-                return `<article class="card team-card ${teamId === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(t.name)}</h3><div class="team-lead">المسؤول: ${escapeHtml(t.lead || 'مشرف القسم')}</div></div><div class="rating-pill">⭐ التقييم: ${m.score}/100 (${escapeHtml(m.grade)})</div></div><div class="team-stats"><div class="team-mini-stat"><div class="team-mini-label">الطلبات</div><div class="team-mini-val">${m.total}</div></div><div class="team-mini-stat"><div class="team-mini-label">المؤكدة</div><div class="team-mini-val">${m.confirmed}</div></div><div class="team-mini-stat"><div class="team-mini-label">المكتملة</div><div class="team-mini-val">${m.completed}</div></div><div class="team-mini-stat"><div class="team-mini-label">المحصّل</div><div class="team-mini-val">${m.collectedAmount.toLocaleString('en-US')}</div></div></div><div class="members-box"><div class="members-head"><strong style="font-size:13px;">👷 أعضاء الفريق</strong><button type="button" class="btn-soft btn-sm" onclick="openMemberModal('${teamId}')">➕ إضافة عضو</button></div><div class="member-list">${membersHtml}</div></div><div style="margin-top:14px;font-size:13px;font-weight:800;">📦 طلبات الفريق حسب INQ</div><div class="team-orders-list">${ordersHtml}</div></article>`;
+                const ordersHtml = m.teamOrders.length ? m.teamOrders.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>🔢 INQ: ${escapeHtml(o.inquiry)}</strong> — <span>${escapeHtml(o.client)}</span> <span class="${getBadgeClass(o.status)}" style="margin-right:6px;">${escapeHtml(formatStatusText(o.status))}</span></div><span class="confirm-badge ${o.teamConfirmed ? 'confirm-yes' : 'confirm-no'}">${o.teamConfirmed ? '✅ مؤكد للفريق' : '⏳ بانتظار التأكيد'}</span></div><div class="meta-list" style="margin-top:6px;"><div>📍 ${escapeHtml(o.address)} | 📅 <span dir="ltr">${escapeHtml(o.date)}</span> | 💰 <strong>${formatMoney(o.amount)} ر.س</strong></div></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${!o.teamConfirmed ? `<button type="button" class="btn-primary btn-sm" onclick="confirmTeamOrder('${o.id}')">✔️ تأكيد الطلب</button>` : ''}${o.status !== 'مكتمل' ? `<button type="button" class="btn-teal btn-sm" onclick="completeTeamOrder('${o.id}')">✅ إتمام الطلب</button>` : ''}<button type="button" class="btn-soft btn-sm" onclick="switchOrderTeam('${o.id}','${teamId === 'team1' ? 'team2' : 'team1'}')">🔄 نقل لـ ${teamId === 'team1' ? 'فريق 2' : 'فريق 1'}</button><button type="button" class="btn-soft btn-sm" onclick="editOrder('${o.id}')">✏️ تعديل</button></div></div>`).join('') : `<div class="empty-box" style="padding:20px;">لا توجد طلبات مسندة لهذا الفريق ${selectedDate ? 'في هذا التاريخ' : ''}.</div>`;
+                return `<article class="card team-card ${teamId === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(t.name)}</h3><div class="team-lead">المسؤول: ${escapeHtml(t.lead || 'مشرف القسم')}</div></div><div class="rating-pill">⭐ التقييم: ${m.score}/100 (${escapeHtml(m.grade)})</div></div><div class="team-stats"><div class="team-mini-stat"><div class="team-mini-label">الطلبات</div><div class="team-mini-val">${m.total}</div></div><div class="team-mini-stat"><div class="team-mini-label">المؤكدة</div><div class="team-mini-val">${m.confirmed}</div></div><div class="team-mini-stat"><div class="team-mini-label">المكتملة</div><div class="team-mini-val">${m.completed}</div></div><div class="team-mini-stat"><div class="team-mini-label">المحصّل</div><div class="team-mini-val">${formatMoney(m.collectedAmount)}</div></div></div><div class="members-box"><div class="members-head"><strong style="font-size:13px;">👷 أعضاء الفريق</strong><button type="button" class="btn-soft btn-sm" onclick="openMemberModal('${teamId}')">➕ إضافة عضو</button></div><div class="member-list">${membersHtml}</div></div><div style="margin-top:14px;font-size:13px;font-weight:800;">📦 طلبات الفريق حسب INQ</div><div class="team-orders-list">${ordersHtml}</div></article>`;
             };
             document.getElementById('teamsGrid').innerHTML = renderCard('team1', m1) + renderCard('team2', m2);
         }
@@ -1030,11 +1048,12 @@
         function shareTeamsDailySummary() {
             const dateFilter = document.getElementById('teamDateFilter').value || getTodayKey();
             const m1 = calcTeamMetrics('team1', dateFilter), m2 = calcTeamMetrics('team2', dateFilter);
-            const text = [`📊 *ملخص أداء فرق SP2 — التاريخ: ${dateFilter}*`, `🔵 *الفريق 1:* ${m1.total} طلب | مؤكد: ${m1.confirmed} | مكتمل: ${m1.completed} | محصّل: ${m1.collectedAmount.toLocaleString('en-US')} ر.س | تقييم: ${m1.score}/100 (${m1.grade})`, `🟢 *الفريق 2:* ${m2.total} طلب | مؤكد: ${m2.confirmed} | مكتمل: ${m2.completed} | محصّل: ${m2.collectedAmount.toLocaleString('en-US')} ر.س | تقييم: ${m2.score}/100 (${m2.grade})`, `💰 *إجمالي التحصيل:* ${(m1.collectedAmount + m2.collectedAmount).toLocaleString('en-US')} ر.س`].join('\n');
+            const totalCollected = roundMoney(m1.collectedAmount + m2.collectedAmount);
+            const text = [`📊 *ملخص أداء فرق SP2 — التاريخ: ${dateFilter}*`, `🔵 *الفريق 1:* ${m1.total} طلب | مؤكد: ${m1.confirmed} | مكتمل: ${m1.completed} | محصّل: ${formatMoney(m1.collectedAmount)} ر.س | تقييم: ${m1.score}/100 (${m1.grade})`, `🟢 *الفريق 2:* ${m2.total} طلب | مؤكد: ${m2.confirmed} | مكتمل: ${m2.completed} | محصّل: ${formatMoney(m2.collectedAmount)} ر.س | تقييم: ${m2.score}/100 (${m2.grade})`, `💰 *إجمالي التحصيل:* ${formatMoney(totalCollected)} ر.س`].join('\n');
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
 
-        // ==================== EXPENSES PAGE LOGIC (MULTI-ITEM BATCH) ====================
+        // ==================== EXPENSES PAGE LOGIC (AUTO ITEM TOTAL + DECIMALS) ====================
         function syncExpenseMonthFromToolbar() {
             document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value;
             renderExpenses();
@@ -1049,31 +1068,41 @@
             renderExpenses();
         }
 
+        function computeDraftItemTotal() {
+            const countRaw = document.getElementById('itemCountInput').value;
+            const priceRaw = document.getElementById('itemPriceInput').value;
+            if (countRaw === '' || priceRaw === '') return 0;
+            return roundMoney(Number(countRaw) * Number(priceRaw));
+        }
+
+        function updateDraftLiveCalc() {
+            const total = computeDraftItemTotal();
+            document.getElementById('draftItemAutoTotal').textContent = `${formatMoney(total)} ر.س`;
+        }
+
         function clearDraftInputs() {
             document.getElementById('itemNameInput').value = '';
             document.getElementById('itemCountInput').value = '';
             document.getElementById('itemPriceInput').value = '';
-            document.getElementById('itemTotalInput').value = '';
             editingDraftIndex = -1;
             document.getElementById('addDraftItemBtn').textContent = '➕ إضافة البند للجدول';
             document.getElementById('cancelDraftEditBtn').style.display = 'none';
+            updateDraftLiveCalc();
         }
 
         function addDraftItem() {
             const name = document.getElementById('itemNameInput').value.trim();
             const countRaw = document.getElementById('itemCountInput').value;
             const priceRaw = document.getElementById('itemPriceInput').value;
-            const totalRaw = document.getElementById('itemTotalInput').value;
 
             if (!name) { showToast('⚠️ اكتب اسم المادة أو القطعة أولاً'); return; }
-            if (totalRaw === '') { showToast('⚠️ اكتب إجمالي البند (يدوي)'); return; }
+            if (countRaw === '' || priceRaw === '') { showToast('⚠️ اكتب الكمية والمبلغ / سعر الوحدة'); return; }
 
-            const item = {
-                name,
-                count: countRaw === '' ? '' : Number(countRaw),
-                price: priceRaw === '' ? '' : Number(priceRaw),
-                total: Number(totalRaw) || 0
-            };
+            const count = Number(countRaw);
+            const price = Number(priceRaw);
+            const total = roundMoney(count * price);
+
+            const item = { name, count, price, total };
 
             if (editingDraftIndex >= 0 && editingDraftIndex < draftItems.length) {
                 draftItems[editingDraftIndex] = item;
@@ -1091,10 +1120,10 @@
             document.getElementById('itemNameInput').value = it.name || '';
             document.getElementById('itemCountInput').value = it.count === '' ? '' : it.count;
             document.getElementById('itemPriceInput').value = it.price === '' ? '' : it.price;
-            document.getElementById('itemTotalInput').value = it.total ?? '';
             editingDraftIndex = idx;
             document.getElementById('addDraftItemBtn').textContent = '💾 تحديث البند';
             document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
+            updateDraftLiveCalc();
         }
 
         function cancelDraftEdit() { clearDraftInputs(); }
@@ -1113,27 +1142,30 @@
                 empty.style.display = 'block';
             } else {
                 empty.style.display = 'none';
-                tbody.innerHTML = draftItems.map((it, idx) => `
-                    <tr>
-                        <td>${idx + 1}</td>
-                        <td><strong>${escapeHtml(it.name)}</strong></td>
-                        <td>${it.count === '' || it.count === undefined ? '—' : Number(it.count)}</td>
-                        <td>${it.price === '' || it.price === undefined ? '—' : `${Number(it.price).toLocaleString('en-US')} ر.س`}</td>
-                        <td style="font-weight:800;color:var(--teal);">${(Number(it.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</td>
-                        <td>
-                            <div style="display:flex;gap:4px;">
-                                <button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${idx})">✏️</button>
-                                <button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${idx})">🗑️</button>
-                            </div>
-                        </td>
-                    </tr>
-                `).join('');
+                tbody.innerHTML = draftItems.map((it, idx) => {
+                    const itemTotal = (it.count !== '' && it.price !== '') ? roundMoney(Number(it.count) * Number(it.price)) : roundMoney(it.total);
+                    return `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td><strong>${escapeHtml(it.name)}</strong></td>
+                            <td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td>
+                            <td dir="ltr">${it.price === '' || it.price === undefined ? '—' : `${formatMoney(it.price)} ر.س`}</td>
+                            <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(itemTotal)} ر.س</td>
+                            <td>
+                                <div style="display:flex;gap:4px;">
+                                    <button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${idx})">✏️</button>
+                                    <button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${idx})">🗑️</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
             }
             const qtySum = draftItems.reduce((s, it) => s + (Number(it.count) || 0), 0);
-            const totalSum = draftItems.reduce((s, it) => s + (Number(it.total) || 0), 0);
+            const totalSum = roundMoney(draftItems.reduce((s, it) => s + ((it.count !== '' && it.price !== '') ? roundMoney(Number(it.count) * Number(it.price)) : roundMoney(it.total)), 0));
             document.getElementById('draftCountSummary').textContent = String(draftItems.length);
-            document.getElementById('draftQtySummary').textContent = qtySum.toLocaleString('en-US');
-            document.getElementById('draftTotalSummary').textContent = `${totalSum.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
+            document.getElementById('draftQtySummary').textContent = formatQty(qtySum);
+            document.getElementById('draftTotalSummary').textContent = `${formatMoney(totalSum)} ر.س`;
         }
 
         function resetExpenseForm() {
@@ -1155,13 +1187,13 @@
             }
             const editId = document.getElementById('expEditId').value;
             const existing = editId ? expenses.find(x => x.id === editId) : null;
-            const itemsCopy = draftItems.map(it => ({
-                name: it.name,
-                count: it.count === '' ? '' : Number(it.count),
-                price: it.price === '' ? '' : Number(it.price),
-                total: Number(it.total) || 0
-            }));
-            const total = itemsCopy.reduce((s, it) => s + (Number(it.total) || 0), 0);
+            const itemsCopy = draftItems.map(it => {
+                const count = it.count === '' ? '' : Number(it.count);
+                const price = it.price === '' ? '' : Number(it.price);
+                const total = (count !== '' && price !== '') ? roundMoney(count * price) : roundMoney(it.total);
+                return { name: it.name, count, price, total };
+            });
+            const total = roundMoney(itemsCopy.reduce((s, it) => s + (Number(it.total) || 0), 0));
             const qty = itemsCopy.reduce((s, it) => s + (Number(it.count) || 0), 0);
 
             const record = {
@@ -1189,7 +1221,7 @@
             showLuxuryBanner({
                 icon: '💸',
                 title: editId ? 'تم تحديث ملف المصروف' : 'تم حفظ كل البيانات',
-                sub: `حجز: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${total.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`,
+                sub: `حجز: ${record.booking} — ${itemsCopy.length} بنود — الإجمالي: ${formatMoney(total)} ر.س`,
                 accent: '#0D9488'
             });
         }
@@ -1229,22 +1261,22 @@
 
         function renderExpenses() {
             const list = getFilteredExpenses();
-            const totalSum = list.reduce((s, e) => s + (Number(e.total) || 0), 0);
+            const totalSum = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
             const totalItems = list.reduce((s, e) => s + e.items.length, 0);
             const totalQty = list.reduce((s, e) => s + (Number(e.qty) || 0), 0);
 
             document.getElementById('expensesStatsGrid').innerHTML = `
                 <div class="card stat-box is-total"><div class="stat-label">📁 ملفات الحجوزات</div><div class="stat-value">${list.length}</div></div>
                 <div class="card stat-box is-active"><div class="stat-label">📦 إجمالي البنود</div><div class="stat-value" style="color:var(--primary)">${totalItems}</div></div>
-                <div class="card stat-box is-done"><div class="stat-label">🔢 مجموع الكميات</div><div class="stat-value" style="color:var(--teal)">${totalQty.toLocaleString('en-US')}</div></div>
-                <div class="card stat-box is-amount"><div class="stat-label">💸 إجمالي المصروفات</div><div class="stat-value">${totalSum.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">🔢 مجموع الكميات</div><div class="stat-value" style="color:var(--teal)">${formatQty(totalQty)}</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">💸 إجمالي المصروفات</div><div class="stat-value">${formatMoney(totalSum)} ر.س</div></div>
             `;
 
             const tbody = document.getElementById('expensesTableBody'), empty = document.getElementById('expensesEmptyState');
             if (!list.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
             tbody.innerHTML = list.map((e, idx) => {
-                const itemsHtml = `<ul class="items-mini-list">${e.items.map(it => `<li><strong>${escapeHtml(it.name)}</strong>${it.count !== '' && it.count !== undefined ? ` (${Number(it.count)})` : ''}${it.price !== '' && it.price !== undefined ? ` × ${Number(it.price).toLocaleString('en-US')}` : ''} = <strong>${(Number(it.total) || 0).toLocaleString('en-US')}</strong></li>`).join('')}</ul>`;
+                const itemsHtml = `<ul class="items-mini-list">${e.items.map(it => `<li><strong>${escapeHtml(it.name)}</strong>${it.count !== '' && it.count !== undefined ? ` (${formatQty(it.count)})` : ''}${it.price !== '' && it.price !== undefined ? ` × ${formatMoney(it.price)}` : ''} = <strong>${formatMoney(it.total)}</strong></li>`).join('')}</ul>`;
                 return `
                     <tr>
                         <td>${idx + 1}</td>
@@ -1252,14 +1284,13 @@
                         <td dir="ltr"><strong>${escapeHtml(e.booking)}</strong></td>
                         <td>${escapeHtml(formatPaymentText(e.paymentMethod))}</td>
                         <td>${itemsHtml}</td>
-                        <td>${(Number(e.qty) || 0).toLocaleString('en-US')}</td>
-                        <td style="font-weight:800;color:var(--teal);">${(Number(e.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</td>
+                        <td dir="ltr">${formatQty(e.qty)}</td>
+                        <td dir="ltr" style="font-weight:800;color:var(--teal);">${formatMoney(e.total)} ر.س</td>
                         <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
                         <td>${escapeHtml(e.supervisor || '—')}</td>
                         <td>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;">
                                 <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">🖨️</button>
-                                <button type="button" class="btn-teal btn-sm" onclick="sendExpenseImage('${e.id}')">🖼️ صورة</button>
                                 <button type="button" class="btn-whatsapp btn-sm" onclick="shareExpenseWhatsApp('${e.id}')">💬</button>
                                 <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">✏️</button>
                                 <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">🗑️</button>
@@ -1277,9 +1308,9 @@
                 <tr>
                     <td>${i + 1}</td>
                     <td>${escapeHtml(it.name)}</td>
-                    <td>${it.count === '' || it.count === undefined ? '—' : Number(it.count)}</td>
-                    <td>${it.price === '' || it.price === undefined ? '—' : Number(it.price).toLocaleString('en-US')}</td>
-                    <td><strong>${(Number(it.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</strong></td>
+                    <td dir="ltr">${it.count === '' || it.count === undefined ? '—' : formatQty(it.count)}</td>
+                    <td dir="ltr">${it.price === '' || it.price === undefined ? '—' : formatMoney(it.price)}</td>
+                    <td dir="ltr"><strong>${formatMoney(it.total)} ر.س</strong></td>
                 </tr>
             `).join('');
             const headerHtml = buildPrintHeader({
@@ -1301,7 +1332,7 @@
                                 <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
                                 <tr><th>رقم الفاتورة (Invoice N)</th><td dir="ltr" style="text-align:right;">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
                                 <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
-                                <tr><th>الإجمالي الكلي</th><td style="font-weight:900;color:#0F766E;">${(Number(e.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</td></tr>
+                                <tr><th>الإجمالي الكلي</th><td dir="ltr" style="text-align:right;font-weight:900;color:#0F766E;">${formatMoney(e.total)} ر.س</td></tr>
                             </tbody>
                         </table>
                         <table class="table-report">
@@ -1319,15 +1350,15 @@
             const list = getFilteredExpenses();
             if (!list.length) { showToast('⚠️ لا توجد مصروفات للطباعة في هذا الشهر'); return; }
             const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
-            const total = list.reduce((s, e) => s + (Number(e.total) || 0), 0);
+            const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
             const rows = list.map((e, i) => `
                 <tr>
                     <td>${i + 1}</td>
                     <td dir="ltr">${escapeHtml(e.date)}</td>
                     <td dir="ltr">${escapeHtml(e.booking)}</td>
                     <td>${escapeHtml(e.paymentMethod || '—')}</td>
-                    <td>${e.items.map(it => `${escapeHtml(it.name)} (${it.count === '' ? '—' : it.count} × ${it.price === '' ? '—' : it.price} = ${it.total})`).join('<br>')}</td>
-                    <td><strong>${(Number(e.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong></td>
+                    <td>${e.items.map(it => `${escapeHtml(it.name)} (${it.count === '' ? '—' : formatQty(it.count)} × ${it.price === '' ? '—' : formatMoney(it.price)} = ${formatMoney(it.total)})`).join('<br>')}</td>
+                    <td dir="ltr"><strong>${formatMoney(e.total)}</strong></td>
                     <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
                     <td>${escapeHtml(e.supervisor || '—')}</td>
                 </tr>
@@ -1337,7 +1368,7 @@
                 inspectionDate: monthLabel === 'كل الأشهر' ? getTodayKey() : `${monthLabel}-01`,
                 status: 'معاينة',
                 badgeText: `🗓️ ${monthLabel}`,
-                extraLeft: `العدد: ${list.length} — الإجمالي: ${total.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`
+                extraLeft: `العدد: ${list.length} — الإجمالي: ${formatMoney(total)} ر.س`
             });
             document.getElementById('printArea').innerHTML = `
                 <div class="receipt-box status-new" style="max-width:100%;min-height:auto;">
@@ -1359,69 +1390,18 @@
         function shareExpenseWhatsApp(id) {
             const raw = expenses.find(x => x.id === id); if (!raw) return;
             const e = normalizeExpenseRecord(raw);
-            const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : it.count} | مبلغ: ${it.price === '' ? '—' : it.price} | إجمالي: ${it.total}`);
+            const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي: ${formatMoney(it.total)}`);
             const text = [
                 `💸 *سند مصروفات (Material List) - قسم SP2*`,
                 `📅 *التاريخ:* ${e.date}`,
                 `🔢 *رقم الحجز:* ${e.booking}`,
                 e.paymentMethod ? `${getPaymentEmoji(e.paymentMethod)} *طريقة الدفع:* ${e.paymentMethod}` : '',
                 `📦 *البنود:*\n${itemsLines.join('\n')}`,
-                `🧮 *الإجمالي الكلي:* ${(Number(e.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`,
+                `🧮 *الإجمالي الكلي:* ${formatMoney(e.total)} ر.س`,
                 e.invoiceNumber ? `🧾 *رقم الفاتورة:* ${e.invoiceNumber}` : '',
                 e.supervisor ? `🛡️ *المشرف:* ${e.supervisor}` : ''
             ].filter(Boolean).join('\n');
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-        }
-
-        function buildExpenseImageCanvas(raw) {
-            const e = normalizeExpenseRecord(raw);
-            const width = 1120, height = 1520, canvas = document.createElement('canvas');
-            canvas.width = width; canvas.height = height; const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, width, height);
-            const pad = 36, boxX = pad, boxY = pad, boxW = width - pad * 2, boxH = height - pad * 2;
-            ctx.save(); ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.clip();
-            ctx.fillStyle = '#0F766E'; ctx.fillRect(boxX, boxY, boxW, 165);
-            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(boxX + 42, boxY + 46, 136, 72, 18); ctx.fill();
-            ctx.fillStyle = '#0F766E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 34px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText('SP2', boxX + 110, boxY + 83);
-            ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'right'; ctx.font = '800 38px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText('سند مصروفات (Material List)', boxX + boxW - 42, boxY + 83);
-
-            const itemsSummary = e.items.map((it, i) => `${i + 1}) ${it.name} — كمية: ${it.count === '' ? '—' : it.count} — مبلغ: ${it.price === '' ? '—' : it.price} — إجمالي: ${it.total}`).join('\n');
-            const rows = [
-                ['التاريخ (Date)', String(e.date || '')],
-                ['رقم الحجز (Booking N)', String(e.booking || '')],
-                ['طريقة الدفع', String(e.paymentMethod || '—')],
-                ['البنود / المواد', itemsSummary],
-                ['الإجمالي الكلي', `${(Number(e.total) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`],
-                ['رقم الفاتورة (Invoice N)', String(e.invoiceNumber || '—')],
-                ['اسم المشرف', String(e.supervisor || '—')]
-            ];
-            const tableX = boxX + 42, tableW = boxW - 84, labelW = 340; let curY = boxY + 215; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-            for (const [label, value] of rows) {
-                const valLines = wrapCanvasLines(ctx, value, tableW - labelW - 44), rowH = Math.max(84, valLines.length * 40 + 30);
-                ctx.fillStyle = '#F8FAFC'; ctx.fillRect(tableX + tableW - labelW, curY, labelW, rowH);
-                ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(tableX + tableW - labelW, curY, labelW, rowH);
-                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tableX, curY, tableW - labelW, rowH); ctx.strokeRect(tableX, curY, tableW - labelW, rowH);
-                ctx.fillStyle = '#0F172A'; ctx.font = '800 26px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText(label, tableX + tableW - 22, curY + 24);
-                ctx.fillStyle = label.includes('الإجمالي') ? '#0F766E' : '#0F172A';
-                ctx.font = label.includes('الإجمالي') ? '900 28px system-ui, Tahoma, Arial, sans-serif' : '600 26px system-ui, Tahoma, Arial, sans-serif';
-                valLines.forEach((line, idx) => ctx.fillText(line, tableX + tableW - labelW - 22, curY + 24 + idx * 40)); curY += rowH;
-            }
-            ctx.restore(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.stroke();
-            return canvas;
-        }
-
-        async function sendExpenseImage(id) {
-            const raw = expenses.find(x => x.id === id); if (!raw) return;
-            const canvas = buildExpenseImageCanvas(raw), blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-            if (!blob) { showToast('⚠️ تعذر إنشاء الصورة'); return; }
-            const file = new File([blob], `SP2-Expense-${raw.booking || 'item'}.png`, { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                try { await navigator.share({ files: [file], title: `مصروف حجز ${raw.booking}` }); return; }
-                catch (err) { if (err && err.name === 'AbortError') return; }
-            }
-            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = file.name;
-            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-            showToast('🖼️ تم حفظ صورة المصروف للواتساب');
         }
 
         function exportExpensesCsv() {
@@ -1432,7 +1412,7 @@
             const rows = [];
             for (const e of list) {
                 for (const it of e.items) {
-                    rows.push([e.date, e.booking, e.paymentMethod, it.name, it.count, it.price, it.total, e.total, e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+                    rows.push([e.date, e.booking, e.paymentMethod, it.name, it.count, it.price, roundMoney(it.total), roundMoney(e.total), e.invoiceNumber, e.supervisor].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
                 }
             }
             const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
@@ -1476,7 +1456,7 @@
                 teamConfirmed: teamChanged ? false : Boolean(existing && existing.teamConfirmed),
                 client: document.getElementById('clientInput').value.trim(), date: document.getElementById('dateInput').value.trim(),
                 address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(),
-                description: document.getElementById('descInput').value.trim(), amount: Number(document.getElementById('amountInput').value) || 0,
+                description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value),
                 paymentMethod: document.getElementById('paymentInput').value || '',
                 invoiceTime: existing && existing.invoiceTime ? existing.invoiceTime : new Date().toISOString()
             };
@@ -1488,12 +1468,11 @@
             document.getElementById('luxurySeal').textContent = emoji; document.getElementById('luxuryMainTitle').textContent = mainTitle;
             document.getElementById('luxuryStatusLine').textContent = `${emoji} ${confirmText}${teamText ? ` • ${teamText}` : ''}`;
             document.getElementById('luxuryConfirmCard').style.background = `linear-gradient(145deg, #0F172A 0%, #1E293B 55%, ${theme.main} 100%)`;
-            document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">🔢 INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">👤 ${escapeHtml(record.client)}</div><div class="luxury-meta-item">📅 ${escapeHtml(record.date)}</div><div class="luxury-meta-item">💰 ${(Number(record.amount) || 0).toLocaleString('en-US')} ر.س</div>`;
+            document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">🔢 INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">👤 ${escapeHtml(record.client)}</div><div class="luxury-meta-item">📅 ${escapeHtml(record.date)}</div><div class="luxury-meta-item">💰 ${formatMoney(record.amount)} ر.س</div>`;
             showLuxuryBanner({ icon: emoji, title: `${mainTitle} • ${confirmText}`, sub: `INQ: ${record.inquiry} — ${record.client}${teamText ? ` (${teamText})` : ''}`, accent: theme.main });
             document.getElementById('orderForm').style.display = 'none'; document.getElementById('saveSuccessBox').style.display = 'block';
             document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
             document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
-            document.getElementById('imageSavedClientBtn').onclick = () => sendClientImage(record.id);
         }
         function deleteOrder(id) {
             const target = orders.find(x => x.id === id); orders = orders.filter(x => x.id !== id);
@@ -1502,69 +1481,20 @@
         }
 
         function buildClientWhatsAppText(o) {
-            const lines = [`⚡ *تقرير زيارة ميدانية - قسم SP2*`, `🔢 *INQ:* ${o.inquiry}`, `${getStatusEmoji(o.status)} *حالة الطلب:* ${o.status} (${getStatusConfirmLabel(o.status)})`, `📅 *تاريخ الزيارة:* ${o.date}`, `⏰ *الوقت:* ${formatEnglish12HourTime(o.invoiceTime)}`, `👤 *اسم العميل:* ${o.client}`, `📱 *رقم الجوال:* ${o.phone}`, `📍 *العنوان:* ${o.address}`, `📝 *نوع الخدمة / تفاصيل العمل:* ${o.description}`, `💰 *المبلغ / السعر:* ${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س`];
+            const lines = [`⚡ *تقرير زيارة ميدانية - قسم SP2*`, `🔢 *INQ:* ${o.inquiry}`, `${getStatusEmoji(o.status)} *حالة الطلب:* ${o.status} (${getStatusConfirmLabel(o.status)})`, `📅 *تاريخ الزيارة:* ${o.date}`, `⏰ *الوقت:* ${formatEnglish12HourTime(o.invoiceTime)}`, `👤 *اسم العميل:* ${o.client}`, `📱 *رقم الجوال:* ${o.phone}`, `📍 *العنوان:* ${o.address}`, `📝 *نوع الخدمة / تفاصيل العمل:* ${o.description}`, `💰 *المبلغ / السعر:* ${formatMoney(o.amount)} ر.س`];
             if (o.assignedTeam) lines.push(`👥 *الفريق المسند:* ${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})`);
             if (o.paymentMethod) lines.push(`${getPaymentEmoji(o.paymentMethod)} *طريقة الدفع:* ${o.paymentMethod}`);
             lines.push(`🛡️ تم بواسطة مشرف القسم`); return lines.join('\n');
         }
         function normalizeWhatsAppPhone(phone) { let d = String(phone || '').replace(/[^0-9]/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('05') && d.length === 10) d = '966' + d.slice(1); return d; }
         function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (!o) return; const text = encodeURIComponent(buildClientWhatsAppText(o)), phone = normalizeWhatsAppPhone(o.phone); window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, '_blank', 'noopener'); }
-        function wrapCanvasLines(ctx, text, maxWidth) {
-            const lines = [];
-            for (const para of String(text || '').split('\n')) {
-                const words = para.split(/\s+/).filter(Boolean);
-                if (!words.length) { lines.push(''); continue; }
-                let cur = '';
-                for (const w of words) { const cand = cur ? cur + ' ' + w : w; if (ctx.measureText(cand).width <= maxWidth) cur = cand; else { if (cur) lines.push(cur); cur = w; } }
-                if (cur) lines.push(cur);
-            }
-            return lines.length ? lines : [''];
-        }
-        function buildClientImageCanvas(o) {
-            const width = 1120, height = 1520, canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height; const ctx = canvas.getContext('2d'), theme = getStatusTheme(o.status);
-            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, width, height);
-            const pad = 36, boxX = pad, boxY = pad, boxW = width - pad * 2, boxH = height - pad * 2;
-            ctx.save(); ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.clip();
-            ctx.fillStyle = theme.main; ctx.fillRect(boxX, boxY, boxW, 165);
-            ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(boxX + 42, boxY + 46, 136, 72, 18); ctx.fill();
-            ctx.fillStyle = theme.main; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 34px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText('SP2', boxX + 110, boxY + 83);
-            ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'right'; ctx.font = '800 40px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText('تقرير زيارة ميدانية - قسم SP2', boxX + boxW - 42, boxY + 83);
-            const pillY = boxY + 199; ctx.textAlign = 'center'; ctx.font = '800 28px system-ui, Tahoma, Arial, sans-serif';
-            const pillW = Math.max(240, ctx.measureText(theme.pillLabel).width + 64); ctx.fillStyle = theme.main; ctx.beginPath(); ctx.roundRect(boxX + boxW - 42 - pillW, pillY, pillW, 68, 34); ctx.fill();
-            ctx.fillStyle = '#FFFFFF'; ctx.fillText(theme.pillLabel, boxX + boxW - 42 - pillW / 2, pillY + 35);
-            const inqLabel = `INQ: ${o.inquiry || ''}`, inqW = Math.max(190, ctx.measureText(inqLabel).width + 58); ctx.fillStyle = '#F1F5F9'; ctx.beginPath(); ctx.roundRect(boxX + 42, pillY, inqW, 68, 34); ctx.fill();
-            ctx.fillStyle = '#0F172A'; ctx.fillText(inqLabel, boxX + 42 + inqW / 2, pillY + 35);
-            const metaY = pillY + 112; ctx.textAlign = 'right'; ctx.fillStyle = '#475569'; ctx.font = '700 26px system-ui, Tahoma, Arial, sans-serif';
-            ctx.fillText(`تاريخ الزيارة: ${o.date || getTodayKey()}  |  الوقت: ${formatEnglish12HourTime(o.invoiceTime)}`, boxX + boxW - 42, metaY);
-            ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(boxX + 42, metaY + 36); ctx.lineTo(boxX + boxW - 42, metaY + 36); ctx.stroke();
-            const rows = [['INQ', String(o.inquiry || '')], ['حالة الطلب', formatTableStatusText(o.status)], ['الفريق المسند', o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—'], ['تاريخ الزيارة', String(o.date || '')], ['اسم العميل', String(o.client || '')], ['رقم الجوال', String(o.phone || '')], ['العنوان', String(o.address || '')], ['نوع الخدمة / تفاصيل العمل', String(o.description || '')], ['المبلغ / السعر', `${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س`], ['طريقة الدفع', String(o.paymentMethod || '—')]];
-            const tableX = boxX + 42, tableW = boxW - 84, labelW = 350; let curY = metaY + 64; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-            for (const [label, value] of rows) {
-                ctx.font = '700 27px system-ui, Tahoma, Arial, sans-serif'; const valLines = wrapCanvasLines(ctx, value, tableW - labelW - 44), rowH = Math.max(78, valLines.length * 38 + 28);
-                ctx.fillStyle = '#F8FAFC'; ctx.fillRect(tableX + tableW - labelW, curY, labelW, rowH); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(tableX + tableW - labelW, curY, labelW, rowH);
-                ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tableX, curY, tableW - labelW, rowH); ctx.strokeRect(tableX, curY, tableW - labelW, rowH);
-                ctx.fillStyle = '#0F172A'; ctx.font = '800 26px system-ui, Tahoma, Arial, sans-serif'; ctx.fillText(label, tableX + tableW - 22, curY + 22);
-                ctx.fillStyle = (label === 'المبلغ / السعر') ? theme.main : '#0F172A'; ctx.font = (label === 'INQ' || label === 'المبلغ / السعر') ? '800 27px system-ui, Tahoma, Arial, sans-serif' : '600 27px system-ui, Tahoma, Arial, sans-serif';
-                valLines.forEach((line, idx) => ctx.fillText(line, tableX + tableW - labelW - 22, curY + 22 + idx * 38)); curY += rowH;
-            }
-            ctx.restore(); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(boxX, boxY, boxW, boxH, 32); ctx.stroke(); return canvas;
-        }
-        async function sendClientImage(id) {
-            const o = orders.find(x => x.id === id); if (!o) return;
-            const canvas = buildClientImageCanvas(o), blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-            if (!blob) { showToast('⚠️ تعذر إنشاء الصورة'); return; }
-            const file = new File([blob], `SP2-INQ-${o.inquiry || 'client'}.png`, { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `INQ: ${o.inquiry}` }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
-            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-            showToast('🖼️ تم حفظ الصورة بنفس مقاس الطباعة');
-        }
 
         function renderTablePrint(rows, inspectionDate = '') {
             if (!rows.length) { showToast('⚠️ لا توجد طلبات مطابقة للطباعة'); return; }
-            const total = rows.reduce((s, o) => s + (Number(o.amount) || 0), 0);
-            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(formatTableStatusText(o.status))}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td>${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</td></tr>`).join('');
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(formatTableStatusText(o.status))}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam) || '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
             const singleStatus = rows.length === 1 ? rows[0].status : '', theme = getStatusTheme(singleStatus);
-            const headerHtml = buildPrintHeader({ inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '', inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : ''), invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '', status: singleStatus, extraLeft: `العدد: ${rows.length} — الإجمالي: ${total.toLocaleString('en-US')} ر.س` });
+            const headerHtml = buildPrintHeader({ inquiry: rows.length === 1 ? `INQ: ${rows[0].inquiry}` : '', inspectionDate: inspectionDate || (rows.length === 1 ? rows[0].date : ''), invoiceTime: rows.length === 1 ? rows[0].invoiceTime : '', status: singleStatus, extraLeft: `العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س` });
             document.getElementById('printArea').innerHTML = `<div class="receipt-box ${theme.cls}" style="max-width:100%;min-height:auto;">${headerHtml}<div class="print-body-wrap"><table class="table-report"><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div></div></div>`;
             window.print();
         }
@@ -1574,7 +1504,7 @@
         function printClient(id) {
             const o = orders.find(x => x.id === id); if (!o) return;
             const theme = getStatusTheme(o.status), headerHtml = buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status });
-            document.getElementById('printArea').innerHTML = `<div class="receipt-box ${theme.cls}"><div>${headerHtml}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr><tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ / السعر</th><td style="font-weight:800;color:${theme.main};">${(Number(o.amount) || 0).toLocaleString('en-US')} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div></div></div></div>`;
+            document.getElementById('printArea').innerHTML = `<div class="receipt-box ${theme.cls}"><div>${headerHtml}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr" style="text-align:right;font-weight:800;">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(formatTableStatusText(o.status))}</td></tr><tr><th>الفريق المسند</th><td>${escapeHtml(o.assignedTeam ? `${getTeamLabel(o.assignedTeam)} (${o.teamConfirmed ? 'مؤكد' : 'بانتظار التأكيد'})` : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr" style="text-align:right;">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>نوع الخدمة / تفاصيل العمل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ / السعر</th><td dir="ltr" style="text-align:right;font-weight:800;color:${theme.main};">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><div class="print-signature-pill">تم بواسطة مشرف القسم</div></div></div></div></div>`;
             window.print();
         }
 
@@ -1588,6 +1518,7 @@
             document.getElementById('expDate').value = today;
             document.getElementById('expToolbarMonth').value = curMonth;
             document.getElementById('expMonthFilter').value = curMonth;
+            updateDraftLiveCalc();
             renderStats(); renderFilters(); renderOrders(); renderDraftItems(); renderExpenses();
         });
     </script>
