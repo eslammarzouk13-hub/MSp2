@@ -13,6 +13,7 @@
     <link id="dynamicManifest" href="manifest.webmanifest">
     <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
     <style>
         :root {
             --bg: #F1F5F9;
@@ -234,6 +235,157 @@
         .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
         .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; white-space: nowrap; }
 
+        /* تنسيق صفحة الإحصائيات الجديدة (متناسق 100% مع ألوان وهوية التطبيق) */
+        .analytics-hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary), var(--blue-mid));
+            color: #FFFFFF;
+            box-shadow: 0 12px 28px rgba(23, 37, 84, 0.22);
+        }
+        .analytics-hero-title { margin: 0; font-size: 20px; font-weight: 900; }
+        .analytics-hero-sub { margin: 3px 0 0; font-size: 12.5px; color: #DBEAFE; font-weight: 600; }
+        .analytics-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+        }
+        .analytics-controls input[type="month"] {
+            background: #FFFFFF;
+            color: var(--primary-hover);
+            border: none;
+            width: auto;
+            min-width: 150px;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        @media (min-width: 960px) {
+            .analytics-grid { grid-template-columns: 1.55fr 1fr; }
+        }
+        .chart-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.08);
+            padding: 18px;
+            overflow: hidden;
+        }
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-hover), var(--blue-mid), #60A5FA);
+        }
+        .chart-card.expenses-card::before {
+            background: linear-gradient(90deg, #0F172A, #1E3A8A, #93C5FD);
+        }
+        .chart-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .chart-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--primary-hover); }
+        .chart-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .chart-pill {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--blue-soft);
+            color: var(--primary);
+            border: 1px solid var(--border-strong);
+            white-space: nowrap;
+        }
+        .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+        .doughnut-wrap {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .doughnut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            text-align: center;
+            padding-top: 4px;
+        }
+        .doughnut-center-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+        .doughnut-center-val { font-size: 18px; font-weight: 900; color: var(--primary-hover); margin-top: 2px; direction: ltr; }
+        .chart-legend-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .legend-dot-wrap { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; }
+        .mode-switch {
+            display: inline-flex;
+            background: var(--blue-soft);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .mode-btn {
+            padding: 4px 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--primary);
+            border: none;
+        }
+        .mode-btn.active { background: var(--primary); color: #FFFFFF; }
+
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
         .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 18px; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24); padding: 20px; }
@@ -318,6 +470,7 @@
                     <button type="button" class="nav-tab active" id="tabOrdersBtn" onclick="switchPage('orders')">سجل العملاء</button>
                     <button type="button" class="nav-tab" id="tabTeamsBtn" onclick="switchPage('teams')">فرق SP2</button>
                     <button type="button" class="nav-tab" id="tabExpensesBtn" onclick="switchPage('expenses')">المصروفات</button>
+                    <button type="button" class="nav-tab" id="tabAnalyticsBtn" onclick="switchPage('analytics')">إحصائيات</button>
                 </div>
                 <button type="button" class="btn-primary" onclick="openCreateModal()">تسجيل عميل جديد</button>
             </div>
@@ -574,6 +727,61 @@
                 <div class="empty-box" id="expensesEmptyState" style="display:none;">لا توجد مصروفات مسجلة</div>
             </section>
         </div>
+
+        <!-- صفحة الإحصائيات المستقلة -->
+        <div id="analyticsPage" style="display:none;">
+            <section class="section analytics-hero">
+                <div>
+                    <h2 class="analytics-hero-title">إحصائيات قسم SP2</h2>
+                    <p class="analytics-hero-sub">تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق</p>
+                </div>
+                <div class="analytics-controls">
+                    <label for="analyticsMonthFilter" style="font-size:12px;font-weight:800;color:#EFF6FF;">الشهر:</label>
+                    <input type="month" id="analyticsMonthFilter" onchange="renderAnalyticsPage()">
+                    <button type="button" class="btn-soft btn-sm" onclick="clearAnalyticsMonth()">الكل</button>
+                </div>
+            </section>
+
+            <section class="section stats-grid" id="analyticsKpiGrid"></section>
+
+            <section class="analytics-grid">
+                <!-- الرسم البياني الأول: المبيعات (منحنى مساحي فاخر متدرّج) -->
+                <article class="chart-card">
+                    <div class="chart-head">
+                        <div>
+                            <h3 class="chart-title">مؤشر المبيعات والإيرادات</h3>
+                            <p class="chart-sub" id="salesChartSub">منحنى انسيابي متدرّج لحركة المبيعات</p>
+                        </div>
+                        <div class="mode-switch">
+                            <button type="button" class="mode-btn active" id="salesModeDailyBtn" onclick="setSalesChartMode('daily')">يومي</button>
+                            <button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')">شهري</button>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="salesAreaChart"></canvas>
+                    </div>
+                </article>
+
+                <!-- الرسم البياني الثاني: المصروفات (مخطط حلقي Doughnut بتصميم مختلف كلياً) -->
+                <article class="chart-card expenses-card">
+                    <div class="chart-head">
+                        <div>
+                            <h3 class="chart-title">توزيع المصروفات</h3>
+                            <p class="chart-sub">مخطط حلقي حسب طريقة الدفع</p>
+                        </div>
+                        <span class="chart-pill" id="expensesCountPill">0 سند</span>
+                    </div>
+                    <div class="doughnut-wrap">
+                        <canvas id="expensesDoughnutChart"></canvas>
+                        <div class="doughnut-center">
+                            <div class="doughnut-center-label">إجمالي المصروفات</div>
+                            <div class="doughnut-center-val" id="doughnutTotalCenter">0.00 ر.س</div>
+                        </div>
+                    </div>
+                    <div class="chart-legend-grid" id="expensesLegendGrid"></div>
+                </article>
+            </section>
+        </div>
     </main>
 
     <!-- Order Modal -->
@@ -768,6 +976,11 @@
         let currentSnapshotFilename = 'SP2_Report.png';
         let currentSnapshotText = '';
 
+        /* متغيرات صفحة الإحصائيات الجديدة */
+        let salesChartMode = 'daily';
+        let salesChartInstance = null;
+        let expensesChartInstance = null;
+
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p : []; } catch (e) { orders = []; } }
         function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
         function loadTeams() { try { const p = JSON.parse(localStorage.getItem(TEAMS_KEY) || 'null'); if (p && p.team1 && p.team2) teams = p; } catch (e) {} }
@@ -815,12 +1028,15 @@
             document.getElementById('ordersPage').style.display = page === 'orders' ? 'block' : 'none';
             document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
             document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
+            document.getElementById('analyticsPage').style.display = page === 'analytics' ? 'block' : 'none';
             document.getElementById('tabOrdersBtn').classList.toggle('active', page === 'orders');
             document.getElementById('tabTeamsBtn').classList.toggle('active', page === 'teams');
             document.getElementById('tabExpensesBtn').classList.toggle('active', page === 'expenses');
+            document.getElementById('tabAnalyticsBtn').classList.toggle('active', page === 'analytics');
             if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
+            if (page === 'analytics') renderAnalyticsPage();
         }
 
         function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
@@ -1518,6 +1734,209 @@
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'SP2_Expenses.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
+        /* ================= دوال صفحة الإحصائيات الجديدة ================= */
+        function setSalesChartMode(mode) {
+            salesChartMode = mode;
+            document.getElementById('salesModeDailyBtn').classList.toggle('active', mode === 'daily');
+            document.getElementById('salesModeMonthlyBtn').classList.toggle('active', mode === 'monthly');
+            document.getElementById('salesChartSub').textContent = mode === 'daily'
+                ? 'منحنى انسيابي متدرّج للمبيعات اليومية'
+                : 'منحنى انسيابي متدرّج للمبيعات الشهرية';
+            renderAnalyticsPage();
+        }
+
+        function clearAnalyticsMonth() {
+            const el = document.getElementById('analyticsMonthFilter');
+            if (el) el.value = '';
+            renderAnalyticsPage();
+        }
+
+        function renderAnalyticsPage() {
+            const monthVal = document.getElementById('analyticsMonthFilter')?.value || '';
+            const filteredOrders = orders.filter(o => !monthVal || (o.date || '').startsWith(monthVal));
+            const filteredExpenses = expenses.filter(e => !monthVal || (e.date || '').startsWith(monthVal));
+
+            const totalSales = roundMoney(filteredOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const totalExpenses = roundMoney(filteredExpenses.reduce((s, e) => s + (Number(e.total) || 0), 0));
+            const netProfit = roundMoney(totalSales - totalExpenses);
+            const expenseRatio = totalSales > 0 ? Math.round((totalExpenses / totalSales) * 100) : 0;
+
+            document.getElementById('analyticsKpiGrid').innerHTML = `
+                <div class="card stat-box is-total"><div class="stat-label">إجمالي المبيعات</div><div class="stat-value">${formatMoney(totalSales)} ر.س</div></div>
+                <div class="card stat-box is-active"><div class="stat-label">إجمالي المصروفات</div><div class="stat-value">${formatMoney(totalExpenses)} ر.س</div></div>
+                <div class="card stat-box is-done"><div class="stat-label">صافي الربح</div><div class="stat-value">${formatMoney(netProfit)} ر.س</div></div>
+                <div class="card stat-box is-amount"><div class="stat-label">نسبة المصروفات / المبيعات</div><div class="stat-value">${expenseRatio}%</div></div>
+            `;
+
+            document.getElementById('expensesCountPill').textContent = `${filteredExpenses.length} سند`;
+            document.getElementById('doughnutTotalCenter').textContent = `${formatMoney(totalExpenses)} ر.س`;
+
+            if (typeof Chart === 'undefined') return;
+
+            /* 1) الرسم البياني الأول: المبيعات (Area Spline Gradient Chart) */
+            const salesMap = new Map();
+            const countMap = new Map();
+            filteredOrders.forEach(o => {
+                const rawDate = o.date || getTodayKey();
+                const key = salesChartMode === 'monthly' ? rawDate.slice(0, 7) : rawDate;
+                salesMap.set(key, roundMoney((salesMap.get(key) || 0) + (Number(o.amount) || 0)));
+                countMap.set(key, (countMap.get(key) || 0) + 1);
+            });
+
+            const sortedKeys = Array.from(salesMap.keys()).sort();
+            const salesLabels = sortedKeys.length ? sortedKeys.map(k => {
+                if (salesChartMode === 'monthly' && k.includes('-')) {
+                    const [y, m] = k.split('-');
+                    return `${MONTHS_AR[Number(m) - 1] || m} ${y}`;
+                }
+                return k.slice(5);
+            }) : ['لا توجد بيانات'];
+            const salesValues = sortedKeys.length ? sortedKeys.map(k => salesMap.get(k)) : [0];
+
+            const salesCanvas = document.getElementById('salesAreaChart');
+            const sCtx = salesCanvas.getContext('2d');
+            if (salesChartInstance) salesChartInstance.destroy();
+
+            const areaGrad = sCtx.createLinearGradient(0, 0, 0, 310);
+            areaGrad.addColorStop(0, 'rgba(29, 78, 216, 0.38)');
+            areaGrad.addColorStop(0.55, 'rgba(59, 130, 246, 0.14)');
+            areaGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+
+            salesChartInstance = new Chart(sCtx, {
+                type: 'line',
+                data: {
+                    labels: salesLabels,
+                    datasets: [{
+                        label: 'المبيعات (ر.س)',
+                        data: salesValues,
+                        borderColor: '#1E3A8A',
+                        borderWidth: 3.5,
+                        backgroundColor: areaGrad,
+                        fill: true,
+                        tension: 0.42,
+                        pointRadius: sortedKeys.length > 15 ? 3 : 5.5,
+                        pointHoverRadius: 8,
+                        pointBackgroundColor: '#FFFFFF',
+                        pointBorderColor: '#1D4ED8',
+                        pointBorderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            rtl: true,
+                            backgroundColor: '#0F172A',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#DBEAFE',
+                            padding: 12,
+                            cornerRadius: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: ctx => {
+                                    const rawKey = sortedKeys[ctx.dataIndex];
+                                    const cnt = rawKey ? (countMap.get(rawKey) || 0) : 0;
+                                    return [
+                                        `المبلغ: ${formatMoney(ctx.parsed.y)} ر.س`,
+                                        `عدد الطلبات: ${cnt}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#475569', font: { family: 'Cairo', weight: '700', size: 11 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(147, 197, 253, 0.35)', borderDash: [5, 5] },
+                            ticks: {
+                                color: '#475569',
+                                font: { family: 'Cairo', weight: '700', size: 11 },
+                                callback: val => val.toLocaleString('en-US')
+                            }
+                        }
+                    }
+                }
+            });
+
+            /* 2) الرسم البياني الثاني: المصروفات (Doughnut Chart مختلف كلياً) */
+            const payBuckets = [
+                { key: 'كاش', color: '#1E3A8A' },
+                { key: 'تحويل بنكي', color: '#1D4ED8' },
+                { key: 'شبكة', color: '#60A5FA' },
+                { key: 'غير محدد', color: '#94A3B8' }
+            ];
+            const bucketTotals = new Map(payBuckets.map(b => [b.key, 0]));
+            filteredExpenses.forEach(e => {
+                const pm = (e.paymentMethod || '').trim();
+                const k = bucketTotals.has(pm) ? pm : 'غير محدد';
+                bucketTotals.set(k, roundMoney(bucketTotals.get(k) + (Number(e.total) || 0)));
+            });
+
+            const activeBuckets = payBuckets.filter(b => bucketTotals.get(b.key) > 0);
+            const hasExpData = activeBuckets.length > 0;
+            const dLabels = hasExpData ? activeBuckets.map(b => b.key) : ['لا توجد مصروفات'];
+            const dValues = hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1];
+            const dColors = hasExpData ? activeBuckets.map(b => b.color) : ['#E2E8F0'];
+
+            const expCanvas = document.getElementById('expensesDoughnutChart');
+            const eCtx = expCanvas.getContext('2d');
+            if (expensesChartInstance) expensesChartInstance.destroy();
+
+            expensesChartInstance = new Chart(eCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: dLabels,
+                    datasets: [{
+                        data: dValues,
+                        backgroundColor: dColors,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 4,
+                        hoverOffset: hasExpData ? 10 : 0,
+                        borderRadius: hasExpData ? 10 : 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            enabled: hasExpData,
+                            rtl: true,
+                            backgroundColor: '#0F172A',
+                            padding: 11,
+                            cornerRadius: 12,
+                            callbacks: {
+                                label: ctx => {
+                                    const pct = totalExpenses > 0 ? Math.round((ctx.parsed / totalExpenses) * 100) : 0;
+                                    return `${ctx.label}: ${formatMoney(ctx.parsed)} ر.س (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('expensesLegendGrid').innerHTML = hasExpData
+                ? activeBuckets.map(b => {
+                    const val = bucketTotals.get(b.key);
+                    const pct = totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0;
+                    return `<div class="legend-item">
+                        <span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(b.key)}</span>
+                        <span dir="ltr" style="color:var(--primary-hover);">${pct}%</span>
+                    </div>`;
+                }).join('')
+                : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">لا توجد مصروفات مسجلة في هذه الفترة</div>`;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             loadOrders(); loadTeams(); loadExpenses();
             const today = getTodayKey(), [y, m] = curMonthKey.split('-').map(Number);
@@ -1527,6 +1946,7 @@
             document.getElementById('expDate').value = today;
             document.getElementById('expToolbarMonth').value = curMonthKey;
             document.getElementById('expMonthFilter').value = curMonthKey;
+            document.getElementById('analyticsMonthFilter').value = curMonthKey;
 
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
             document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
