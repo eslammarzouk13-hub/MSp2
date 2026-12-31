@@ -224,10 +224,12 @@
         .items-builder-box { margin-top: 14px; background: var(--surface-soft); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; }
         .draft-summary-bar { margin-top: 12px; background: var(--blue-soft); border: 1px solid var(--border-strong); color: var(--primary-hover); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
         .table-scroll { overflow-x: auto; border-radius: 14px; }
-        .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 960px; background: #FFFFFF; border: 1px solid var(--primary); }
+        .exp-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1040px; background: #FFFFFF; border: 1px solid var(--primary); }
         .exp-table th, .exp-table td { border: 1px solid #CBD5E1; padding: 11px 12px; text-align: right; vertical-align: middle; white-space: nowrap; }
         .exp-table th { background: var(--primary); color: #FFFFFF; font-weight: 900; font-size: 12.5px; }
         .exp-table tbody tr:nth-child(even) td { background: var(--surface-soft); }
+        .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+        .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; white-space: nowrap; }
 
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.52); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
@@ -447,7 +449,6 @@
                         <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--primary-hover);">شهر التقرير:</label>
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
                         <button type="button" class="btn-primary btn-sm" onclick="exportExpensesCsv()">تصدير CSV</button>
-                        <button type="button" class="btn-blue btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">إرسال الشيت صورة</button>
                     </div>
                 </div>
 
@@ -1026,6 +1027,74 @@
             `;
         }
 
+        function buildExpenseSheetHtml(e) {
+            const itemsRows = (e.items || []).map((it, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${escapeHtml(it.name || 'بند')}</td>
+                    <td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td>
+                    <td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td>
+                    <td dir="ltr">${formatMoney(it.total)} ر.س</td>
+                </tr>
+            `).join('');
+
+            return `
+                <div class="receipt-box">
+                    ${buildPrintHeader({
+                        inquiry: `INQ: ${e.booking}`,
+                        inspectionDate: e.date,
+                        invoiceTime: e.createdAt,
+                        status: e.paymentMethod || 'مصروف',
+                        title: 'سند مصروفات - قسم SP2'
+                    })}
+                    <div class="print-body-wrap">
+                        <table style="margin-bottom:14px;">
+                            <tbody>
+                                <tr><th style="width:180px;">INQ</th><td dir="ltr">${escapeHtml(e.booking)}</td></tr>
+                                <tr><th>التاريخ</th><td dir="ltr">${escapeHtml(e.date)}</td></tr>
+                                <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
+                                <tr><th>رقم الفاتورة</th><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
+                                <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
+                            </tbody>
+                        </table>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>المواد المستخدمة</th>
+                                    <th>الكمية</th>
+                                    <th>السعر</th>
+                                    <th>الإجمالي</th>
+                                </tr>
+                            </thead>
+                            <tbody>${itemsRows}</tbody>
+                        </table>
+                        <div class="print-signature-footer">
+                            <span>الكميات: ${formatQty(e.qty)}</span>
+                            <span>الإجمالي: ${formatMoney(e.total)} ر.س</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildExpenseWhatsAppText(e) {
+            const itemsLines = (e.items || []).map((it, idx) =>
+                `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`
+            ).join('\n');
+            return [
+                'سند مصروفات - قسم SP2',
+                `INQ: ${e.booking}`,
+                `التاريخ: ${e.date}`,
+                e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '',
+                e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '',
+                e.supervisor ? `المشرف: ${e.supervisor}` : '',
+                itemsLines ? `البنود:\n${itemsLines}` : '',
+                `مجموع الكميات: ${formatQty(e.qty)}`,
+                `الإجمالي: ${formatMoney(e.total)} ر.س`
+            ].filter(Boolean).join('\n');
+        }
+
         async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle) {
             const printArea = document.getElementById('printArea');
             printArea.innerHTML = htmlContent;
@@ -1099,6 +1168,23 @@
         function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `معاينة تقرير العميل (${o.inquiry})`); }
         function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
+
+        function printExpense(id) {
+            const e = expenses.find(x => x.id === id);
+            if (!e) return;
+            document.getElementById('printArea').innerHTML = buildExpenseSheetHtml(e);
+            window.print();
+        }
+        function shareWhatsAppExpense(id) {
+            const e = expenses.find(x => x.id === id);
+            if (!e) return;
+            openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `معاينة سند مصروف (${e.booking})`);
+        }
+        function shareWhatsAppExpenseText(id) {
+            const e = expenses.find(x => x.id === id);
+            if (!e) return;
+            sendWhatsAppTextOnly(buildExpenseWhatsAppText(e));
+        }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
@@ -1214,6 +1300,7 @@
             document.getElementById('itemTotalInput').value = (c === '' && p === '') ? '' : String(roundMoney((Number(c) || 0) * (Number(p) || 0)) || '');
         }
         function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = 'إضافة البند'; document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
+        function cancelDraftEdit() { clearDraftInputs(); }
         function addDraftItem() {
             const name = document.getElementById('itemNameInput').value.trim();
             if (!name) { showToast('اكتب اسم المادة'); return; }
@@ -1224,30 +1311,119 @@
             if (editingDraftIndex >= 0) draftItems[editingDraftIndex] = item; else draftItems.push(item);
             clearDraftInputs(); renderDraftItems();
         }
-        function removeDraftItem(i) { draftItems.splice(i, 1); renderDraftItems(); }
+        function editDraftItem(i) {
+            const it = draftItems[i];
+            if (!it) return;
+            editingDraftIndex = i;
+            document.getElementById('itemNameInput').value = it.name || '';
+            document.getElementById('itemCountInput').value = it.count ?? '';
+            document.getElementById('itemPriceInput').value = it.price ?? '';
+            document.getElementById('itemTotalInput').value = it.total ?? '';
+            manualItemTotalTouched = true;
+            document.getElementById('addDraftItemBtn').textContent = 'تحديث البند';
+            document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
+        }
+        function removeDraftItem(i) {
+            draftItems.splice(i, 1);
+            if (editingDraftIndex === i) clearDraftInputs();
+            renderDraftItems();
+        }
         function renderDraftItems() {
-            document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td><td><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${i})">حذف</button></td></tr>`).join('');
+            document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${i})">تعديل</button><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${i})">حذف</button></div></td></tr>`).join('');
             document.getElementById('draftCountSummary').textContent = String(draftItems.length);
             document.getElementById('draftQtySummary').textContent = formatQty(draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0));
             document.getElementById('draftTotalSummary').textContent = `${formatMoney(draftItems.reduce((s, x) => s + (Number(x.total) || 0), 0))} ر.س`;
         }
-        function resetExpenseForm() { document.getElementById('expenseForm').reset(); document.getElementById('expEditId').value = ''; document.getElementById('expDate').value = getTodayKey(); draftItems = []; clearDraftInputs(); renderDraftItems(); }
+        function resetExpenseForm() {
+            document.getElementById('expenseForm').reset();
+            document.getElementById('expEditId').value = '';
+            document.getElementById('expDate').value = getTodayKey();
+            document.getElementById('expSubmitBtn').textContent = 'حفظ كل البيانات';
+            document.getElementById('expCancelEditBtn').style.display = 'none';
+            draftItems = [];
+            clearDraftInputs();
+            renderDraftItems();
+        }
+        function editExpense(id) {
+            const e = expenses.find(x => x.id === id);
+            if (!e) return;
+            document.getElementById('expEditId').value = e.id;
+            document.getElementById('expDate').value = e.date || getTodayKey();
+            document.getElementById('expBooking').value = e.booking || '';
+            document.getElementById('expPayment').value = e.paymentMethod || '';
+            document.getElementById('expInvoice').value = e.invoiceNumber || '';
+            document.getElementById('expSupervisor').value = e.supervisor || '';
+            draftItems = (e.items || []).map(it => ({ ...it }));
+            clearDraftInputs();
+            renderDraftItems();
+            document.getElementById('expSubmitBtn').textContent = 'حفظ التعديلات';
+            document.getElementById('expCancelEditBtn').style.display = 'inline-block';
+            document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('تم تحميل السند للتعديل');
+        }
         function handleSaveExpenseBatch(e) {
             e.preventDefault();
+            const editId = document.getElementById('expEditId').value;
             const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking || !draftItems.length) { showToast('أدخل INQ وأضف بنداً واحداً على الأقل'); return; }
+            const existing = editId ? expenses.find(x => x.id === editId) : null;
             const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
-            const rec = { id: document.getElementById('expEditId').value || ('exp-' + Date.now()), date: document.getElementById('expDate').value || getTodayKey(), booking, paymentMethod: document.getElementById('expPayment').value || '', invoiceNumber: document.getElementById('expInvoice').value.trim(), supervisor: document.getElementById('expSupervisor').value.trim(), items: [...draftItems], total, qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: new Date().toISOString() };
-            expenses.unshift(rec); saveExpenses(); renderExpenses(); resetExpenseForm(); showToast('تم حفظ المصروف');
+            const rec = {
+                id: editId || ('exp-' + Date.now()),
+                date: document.getElementById('expDate').value || getTodayKey(),
+                booking,
+                paymentMethod: document.getElementById('expPayment').value || '',
+                invoiceNumber: document.getElementById('expInvoice').value.trim(),
+                supervisor: document.getElementById('expSupervisor').value.trim(),
+                items: draftItems.map(it => ({ ...it })),
+                total,
+                qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0),
+                createdAt: existing?.createdAt || new Date().toISOString()
+            };
+            if (editId) {
+                const idx = expenses.findIndex(x => x.id === editId);
+                if (idx !== -1) expenses[idx] = rec;
+                else expenses.unshift(rec);
+                showToast('تم تحديث المصروف');
+            } else {
+                expenses.unshift(rec);
+                showToast('تم حفظ المصروف');
+            }
+            saveExpenses(); renderExpenses(); resetExpenseForm();
         }
-        function deleteExpense(id) { expenses = expenses.filter(x => x.id !== id); saveExpenses(); renderExpenses(); }
+        function deleteExpense(id) {
+            if (document.getElementById('expEditId').value === id) resetExpenseForm();
+            expenses = expenses.filter(x => x.id !== id);
+            saveExpenses(); renderExpenses(); showToast('تم حذف المصروف');
+        }
         function renderExpenses() {
             const m = document.getElementById('expMonthFilter')?.value || '';
             const q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
-            const list = expenses.filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.invoiceNumber, e.supervisor].join(' ').toLowerCase().includes(q)));
+            const list = expenses.filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.invoiceNumber, e.supervisor, ...(e.items || []).map(it => it.name)].join(' ').toLowerCase().includes(q)));
             const sum = roundMoney(list.reduce((s, e) => s + e.total, 0));
             document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box is-total"><div class="stat-label">السجلات</div><div class="stat-value">${list.length}</div></div><div class="card stat-box is-amount"><div class="stat-label">الإجمالي</div><div class="stat-value">${formatMoney(sum)} ر.س</div></div>`;
-            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr">${escapeHtml(e.booking)}</td><td>${escapeHtml(e.paymentMethod || '—')}</td><td>${e.items.map(it => escapeHtml(it.name)).join('، ')}</td><td dir="ltr">${formatQty(e.qty)}</td><td dir="ltr">${formatMoney(e.total)} ر.س</td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td><td><button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">حذف</button></td></tr>`).join('');
+            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td dir="ltr">${escapeHtml(e.date)}</td>
+                    <td dir="ltr">${escapeHtml(e.booking)}</td>
+                    <td>${escapeHtml(e.paymentMethod || '—')}</td>
+                    <td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td>
+                    <td dir="ltr">${formatQty(e.qty)}</td>
+                    <td dir="ltr">${formatMoney(e.total)} ر.س</td>
+                    <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
+                    <td>${escapeHtml(e.supervisor || '—')}</td>
+                    <td>
+                        <div class="exp-row-actions">
+                            <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">طباعة</button>
+                            <button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">صورة</button>
+                            <button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">كتابة</button>
+                            <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">تعديل</button>
+                            <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">حذف</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
             document.getElementById('expensesEmptyState').style.display = list.length ? 'none' : 'block';
         }
         function exportExpensesCsv() {
@@ -1255,7 +1431,6 @@
             const blob = new Blob(['\uFEFF' + ['التاريخ,INQ,الدفع,الإجمالي,الفاتورة,المشرف', ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'SP2_Expenses.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
-        function sendExpensesSheetImageToWhatsApp() { showToast('استخدم زر الطباعة أو تصدير CSV للمصروفات'); }
 
         window.addEventListener('DOMContentLoaded', () => {
             loadOrders(); loadTeams(); loadExpenses();
