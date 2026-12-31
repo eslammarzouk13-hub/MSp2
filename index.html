@@ -51,7 +51,7 @@
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-        /* الهيدر العلوي بنفس طابع الصورة المرجعية */
+        /* الهيدر العلوي */
         .topbar {
             position: sticky;
             top: 0;
@@ -85,49 +85,11 @@
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            width: 100%;
-            justify-content: space-between;
-        }
-        @media (min-width: 900px) {
-            .topbar-inner { flex-wrap: nowrap; }
-            .header-actions { width: auto; justify-content: flex-end; }
-        }
-
-        .nav-tabs {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            padding: 2px 0;
-            scrollbar-width: none;
-        }
-        .nav-tabs::-webkit-scrollbar { display: none; }
-        .nav-tab {
-            white-space: nowrap;
-            padding: 7px 14px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 800;
-            background: var(--surface);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-        }
-        .nav-tab.active {
-            background: var(--primary);
-            color: #FFFFFF;
-            border-color: var(--primary);
-        }
-
-        /* شريط التاريخ والمشرف والبطاقة الخضراء الرئيسية */
+        /* شريط التاريخ والبطاقة الخضراء الرئيسية */
         .meta-strip {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             flex-wrap: wrap;
             gap: 8px;
             padding: 12px 2px 4px;
@@ -487,7 +449,7 @@
         .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
         .designer-credit-box strong { color: var(--primary-hover); font-weight: 900; }
 
-        /* شريط التنقل السفلي للموبايل مثل الصورة المرجعية */
+        /* شريط التنقل السفلي للموبايل */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -500,7 +462,6 @@
             grid-template-columns: repeat(5, 1fr);
             padding: 6px 4px env(safe-area-inset-bottom, 6px);
         }
-        @media (min-width: 900px) { .bottom-nav { display: none; } }
         .bottom-nav-btn {
             background: transparent;
             border: none;
@@ -596,15 +557,6 @@
                     <p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p>
                 </div>
             </div>
-            <div class="header-actions">
-                <div class="nav-tabs" role="tablist">
-                    <button type="button" class="nav-tab active" id="tabOrdersBtn" onclick="switchPage('orders')" data-i18n="tabOrders">سجل العملاء</button>
-                    <button type="button" class="nav-tab" id="tabTeamsBtn" onclick="switchPage('teams')" data-i18n="tabTeams">فرق SP2</button>
-                    <button type="button" class="nav-tab" id="tabExpensesBtn" onclick="switchPage('expenses')" data-i18n="tabExpenses">المصروفات</button>
-                    <button type="button" class="nav-tab" id="tabAnalyticsBtn" onclick="switchPage('analytics')" data-i18n="tabAnalytics">إحصائيات</button>
-                    <button type="button" class="nav-tab" id="tabSettingsBtn" onclick="switchPage('settings')" data-i18n="tabSettings">الإعدادات</button>
-                </div>
-            </div>
         </div>
     </header>
 
@@ -618,7 +570,6 @@
 
     <main class="container">
         <div class="meta-strip">
-            <span class="meta-pill" id="supervisorStrip">م. أحمد القحطاني</span>
             <span class="meta-pill" id="todayDateStrip">الخميس، 31 ديسمبر 2026</span>
         </div>
 
@@ -980,7 +931,7 @@
         </div>
     </main>
 
-    <!-- شريط تنقل سفلي للموبايل مطابق للصورة -->
+    <!-- شريط تنقل سفلي للموبايل -->
     <nav class="bottom-nav" aria-label="التنقل السريع">
         <button type="button" class="bottom-nav-btn active" id="bnavOrders" onclick="switchPage('orders')">
             <span class="bottom-nav-icon">👥</span>
@@ -1738,9 +1689,6 @@
             document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
             document.getElementById('analyticsPage').style.display = page === 'analytics' ? 'block' : 'none';
             document.getElementById('settingsPage').style.display = page === 'settings' ? 'block' : 'none';
-
-            const map = { orders: 'tabOrdersBtn', teams: 'tabTeamsBtn', expenses: 'tabExpensesBtn', analytics: 'tabAnalyticsBtn', settings: 'tabSettingsBtn' };
-            Object.entries(map).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
 
             const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
