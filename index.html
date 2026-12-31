@@ -191,15 +191,43 @@
         .order-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .empty-box { text-align: center; padding: 44px 18px; color: var(--text-muted); font-size: 14px; font-weight: 700; }
 
-        /* Expenses Builder & Table */
+        /* Expenses Builder & Refined Table */
         .exp-toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-soft); border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; }
         .items-builder-box { margin-top: 14px; background: var(--surface-soft); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; }
         .draft-summary-bar { margin-top: 12px; background: var(--info-bg); border: 1px solid #99F6E4; color: var(--info-text); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
-        .table-scroll { overflow-x: auto; }
-        .exp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 960px; border: 1px solid var(--blue-header-border); border-radius: 12px; overflow: hidden; }
-        .exp-table th, .exp-table td { border-bottom: 1px solid var(--border); border-left: 1px solid #E2E8F0; padding: 10px 11px; text-align: right; vertical-align: top; white-space: nowrap; }
+        .table-scroll { overflow-x: auto; border-radius: 14px; }
+        .exp-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+            min-width: 960px;
+            background: #FFFFFF;
+            border: 1px solid #BFDBFE;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.06);
+        }
+        .exp-table th, .exp-table td {
+            border-bottom: 1px solid #E2E8F0;
+            border-left: 1px solid #F1F5F9;
+            padding: 12px 13px;
+            text-align: right;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .exp-table tbody tr:last-child td { border-bottom: none; }
+        .exp-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+        .exp-table tbody tr:hover td { background: #EFF6FF; transition: background-color 0.15s ease; }
         .exp-table th:last-child, .exp-table td:last-child { border-left: none; }
-        .exp-table th { background: var(--blue-header-bg); color: var(--blue-header-text); font-weight: 900; border-bottom: 2px solid var(--blue-header-border); }
+        .exp-table th {
+            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+            color: #1E3A8A;
+            font-weight: 900;
+            font-size: 12.5px;
+            letter-spacing: 0.1px;
+            border-bottom: 2px solid #93C5FD;
+        }
         .exp-table td.wrap-col { white-space: normal; min-width: 220px; }
         .items-mini-list { margin: 0; padding-right: 16px; display: grid; gap: 3px; }
 
@@ -233,22 +261,23 @@
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--text); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
         .toast.show { display: block; }
 
-        /* Unified Print & WhatsApp Image Sheet Styling */
+        /* Unified Print & WhatsApp Image Sheet Styling (Same design, refined & luxurious) */
         #printArea { display: none; }
         .receipt-box {
             --theme: #1D4ED8;
             --theme-soft: #EFF6FF;
             border: 1.5px solid #93C5FD;
-            border-radius: 18px;
+            border-radius: 20px;
             overflow: hidden;
             width: 100%;
-            max-width: 580px;
+            max-width: 600px;
             margin: 0 auto;
             background: #FFFFFF;
             color: #0F172A;
+            box-shadow: 0 14px 34px rgba(30, 58, 138, 0.12);
             break-inside: avoid;
         }
-        .receipt-box.is-sheet { max-width: 100%; border-radius: 14px; }
+        .receipt-box.is-sheet { max-width: 100%; border-radius: 16px; }
         .receipt-box.status-done { --theme: #15803D; --theme-soft: #ECFDF5; }
         .receipt-box.status-active { --theme: #1D4ED8; --theme-soft: #EFF6FF; }
         .receipt-box.status-wait { --theme: #4F46E5; --theme-soft: #EEF2FF; }
@@ -256,21 +285,92 @@
         .receipt-box.status-maint { --theme: #B45309; --theme-soft: #FEF3C7; }
         .receipt-box.status-quote { --theme: #6B21A8; --theme-soft: #F3E8FF; }
         .receipt-box.status-home { --theme: #0369A1; --theme-soft: #E0F2FE; }
-        .print-brand-header { background: linear-gradient(135deg, #1E3A8A 0%, var(--theme) 100%); color: #FFFFFF; padding: 18px 22px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-brand-header {
+            background: linear-gradient(135deg, #1E3A8A 0%, var(--theme) 100%);
+            color: #FFFFFF;
+            padding: 20px 24px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.22);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
         .print-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .print-logo-wrap { display: flex; align-items: center; gap: 10px; }
-        .print-logo-box { background: #FFFFFF; color: #1E3A8A; border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; line-height: 1.1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .print-center-title { font-size: 20px; font-weight: 800; color: #FFFFFF; }
-        .print-meta-bar { padding: 14px 20px 10px; background: #FFFFFF; }
-        .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-        .print-status-pill { background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; border-radius: 999px; padding: 6px 16px; font-size: 13.5px; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .print-inq-box { background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; border-radius: 999px; padding: 6px 16px; font-size: 13.5px; font-weight: 800; direction: ltr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .print-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: #334155; padding-bottom: 8px; border-bottom: 1.5px solid #BFDBFE; }
-        .print-body-wrap { padding: 6px 20px 18px; }
-        .receipt-box table { width: 100%; border-collapse: collapse; border: 1.5px solid #93C5FD; font-size: 13px; }
-        .receipt-box th, .receipt-box td { border: 1px solid #CBD5E1; padding: 10px 11px; text-align: right; vertical-align: top; }
+        .print-logo-box {
+            background: #FFFFFF;
+            color: #1E3A8A;
+            border-radius: 12px;
+            padding: 7px 16px;
+            font-weight: 900;
+            font-size: 18px;
+            line-height: 1.1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .print-center-title { font-size: 20px; font-weight: 800; color: #FFFFFF; letter-spacing: 0.2px; }
+        .print-meta-bar { padding: 16px 22px 12px; background: #FFFFFF; }
+        .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .print-status-pill {
+            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+            color: #1E3A8A;
+            border: 1px solid #93C5FD;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 13.5px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .print-inq-box {
+            background: #EFF6FF;
+            color: #1E3A8A;
+            border: 1px solid #BFDBFE;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 13.5px;
+            font-weight: 900;
+            direction: ltr;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.06);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .print-sub-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #BFDBFE;
+        }
+        .print-body-wrap { padding: 10px 22px 22px; }
+        .receipt-box table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1.5px solid #BFDBFE;
+            border-radius: 12px;
+            overflow: hidden;
+            font-size: 13px;
+            box-shadow: 0 4px 14px rgba(30, 58, 138, 0.05);
+        }
+        .receipt-box th, .receipt-box td {
+            border-bottom: 1px solid #E2E8F0;
+            border-left: 1px solid #E2E8F0;
+            padding: 11px 13px;
+            text-align: right;
+            vertical-align: middle;
+        }
+        .receipt-box tr:last-child th,
+        .receipt-box tr:last-child td { border-bottom: none; }
+        .receipt-box th:last-child,
+        .receipt-box td:last-child { border-left: none; }
         .receipt-box th {
-            background: #DBEAFE !important;
+            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%) !important;
             color: #1E3A8A !important;
             font-weight: 900;
             white-space: nowrap;
@@ -279,8 +379,31 @@
         }
         .receipt-box tbody tr:nth-child(even) td { background: #F8FAFC; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .receipt-box.card-table th { width: 195px; }
-        .print-signature-footer { margin-top: 18px; padding: 12px 20px; border-top: 1.5px dashed #93C5FD; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .print-signature-pill { display: inline-flex; align-items: center; gap: 8px; background: #DBEAFE; color: #1E3A8A; border: 1px solid #93C5FD; border-radius: 10px; padding: 7px 16px; font-size: 13px; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-signature-footer {
+            margin-top: 18px;
+            padding: 14px 4px 2px;
+            border-top: 1.5px dashed #93C5FD;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .print-signature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+            color: #1E3A8A;
+            border: 1px solid #93C5FD;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.08);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
 
         /* Snapshot Preview Modal */
         .snapshot-preview-wrap { background: #F1F5F9; border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
@@ -291,6 +414,7 @@
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
             .topbar, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner { display: none !important; }
             #printArea { display: block !important; padding: 0; }
+            .receipt-box { box-shadow: none !important; }
             .receipt-box.is-sheet { max-width: 100%; }
             .receipt-box th, .receipt-box td { white-space: normal; word-break: break-word; padding: 8px 9px; font-size: 12px; }
         }
@@ -336,7 +460,6 @@
                     <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير وإرسال الواتساب</div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button type="button" class="btn-whatsapp btn-sm" onclick="sendOrdersSheetImageToWhatsApp()">📤 إرسال الشيت صورة فقط</button>
-                        <button type="button" class="btn-primary btn-sm" onclick="sendOrdersSheetTextToWhatsApp()">💬 إرسال الشيت كتابة</button>
                     </div>
                 </div>
                 <div class="print-grid">
@@ -431,8 +554,6 @@
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
                         <button type="button" class="btn-teal btn-sm" onclick="exportExpensesCsv()">📊 تصدير CSV (Excel)</button>
                         <button type="button" class="btn-whatsapp btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">📤 إرسال الشيت صورة فقط</button>
-                        <button type="button" class="btn-primary btn-sm" onclick="sendExpensesSheetTextToWhatsApp()">💬 إرسال الشيت كتابة</button>
-                        <button type="button" class="btn-dark btn-sm" onclick="printAllExpenses()">🖨️ طباعة الشهر</button>
                     </div>
                 </div>
 
@@ -981,7 +1102,7 @@
                 printArea.style.position = 'fixed';
                 printArea.style.left = '-99999px';
                 printArea.style.top = '0';
-                printArea.style.width = targetEl.classList.contains('is-sheet') ? '1120px' : '600px';
+                printArea.style.width = targetEl.classList.contains('is-sheet') ? '1120px' : '620px';
                 printArea.style.background = '#FFFFFF';
                 printArea.style.padding = '16px';
 
@@ -1561,14 +1682,6 @@
             window.print();
         }
 
-        function printAllExpenses() {
-            const list = getFilteredExpenses();
-            if (!list.length) { showToast('⚠️ لا توجد مصروفات للطباعة في هذا الشهر'); return; }
-            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
-            document.getElementById('printArea').innerHTML = buildExpensesSheetHtml(list, monthLabel);
-            window.print();
-        }
-
         function buildExpenseWhatsAppText(e) {
             const itemsLines = e.items.map((it, i) => `${i + 1}. ${it.name} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | مبلغ: ${it.price === '' ? '—' : formatMoney(it.price)} | إجمالي البند: ${formatMoney(it.total)}`);
             return [
@@ -1614,15 +1727,6 @@
                 `📤 معاينة شيت المصروفات (${monthLabel})`,
                 ''
             );
-        }
-
-        function sendExpensesSheetTextToWhatsApp() {
-            const list = getFilteredExpenses();
-            if (!list.length) { showToast('⚠️ لا توجد مصروفات لإرسالها'); return; }
-            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
-            const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
-            const text = `💸 *تقرير المصروفات - قسم SP2 (${monthLabel})*\n📁 العدد: ${list.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
-            sendWhatsAppTextOnly(text, '');
         }
 
         function exportExpensesCsv() {
@@ -1819,14 +1923,6 @@
                 '📤 معاينة شيت العملاء للواتساب',
                 ''
             );
-        }
-
-        function sendOrdersSheetTextToWhatsApp() {
-            const rows = getFilteredOrders();
-            if (!rows.length) { showToast('⚠️ لا توجد طلبات لإرسالها'); return; }
-            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const text = `📋 *شيت العملاء - قسم SP2*\n📊 العدد: ${rows.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
-            sendWhatsAppTextOnly(text, '');
         }
 
         function printAll() { renderTablePrint(orders, getTodayKey()); }
