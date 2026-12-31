@@ -334,7 +334,10 @@
             <section class="section card">
                 <div class="teams-top-bar">
                     <div style="font-size:14px;font-weight:800;">🖨️ الطباعة والتقارير وإرسال الواتساب</div>
-                    <button type="button" class="btn-whatsapp btn-sm" onclick="sendOrdersSheetImageToWhatsApp()">📤 إرسال الشيت صورة للواتساب</button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendOrdersSheetImageToWhatsApp()">📤 إرسال الشيت صورة فقط</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="sendOrdersSheetTextToWhatsApp()">💬 إرسال الشيت كتابة</button>
+                    </div>
                 </div>
                 <div class="print-grid">
                     <div class="print-box">
@@ -427,7 +430,8 @@
                         <label for="expToolbarMonth" style="font-size:12px;font-weight:800;color:var(--text-muted);">🗓️ شهر التقرير:</label>
                         <input type="month" id="expToolbarMonth" onchange="syncExpenseMonthFromToolbar()" style="width:auto;min-width:155px;padding:6px 10px;font-size:12.5px;">
                         <button type="button" class="btn-teal btn-sm" onclick="exportExpensesCsv()">📊 تصدير CSV (Excel)</button>
-                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">📤 إرسال الشيت صورة للواتساب</button>
+                        <button type="button" class="btn-whatsapp btn-sm" onclick="sendExpensesSheetImageToWhatsApp()">📤 إرسال الشيت صورة فقط</button>
+                        <button type="button" class="btn-primary btn-sm" onclick="sendExpensesSheetTextToWhatsApp()">💬 إرسال الشيت كتابة</button>
                         <button type="button" class="btn-dark btn-sm" onclick="printAllExpenses()">🖨️ طباعة الشهر</button>
                     </div>
                 </div>
@@ -668,7 +672,8 @@
                 </div>
                 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                     <button type="button" class="btn-primary" id="printSavedClientBtn">🖨️ طباعة بيانات العميل</button>
-                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">📤 صورة للواتساب</button>
+                    <button type="button" class="btn-whatsapp" id="whatsappSavedClientBtn">📤 صورة فقط للواتساب</button>
+                    <button type="button" class="btn-teal" id="whatsappTextSavedClientBtn">💬 إرسال كتابة للواتساب</button>
                     <button type="button" class="btn-soft" onclick="closeModal()">✖️ إغلاق</button>
                 </div>
             </div>
@@ -718,7 +723,8 @@
                 <div style="padding:24px;font-weight:700;color:#64748B;">جاري تجهيز الصورة...</div>
             </div>
             <div class="modal-actions" style="flex-wrap:wrap;">
-                <button type="button" class="btn-whatsapp" style="flex:1;" id="shareSnapshotFileBtn">📤 مشاركة الصورة للواتساب</button>
+                <button type="button" class="btn-whatsapp" style="flex:1;" id="shareSnapshotFileBtn">📤 إرسال الصورة فقط</button>
+                <button type="button" class="btn-teal" id="shareSnapshotTextBtn">💬 إرسال كتابة للواتساب</button>
                 <button type="button" class="btn-primary" id="downloadSnapshotBtn">⬇️ تحميل الصورة</button>
                 <button type="button" class="btn-soft" id="copySnapshotTextBtn">📋 نسخ النص</button>
             </div>
@@ -832,6 +838,7 @@
         let currentSnapshotBlob = null;
         let currentSnapshotFilename = 'SP2_Report.png';
         let currentSnapshotText = '';
+        let currentSnapshotPhone = '';
 
         function pad2(n) { return String(n).padStart(2, '0'); }
         function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -953,7 +960,7 @@
         }
 
         // Unified WhatsApp Image Generator (matches print layout 1:1)
-        async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle = '📤 معاينة صورة الواتساب (مطابقة للطباعة)') {
+        async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle = '📤 معاينة صورة الواتساب (مطابقة للطباعة)', phoneDigits = '') {
             const printArea = document.getElementById('printArea');
             printArea.innerHTML = htmlContent;
             const targetEl = printArea.firstElementChild;
@@ -962,6 +969,7 @@
             currentSnapshotBlob = null;
             currentSnapshotFilename = filename;
             currentSnapshotText = fallbackText || '';
+            currentSnapshotPhone = phoneDigits || '';
             document.getElementById('snapshotModalTitle').textContent = modalTitle;
             document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:24px;font-weight:700;color:#1E3A8A;">⏳ جاري توليد الصورة بنفس تنسيق الطباعة...</div>';
             document.getElementById('snapshotModal').classList.add('open');
@@ -997,7 +1005,7 @@
                 document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${url}" alt="معاينة التقرير">`;
             } catch (err) {
                 printArea.style.display = 'none';
-                document.getElementById('snapshotPreviewWrap').innerHTML = `<div style="padding:18px;color:#B45309;font-weight:700;">تعذر توليد الصورة تلقائياً، يمكنك استخدام الطباعة أو إرسال النص المباشر للواتساب.</div>`;
+                document.getElementById('snapshotPreviewWrap').innerHTML = `<div style="padding:18px;color:#B45309;font-weight:700;">تعذر توليد الصورة تلقائياً، يمكنك استخدام الطباعة أو زر الإرسال كتابة.</div>`;
             }
         }
 
@@ -1018,18 +1026,26 @@
             showToast('⬇️ تم تحميل الصورة');
         }
 
-        async function shareCurrentSnapshotToWhatsApp(phoneDigits = '') {
-            if (currentSnapshotBlob && navigator.share && navigator.canShare) {
+        // Send IMAGE ONLY (no text attached)
+        async function shareCurrentSnapshotImageOnly() {
+            if (!currentSnapshotBlob) { showToast('⚠️ الصورة غير جاهزة بعد'); return; }
+            if (navigator.share && navigator.canShare) {
                 try {
                     const file = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' });
                     if (navigator.canShare({ files: [file] })) {
-                        await navigator.share({ files: [file], title: 'تقرير SP2', text: currentSnapshotText });
+                        await navigator.share({ files: [file] });
                         return;
                     }
                 } catch (e) {}
             }
-            if (currentSnapshotBlob) downloadCurrentSnapshot();
-            const encoded = encodeURIComponent(currentSnapshotText || 'تقرير SP2');
+            downloadCurrentSnapshot();
+            showToast('⬇️ تم حفظ الصورة فقط — أرفقها مباشرة في الواتساب');
+        }
+
+        // Send TEXT ONLY (separate button)
+        function sendWhatsAppTextOnly(text, phoneDigits = '') {
+            if (!text) { showToast('⚠️ لا يوجد نص للإرسال'); return; }
+            const encoded = encodeURIComponent(text);
             window.open(phoneDigits ? `https://wa.me/${phoneDigits}?text=${encoded}` : `https://wa.me/?text=${encoded}`, '_blank', 'noopener');
         }
 
@@ -1138,7 +1154,8 @@
                             </div>
                             <div class="order-actions">
                                 <button type="button" class="btn-soft" onclick="printClient('${o.id}')">🖨️ طباعة</button>
-                                <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">📤 صورة واتساب</button>
+                                <button type="button" class="btn-whatsapp" onclick="shareWhatsAppClient('${o.id}')">📤 صورة فقط</button>
+                                <button type="button" class="btn-teal" onclick="shareWhatsAppClientText('${o.id}')">💬 كتابة</button>
                                 <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">✏️ تعديل</button>
                                 <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">🗑️ حذف</button>
                             </div>
@@ -1440,10 +1457,11 @@
                         <td>${escapeHtml(e.supervisor || '—')}</td>
                         <td>
                             <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                                <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">🖨️</button>
-                                <button type="button" class="btn-whatsapp btn-sm" onclick="shareExpenseWhatsApp('${e.id}')">📤</button>
-                                <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">✏️</button>
-                                <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">🗑️</button>
+                                <button type="button" class="btn-soft btn-sm" title="طباعة" onclick="printExpense('${e.id}')">🖨️</button>
+                                <button type="button" class="btn-whatsapp btn-sm" title="صورة فقط للواتساب" onclick="shareExpenseWhatsApp('${e.id}')">📤</button>
+                                <button type="button" class="btn-teal btn-sm" title="إرسال كتابة للواتساب" onclick="shareExpenseWhatsAppText('${e.id}')">💬</button>
+                                <button type="button" class="btn-soft btn-sm" title="تعديل" onclick="editExpense('${e.id}')">✏️</button>
+                                <button type="button" class="btn-danger btn-sm" title="حذف" onclick="deleteExpense('${e.id}')">🗑️</button>
                             </div>
                         </td>
                     </tr>
@@ -1572,8 +1590,15 @@
                 buildExpenseSingleSheetHtml(e),
                 `SP2_Expense_${e.booking}_${e.date}.png`,
                 buildExpenseWhatsAppText(e),
-                `📤 معاينة سند المصروف (INQ: ${e.booking})`
+                `📤 معاينة سند المصروف (INQ: ${e.booking})`,
+                ''
             );
+        }
+
+        function shareExpenseWhatsAppText(id) {
+            const raw = expenses.find(x => x.id === id); if (!raw) return;
+            const e = normalizeExpenseRecord(raw);
+            sendWhatsAppTextOnly(buildExpenseWhatsAppText(e), '');
         }
 
         function sendExpensesSheetImageToWhatsApp() {
@@ -1586,8 +1611,18 @@
                 buildExpensesSheetHtml(list, monthLabel),
                 `SP2_Expenses_${monthLabel}.png`,
                 fallbackText,
-                `📤 معاينة شيت المصروفات (${monthLabel})`
+                `📤 معاينة شيت المصروفات (${monthLabel})`,
+                ''
             );
+        }
+
+        function sendExpensesSheetTextToWhatsApp() {
+            const list = getFilteredExpenses();
+            if (!list.length) { showToast('⚠️ لا توجد مصروفات لإرسالها'); return; }
+            const monthLabel = document.getElementById('expMonthFilter')?.value || 'كل الأشهر';
+            const total = roundMoney(list.reduce((s, e) => s + (Number(e.total) || 0), 0));
+            const text = `💸 *تقرير المصروفات - قسم SP2 (${monthLabel})*\n📁 العدد: ${list.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
+            sendWhatsAppTextOnly(text, '');
         }
 
         function exportExpensesCsv() {
@@ -1660,6 +1695,7 @@
             document.getElementById('orderForm').style.display = 'none'; document.getElementById('saveSuccessBox').style.display = 'block';
             document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
             document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
+            document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
         }
         function deleteOrder(id) {
             const target = orders.find(x => x.id === id); orders = orders.filter(x => x.id !== id);
@@ -1712,9 +1748,15 @@
                 buildClientSheetHtml(o),
                 `SP2_Client_${o.inquiry}_${o.date}.png`,
                 buildClientWhatsAppText(o),
-                `📤 معاينة تقرير العميل (INQ: ${o.inquiry})`
+                `📤 معاينة تقرير العميل (INQ: ${o.inquiry})`,
+                phone
             );
-            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp(phone);
+        }
+
+        function shareWhatsAppClientText(id) {
+            const o = orders.find(x => x.id === id); if (!o) return;
+            const phone = normalizeWhatsAppPhone(o.phone);
+            sendWhatsAppTextOnly(buildClientWhatsAppText(o), phone);
         }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
@@ -1774,9 +1816,17 @@
                 buildOrdersTableSheetHtml(rows, getTodayKey()),
                 `SP2_Orders_${getTodayKey()}.png`,
                 fallbackText,
-                '📤 معاينة شيت العملاء للواتساب'
+                '📤 معاينة شيت العملاء للواتساب',
+                ''
             );
-            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp('');
+        }
+
+        function sendOrdersSheetTextToWhatsApp() {
+            const rows = getFilteredOrders();
+            if (!rows.length) { showToast('⚠️ لا توجد طلبات لإرسالها'); return; }
+            const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
+            const text = `📋 *شيت العملاء - قسم SP2*\n📊 العدد: ${rows.length}\n💰 الإجمالي: ${formatMoney(total)} ر.س`;
+            sendWhatsAppTextOnly(text, '');
         }
 
         function printAll() { renderTablePrint(orders, getTodayKey()); }
@@ -1802,7 +1852,8 @@
             document.getElementById('expMonthFilter').value = curMonth;
 
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
-            document.getElementById('shareSnapshotFileBtn').onclick = () => shareCurrentSnapshotToWhatsApp('');
+            document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
+            document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText, currentSnapshotPhone);
             document.getElementById('copySnapshotTextBtn').onclick = async () => {
                 try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast('📋 تم نسخ النص'); } catch (e) { showToast('⚠️ تعذر النسخ'); }
             };
