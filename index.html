@@ -504,9 +504,9 @@
                 <button type="submit" class="auth-submit-btn" id="emailSignInBtn">تسجيل الدخول</button>
             </form>
 
-            <div class="auth-divider" style="display:none;">أو</div>
+            <div class="auth-divider">أو</div>
 
-            <button type="button" class="auth-google-btn" id="googleSignInBtn" style="display:none;" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()">
+            <button type="button" class="auth-google-btn" id="googleSignInBtn" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()">
                 <span id="googleSignInLabel">تسجيل الدخول بحساب Google</span>
             </button>
             <div class="auth-error" id="authErrorBox"></div>
@@ -1064,7 +1064,7 @@
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
         // الأدمن الوحيد المخوّل بالتعديل والحذف
-        const ADMIN_EMAILS = ['admin1@gmail.com'];
+        const ADMIN_EMAILS = ['eslammarzouk13@gmail.com'];
         window.sp2CurrentUserEmail = '';
         function isAdminUser() {
             const email = String(window.sp2CurrentUserEmail || '').trim().toLowerCase();
@@ -1164,7 +1164,7 @@
                 xlsxLoadingToast: 'مكتبة Excel قيد التحميل', noExportDataToast: 'لا توجد بيانات لتصديرها',
                 noPrintOrdersToast: 'لا توجد طلبات للطباعة', enterInqToast: 'أدخل رقم INQ صحيح',
                 enterMaterialToast: 'اكتب اسم المادة', enterExpReqToast: 'أدخل INQ وأضف بنداً واحداً على الأقل',
-                loadedForEditToast: 'تم تحميل السند للتعديل', adminOnlyToast: 'هذا الإجراء متاح للأدمن (admin1@gmail.com) فقط',
+                loadedForEditToast: 'تم تحميل السند للتعديل', adminOnlyToast: 'هذا الإجراء متاح للأدمن (eslammarzouk13@gmail.com) فقط',
                 confirmDeleteOrder: 'هل أنت متأكد من حذف هذا الطلب؟', confirmDeleteExpense: 'هل أنت متأكد من حذف سند المصروف هذا؟'
             },
             en: {
@@ -1235,7 +1235,7 @@
                 xlsxLoadingToast: 'Loading Excel library', noExportDataToast: 'No data',
                 noPrintOrdersToast: 'No orders', enterInqToast: 'Enter INQ',
                 enterMaterialToast: 'Enter material', enterExpReqToast: 'Enter INQ & item',
-                loadedForEditToast: 'Loaded for editing', adminOnlyToast: 'Admin access only (admin1@gmail.com)',
+                loadedForEditToast: 'Loaded for editing', adminOnlyToast: 'Admin access only (eslammarzouk13@gmail.com)',
                 confirmDeleteOrder: 'Delete this order?', confirmDeleteExpense: 'Delete this expense voucher?'
             }
         };
