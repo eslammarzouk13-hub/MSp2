@@ -213,6 +213,15 @@
             color: var(--text);
         }
         .user-pill.show { display: inline-flex; }
+        .role-chip {
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
         .logout-mini-btn { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
@@ -288,7 +297,6 @@
         @keyframes galleryScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .gallery-card { width: 215px; height: 138px; border-radius: 14px; overflow: hidden; position: relative; flex-shrink: 0; border: 1.5px solid #A7F3D0; direction: rtl; }
         .gallery-card img, .gallery-card svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .gallery-card-overlay { position: absolute; inset: auto 0 0 0; padding: 20px 10px 8px; background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0)); color: #FFFFFF; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
         .gallery-card-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #FFFFFF; text-align: center; padding: 10px; }
         .gallery-card-fallback .g-icon { font-size: 32px; line-height: 1; }
         .gallery-card-fallback .g-lbl { font-size: 11.5px; font-weight: 800; color: #ECFDF5; }
@@ -525,6 +533,7 @@
                 </span>
                 <div class="user-pill" id="userPill">
                     <span id="userEmailLabel"></span>
+                    <span class="role-chip" id="userRoleChip" style="display:none;">Admin</span>
                     <button type="button" class="logout-mini-btn" onclick="window.sp2SignOut && window.sp2SignOut()">خروج</button>
                 </div>
             </div>
@@ -911,7 +920,7 @@
 
             <div class="designer-credit-wrap">
                 <div class="designer-credit-box">
-                    <div>App Designer: <strong>Eslam Ahmed</strong></div>
+                    <div>App Designer: <strong>Eslam Marzouk</strong></div>
                     <div>Copyright © 2027. All Rights Reserved.</div>
                 </div>
             </div>
@@ -1054,12 +1063,16 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        // قائمة حسابات الأدمن (أضف أي بريد إداري آخر هنا)
-        const ADMIN_EMAILS = ['admin1@gmail.com', 'eslammarzouk13@gmail.com'];
+        // الأدمن الوحيد المخوّل بالتعديل والحذف
+        const ADMIN_EMAILS = ['admin1@gmail.com'];
         window.sp2CurrentUserEmail = '';
         function isAdminUser() {
             const email = String(window.sp2CurrentUserEmail || '').trim().toLowerCase();
             return ADMIN_EMAILS.includes(email);
+        }
+        function updateAdminRoleUi() {
+            const chip = document.getElementById('userRoleChip');
+            if (chip) chip.style.display = isAdminUser() ? 'inline-flex' : 'none';
         }
 
         const GALLERY_SLIDES = [
@@ -1151,7 +1164,8 @@
                 xlsxLoadingToast: 'مكتبة Excel قيد التحميل', noExportDataToast: 'لا توجد بيانات لتصديرها',
                 noPrintOrdersToast: 'لا توجد طلبات للطباعة', enterInqToast: 'أدخل رقم INQ صحيح',
                 enterMaterialToast: 'اكتب اسم المادة', enterExpReqToast: 'أدخل INQ وأضف بنداً واحداً على الأقل',
-                loadedForEditToast: 'تم تحميل السند للتعديل'
+                loadedForEditToast: 'تم تحميل السند للتعديل', adminOnlyToast: 'هذا الإجراء متاح للأدمن (admin1@gmail.com) فقط',
+                confirmDeleteOrder: 'هل أنت متأكد من حذف هذا الطلب؟', confirmDeleteExpense: 'هل أنت متأكد من حذف سند المصروف هذا؟'
             },
             en: {
                 dir: 'ltr', langName: 'English', currency: 'SAR',
@@ -1221,7 +1235,8 @@
                 xlsxLoadingToast: 'Loading Excel library', noExportDataToast: 'No data',
                 noPrintOrdersToast: 'No orders', enterInqToast: 'Enter INQ',
                 enterMaterialToast: 'Enter material', enterExpReqToast: 'Enter INQ & item',
-                loadedForEditToast: 'Loaded for editing'
+                loadedForEditToast: 'Loaded for editing', adminOnlyToast: 'Admin access only (admin1@gmail.com)',
+                confirmDeleteOrder: 'Delete this order?', confirmDeleteExpense: 'Delete this expense voucher?'
             }
         };
 
@@ -1242,7 +1257,7 @@
         let selectedDayKey = '', dayCalYear = now.getFullYear(), dayCalMonth = now.getMonth();
         let visitCalYear = now.getFullYear(), visitCalMonth = now.getMonth();
         let excelSelectedMonthKey = curMonthKey, excelMonthCalYear = now.getFullYear();
-        let currentSnapshotBlob = null, currentSnapshotFilename = 'SP2_Report.png', currentSnapshotText = '';
+        let currentSnapshotBlob = null, currentSnapshotFilename = 'SP2_Report.png', currentSnapshotText = '', currentSnapshotUrl = '';
         let salesChartMode = 'daily', salesChartInstance = null, expensesChartInstance = null;
 
         function t(key) { return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key); }
@@ -1404,11 +1419,11 @@
             XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
         }
         function renderOrders() {
-            const list = getFilteredOrders(), grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState'), cur = t('currency');
+            const list = getFilteredOrders(), grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState'), cur = t('currency'), admin = isAdminUser();
             document.getElementById('archiveCountBadge').textContent = `${list.length} ${t('clientUnit')}`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            grid.innerHTML = list.map(o => `<article class="card"><div class="order-top"><div><div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div><div class="order-client">${escapeHtml(o.client)}</div>${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}</div><span class="badge">● ${escapeHtml(trStatus(o.status))}</span></div><div class="meta-list"><div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div><div>${t('addressColon')} ${escapeHtml(o.address)}</div></div><div class="order-desc">${escapeHtml(o.description)}</div><div class="order-footer"><div><div class="order-amount">${formatMoney(o.amount)} ${cur}</div>${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}</div><div class="order-actions"><button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>${isAdminUser() ? `<button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button><button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>` : ''}</div></div></article>`).join('');
+            grid.innerHTML = list.map(o => `<article class="card"><div class="order-top"><div><div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div><div class="order-client">${escapeHtml(o.client)}</div>${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}</div><span class="badge">● ${escapeHtml(trStatus(o.status))}</span></div><div class="meta-list"><div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div><div>${t('addressColon')} ${escapeHtml(o.address)}</div></div><div class="order-desc">${escapeHtml(o.description)}</div><div class="order-footer"><div><div class="order-amount">${formatMoney(o.amount)} ${cur}</div>${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}</div><div class="order-actions"><button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>${admin ? `<button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button><button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>` : ''}</div></div></article>`).join('');
         }
 
         function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
@@ -1426,7 +1441,11 @@
             const itemsLines = (e.items || []).map((it, idx) => `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`).join('\n');
             return ['سند مصروفات - قسم SP2', `INQ: ${e.booking}`, `التاريخ: ${e.date}`, e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '', e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '', e.supervisor ? `المشرف: ${e.supervisor}` : '', itemsLines ? `البنود:\n${itemsLines}` : '', `مجموع الكميات: ${formatQty(e.qty)}`, `الإجمالي: ${formatMoney(e.total)} ر.س`].filter(Boolean).join('\n');
         }
+        function revokeCurrentSnapshotUrl() {
+            if (currentSnapshotUrl) { URL.revokeObjectURL(currentSnapshotUrl); currentSnapshotUrl = ''; }
+        }
         async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle) {
+            revokeCurrentSnapshotUrl();
             const printArea = document.getElementById('printArea'); printArea.innerHTML = htmlContent; const targetEl = printArea.firstElementChild;
             currentSnapshotBlob = null; currentSnapshotFilename = filename; currentSnapshotText = fallbackText || '';
             document.getElementById('snapshotModalTitle').textContent = modalTitle; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#0F9D76;">...</div>'; document.getElementById('snapshotModal').classList.add('open');
@@ -1435,10 +1454,11 @@
                 const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
                 printArea.style.display = 'none'; printArea.style.position = ''; printArea.style.left = ''; printArea.style.width = ''; printArea.style.padding = '';
                 const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96)); currentSnapshotBlob = blob;
-                document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="Preview">`;
+                currentSnapshotUrl = URL.createObjectURL(blob);
+                document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${currentSnapshotUrl}" alt="Preview">`;
             } catch (e) { printArea.style.display = 'none'; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#0F9D76;font-weight:700;">Error</div>'; }
         }
-        function closeSnapshotModal() { document.getElementById('snapshotModal').classList.remove('open'); }
+        function closeSnapshotModal() { revokeCurrentSnapshotUrl(); document.getElementById('snapshotModal').classList.remove('open'); }
         function downloadCurrentSnapshot() { if (!currentSnapshotBlob) return; const url = URL.createObjectURL(currentSnapshotBlob), a = document.createElement('a'); a.href = url; a.download = currentSnapshotFilename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
         async function shareCurrentSnapshotImageOnly() { if (!currentSnapshotBlob) return; if (navigator.share && navigator.canShare) { const f = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } downloadCurrentSnapshot(); }
         function sendWhatsAppTextOnly(text) { if (!text) return; window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); }
@@ -1467,7 +1487,7 @@
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function editOrder(id) {
-            if (!isAdminUser()) { showToast('هذا الإجراء متاح للأدمن فقط'); return; }
+            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const o = orders.find(x => x.id === id); if (!o) return;
             document.getElementById('modalTitle').textContent = t('editClientTitle'); document.getElementById('editId').value = o.id; document.getElementById('inquiryInput').value = o.inquiry || '';
             document.getElementById('statusInput').value = o.status || ''; document.getElementById('teamInput').value = o.assignedTeam || ''; document.getElementById('clientInput').value = o.client || '';
@@ -1479,7 +1499,9 @@
         function closeModal() { document.getElementById('orderModal').classList.remove('open'); }
         function handleSaveOrder(e) {
             e.preventDefault();
-            const editId = document.getElementById('editId').value, inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
+            const editId = document.getElementById('editId').value;
+            if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
             if (!inquiry) { showToast(t('enterInqToast')); return; }
             const existing = editId ? orders.find(x => x.id === editId) : null;
             const record = { id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(existing?.teamConfirmed), client: document.getElementById('clientInput').value.trim(), date: document.getElementById('dateInput').value || getTodayKey(), address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(), description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '', invoiceTime: existing?.invoiceTime || new Date().toISOString() };
@@ -1496,7 +1518,8 @@
             showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
         }
         function deleteOrder(id) {
-            if (!isAdminUser()) { showToast('هذا الإجراء متاح للأدمن فقط'); return; }
+            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+            if (!confirm(t('confirmDeleteOrder'))) return;
             orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('orderDeletedToast'));
         }
 
@@ -1552,7 +1575,7 @@
         }
         function resetExpenseForm() { document.getElementById('expenseForm').reset(); document.getElementById('expEditId').value = ''; document.getElementById('expDate').value = getTodayKey(); document.getElementById('expSubmitBtn').textContent = t('saveAllBtn'); document.getElementById('expCancelEditBtn').style.display = 'none'; draftItems = []; clearDraftInputs(); renderDraftItems(); }
         function editExpense(id) {
-            if (!isAdminUser()) { showToast('هذا الإجراء متاح للأدمن فقط'); return; }
+            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const e = expenses.find(x => x.id === id); if (!e) return;
             document.getElementById('expEditId').value = e.id; document.getElementById('expDate').value = e.date || getTodayKey(); document.getElementById('expBooking').value = e.booking || ''; document.getElementById('expPayment').value = e.paymentMethod || ''; document.getElementById('expInvoice').value = e.invoiceNumber || ''; document.getElementById('expSupervisor').value = e.supervisor || '';
             draftItems = (e.items || []).map(it => ({ ...it })); clearDraftInputs(); renderDraftItems();
@@ -1560,7 +1583,9 @@
         }
         function handleSaveExpenseBatch(e) {
             e.preventDefault();
-            const editId = document.getElementById('expEditId').value, booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
+            const editId = document.getElementById('expEditId').value;
+            if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+            const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking || !draftItems.length) { showToast(t('enterExpReqToast')); return; }
             const existing = editId ? expenses.find(x => x.id === editId) : null;
             const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
@@ -1570,15 +1595,16 @@
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
         }
         function deleteExpense(id) {
-            if (!isAdminUser()) { showToast('هذا الإجراء متاح للأدمن فقط'); return; }
+            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+            if (!confirm(t('confirmDeleteExpense'))) return;
             if (document.getElementById('expEditId').value === id) resetExpenseForm(); expenses = expenses.filter(x => x.id !== id); saveExpenses(); renderExpenses(); renderStats(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('expDeletedToast'));
         }
         function renderExpenses() {
-            const m = document.getElementById('expMonthFilter')?.value || '', q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
+            const m = document.getElementById('expMonthFilter')?.value || '', q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase(), admin = isAdminUser();
             const list = expenses.filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.invoiceNumber, e.supervisor, ...(e.items || []).map(it => it.name)].join(' ').toLowerCase().includes(q)));
             const sum = roundMoney(list.reduce((s, e) => s + e.total, 0)), cur = t('currency');
             document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statRecords')}</div><span class="stat-icon">🧾</span></div><div class="stat-value">${list.length}</div><div class="stat-sub">${t('voucherUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalLbl')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(sum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>`;
-            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr">${escapeHtml(e.booking)}</td><td>${escapeHtml(trPayment(e.paymentMethod))}</td><td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td><td dir="ltr">${formatQty(e.qty)}</td><td dir="ltr">${formatMoney(e.total)} ${cur}</td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">${t('printShort')}</button><button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">${t('imgShort')}</button><button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">${t('textShort')}</button>${isAdminUser() ? `<button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">${t('editShort')}</button><button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">${t('deleteShort')}</button>` : ''}</div></td></tr>`).join('');
+            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr">${escapeHtml(e.booking)}</td><td>${escapeHtml(trPayment(e.paymentMethod))}</td><td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td><td dir="ltr">${formatQty(e.qty)}</td><td dir="ltr">${formatMoney(e.total)} ${cur}</td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">${t('printShort')}</button><button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">${t('imgShort')}</button><button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">${t('textShort')}</button>${admin ? `<button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">${t('editShort')}</button><button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">${t('deleteShort')}</button>` : ''}</div></td></tr>`).join('');
             document.getElementById('expensesEmptyState').style.display = list.length ? 'none' : 'block';
         }
         function exportExpensesCsv() {
@@ -1670,6 +1696,54 @@
                     } catch (e) { showToast(t('importErrorToast')); }
                 };
                 reader.readAsText(file, 'utf-8');
+            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
+                if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
+                reader.onload = () => {
+                    try {
+                        const data = new Uint8Array(reader.result);
+                        const wb = XLSX.read(data, { type: 'array' });
+                        const pOrders = [];
+                        const pExp = [];
+                        const ordersSheet = wb.Sheets['العملاء'] || wb.Sheets[wb.SheetNames[0]];
+                        if (ordersSheet) {
+                            const rows = XLSX.utils.sheet_to_json(ordersSheet, { header: 1 });
+                            rows.slice(1).forEach(r => {
+                                if (!r || !r.length || (!r[2] && !r[1])) return;
+                                pOrders.push(normalizeOrderRecord({
+                                    inquiry: r[1],
+                                    client: r[2],
+                                    phone: r[3],
+                                    address: r[4],
+                                    date: r[5],
+                                    status: r[6],
+                                    description: r[8],
+                                    paymentMethod: r[9] === '—' ? '' : r[9],
+                                    amount: r[10]
+                                }));
+                            });
+                        }
+                        const expSheet = wb.Sheets['المصروفات'];
+                        if (expSheet) {
+                            const rows = XLSX.utils.sheet_to_json(expSheet, { header: 1 });
+                            rows.slice(1).forEach(r => {
+                                if (!r || !r.length || (!r[1] && !r[2])) return;
+                                pExp.push(normalizeExpenseRecord({
+                                    date: r[1],
+                                    booking: r[2],
+                                    paymentMethod: r[3] === '—' ? '' : r[3],
+                                    material: r[4] || 'بند',
+                                    count: r[5] || 1,
+                                    total: r[6] || 0,
+                                    invoiceNumber: r[7] === '—' ? '' : r[7],
+                                    supervisor: r[8] === '—' ? '' : r[8]
+                                }));
+                            });
+                        }
+                        if (!pOrders.length && !pExp.length) { showToast(t('importErrorToast')); return; }
+                        openImportConfirmModal({ orders: pOrders.filter(Boolean), expenses: pExp.filter(Boolean), fileName: file.name, type: 'Excel/CSV' });
+                    } catch (e) { showToast(t('importErrorToast')); }
+                };
+                reader.readAsArrayBuffer(file);
             } else { showToast(t('importErrorToast')); }
         }
         function openImportConfirmModal(data) {
@@ -1777,7 +1851,8 @@
                 await setDoc(docRef, {
                     orders: Array.isArray(orders) ? orders : [],
                     expenses: Array.isArray(expenses) ? expenses : [],
-                    updatedAt: new Date().toISOString()
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: auth.currentUser.email || ''
                 }, { merge: true });
                 setSyncBadge('ok', 'متزامن');
             } catch (err) {
@@ -1789,6 +1864,7 @@
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 window.sp2CurrentUserEmail = user.email || '';
+                updateAdminRoleUi();
                 renderOrders();
                 renderExpenses();
                 authOverlay.classList.add('hidden');
@@ -1813,6 +1889,7 @@
                 });
             } else {
                 window.sp2CurrentUserEmail = '';
+                updateAdminRoleUi();
                 renderOrders();
                 renderExpenses();
                 if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
