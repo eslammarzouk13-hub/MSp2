@@ -254,6 +254,94 @@
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
 
+        /* صفحة إرشادات وخدمات SP2 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        @media (min-width: 820px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .service-guide-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-inline-start: 4px solid var(--primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px 16px;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .service-guide-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+        }
+        .service-guide-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .service-guide-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            border: 1px solid #A7F3D0;
+            color: var(--primary-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .service-guide-body { flex: 1; min-width: 0; }
+        .service-guide-title {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .service-guide-desc {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .service-guide-tip {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            border: 1px dashed #6EE7B7;
+            font-size: 12.5px;
+            color: var(--primary-hover);
+            font-weight: 700;
+            display: none;
+        }
+        .service-guide-card.open .service-guide-tip { display: block; }
+        .service-guide-actions {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .service-expand-hint {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--primary-hover);
+        }
+
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
         @media (min-width: 768px) { .print-grid { grid-template-columns: repeat(3, 1fr); } }
         .print-box { position: relative; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
@@ -459,8 +547,8 @@
             background: var(--surface);
             border-top: 1px solid var(--border);
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            padding: 6px 4px env(safe-area-inset-bottom, 6px);
+            grid-template-columns: repeat(6, 1fr);
+            padding: 6px 2px env(safe-area-inset-bottom, 6px);
         }
         .bottom-nav-btn {
             background: transparent;
@@ -468,7 +556,7 @@
             border-radius: 10px;
             padding: 6px 2px;
             color: var(--text-muted);
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             display: flex;
             flex-direction: column;
@@ -476,7 +564,7 @@
             gap: 2px;
         }
         .bottom-nav-btn.active { color: var(--primary-hover); }
-        .bottom-nav-icon { font-size: 17px; line-height: 1.1; }
+        .bottom-nav-icon { font-size: 16px; line-height: 1.1; }
 
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
@@ -876,6 +964,29 @@
             </section>
         </div>
 
+        <!-- صفحة إرشادات وخدمات SP2 الجديدة -->
+        <div id="servicesPage" style="display:none;">
+            <section class="section analytics-hero">
+                <div>
+                    <h2 class="analytics-hero-title" data-i18n="servicesTitle">إرشادات وخدمات SP2</h2>
+                    <p class="analytics-hero-sub" data-i18n="servicesSub">دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل والمشاركة السريعة</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-soft btn-sm" onclick="shareAllServicesWhatsApp()" data-i18n="shareAllServicesBtn">مشاركة الدليل كامل</button>
+                </div>
+            </section>
+
+            <section class="section card">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <input type="text" id="servicesSearchInput" oninput="renderServicesPage()" placeholder="ابحث عن خدمة أو إرشاد..." data-i18n-placeholder="searchServicesPlaceholder" style="flex:1;min-width:220px;">
+                    <span class="archive-pill" id="servicesCountBadge">7 خدمات</span>
+                </div>
+            </section>
+
+            <section class="services-grid" id="servicesGrid"></section>
+            <div class="card empty-box" id="servicesEmptyState" style="display:none;margin-top:12px;" data-i18n="noServicesMatch">لا توجد خدمات مطابقة للبحث</div>
+        </div>
+
         <div id="settingsPage" style="display:none;">
             <section class="section analytics-hero">
                 <div>
@@ -948,6 +1059,10 @@
         <button type="button" class="bottom-nav-btn" id="bnavAnalytics" onclick="switchPage('analytics')">
             <span class="bottom-nav-icon">📊</span>
             <span data-i18n="tabAnalytics">التحليلات</span>
+        </button>
+        <button type="button" class="bottom-nav-btn" id="bnavServices" onclick="switchPage('services')">
+            <span class="bottom-nav-icon">📘</span>
+            <span data-i18n="tabServices">الخدمات</span>
         </button>
         <button type="button" class="bottom-nav-btn" id="bnavSettings" onclick="switchPage('settings')">
             <span class="bottom-nav-icon">⚙️</span>
@@ -1101,6 +1216,58 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
+        const SP2_SERVICES = [
+            {
+                id: 'srv-filters',
+                icon: '💧',
+                title: 'خدمة تركيب كافة أنواع الفلاتر',
+                desc: 'بكج متكامل لضمان نقاء وجودة المياه في منزلك (باحترافية وسرعة).',
+                tip: 'إرشاد الفني: تأكد من إغلاق محبس المياه الرئيسي قبل التركيب، واختبر الوصلات بضغط المياه للتأكد من عدم وجود أي تسريب.'
+            },
+            {
+                id: 'srv-tanks',
+                icon: '🛢️',
+                title: 'خدمة تنظيف وتعقيم الخزانات',
+                desc: 'لضمان مياه نظيفة وآمنة.',
+                tip: 'إرشاد الفني: قم بسحب المياه بالكامل وإزالة الرواسب من القاع والجدران، ثم التعقيم والشطف الجيد قبل إعادة التعبئة.'
+            },
+            {
+                id: 'srv-drain',
+                icon: '🪠',
+                title: 'خدمة تنظيف الصرف الصحي',
+                desc: 'بأساليب حديثة، للحفاظ على بيئة صحية وخالية من الروائح.',
+                tip: 'إرشاد الفني: ارتدِ معدات الوقاية الشخصية، وافحص الانسداد بالمعدات المناسبة مع اختبار تصريف المياه بعد الانتهاء.'
+            },
+            {
+                id: 'srv-pest',
+                icon: '🛡️',
+                title: 'خدمة رش الحشرات',
+                desc: 'بأساليب متنوعة وفعالة داخل وخارج المنازل.',
+                tip: 'إرشاد الفني: راعِ تهوية المكان، وركّز على الزوايا ومصارف المياه والمداخل مع إبلاغ العميل بمدة التهوية المطلوبة.'
+            },
+            {
+                id: 'srv-tank-ins',
+                icon: '🧱',
+                title: 'عزل الخزانات',
+                desc: 'يتم من خلال إضافة طبقات عازلة لحمايتها من تسرب المياه وتقليل تأثير الحرارة، والحفاظ على حرارة المياه داخل الخزان.',
+                tip: 'إرشاد الفني: نظّف السطح وجففه تماماً قبل فرد طبقات العزل لضمان أفضل التصاق ومنع التسرب.'
+            },
+            {
+                id: 'srv-pipes',
+                icon: '🔧',
+                title: 'خدمة تركيب بايبات الخزانات',
+                desc: 'تشمل توصيل الأنابيب الخاصة بدخول وخروج المياه، وضبط المسارات والاتصالات لضمان تدفق مناسب ومنع أي تسربات أو مشاكل تشغيلية.',
+                tip: 'إرشاد الفني: اضبط ميول المسارات بدقة واستخدم محابس تحكم عالية الجودة لسهولة الصيانة المستقبلية.'
+            },
+            {
+                id: 'srv-pipe-ins',
+                icon: '❄️',
+                title: 'خدمة عزل البايبات',
+                desc: 'تغليف الأنابيب بمواد عازلة للحد من فقدان الحرارة أو اكتسابها، ومنع التكاثف، وحماية الأنابيب من التلف والعوامل الخارجية.',
+                tip: 'إرشاد الفني: تأكد من إحكام تغليف جميع الأكواع والوصلات بدون فجوات لمنع التكاثف وتأثير الشمس.'
+            }
+        ];
+
         const I18N = {
             ar: {
                 dir: 'rtl', langName: 'العربية', currency: 'ر.س',
@@ -1108,7 +1275,15 @@
                 weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
                 appTitle: 'قسم SP2 - إدارة المهام الميدانية',
                 brandTitle: 'إدارة SP2', brandSub: 'العمليات الميدانية',
-                tabOrders: 'العملاء', tabTeams: 'الفرق', tabExpenses: 'المصروفات', tabAnalytics: 'التحليلات', tabSettings: 'الإعدادات',
+                tabOrders: 'العملاء', tabTeams: 'الفرق', tabExpenses: 'المصروفات', tabAnalytics: 'التحليلات', tabServices: 'الخدمات', tabSettings: 'الإعدادات',
+                servicesTitle: 'إرشادات وخدمات SP2',
+                servicesSub: 'دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل والمشاركة السريعة',
+                shareAllServicesBtn: 'مشاركة الدليل كامل',
+                searchServicesPlaceholder: 'ابحث عن خدمة أو إرشاد...',
+                noServicesMatch: 'لا توجد خدمات مطابقة للبحث',
+                serviceTipToggle: 'اضغط لعرض إرشاد العمل',
+                serviceTipHide: 'إخفاء الإرشاد',
+                serviceUnit: 'خدمات',
                 newClientBtn: 'تسجيل عميل جديد', editClientTitle: 'تعديل بيانات العميل',
                 printReportsTitle: 'الطباعة والتقارير', printAll: 'طباعة تقرير',
                 printByMonth: 'طباعة حسب الشهر', printByDay: 'طباعة حسب اليوم', prev: 'السابق', next: 'التالي',
@@ -1176,7 +1351,15 @@
                 weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
                 appTitle: 'SP2 Department - Field Operations',
                 brandTitle: 'SP2 Admin', brandSub: 'Field Operations',
-                tabOrders: 'Clients', tabTeams: 'Teams', tabExpenses: 'Expenses', tabAnalytics: 'Analytics', tabSettings: 'Settings',
+                tabOrders: 'Clients', tabTeams: 'Teams', tabExpenses: 'Expenses', tabAnalytics: 'Analytics', tabServices: 'Services', tabSettings: 'Settings',
+                servicesTitle: 'SP2 Guidelines & Services',
+                servicesSub: 'Sanitary department service guide with execution tips and quick sharing',
+                shareAllServicesBtn: 'Share Full Guide',
+                searchServicesPlaceholder: 'Search services or tips...',
+                noServicesMatch: 'No matching services found',
+                serviceTipToggle: 'Tap for field tip',
+                serviceTipHide: 'Hide tip',
+                serviceUnit: 'services',
                 newClientBtn: 'New Client', editClientTitle: 'Edit Client Details',
                 printReportsTitle: 'Print & Reports', printAll: 'Print Report',
                 printByMonth: 'Print by Month', printByDay: 'Print by Day', prev: 'Prev', next: 'Next',
@@ -1244,7 +1427,15 @@
                 weekdays: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
                 appTitle: 'شعبہ SP2 - فیلڈ آپریشنز',
                 brandTitle: 'شعبہ SP2', brandSub: 'فیلڈ آپریشنز',
-                tabOrders: 'کلائنٹس', tabTeams: 'ٹیمیں', tabExpenses: 'اخراجات', tabAnalytics: 'اعداد و شمار', tabSettings: 'ترتیبات',
+                tabOrders: 'کلائنٹس', tabTeams: 'ٹیمیں', tabExpenses: 'اخراجات', tabAnalytics: 'اعداد و شمار', tabServices: 'خدمات', tabSettings: 'ترتیبات',
+                servicesTitle: 'SP2 ہدایات اور خدمات',
+                servicesSub: 'سینیٹری سیکشن کی خدمات اور کام کی ہدایات',
+                shareAllServicesBtn: 'مکمل گائیڈ شیئر کریں',
+                searchServicesPlaceholder: 'سروس تلاش کریں...',
+                noServicesMatch: 'کوئی سروس نہیں ملی',
+                serviceTipToggle: 'ہدایت دیکھیں',
+                serviceTipHide: 'ہدایت چھپائیں',
+                serviceUnit: 'خدمات',
                 newClientBtn: 'نیا کلائنٹ', editClientTitle: 'کلائنٹ کی تفصیلات میں ترمیم',
                 printReportsTitle: 'پرنٹ اور رپورٹس', printAll: 'مکمل پرنٹ',
                 printByMonth: 'مہینے کے لحاظ سے پرنٹ', printByDay: 'دن کے لحاظ سے پرنٹ', prev: 'پچھلا', next: 'اگلا',
@@ -1312,7 +1503,15 @@
                 weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
                 appTitle: 'Département SP2 - Gestion Terrain',
                 brandTitle: 'SP2 Admin', brandSub: 'Gestion Terrain',
-                tabOrders: 'Clients', tabTeams: 'Équipes', tabExpenses: 'Dépenses', tabAnalytics: 'Stats', tabSettings: 'Paramètres',
+                tabOrders: 'Clients', tabTeams: 'Équipes', tabExpenses: 'Dépenses', tabAnalytics: 'Stats', tabServices: 'Services', tabSettings: 'Paramètres',
+                servicesTitle: 'Guides & Services SP2',
+                servicesSub: 'Guide des services sanitaires et conseils d’intervention',
+                shareAllServicesBtn: 'Partager le guide',
+                searchServicesPlaceholder: 'Rechercher un service...',
+                noServicesMatch: 'Aucun service trouvé',
+                serviceTipToggle: 'Voir le conseil',
+                serviceTipHide: 'Masquer le conseil',
+                serviceUnit: 'services',
                 newClientBtn: 'Nouveau Client', editClientTitle: 'Modifier le Client',
                 printReportsTitle: 'Impression & Rapports', printAll: 'Tout imprimer',
                 printByMonth: 'Par mois', printByDay: 'Par jour', prev: 'Préc.', next: 'Suiv.',
@@ -1380,7 +1579,15 @@
                 weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
                 appTitle: 'Abteilung SP2 - Außendienst',
                 brandTitle: 'SP2 Admin', brandSub: 'Außendienst',
-                tabOrders: 'Kunden', tabTeams: 'Teams', tabExpenses: 'Ausgaben', tabAnalytics: 'Stats', tabSettings: 'Einstellungen',
+                tabOrders: 'Kunden', tabTeams: 'Teams', tabExpenses: 'Ausgaben', tabAnalytics: 'Stats', tabServices: 'Services', tabSettings: 'Einstellungen',
+                servicesTitle: 'SP2 Leitfaden & Services',
+                servicesSub: 'Sanitär-Serviceleitfaden mit Tipps und schneller Freigabe',
+                shareAllServicesBtn: 'Leitfaden teilen',
+                searchServicesPlaceholder: 'Service suchen...',
+                noServicesMatch: 'Keine passenden Services gefunden',
+                serviceTipToggle: 'Tipp anzeigen',
+                serviceTipHide: 'Tipp ausblenden',
+                serviceUnit: 'Services',
                 newClientBtn: 'Neuer Kunde', editClientTitle: 'Kunde bearbeiten',
                 printReportsTitle: 'Druck & Berichte', printAll: 'Alle drucken',
                 printByMonth: 'Nach Monat', printByDay: 'Nach Tag', prev: 'Zurück', next: 'Weiter',
@@ -1531,6 +1738,7 @@
             renderTeamsPage();
             renderDraftItems();
             renderExpenses();
+            renderServicesPage();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
 
             if (!silent) showToast(dict.langChangedToast);
@@ -1604,6 +1812,68 @@
             if (c) c.textContent = orders.length;
             if (ex) ex.textContent = expenses.length;
             if (tot) tot.textContent = orders.length + expenses.length;
+        }
+
+        function renderServicesPage() {
+            const grid = document.getElementById('servicesGrid');
+            const empty = document.getElementById('servicesEmptyState');
+            const badge = document.getElementById('servicesCountBadge');
+            if (!grid || !empty || !badge) return;
+
+            const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase();
+            const list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
+            badge.textContent = `${list.length} ${t('serviceUnit')}`;
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            grid.innerHTML = list.map(s => `
+                <article class="service-guide-card" id="${s.id}">
+                    <div class="service-guide-top" onclick="toggleServiceTip('${s.id}')">
+                        <div class="service-guide-icon">${s.icon}</div>
+                        <div class="service-guide-body">
+                            <h3 class="service-guide-title">
+                                <span>${escapeHtml(s.title)}</span>
+                                <span style="font-size:13px;color:var(--text-muted);">▾</span>
+                            </h3>
+                            <p class="service-guide-desc">${escapeHtml(s.desc)}</p>
+                        </div>
+                    </div>
+                    <div class="service-guide-tip">${escapeHtml(s.tip)}</div>
+                    <div class="service-guide-actions">
+                        <span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button>
+                            <button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('textShort')}</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+        function toggleServiceTip(id) {
+            const card = document.getElementById(id);
+            const hint = document.getElementById(`${id}-hint`);
+            if (!card) return;
+            const isOpen = card.classList.toggle('open');
+            if (hint) hint.textContent = isOpen ? t('serviceTipHide') : t('serviceTipToggle');
+        }
+        async function copyServiceText(id) {
+            const s = SP2_SERVICES.find(x => x.id === id);
+            if (!s) return;
+            const txt = `${s.title}\n${s.desc}\n${s.tip}`;
+            try { await navigator.clipboard.writeText(txt); showToast(t('copiedToast')); } catch (e) {}
+        }
+        function shareServiceWhatsApp(id) {
+            const s = SP2_SERVICES.find(x => x.id === id);
+            if (!s) return;
+            sendWhatsAppTextOnly(`${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`);
+        }
+        function shareAllServicesWhatsApp() {
+            const lines = SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`);
+            sendWhatsAppTextOnly(`إرشادات وخدمات SP2 - قسم الصحية\n\n${lines.join('\n\n')}`);
         }
 
         function exportFullAppBackupExcel() {
@@ -1688,15 +1958,17 @@
             document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
             document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
             document.getElementById('analyticsPage').style.display = page === 'analytics' ? 'block' : 'none';
+            document.getElementById('servicesPage').style.display = page === 'services' ? 'block' : 'none';
             document.getElementById('settingsPage').style.display = page === 'settings' ? 'block' : 'none';
 
-            const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', settings: 'bnavSettings' };
+            const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', services: 'bnavServices', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
 
             if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
+            if (page === 'services') renderServicesPage();
             if (page === 'settings') updateBackupCounts();
         }
 
@@ -2611,6 +2883,7 @@
             const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
             setAppLanguage(savedLang, true);
             updateBackupCounts();
+            renderServicesPage();
             initArchiveMotion();
         });
     </script>
