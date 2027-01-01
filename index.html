@@ -49,7 +49,6 @@
             padding-bottom: 84px;
         }
 
-        /* ====== شاشة تسجيل الدخول الفخمة (Firebase Auth) ====== */
         .auth-overlay {
             position: fixed;
             inset: 0;
@@ -112,31 +111,10 @@
             letter-spacing: 1.2px;
             direction: ltr;
         }
-        .auth-title {
-            margin: 0 0 6px;
-            font-size: 22px;
-            font-weight: 900;
-            color: var(--navy);
-        }
-        .auth-subtitle {
-            margin: 0 0 20px;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-        .auth-form {
-            display: grid;
-            gap: 12px;
-            text-align: start;
-            margin-bottom: 14px;
-        }
-        .auth-field label {
-            display: block;
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--navy);
-            margin-bottom: 6px;
-        }
+        .auth-title { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--navy); }
+        .auth-subtitle { margin: 0 0 20px; font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
+        .auth-form { display: grid; gap: 12px; text-align: start; margin-bottom: 14px; }
+        .auth-field label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
         .auth-field input {
             width: 100%;
             padding: 12px 14px;
@@ -147,12 +125,8 @@
             font-size: 14px;
             font-weight: 700;
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .auth-field input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.14);
-        }
+        .auth-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.14); }
         .auth-submit-btn {
             width: 100%;
             margin-top: 4px;
@@ -163,34 +137,9 @@
             border: none;
             font-size: 15px;
             font-weight: 800;
-            box-shadow: 0 8px 20px rgba(15, 157, 118, 0.25);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .auth-submit-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 12px 24px rgba(15, 157, 118, 0.35);
-        }
-        .auth-submit-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-            transform: none;
-        }
-        .auth-divider {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 14px 0;
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .auth-divider::before,
-        .auth-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--border);
-        }
+        .auth-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--text-muted); font-size: 12px; font-weight: 700; }
+        .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
         .auth-google-btn {
             width: 100%;
             padding: 13px 18px;
@@ -204,18 +153,6 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-        }
-        .auth-google-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 24px rgba(15, 157, 118, 0.18);
-        }
-        .auth-google-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-            transform: none;
         }
         .auth-security-note {
             margin-top: 20px;
@@ -229,20 +166,9 @@
             line-height: 1.7;
             direction: ltr;
             text-align: center;
-            letter-spacing: 0.25px;
-            box-shadow: 0 4px 12px rgba(15, 157, 118, 0.08);
         }
-        .auth-security-note .dev-name {
-            color: var(--primary-hover);
-            font-weight: 900;
-        }
-        .auth-security-note .copyright-line {
-            display: block;
-            margin-top: 2px;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
+        .auth-security-note .dev-name { color: var(--primary-hover); font-weight: 900; }
+        .auth-security-note .copyright-line { display: block; margin-top: 2px; font-size: 11px; color: var(--text-muted); }
         .auth-error {
             margin-top: 12px;
             padding: 10px 12px;
@@ -255,13 +181,7 @@
             display: none;
         }
 
-        /* ====== مؤشر المزامنة في الشريط العلوي ====== */
-        .sync-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .sync-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .sync-badge {
             display: inline-flex;
             align-items: center;
@@ -275,25 +195,11 @@
             border: 1px solid #A7F3D0;
             white-space: nowrap;
         }
-        .sync-badge.offline {
-            background: #FEF3C7;
-            color: #92400E;
-            border-color: #FDE68A;
-        }
-        .sync-badge.error {
-            background: var(--danger-bg);
-            color: var(--danger);
-            border-color: #FECACA;
-        }
-        .sync-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background: #10B981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-        }
-        .sync-badge.offline .sync-dot { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
-        .sync-badge.error .sync-dot { background: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+        .sync-badge.offline { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+        .sync-badge.error { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+        .sync-dot { width: 8px; height: 8px; border-radius: 999px; background: #10B981; }
+        .sync-badge.offline .sync-dot { background: #F59E0B; }
+        .sync-badge.error .sync-dot { background: #EF4444; }
         .user-pill {
             display: none;
             align-items: center;
@@ -307,68 +213,18 @@
             color: var(--text);
         }
         .user-pill.show { display: inline-flex; }
-        .logout-mini-btn {
-            padding: 4px 9px;
-            font-size: 11px;
-            border-radius: 8px;
-            background: var(--danger-bg);
-            color: var(--danger);
-            border: 1px solid #FECACA;
-        }
+        .logout-mini-btn { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
-
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-        }
-        .topbar-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 12px 0;
-        }
+        .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
+        .topbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
         .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-badge {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--blue-soft);
-            border: 1.5px solid #A7F3D0;
-            color: var(--primary-hover);
-            font-weight: 900;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+        .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-soft); border: 1.5px solid #A7F3D0; color: var(--primary-hover); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
-        .meta-strip {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 12px 2px 4px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-        .meta-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text);
-            font-weight: 800;
-        }
+        .meta-strip { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 12px 2px 4px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+        .meta-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 800; }
 
         .hero-action-card {
             position: relative;
@@ -378,158 +234,34 @@
             padding: 14px 16px;
             color: #FFFFFF;
             box-shadow: 0 8px 22px rgba(15, 157, 118, 0.25);
-            animation: heroSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, heroPulseGlow 3.2s ease-in-out infinite 0.6s;
             cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
-        .hero-action-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.22), transparent);
-            animation: heroShimmer 3.6s ease-in-out infinite;
-            pointer-events: none;
-        }
-        .hero-action-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(15, 157, 118, 0.34);
-        }
-        @keyframes heroSlideIn {
-            0% { opacity: 0; transform: translateY(-10px) scale(0.985); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes heroPulseGlow {
-            0%, 100% { box-shadow: 0 8px 22px rgba(15, 157, 118, 0.24); }
-            50% { box-shadow: 0 12px 30px rgba(15, 157, 118, 0.42); }
-        }
-        @keyframes heroShimmer {
-            0% { right: -120%; }
-            45%, 100% { right: 150%; }
-        }
-        .hero-action-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            position: relative;
-            z-index: 1;
-        }
-        .hero-new-btn {
-            background: transparent;
-            color: #FFFFFF;
-            border: none;
-            padding: 6px 4px;
-            font-size: 16px;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            text-align: start;
-        }
-        .hero-new-btn:hover { opacity: 0.95; }
-        .hero-plus-circle {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.32);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            line-height: 1;
-            flex-shrink: 0;
-        }
+        .hero-action-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .hero-new-btn { background: transparent; color: #FFFFFF; border: none; padding: 6px 4px; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; gap: 10px; flex: 1; text-align: start; }
+        .hero-plus-circle { width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.32); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; flex-shrink: 0; }
 
-        button {
-            font-family: inherit;
-            cursor: pointer;
-            border: 1px solid transparent;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 13px;
-            padding: 10px 16px;
-            transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
-        }
-        button:active { transform: scale(0.98); }
+        button { font-family: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 12px; font-weight: 700; font-size: 13px; padding: 10px 16px; }
         .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
-        .btn-primary { background: var(--primary); color: #FFFFFF; box-shadow: 0 3px 10px rgba(15, 157, 118, 0.18); }
-        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-primary { background: var(--primary); color: #FFFFFF; }
         .btn-blue { background: var(--blue-mid); color: #FFFFFF; }
-        .btn-blue:hover { background: var(--primary-hover); }
         .btn-navy { background: var(--navy); color: #FFFFFF; }
-        .btn-navy:hover { background: #1E293B; }
         .btn-soft { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
-        .btn-soft:hover { background: var(--surface-soft); }
         .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
 
         .section { margin-top: 14px; }
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 16px;
-        }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+        .reveal-section { opacity: 1; transform: none; }
 
-        .reveal-section {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal-section.is-visible { opacity: 1; transform: translateY(0); }
-
-        .archive-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 6px 2px 12px;
-        }
+        .archive-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 6px 2px 12px; }
         .archive-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--text); }
-        .archive-pill {
-            background: var(--blue-soft);
-            color: var(--primary-hover);
-            border: 1px solid #A7F3D0;
-            padding: 3px 11px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-        }
+        .archive-pill { background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
         .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-        .stat-box {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 108px;
-        }
-        .stat-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
+        .stat-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; }
+        .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .stat-label { font-size: 12.5px; color: var(--text-muted); font-weight: 700; }
-        .stat-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
-            background: var(--blue-soft);
-            color: var(--primary-hover);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 900;
-            flex-shrink: 0;
-        }
+        .stat-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--blue-soft); color: var(--primary-hover); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
         .stat-value { margin-top: 8px; font-size: 22px; font-weight: 900; color: var(--text); }
         .stat-sub { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--primary-hover); }
 
@@ -548,150 +280,30 @@
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
 
-        .gallery-marquee-wrap {
-            margin-top: 12px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 12px 0;
-            overflow: hidden;
-            position: relative;
-        }
-        .gallery-marquee-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 16px 10px;
-        }
-        .gallery-marquee-title {
-            font-size: 13.5px;
-            font-weight: 900;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .gallery-viewport {
-            width: 100%;
-            overflow: hidden;
-            direction: ltr;
-        }
-        .gallery-track {
-            display: flex;
-            gap: 12px;
-            width: max-content;
-            padding: 4px 12px;
-            animation: galleryScroll 32s linear infinite;
-        }
-        .gallery-viewport:hover .gallery-track,
-        .gallery-viewport:active .gallery-track {
-            animation-play-state: paused;
-        }
-        @keyframes galleryScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .gallery-card {
-            width: 215px;
-            height: 138px;
-            border-radius: 14px;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-            border: 1.5px solid #A7F3D0;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-            background: linear-gradient(135deg, #0F9D76, #0F172A);
-            direction: rtl;
-        }
-        .gallery-card img,
-        .gallery-card svg {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.35s ease;
-        }
-        .gallery-card:hover img,
-        .gallery-card:hover svg { transform: scale(1.06); }
-        .gallery-card-overlay {
-            position: absolute;
-            inset: auto 0 0 0;
-            padding: 20px 10px 8px;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0));
-            color: #FFFFFF;
-            font-size: 11.5px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .gallery-card-fallback {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            color: #FFFFFF;
-            text-align: center;
-            padding: 10px;
-        }
+        .gallery-marquee-wrap { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 0; overflow: hidden; }
+        .gallery-marquee-header { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 10px; }
+        .gallery-marquee-title { font-size: 13.5px; font-weight: 900; color: var(--text); }
+        .gallery-viewport { width: 100%; overflow: hidden; direction: ltr; }
+        .gallery-track { display: flex; gap: 12px; width: max-content; padding: 4px 12px; animation: galleryScroll 32s linear infinite; }
+        @keyframes galleryScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .gallery-card { width: 215px; height: 138px; border-radius: 14px; overflow: hidden; position: relative; flex-shrink: 0; border: 1.5px solid #A7F3D0; direction: rtl; }
+        .gallery-card img, .gallery-card svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-card-overlay { position: absolute; inset: auto 0 0 0; padding: 20px 10px 8px; background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0)); color: #FFFFFF; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+        .gallery-card-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #FFFFFF; text-align: center; padding: 10px; }
         .gallery-card-fallback .g-icon { font-size: 32px; line-height: 1; }
         .gallery-card-fallback .g-lbl { font-size: 11.5px; font-weight: 800; color: #ECFDF5; }
 
         .services-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
         @media (min-width: 820px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-        .service-guide-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-inline-start: 4px solid var(--primary);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 14px 16px;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .service-guide-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+        .service-guide-card { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--primary); border-radius: var(--radius); padding: 14px 16px; }
         .service-guide-top { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
-        .service-guide-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: var(--blue-soft);
-            border: 1px solid #A7F3D0;
-            color: var(--primary-hover);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            flex-shrink: 0;
-        }
+        .service-guide-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--blue-soft); border: 1px solid #A7F3D0; color: var(--primary-hover); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
         .service-guide-body { flex: 1; min-width: 0; }
         .service-guide-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .service-guide-desc { margin: 5px 0 0; font-size: 13px; color: var(--text-muted); font-weight: 600; line-height: 1.6; }
-        .service-guide-tip {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: var(--blue-soft);
-            border: 1px dashed #6EE7B7;
-            font-size: 12.5px;
-            color: var(--primary-hover);
-            font-weight: 700;
-            display: none;
-        }
+        .service-guide-desc { margin: 5px 0 0; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+        .service-guide-tip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--blue-soft); border: 1px dashed #6EE7B7; font-size: 12.5px; color: var(--primary-hover); font-weight: 700; display: none; }
         .service-guide-card.open .service-guide-tip { display: block; }
-        .service-guide-actions {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .service-guide-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .service-expand-hint { font-size: 11.5px; font-weight: 800; color: var(--primary-hover); }
 
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
@@ -700,19 +312,7 @@
         .print-box-title { font-size: 13px; font-weight: 800; color: var(--text); }
         .selected-date-readout { min-height: 38px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-        .excel-export-bar {
-            margin-top: 12px;
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            position: relative;
-        }
+        .excel-export-bar { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: relative; }
         .excel-month-picker { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
         .excel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -731,24 +331,8 @@
         .day-btn.muted { color: #9CA3AF; background: transparent; }
         .day-btn.has-records::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 999px; background: var(--primary); }
         .day-btn.selected { background: var(--primary); color: #FFFFFF; }
-        .day-btn.selected::after { background: #FFFFFF; }
 
-        input, select, textarea {
-            width: 100%;
-            font-family: inherit;
-            font-size: 14px;
-            color: var(--text);
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px 12px;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            background: var(--surface);
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.14);
-        }
+        input, select, textarea { width: 100%; font-family: inherit; font-size: 14px; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; outline: none; }
         textarea { resize: vertical; min-height: 84px; }
         .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -761,17 +345,7 @@
         .date-picker-trigger { width: 100%; text-align: start; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
 
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-top: 12px; scrollbar-width: none; }
-        .filters::-webkit-scrollbar { display: none; }
-        .chip {
-            white-space: nowrap;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-            background: var(--surface);
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-        }
+        .chip { white-space: nowrap; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
         .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
 
         .orders-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -779,16 +353,7 @@
         .order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
         .order-ref { font-size: 12px; font-weight: 800; color: var(--text-muted); }
         .order-client { font-size: 16px; font-weight: 900; color: var(--text); margin-top: 2px; }
-        .badge {
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 4px 11px;
-            border-radius: 999px;
-            white-space: nowrap;
-            background: var(--blue-soft);
-            color: var(--primary-hover);
-            border: 1px solid #A7F3D0;
-        }
+        .badge { font-size: 11.5px; font-weight: 800; padding: 4px 11px; border-radius: 999px; white-space: nowrap; background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; }
         .meta-list { margin-top: 8px; font-size: 13px; color: var(--text-muted); display: grid; gap: 3px; }
         .order-desc { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 13px; color: var(--text); white-space: pre-wrap; }
         .order-footer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -808,58 +373,21 @@
         .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
         .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
 
-        .analytics-hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 18px 20px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            color: #FFFFFF;
-            box-shadow: 0 8px 22px rgba(15, 157, 118, 0.2);
-        }
+        .analytics-hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; }
         .analytics-hero-title { margin: 0; font-size: 19px; font-weight: 900; }
         .analytics-hero-sub { margin: 3px 0 0; font-size: 12.5px; color: #ECFDF5; font-weight: 600; }
-        .analytics-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            background: rgba(255, 255, 255, 0.16);
-            padding: 8px 10px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-        }
-        .analytics-controls input[type="month"] {
-            background: var(--surface);
-            color: var(--text);
-            border: none;
-            width: auto;
-            min-width: 150px;
-            padding: 7px 10px;
-            font-size: 12.5px;
-            font-weight: 700;
-        }
+        .analytics-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.16); padding: 8px 10px; border-radius: 12px; }
+        .analytics-controls input[type="month"] { background: var(--surface); color: var(--text); border: none; width: auto; min-width: 150px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; }
         .analytics-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
         @media (min-width: 960px) { .analytics-grid { grid-template-columns: 1.55fr 1fr; } }
-        .chart-card {
-            position: relative;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            box-shadow: var(--shadow);
-            padding: 18px;
-            overflow: hidden;
-        }
+        .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
         .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
         .chart-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--text); }
         .chart-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); font-weight: 600; }
         .chart-pill { font-size: 11.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; white-space: nowrap; }
         .chart-canvas-wrap { position: relative; width: 100%; height: 320px; }
         .doughnut-wrap { position: relative; width: 100%; height: 290px; display: flex; align-items: center; justify-content: center; }
-        .doughnut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding-top: 4px; }
+        .doughnut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
         .doughnut-center-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
         .doughnut-center-val { font-size: 18px; font-weight: 900; color: var(--text); margin-top: 2px; direction: ltr; }
         .chart-legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
@@ -877,7 +405,6 @@
         .lang-dropdown-menu { position: absolute; top: calc(100% + 8px); right: 0; left: 0; z-index: 40; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--popover-shadow); padding: 8px; display: none; gap: 6px; }
         .lang-dropdown-menu.open { display: grid; }
         .lang-option-btn { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid transparent; background: var(--surface-soft); color: var(--text); font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; }
-        .lang-option-btn:hover { background: var(--blue-soft); border-color: #A7F3D0; }
         .lang-option-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
         .backup-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
         .backup-stat-item { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
@@ -885,68 +412,26 @@
         .backup-stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
         .backup-actions-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
         @media (min-width: 520px) { .backup-actions-grid { grid-template-columns: 1fr 1fr; } }
-        .import-drop-zone {
-            border: 2px dashed #6EE7B7;
-            background: var(--blue-soft);
-            border-radius: 14px;
-            padding: 16px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            margin-top: 12px;
-        }
-        .import-drop-zone:hover, .import-drop-zone.dragover {
-            background: #D1FAE5;
-            border-color: var(--primary-hover);
-        }
-        .import-preview-box {
-            margin-top: 12px;
-            background: var(--surface-soft);
-            border: 1px solid var(--border-strong);
-            border-radius: 14px;
-            padding: 14px;
-        }
+        .import-drop-zone { border: 2px dashed #6EE7B7; background: var(--blue-soft); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; margin-top: 12px; }
+        .import-preview-box { margin-top: 12px; background: var(--surface-soft); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; }
         .designer-credit-wrap { margin-top: 28px; display: flex; justify-content: center; }
-        .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
+        .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
         .designer-credit-box strong { color: var(--primary-hover); font-weight: 900; }
 
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            right: 0;
-            left: 0;
-            z-index: 35;
-            background: var(--surface);
-            border-top: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            padding: 6px 2px env(safe-area-inset-bottom, 6px);
-        }
-        .bottom-nav-btn {
-            background: transparent;
-            border: none;
-            border-radius: 10px;
-            padding: 6px 2px;
-            color: var(--text-muted);
-            font-size: 10.5px;
-            font-weight: 800;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-        }
+        .bottom-nav { position: fixed; bottom: 0; right: 0; left: 0; z-index: 35; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px env(safe-area-inset-bottom, 6px); }
+        .bottom-nav-btn { background: transparent; border: none; border-radius: 10px; padding: 6px 2px; color: var(--text-muted); font-size: 10.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .bottom-nav-btn.active { color: var(--primary-hover); }
         .bottom-nav-icon { font-size: 16px; line-height: 1.1; }
 
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
-        .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 22px 48px rgba(15, 23, 42, 0.22); padding: 20px; }
+        .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
         .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
         .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
         .modal-actions { display: flex; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 
         .success-box { text-align: center; padding: 16px 8px; }
-        .luxury-card { position: relative; overflow: hidden; border-radius: 20px; padding: 24px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; margin-bottom: 18px; }
+        .luxury-card { border-radius: 20px; padding: 24px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; margin-bottom: 18px; }
         .luxury-seal { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 2px solid rgba(255, 255, 255, 0.45); display: flex; align-items: center; justify-content: center; font-size: 30px; }
         .luxury-kicker { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); color: #ECFDF5; margin-bottom: 8px; }
         .success-title { margin: 0 0 8px; font-size: 22px; font-weight: 900; color: #FFFFFF; }
@@ -954,7 +439,7 @@
         .luxury-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; text-align: start; }
         .luxury-meta-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: #FFFFFF; }
 
-        .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: var(--primary-hover); color: #FFFFFF; border-radius: 18px; padding: 14px 18px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24); display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
+        .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: var(--primary-hover); color: #FFFFFF; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
         .lux-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
         .lux-banner-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
         .lux-banner-body { flex: 1; min-width: 0; }
@@ -964,36 +449,22 @@
         .toast.show { display: block; }
 
         #printArea { display: none; }
-        .receipt-box {
-            --theme: #0F9D76;
-            border: 2px solid var(--theme);
-            border-radius: 16px;
-            overflow: hidden;
-            width: 100%;
-            max-width: 640px;
-            margin: 0 auto;
-            background: #FFFFFF;
-            color: var(--navy);
-            direction: rtl;
-            unicode-bidi: isolate;
-        }
+        .receipt-box { --theme: #0F9D76; border: 2px solid var(--theme); border-radius: 16px; overflow: hidden; width: 100%; max-width: 640px; margin: 0 auto; background: #FFFFFF; color: var(--navy); direction: rtl; }
         .receipt-box.is-sheet { max-width: 100%; }
-        .print-brand-header { background: var(--theme); color: #FFFFFF; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; direction: rtl; }
-        .print-logo-box { background: #FFFFFF; color: var(--theme); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; direction: ltr; unicode-bidi: isolate; }
-        .print-center-title { font-size: 19px; font-weight: 900; color: #FFFFFF; direction: rtl; unicode-bidi: isolate; }
-        .print-meta-bar { padding: 14px 20px 10px; background: var(--blue-soft); border-bottom: 1px solid #A7F3D0; direction: rtl; }
+        .print-brand-header { background: var(--theme); color: #FFFFFF; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .print-logo-box { background: #FFFFFF; color: var(--theme); border-radius: 10px; padding: 6px 14px; font-weight: 900; font-size: 18px; direction: ltr; }
+        .print-center-title { font-size: 19px; font-weight: 900; color: #FFFFFF; }
+        .print-meta-bar { padding: 14px 20px 10px; background: var(--blue-soft); border-bottom: 1px solid #A7F3D0; }
         .print-pills-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
         .print-status-pill { background: #FFFFFF; color: var(--theme); border: 1px solid #A7F3D0; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; }
-        .print-inq-box { background: var(--theme); color: #FFFFFF; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 900; direction: ltr; unicode-bidi: isolate; }
+        .print-inq-box { background: var(--theme); color: #FFFFFF; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 900; direction: ltr; }
         .print-sub-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--primary-hover); }
-        .print-body-wrap { padding: 16px 20px 20px; direction: rtl; }
+        .print-body-wrap { padding: 16px 20px 20px; }
         .receipt-box table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--theme); font-size: 13px; }
         .receipt-box th, .receipt-box td { border: 1px solid #CBD5E1; padding: 10px 12px; text-align: right; vertical-align: middle; }
-        .receipt-box th { background: var(--theme); color: #FFFFFF; font-weight: 900; white-space: nowrap; }
-        .receipt-box tbody tr:nth-child(even) td { background: var(--surface-soft); }
+        .receipt-box th { background: var(--theme); color: #FFFFFF; font-weight: 900; }
         .receipt-box.card-table th { width: 200px; }
         .print-signature-footer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--theme); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--theme); }
-
         .snapshot-preview-wrap { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
         .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
 
@@ -1002,12 +473,10 @@
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
             .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay { display: none !important; }
             #printArea { display: block !important; padding: 0; }
-            .receipt-box th, .receipt-box td { white-space: normal; word-break: break-word; padding: 8px 9px; font-size: 12px; }
         }
     </style>
 </head>
 <body>
-    <!-- شاشة تسجيل الدخول المحمية -->
     <div class="auth-overlay" id="authOverlay">
         <div class="auth-card">
             <div class="auth-logo-circle">SP2</div>
@@ -1030,12 +499,6 @@
             <div class="auth-divider" style="display:none;">أو</div>
 
             <button type="button" class="auth-google-btn" id="googleSignInBtn" style="display:none;" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()">
-                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                    <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
-                    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
-                    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
-                    <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
-                </svg>
                 <span id="googleSignInLabel">تسجيل الدخول بحساب Google</span>
             </button>
             <div class="auth-error" id="authErrorBox"></div>
@@ -1103,7 +566,6 @@
                         <div class="print-box-title" data-i18n="printAll">طباعة كاملة</div>
                         <button type="button" class="btn-primary" onclick="printAll()" data-i18n="printAll">طباعة كاملة</button>
                     </div>
-
                     <div class="print-box" id="monthPrintBox">
                         <div class="print-box-title" data-i18n="printByMonth">طباعة حسب الشهر</div>
                         <div class="selected-date-readout" onclick="toggleMonthPopover(event)" style="cursor:pointer;">
@@ -1120,7 +582,6 @@
                             <div class="month-grid" id="monthGrid"></div>
                         </div>
                     </div>
-
                     <div class="print-box" id="dayPrintBox">
                         <div class="print-box-title" data-i18n="printByDay">طباعة حسب اليوم</div>
                         <div class="selected-date-readout" onclick="toggleDayPopover(event)" style="cursor:pointer;">
@@ -1197,7 +658,6 @@
 
         <div id="expensesPage" style="display:none;">
             <section class="section stats-grid" id="expensesStatsGrid"></section>
-
             <section class="section card">
                 <div class="teams-top-bar" style="margin-bottom:14px;">
                     <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);" data-i18n="expensesFormTitle">تسجيل المصروفات</h2>
@@ -1354,9 +814,7 @@
                             <button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')" data-i18n="monthlyBtn">شهري</button>
                         </div>
                     </div>
-                    <div class="chart-canvas-wrap">
-                        <canvas id="salesBarChart"></canvas>
-                    </div>
+                    <div class="chart-canvas-wrap"><canvas id="salesBarChart"></canvas></div>
                 </article>
 
                 <article class="chart-card expenses-card">
@@ -1412,9 +870,7 @@
 
         <div id="settingsPage" style="display:none;">
             <section class="section analytics-hero">
-                <div>
-                    <h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2>
-                </div>
+                <div><h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2></div>
             </section>
 
             <section class="settings-grid">
@@ -1428,42 +884,27 @@
                         <div class="lang-dropdown-menu" id="langDropdownMenu" onclick="event.stopPropagation()">
                             <button type="button" class="lang-option-btn active" data-lang="ar" onclick="selectAppLanguage('ar')"><span>العربية</span><span>AR</span></button>
                             <button type="button" class="lang-option-btn" data-lang="en" onclick="selectAppLanguage('en')"><span>English</span><span>EN</span></button>
-                            <button type="button" class="lang-option-btn" data-lang="ur" onclick="selectAppLanguage('ur')"><span>اردو</span><span>UR</span></button>
-                            <button type="button" class="lang-option-btn" data-lang="fr" onclick="selectAppLanguage('fr')"><span>Français</span><span>FR</span></button>
-                            <button type="button" class="lang-option-btn" data-lang="de" onclick="selectAppLanguage('de')"><span>Deutsch</span><span>DE</span></button>
                         </div>
                     </div>
                 </article>
 
                 <article class="card">
                     <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--text);" data-i18n="backupCardTitle">النسخ الاحتياطي والاستيراد / التصدير</h3>
-                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير، واستورد أي نسخة سابقة بأمان تام</p>
-                    
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير</p>
                     <div class="backup-stats">
-                        <div class="backup-stat-item">
-                            <div class="backup-stat-num" id="backupClientsCount">0</div>
-                            <div class="backup-stat-lbl" data-i18n="clientsLbl">العملاء</div>
-                        </div>
-                        <div class="backup-stat-item">
-                            <div class="backup-stat-num" id="backupExpensesCount">0</div>
-                            <div class="backup-stat-lbl" data-i18n="expensesLbl">المصروفات</div>
-                        </div>
-                        <div class="backup-stat-item">
-                            <div class="backup-stat-num" id="backupTotalCount">0</div>
-                            <div class="backup-stat-lbl" data-i18n="totalRecordsLbl">إجمالي السجلات</div>
-                        </div>
+                        <div class="backup-stat-item"><div class="backup-stat-num" id="backupClientsCount">0</div><div class="backup-stat-lbl" data-i18n="clientsLbl">العملاء</div></div>
+                        <div class="backup-stat-item"><div class="backup-stat-num" id="backupExpensesCount">0</div><div class="backup-stat-lbl" data-i18n="expensesLbl">المصروفات</div></div>
+                        <div class="backup-stat-item"><div class="backup-stat-num" id="backupTotalCount">0</div><div class="backup-stat-lbl" data-i18n="totalRecordsLbl">إجمالي السجلات</div></div>
                     </div>
-
                     <div class="backup-actions-grid">
                         <button type="button" class="btn-primary" onclick="exportFullAppBackupJson()" data-i18n="exportJsonBtn">📥 تصدير نسخة JSON</button>
                         <button type="button" class="btn-blue" onclick="exportFullAppBackupExcel()" data-i18n="exportFullBackupBtn">📊 تصدير شامل (Excel)</button>
                     </div>
-
                     <input type="file" id="importFileInput" accept=".json,.xlsx,.xls,.csv,application/json" style="display:none;" onchange="handleImportFileSelect(event)">
                     <div class="import-drop-zone" id="importDropZone" onclick="document.getElementById('importFileInput').click()" ondragover="handleImportDragOver(event)" ondragleave="handleImportDragLeave(event)" ondrop="handleImportDrop(event)">
                         <div style="font-size:24px;margin-bottom:4px;">📤</div>
                         <div style="font-size:13.5px;font-weight:900;color:var(--primary-hover);" data-i18n="importDropTitle">اضغط هنا أو اسحب ملف النسخة الاحتياطية</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-top:2px;" data-i18n="importDropSub">يدعم ملفات JSON و Excel (.xlsx / .csv) مع التحقق التلقائي</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-top:2px;" data-i18n="importDropSub">يدعم ملفات JSON و Excel (.xlsx / .csv)</div>
                     </div>
                 </article>
             </section>
@@ -1478,30 +919,12 @@
     </main>
 
     <nav class="bottom-nav" aria-label="التنقل السريع">
-        <button type="button" class="bottom-nav-btn active" id="bnavOrders" onclick="switchPage('orders')">
-            <span class="bottom-nav-icon">👥</span>
-            <span data-i18n="tabOrders">العملاء</span>
-        </button>
-        <button type="button" class="bottom-nav-btn" id="bnavTeams" onclick="switchPage('teams')">
-            <span class="bottom-nav-icon">🧑‍🔧</span>
-            <span data-i18n="tabTeams">الفرق</span>
-        </button>
-        <button type="button" class="bottom-nav-btn" id="bnavExpenses" onclick="switchPage('expenses')">
-            <span class="bottom-nav-icon">🧾</span>
-            <span data-i18n="tabExpenses">المصروفات</span>
-        </button>
-        <button type="button" class="bottom-nav-btn" id="bnavAnalytics" onclick="switchPage('analytics')">
-            <span class="bottom-nav-icon">📊</span>
-            <span data-i18n="tabAnalytics">التحليلات</span>
-        </button>
-        <button type="button" class="bottom-nav-btn" id="bnavServices" onclick="switchPage('services')">
-            <span class="bottom-nav-icon">📘</span>
-            <span data-i18n="tabServices">الخدمات</span>
-        </button>
-        <button type="button" class="bottom-nav-btn" id="bnavSettings" onclick="switchPage('settings')">
-            <span class="bottom-nav-icon">⚙️</span>
-            <span data-i18n="tabSettings">الإعدادات</span>
-        </button>
+        <button type="button" class="bottom-nav-btn active" id="bnavOrders" onclick="switchPage('orders')"><span class="bottom-nav-icon">👥</span><span data-i18n="tabOrders">العملاء</span></button>
+        <button type="button" class="bottom-nav-btn" id="bnavTeams" onclick="switchPage('teams')"><span class="bottom-nav-icon">🧑‍🔧</span><span data-i18n="tabTeams">الفرق</span></button>
+        <button type="button" class="bottom-nav-btn" id="bnavExpenses" onclick="switchPage('expenses')"><span class="bottom-nav-icon">🧾</span><span data-i18n="tabExpenses">المصروفات</span></button>
+        <button type="button" class="bottom-nav-btn" id="bnavAnalytics" onclick="switchPage('analytics')"><span class="bottom-nav-icon">📊</span><span data-i18n="tabAnalytics">التحليلات</span></button>
+        <button type="button" class="bottom-nav-btn" id="bnavServices" onclick="switchPage('services')"><span class="bottom-nav-icon">📘</span><span data-i18n="tabServices">الخدمات</span></button>
+        <button type="button" class="bottom-nav-btn" id="bnavSettings" onclick="switchPage('settings')"><span class="bottom-nav-icon">⚙️</span><span data-i18n="tabSettings">الإعدادات</span></button>
     </nav>
 
     <div class="modal-backdrop" id="importConfirmModal">
@@ -1512,7 +935,7 @@
             </div>
             <div id="importPreviewContent" style="font-size:13.5px;color:var(--text);"></div>
             <div class="modal-actions" style="flex-direction:column;gap:8px;">
-                <button type="button" class="btn-primary" style="width:100%;" onclick="applyPendingImport('merge')" data-i18n="importMergeBtn">🔄 دمج مع البيانات الحالية (الأكثر أماناً)</button>
+                <button type="button" class="btn-primary" style="width:100%;" onclick="applyPendingImport('merge')" data-i18n="importMergeBtn">🔄 دمج مع البيانات الحالية</button>
                 <button type="button" class="btn-danger" style="width:100%;" onclick="applyPendingImport('replace')" data-i18n="importReplaceBtn">⚠️ استبدال كافة البيانات الحالية</button>
                 <button type="button" class="btn-soft" style="width:100%;" onclick="closeImportModal()" data-i18n="cancelBtn">إلغاء</button>
             </div>
@@ -1525,17 +948,12 @@
                 <h2 class="modal-title" id="modalTitle" data-i18n="newClientBtn">تسجيل عميل جديد</h2>
                 <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button>
             </div>
-
             <form id="orderForm" onsubmit="handleSaveOrder(event)">
                 <input type="hidden" id="editId">
                 <input type="hidden" id="dateInput">
-
                 <div class="date-picker-wrap">
                     <label class="field-label" data-i18n="visitDateLbl">تاريخ الزيارة</label>
-                    <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)">
-                        <span id="visitDateDisplay"></span>
-                        <span>▾</span>
-                    </button>
+                    <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)"><span id="visitDateDisplay"></span><span>▾</span></button>
                     <div class="calendar-popover" id="visitPopover" onclick="event.stopPropagation()">
                         <div class="cal-head">
                             <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)" data-i18n="prev">السابق</button>
@@ -1546,12 +964,8 @@
                         <div class="days-grid" id="visitGrid"></div>
                     </div>
                 </div>
-
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
-                    <div>
-                        <label class="field-label" for="inquiryInput">INQ</label>
-                        <input type="text" id="inquiryInput" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
-                    </div>
+                    <div><label class="field-label" for="inquiryInput">INQ</label><input type="text" id="inquiryInput" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required></div>
                     <div>
                         <label class="field-label" for="statusInput" data-i18n="statusLbl">حالة الطلب</label>
                         <select id="statusInput" required>
@@ -1566,7 +980,6 @@
                         </select>
                     </div>
                 </div>
-
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
                     <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
                     <select id="teamInput">
@@ -1575,33 +988,14 @@
                         <option value="team2" data-i18n="team2Short">الفريق 2</option>
                     </select>
                 </div>
-
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
-                    <div>
-                        <label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label>
-                        <input type="text" id="clientInput" required>
-                    </div>
-                    <div>
-                        <label class="field-label" for="phoneInput" data-i18n="phoneLbl">رقم الجوال</label>
-                        <input type="tel" id="phoneInput" dir="ltr" required>
-                    </div>
+                    <div><label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label><input type="text" id="clientInput" required></div>
+                    <div><label class="field-label" for="phoneInput" data-i18n="phoneLbl">رقم الجوال</label><input type="tel" id="phoneInput" dir="ltr" required></div>
                 </div>
-
-                <div style="margin-top:12px;">
-                    <label class="field-label" for="addressInput" data-i18n="addressLbl">العنوان</label>
-                    <input type="text" id="addressInput" required>
-                </div>
-
-                <div style="margin-top:12px;">
-                    <label class="field-label" for="descInput" data-i18n="serviceDescLbl">نوع الخدمة / تفاصيل العمل</label>
-                    <textarea id="descInput" required></textarea>
-                </div>
-
+                <div style="margin-top:12px;"><label class="field-label" for="addressInput" data-i18n="addressLbl">العنوان</label><input type="text" id="addressInput" required></div>
+                <div style="margin-top:12px;"><label class="field-label" for="descInput" data-i18n="serviceDescLbl">نوع الخدمة / تفاصيل العمل</label><textarea id="descInput" required></textarea></div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
-                    <div>
-                        <label class="field-label" for="amountInput" data-i18n="amountLbl">المبلغ / السعر</label>
-                        <input type="number" id="amountInput" step="any" min="0" required>
-                    </div>
+                    <div><label class="field-label" for="amountInput" data-i18n="amountLbl">المبلغ / السعر</label><input type="number" id="amountInput" step="any" min="0" required></div>
                     <div>
                         <label class="field-label" for="paymentInput" data-i18n="paymentOptLbl">طريقة الدفع (اختياري)</label>
                         <select id="paymentInput">
@@ -1612,13 +1006,11 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="modal-actions">
                     <button type="submit" class="btn-primary" style="flex:1;" data-i18n="saveBtn">حفظ البيانات</button>
                     <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="cancelBtn">إلغاء</button>
                 </div>
             </form>
-
             <div class="success-box" id="saveSuccessBox" style="display:none;">
                 <div class="luxury-card" id="luxuryConfirmCard">
                     <div class="luxury-seal" id="luxurySeal">✓</div>
@@ -1658,110 +1050,36 @@
 
     <script>
         const STORAGE_KEY = 'sp2_orders_v1';
-        const TEAMS_KEY = 'sp2_teams_v1';
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        const ADMIN_EMAIL = 'admin1@gmail.com';
+        // قائمة حسابات الأدمن (أضف أي بريد إداري آخر هنا)
+        const ADMIN_EMAILS = ['admin1@gmail.com', 'eslammarzouk13@gmail.com'];
         window.sp2CurrentUserEmail = '';
         function isAdminUser() {
-            return String(window.sp2CurrentUserEmail || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            const email = String(window.sp2CurrentUserEmail || '').trim().toLowerCase();
+            return ADMIN_EMAILS.includes(email);
         }
 
         const GALLERY_SLIDES = [
-            {
-                icon: '💧',
-                label: 'فني تغيير فلتر مياه',
-                img: '',
-                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
-                    <rect width="320" height="200" fill="url(#g1)"/>
-                    <circle cx="255" cy="40" r="55" fill="#38BDF8" opacity="0.16"/>
-                    <rect x="48" y="45" width="38" height="105" rx="8" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="3"/>
-                    <rect x="98" y="45" width="38" height="105" rx="8" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
-                    <rect x="148" y="45" width="38" height="105" rx="8" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="3"/>
-                    <rect x="42" y="34" width="150" height="16" rx="5" fill="#0F172A"/>
-                    <path d="M225 58 C236 58 242 66 242 78 L242 135 L208 135 L208 78 C208 66 214 58 225 58 Z" fill="#10B981"/>
-                    <circle cx="225" cy="42" r="14" fill="#FDE68A"/>
-                    <path d="M208 82 L182 96" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
-                    <circle cx="176" cy="98" r="5" fill="#94A3B8"/>
-                    <path d="M67 80 Q67 98 58 106 Q67 112 76 106 Q67 98 67 80Z" fill="#0284C7"/>
-                    <path d="M117 86 Q117 104 108 112 Q117 118 126 112 Q117 104 117 86Z" fill="#0EA5E9"/>
-                </svg>`,
-                bg: 'linear-gradient(135deg, #0284C7, #0F172A)'
-            },
-            {
-                icon: '🛡️',
-                label: 'رش حشرات داخل المنزل',
-                img: '',
-                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#064E3B"/></linearGradient></defs>
-                    <rect width="320" height="200" fill="url(#g2)"/>
-                    <rect x="20" y="135" width="280" height="50" fill="#065F46" opacity="0.7"/>
-                    <rect x="35" y="45" width="75" height="90" rx="6" fill="#A7F3D0" opacity="0.22" stroke="#6EE7B7" stroke-width="2"/>
-                    <path d="M140 70 C152 70 158 80 158 92 L158 148 L122 148 L122 92 C122 80 128 70 140 70Z" fill="#ECFDF5"/>
-                    <circle cx="140" cy="52" r="14" fill="#FDE68A"/>
-                    <rect x="130" y="49" width="20" height="8" rx="3" fill="#0F172A"/>
-                    <rect x="98" y="88" width="22" height="45" rx="6" fill="#F59E0B"/>
-                    <path d="M158 96 L210 112" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M214 112 L278 86 L278 140 Z" fill="#A7F3D0" opacity="0.38"/>
-                    <circle cx="242" cy="108" r="3.5" fill="#ECFDF5"/>
-                    <circle cx="258" cy="100" r="3" fill="#ECFDF5"/>
-                    <circle cx="262" cy="122" r="4" fill="#ECFDF5"/>
-                    <circle cx="248" cy="126" r="2.5" fill="#ECFDF5"/>
-                </svg>`,
-                bg: 'linear-gradient(135deg, #059669, #064E3B)'
-            },
-            {
-                icon: '🧱',
-                label: 'عزل خزان خارجي',
-                img: '',
-                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F766E"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
-                    <rect width="320" height="200" fill="url(#g3)"/>
-                    <rect x="55" y="55" width="145" height="98" rx="12" fill="#E2E8F0"/>
-                    <rect x="55" y="95" width="145" height="58" rx="6" fill="#0EA5E9" opacity="0.88"/>
-                    <rect x="55" y="55" width="145" height="98" rx="12" fill="none" stroke="#14B8A6" stroke-width="6" stroke-dasharray="10 6"/>
-                    <rect x="98" y="42" width="58" height="16" rx="4" fill="#334155"/>
-                    <path d="M235 66 C247 66 254 75 254 88 L254 148 L216 148 L216 88 C216 75 223 66 235 66Z" fill="#0D9488"/>
-                    <circle cx="235" cy="48" r="14" fill="#FDE68A"/>
-                    <path d="M216 90 L190 105" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
-                    <rect x="172" y="96" width="24" height="10" rx="3" fill="#F8FAFC"/>
-                </svg>`,
-                bg: 'linear-gradient(135deg, #0F766E, #0F172A)'
-            },
-            {
-                icon: '🔧',
-                label: 'تركيب بايبات الخزانات',
-                img: '',
-                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
-                    <rect width="320" height="200" fill="url(#g4)"/>
-                    <path d="M25 110 L110 110 L110 60 L205 60" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M110 110 L175 110 L175 148 L285 148" fill="none" stroke="#CBD5E1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="97" y="97" width="26" height="26" rx="5" fill="#0F9D76"/>
-                    <rect x="162" y="97" width="26" height="26" rx="5" fill="#0EA5E9"/>
-                    <circle cx="110" cy="110" r="6" fill="#FFFFFF"/>
-                    <circle cx="242" cy="52" r="14" fill="#FDE68A"/>
-                    <path d="M242 68 C254 68 260 77 260 90 L260 132 L224 132 L224 90 C224 77 230 68 242 68Z" fill="#0F9D76"/>
-                    <path d="M224 90 L195 104" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
-                </svg>`,
-                bg: 'linear-gradient(135deg, #1E293B, #0D9488)'
-            },
+            { icon: '💧', label: 'فني تغيير فلتر مياه', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' },
+            { icon: '🛡️', label: 'رش حشرات داخل المنزل', img: '', bg: 'linear-gradient(135deg, #059669, #064E3B)' },
+            { icon: '🧱', label: 'عزل خزان خارجي', img: '', bg: 'linear-gradient(135deg, #0F766E, #0F172A)' },
+            { icon: '🔧', label: 'تركيب بايبات الخزانات', img: '', bg: 'linear-gradient(135deg, #1E293B, #0D9488)' },
             { icon: '🛢️', label: 'تنظيف وتعقيم الخزانات', img: '', bg: 'linear-gradient(135deg, #0F9D76, #065F46)' },
             { icon: '🪠', label: 'تنظيف الصرف الصحي', img: '', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
             { icon: '❄️', label: 'عزل البايبات والأنابيب', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' }
         ];
 
         const SP2_SERVICES = [
-            { id: 'srv-filters', icon: '💧', title: 'خدمة تركيب كافة أنواع الفلاتر', desc: 'بكج متكامل لضمان نقاء وجودة المياه في منزلك (باحترافية وسرعة).', tip: 'إرشاد الفني: تأكد من إغلاق محبس المياه الرئيسي قبل التركيب، واختبر الوصلات بضغط المياه للتأكد من عدم وجود أي تسريب.' },
-            { id: 'srv-tanks', icon: '🛢️', title: 'خدمة تنظيف وتعقيم الخزانات', desc: 'لضمان مياه نظيفة وآمنة.', tip: 'إرشاد الفني: قم بسحب المياه بالكامل وإزالة الرواسب من القاع والجدران، ثم التعقيم والشطف الجيد قبل إعادة التعبئة.' },
-            { id: 'srv-drain', icon: '🪠', title: 'خدمة تنظيف الصرف الصحي', desc: 'بأساليب حديثة، للحفاظ على بيئة صحية وخالية من الروائح.', tip: 'إرشاد الفني: ارتدِ معدات الوقاية الشخصية، وافحص الانسداد بالمعدات المناسبة مع اختبار تصريف المياه بعد الانتهاء.' },
-            { id: 'srv-pest', icon: '🛡️', title: 'خدمة رش الحشرات', desc: 'بأساليب متنوعة وفعالة داخل وخارج المنازل.', tip: 'إرشاد الفني: راعِ تهوية المكان، وركّز على الزوايا ومصارف المياه والمداخل مع إبلاغ العميل بمدة التهوية المطلوبة.' },
-            { id: 'srv-tank-ins', icon: '🧱', title: 'عزل الخزانات', desc: 'يتم من خلال إضافة طبقات عازلة لحمايتها من تسرب المياه وتقليل تأثير الحرارة، والحفاظ على حرارة المياه داخل الخزان.', tip: 'إرشاد الفني: نظّف السطح وجففه تماماً قبل فرد طبقات العزل لضمان أفضل التصاق ومنع التسرب.' },
-            { id: 'srv-pipes', icon: '🔧', title: 'خدمة تركيب بايبات الخزانات', desc: 'تشمل توصيل الأنابيب الخاصة بدخول وخروج المياه، وضبط المسارات والاتصالات لضمان تدفق مناسب ومنع أي تسربات أو مشاكل تشغيلية.', tip: 'إرشاد الفني: اضبط ميول المسارات بدقة واستخدم محابس تحكم عالية الجودة لسهولة الصيانة المستقبلية.' },
-            { id: 'srv-pipe-ins', icon: '❄️', title: 'خدمة عزل البايبات', desc: 'تغليف الأنابيب بمواد عازلة للحد من فقدان الحرارة أو اكتسابها، ومنع التكاثف، وحماية الأنابيب من التلف والعوامل الخارجية.', tip: 'إرشاد الفني: تأكد من إحكام تغليف جميع الأكواع والوصلات بدون فجوات لمنع التكاثف وتأثير الشمس.' }
+            { id: 'srv-filters', icon: '💧', title: 'خدمة تركيب كافة أنواع الفلاتر', desc: 'بكج متكامل لضمان نقاء وجودة المياه في منزلك (باحترافية وسرعة).', tip: 'إرشاد الفني: تأكد من إغلاق محبس المياه الرئيسي قبل التركيب، واختبر الوصلات بضغط المياه.' },
+            { id: 'srv-tanks', icon: '🛢️', title: 'خدمة تنظيف وتعقيم الخزانات', desc: 'لضمان مياه نظيفة وآمنة.', tip: 'إرشاد الفني: قم بسحب المياه بالكامل وإزالة الرواسب ثم التعقيم والشطف الجيد.' },
+            { id: 'srv-drain', icon: '🪠', title: 'خدمة تنظيف الصرف الصحي', desc: 'بأساليب حديثة، للحفاظ على بيئة صحية وخالية من الروائح.', tip: 'إرشاد الفني: ارتدِ معدات الوقاية الشخصية واختبر تصريف المياه بعد الانتهاء.' },
+            { id: 'srv-pest', icon: '🛡️', title: 'خدمة رش الحشرات', desc: 'بأساليب متنوعة وفعالة داخل وخارج المنازل.', tip: 'إرشاد الفني: راعِ تهوية المكان وركّز على الزوايا والمصارف والمداخل.' },
+            { id: 'srv-tank-ins', icon: '🧱', title: 'عزل الخزانات', desc: 'إضافة طبقات عازلة لحمايتها من تسرب المياه وتقليل تأثير الحرارة.', tip: 'إرشاد الفني: نظّف السطح وجففه تماماً قبل فرد طبقات العزل.' },
+            { id: 'srv-pipes', icon: '🔧', title: 'خدمة تركيب بايبات الخزانات', desc: 'توصيل الأنابيب الخاصة بدخول وخروج المياه وضبط المسارات.', tip: 'إرشاد الفني: اضبط ميول المسارات بدقة واستخدم محابس تحكم عالية الجودة.' },
+            { id: 'srv-pipe-ins', icon: '❄️', title: 'خدمة عزل البايبات', desc: 'تغليف الأنابيب بمواد عازلة للحد من فقدان الحرارة ومنع التكاثف.', tip: 'إرشاد الفني: تأكد من إحكام تغليف جميع الأكواع والوصلات بدون فجوات.' }
         ];
 
         const I18N = {
@@ -1769,262 +1087,146 @@
                 dir: 'rtl', langName: 'العربية', currency: 'ر.س',
                 months: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
                 weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
-                appTitle: 'قسم SP2 - إدارة المهام الميدانية',
-                brandTitle: 'إدارة SP2', brandSub: 'العمليات الميدانية',
+                appTitle: 'قسم SP2 - إدارة المهام الميدانية', brandTitle: 'إدارة SP2', brandSub: 'العمليات الميدانية',
                 tabOrders: 'العملاء', tabTeams: 'الفرق', tabExpenses: 'المصروفات', tabAnalytics: 'التحليلات', tabServices: 'الخدمات', tabSettings: 'الإعدادات',
-                servicesTitle: 'إرشادات وخدمات SP2',
-                servicesSub: 'دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل والمشاركة السريعة',
-                shareAllServicesBtn: 'مشاركة الدليل كامل',
-                searchServicesPlaceholder: 'ابحث عن خدمة أو إرشاد...',
-                noServicesMatch: 'لا توجد خدمات مطابقة للبحث',
-                serviceTipToggle: 'اضغط لعرض إرشاد العمل',
-                serviceTipHide: 'إخفاء الإرشاد',
-                serviceUnit: 'خدمات',
-                newClientBtn: 'تسجيل عميل جديد', editClientTitle: 'تعديل بيانات العميل',
-                printReportsTitle: 'الطباعة والتقارير', printAll: 'طباعة تقرير',
-                printByMonth: 'طباعة حسب الشهر', printByDay: 'طباعة حسب اليوم', prev: 'السابق', next: 'التالي',
-                chooseMonth: 'اختر الشهر', chooseDay: 'اختر اليوم',
-                allMonths: 'كل الشهور', exportExcelBtn: 'تصدير إكسل', clientsArchiveTitle: 'سجل طلبات العملاء',
-                clientUnit: 'عميل', noOrdersMsg: 'لا توجد طلبات مسجلة',
-                searchOrdersPlaceholder: 'ابحث بالعميل، الجوال، العنوان، أو رقم INQ...',
-                searchInqPlaceholder: 'بحث برقم INQ...',
-                searchExpPlaceholder: 'ابحث بـ INQ، المادة، الفاتورة، أو المشرف...',
-                teamsPageTitle: 'فرق SP2 الميدانية',
-                teamsPageSub: 'إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي', showAllDays: 'عرض كل الأيام',
-                dailySummaryBtn: 'ملخص اليوم', expensesFormTitle: 'تسجيل المصروفات', reportMonthLbl: 'شهر التقرير:',
-                exportCsvBtn: 'تصدير CSV', dateLbl: 'التاريخ', paymentLbl: 'طريقة الدفع', invoiceLbl: 'رقم الفاتورة',
-                supervisorLbl: 'اسم المشرف', invoiceItemsTitle: 'بنود الفاتورة', materialLbl: 'المواد المستخدمة',
-                qtyLbl: 'الكمية', unitPriceLbl: 'سعر الوحدة', itemTotalLbl: 'إجمالي البند', addItemBtn: 'إضافة البند',
-                updateItemBtn: 'تحديث البند', cancelEditBtn: 'إلغاء التعديل', priceLbl: 'السعر', actionLbl: 'إجراء',
-                itemsCountLbl: 'عدد البنود', totalQtyLbl: 'مجموع الكميات', voucherTotalLbl: 'إجمالي السند',
-                saveAllBtn: 'حفظ كل البيانات', saveEditsBtn: 'حفظ التعديلات',
+                servicesTitle: 'إرشادات وخدمات SP2', servicesSub: 'دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل', shareAllServicesBtn: 'مشاركة الدليل كامل',
+                searchServicesPlaceholder: 'ابحث عن خدمة أو إرشاد...', noServicesMatch: 'لا توجد خدمات مطابقة للبحث',
+                serviceTipToggle: 'اضغط لعرض إرشاد العمل', serviceTipHide: 'إخفاء الإرشاد', serviceUnit: 'خدمات',
+                newClientBtn: 'تسجيل عميل جديد', editClientTitle: 'تعديل بيانات العميل', printReportsTitle: 'الطباعة والتقارير',
+                printAll: 'طباعة كاملة', printByMonth: 'طباعة حسب الشهر', printByDay: 'طباعة حسب اليوم',
+                prev: 'السابق', next: 'التالي', chooseMonth: 'اختر الشهر', chooseDay: 'اختر اليوم',
+                allMonths: 'كل الشهور', exportExcelBtn: 'تصدير شيت إكسل', clientsArchiveTitle: 'سجل طلبات العملاء',
+                clientUnit: 'عميل', noOrdersMsg: 'لا توجد طلبات مسجلة', searchOrdersPlaceholder: 'ابحث بالعميل، الجوال، العنوان، أو رقم INQ...',
+                searchInqPlaceholder: 'بحث برقم INQ...', searchExpPlaceholder: 'ابحث بـ INQ، المادة، الفاتورة، أو المشرف...',
+                teamsPageTitle: 'فرق SP2 الميدانية', teamsPageSub: 'إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي',
+                showAllDays: 'عرض كل الأيام', dailySummaryBtn: 'ملخص اليوم للجروب', expensesFormTitle: 'تسجيل المصروفات',
+                reportMonthLbl: 'شهر التقرير:', exportCsvBtn: 'تصدير CSV', dateLbl: 'التاريخ', paymentLbl: 'طريقة الدفع',
+                invoiceLbl: 'رقم الفاتورة', supervisorLbl: 'اسم المشرف', invoiceItemsTitle: 'بنود الفاتورة',
+                materialLbl: 'المواد المستخدمة', qtyLbl: 'الكمية', unitPriceLbl: 'سعر الوحدة', itemTotalLbl: 'إجمالي البند',
+                addItemBtn: 'إضافة البند', updateItemBtn: 'تحديث البند', cancelEditBtn: 'إلغاء التعديل',
+                priceLbl: 'السعر', actionLbl: 'إجراء', itemsCountLbl: 'عدد البنود', totalQtyLbl: 'مجموع الكميات',
+                voucherTotalLbl: 'إجمالي السند', saveAllBtn: 'حفظ كل البيانات', saveEditsBtn: 'حفظ التعديلات',
                 payShortLbl: 'الدفع', itemsShortLbl: 'البنود', totalLbl: 'الإجمالي', invoiceShortLbl: 'الفاتورة',
                 supervisorShortLbl: 'المشرف', actionsLbl: 'إجراءات', noExpensesMsg: 'لا توجد مصروفات مسجلة',
-                analyticsTitle: 'إحصائيات قسم SP2', analyticsSub: 'تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق',
+                analyticsTitle: 'إحصائيات قسم SP2', analyticsSub: 'تحليل فوري للمبيعات والمصروفات وصافي الأداء',
                 monthLbl: 'الشهر:', allBtn: 'الكل', salesChartTitle: 'مؤشر المبيعات والإيرادات', dailyBtn: 'يومي',
                 monthlyBtn: 'شهري', expensesChartTitle: 'توزيع المصروفات', expensesChartSub: 'مخطط حلقي حسب طريقة الدفع',
-                totalExpensesLbl: 'إجمالي المصروفات', salesSubDaily: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء اليومية',
-                salesSubMonthly: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء الشهرية',
-                settingsTitle: 'الإعدادات', langCardTitle: 'لغة التطبيق',
-                backupCardTitle: 'النسخ الاحتياطي والاستيراد / التصدير',
-                backupCardSub: 'صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير، واستورد أي نسخة سابقة بأمان تام',
-                clientsLbl: 'العملاء', expensesLbl: 'المصروفات', totalRecordsLbl: 'إجمالي السجلات',
-                exportJsonBtn: '📥 تصدير نسخة JSON',
-                exportFullBackupBtn: '📊 تصدير شامل (Excel)',
-                importDropTitle: 'اضغط هنا أو اسحب ملف النسخة الاحتياطية',
-                importDropSub: 'يدعم ملفات JSON و Excel (.xlsx / .csv) مع التحقق التلقائي',
-                importConfirmTitle: 'تأكيد استيراد البيانات',
-                importMergeBtn: '🔄 دمج مع البيانات الحالية (الأكثر أماناً)',
-                importReplaceBtn: '⚠️ استبدال كافة البيانات الحالية',
-                jsonExportedToast: 'تم تصدير النسخة الاحتياطية JSON بنجاح',
-                importSuccessToast: 'تم استيراد البيانات بنجاح',
-                importErrorToast: 'صيغة الملف غير مدعومة أو الملف تالف',
-                closeBtn: 'إغلاق', visitDateLbl: 'تاريخ الزيارة',
-                statusLbl: 'حالة الطلب', assignTeamLbl: 'تحويل الطلب إلى فريق (اختياري)', clientNameLbl: 'اسم العميل',
-                phoneLbl: 'رقم الجوال', addressLbl: 'العنوان', serviceDescLbl: 'نوع الخدمة / تفاصيل العمل',
-                amountLbl: 'المبلغ / السعر', paymentOptLbl: 'طريقة الدفع (اختياري)', saveBtn: 'حفظ البيانات',
-                cancelBtn: 'إلغاء', printClientBtn: 'طباعة بيانات العميل', waImageBtn: 'صورة للواتساب',
-                waTextBtn: 'إرسال كتابة', sendImageBtn: 'إرسال الصورة', downloadImageBtn: 'تحميل الصورة', copyTextBtn: 'نسخ النص',
-                snapshotTitle: 'معاينة صورة الواتساب', luxuryKicker: 'SP2 • تأكيد فوري',
-                optOptional: '-- اختياري --', payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
+                totalExpensesLbl: 'إجمالي المصروفات', salesSubDaily: 'أعمدة ملونة يومية', salesSubMonthly: 'أعمدة ملونة شهرية',
+                settingsTitle: 'الإعدادات', langCardTitle: 'لغة التطبيق', backupCardTitle: 'النسخ الاحتياطي والاستيراد / التصدير',
+                backupCardSub: 'صدّر بياناتك كملف JSON أو Excel', clientsLbl: 'العملاء', expensesLbl: 'المصروفات',
+                totalRecordsLbl: 'إجمالي السجلات', exportJsonBtn: '📥 تصدير نسخة JSON', exportFullBackupBtn: '📊 تصدير شامل (Excel)',
+                importDropTitle: 'اضغط هنا أو اسحب ملف النسخة الاحتياطية', importDropSub: 'يدعم ملفات JSON و Excel',
+                importConfirmTitle: 'تأكيد استيراد البيانات', importMergeBtn: '🔄 دمج مع البيانات الحالية',
+                importReplaceBtn: '⚠️ استبدال كافة البيانات الحالية', jsonExportedToast: 'تم تصدير النسخة الاحتياطية JSON',
+                importSuccessToast: 'تم استيراد البيانات بنجاح', importErrorToast: 'صيغة الملف غير مدعومة أو تالف',
+                closeBtn: 'إغلاق', visitDateLbl: 'تاريخ الزيارة', statusLbl: 'حالة الطلب',
+                assignTeamLbl: 'تحويل الطلب إلى فريق (اختياري)', clientNameLbl: 'اسم العميل', phoneLbl: 'رقم الجوال',
+                addressLbl: 'العنوان', serviceDescLbl: 'نوع الخدمة / تفاصيل العمل', amountLbl: 'المبلغ / السعر',
+                paymentOptLbl: 'طريقة الدفع (اختياري)', saveBtn: 'حفظ البيانات', cancelBtn: 'إلغاء',
+                printClientBtn: 'طباعة بيانات العميل', waImageBtn: 'صورة للواتساب', waTextBtn: 'إرسال كتابة',
+                sendImageBtn: 'إرسال الصورة', downloadImageBtn: 'تحميل الصورة', copyTextBtn: 'نسخ النص',
+                snapshotTitle: 'معاينة صورة الواتساب', luxuryKicker: 'SP2 • تأكيد فوري', optOptional: '-- اختياري --',
+                payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
                 stAll: 'الكل', stInProgress: 'قيد التنفيذ', stCompleted: 'مكتمل', stPendingTransfer: 'بانتظار التحويل',
                 stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stCancelRequest: 'طلب الغاء',
                 teamUnassigned: 'غير محوّل', team1Short: 'الفريق 1', team2Short: 'الفريق 2',
                 team1Full: 'الفريق الأول (SP2 - T1)', team2Full: 'الفريق الثاني (SP2 - T2)',
-                statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل', statTotalAmount: 'إجمالي المصروفات',
-                statTotalTeamTasks: 'الفرق الميدانية', statTeam1Collected: 'محصّل الفريق 1', statTeam2Collected: 'محصّل الفريق 2',
-                statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح', statExpRatio: 'نسبة المصروفات / المبيعات',
-                voucherUnit: 'سند', noData: 'لا توجد بيانات', noExpensesPeriod: 'لا توجد مصروفات مسجلة في هذه الفترة',
-                printShort: 'طباعة', imgShort: 'صورة', textShort: 'كتابة', shareShort: 'مشاركة', editShort: 'تعديل', deleteShort: 'حذف',
-                phoneColon: 'الجوال:', addressColon: 'العنوان:', dateColon: 'التاريخ:', statusColon: 'الحالة:', amountColon: 'المبلغ:',
-                assignmentColon: 'الإسناد:', confirmedLbl: 'مؤكد', awaitingConfirmLbl: 'بانتظار التأكيد',
+                statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل',
+                statTotalAmount: 'إجمالي المصروفات', statTotalTeamTasks: 'الفرق الميدانية',
+                statTeam1Collected: 'محصّل الفريق 1', statTeam2Collected: 'محصّل الفريق 2',
+                statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح',
+                statExpRatio: 'نسبة المصروفات / المبيعات', voucherUnit: 'سند', noData: 'لا توجد بيانات',
+                noExpensesPeriod: 'لا توجد مصروفات في هذه الفترة', printShort: 'طباعة', imgShort: 'صورة',
+                textShort: 'كتابة', shareShort: 'مشاركة', editShort: 'تعديل', deleteShort: 'حذف',
+                phoneColon: 'الجوال:', addressColon: 'العنوان:', dateColon: 'التاريخ:', statusColon: 'الحالة:',
+                amountColon: 'المبلغ:', assignmentColon: 'الإسناد:', confirmedLbl: 'مؤكد', awaitingConfirmLbl: 'بانتظار التأكيد',
                 confirmAssignBtn: 'تأكيد الإسناد', cancelConfirmBtn: 'إلغاء التأكيد', completeOrderBtn: 'إتمام الطلب',
-                transferToLbl: 'تحويل إلى', noAssignedOrders: 'لا توجد طلبات مسندة',
-                confirmRateLbl: 'تأكيد الإسناد:', completionRateLbl: 'الإنجاز:',
-                ratingWaiting: 'بانتظار مهام', ratingExcellent: 'ممتاز', ratingVeryGood: 'جيد جداً', ratingAverage: 'متوسط', ratingFollowUp: 'يحتاج متابعة',
+                transferToLbl: 'تحويل إلى', noAssignedOrders: 'لا توجد طلبات مسندة', confirmRateLbl: 'تأكيد الإسناد:',
+                completionRateLbl: 'الإنجاز:', ratingWaiting: 'بانتظار مهام', ratingExcellent: 'ممتاز',
+                ratingVeryGood: 'جيد جداً', ratingAverage: 'متوسط', ratingFollowUp: 'يحتاج متابعة',
                 orderSavedTitle: 'تم تسجيل الطلب', orderUpdatedTitle: 'تم تحديث الطلب', orderSavedBanner: 'تم حفظ بيانات العميل',
                 langChangedToast: 'تم تغيير اللغة إلى العربية', orderDeletedToast: 'تم حذف الطلب',
                 expSavedToast: 'تم حفظ المصروف', expUpdatedToast: 'تم تحديث المصروف', expDeletedToast: 'تم حذف المصروف',
-                copiedToast: 'تم نسخ النص', excelExportedToast: 'تم تصدير شيت إكسل', backupExportedToast: 'تم تصدير النسخة الاحتياطية الكاملة بنجاح',
-                xlsxLoadingToast: 'مكتبة Excel قيد التحميل، حاول بعد لحظة', noExportDataToast: 'لا توجد بيانات لتصديرها',
+                copiedToast: 'تم نسخ النص', excelExportedToast: 'تم تصدير شيت إكسل', backupExportedToast: 'تم تصدير النسخة الشاملة',
+                xlsxLoadingToast: 'مكتبة Excel قيد التحميل', noExportDataToast: 'لا توجد بيانات لتصديرها',
                 noPrintOrdersToast: 'لا توجد طلبات للطباعة', enterInqToast: 'أدخل رقم INQ صحيح',
                 enterMaterialToast: 'اكتب اسم المادة', enterExpReqToast: 'أدخل INQ وأضف بنداً واحداً على الأقل',
-                loadedForEditToast: 'تم تحميل السند للتعديل', ordersCountTooltip: 'عدد العملاء / الطلبات:'
+                loadedForEditToast: 'تم تحميل السند للتعديل'
             },
             en: {
                 dir: 'ltr', langName: 'English', currency: 'SAR',
                 months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
                 weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-                appTitle: 'SP2 Department - Field Operations',
-                brandTitle: 'SP2 Admin', brandSub: 'Field Operations',
+                appTitle: 'SP2 Department - Field Operations', brandTitle: 'SP2 Admin', brandSub: 'Field Operations',
                 tabOrders: 'Clients', tabTeams: 'Teams', tabExpenses: 'Expenses', tabAnalytics: 'Analytics', tabServices: 'Services', tabSettings: 'Settings',
-                servicesTitle: 'SP2 Guidelines & Services',
-                servicesSub: 'Sanitary department service guide with execution tips and quick sharing',
-                shareAllServicesBtn: 'Share Full Guide',
-                searchServicesPlaceholder: 'Search services or tips...',
-                noServicesMatch: 'No matching services found',
-                serviceTipToggle: 'Tap for field tip',
-                serviceTipHide: 'Hide tip',
-                serviceUnit: 'services',
-                newClientBtn: 'New Client', editClientTitle: 'Edit Client Details',
-                printReportsTitle: 'Print & Reports', printAll: 'Print Report',
-                printByMonth: 'Print by Month', printByDay: 'Print by Day', prev: 'Prev', next: 'Next',
-                chooseMonth: 'Select Month', chooseDay: 'Select Day',
+                servicesTitle: 'SP2 Guidelines & Services', servicesSub: 'Sanitary department service guide', shareAllServicesBtn: 'Share Full Guide',
+                searchServicesPlaceholder: 'Search services...', noServicesMatch: 'No matching services',
+                serviceTipToggle: 'Tap for tip', serviceTipHide: 'Hide tip', serviceUnit: 'services',
+                newClientBtn: 'New Client', editClientTitle: 'Edit Client', printReportsTitle: 'Print & Reports',
+                printAll: 'Print Report', printByMonth: 'Print by Month', printByDay: 'Print by Day',
+                prev: 'Prev', next: 'Next', chooseMonth: 'Select Month', chooseDay: 'Select Day',
                 allMonths: 'All Months', exportExcelBtn: 'Export Excel', clientsArchiveTitle: 'Clients Archive',
-                clientUnit: 'clients', noOrdersMsg: 'No orders recorded',
-                searchOrdersPlaceholder: 'Search by client, phone, address, or INQ...',
-                searchInqPlaceholder: 'Search by INQ...',
-                searchExpPlaceholder: 'Search by INQ, material, invoice, or supervisor...',
-                teamsPageTitle: 'SP2 Field Teams',
-                teamsPageSub: 'Complete orders by INQ, confirm assignment & auto rating', showAllDays: 'All Days',
-                dailySummaryBtn: 'Daily Summary', expensesFormTitle: 'Record Expenses', reportMonthLbl: 'Report Month:',
-                exportCsvBtn: 'Export CSV', dateLbl: 'Date', paymentLbl: 'Payment Method', invoiceLbl: 'Invoice No.',
-                supervisorLbl: 'Supervisor', invoiceItemsTitle: 'Invoice Items', materialLbl: 'Material Used',
-                qtyLbl: 'Quantity', unitPriceLbl: 'Unit Price', itemTotalLbl: 'Item Total', addItemBtn: 'Add Item',
-                updateItemBtn: 'Update Item', cancelEditBtn: 'Cancel Edit', priceLbl: 'Price', actionLbl: 'Action',
-                itemsCountLbl: 'Items Count', totalQtyLbl: 'Total Qty', voucherTotalLbl: 'Voucher Total',
-                saveAllBtn: 'Save All Data', saveEditsBtn: 'Save Changes',
+                clientUnit: 'clients', noOrdersMsg: 'No orders recorded', searchOrdersPlaceholder: 'Search client, phone, address, INQ...',
+                searchInqPlaceholder: 'Search INQ...', searchExpPlaceholder: 'Search INQ, material, invoice...',
+                teamsPageTitle: 'SP2 Field Teams', teamsPageSub: 'Complete orders by INQ & confirm assignment',
+                showAllDays: 'All Days', dailySummaryBtn: 'Daily Summary', expensesFormTitle: 'Record Expenses',
+                reportMonthLbl: 'Report Month:', exportCsvBtn: 'Export CSV', dateLbl: 'Date', paymentLbl: 'Payment',
+                invoiceLbl: 'Invoice No.', supervisorLbl: 'Supervisor', invoiceItemsTitle: 'Invoice Items',
+                materialLbl: 'Material', qtyLbl: 'Qty', unitPriceLbl: 'Unit Price', itemTotalLbl: 'Item Total',
+                addItemBtn: 'Add Item', updateItemBtn: 'Update Item', cancelEditBtn: 'Cancel Edit',
+                priceLbl: 'Price', actionLbl: 'Action', itemsCountLbl: 'Items', totalQtyLbl: 'Total Qty',
+                voucherTotalLbl: 'Voucher Total', saveAllBtn: 'Save All', saveEditsBtn: 'Save Changes',
                 payShortLbl: 'Payment', itemsShortLbl: 'Items', totalLbl: 'Total', invoiceShortLbl: 'Invoice',
                 supervisorShortLbl: 'Supervisor', actionsLbl: 'Actions', noExpensesMsg: 'No expenses recorded',
-                analyticsTitle: 'SP2 Analytics', analyticsSub: 'Live sales, expenses and net profit analysis',
-                monthLbl: 'Month:', allBtn: 'All', salesChartTitle: 'Sales & Revenue Index', dailyBtn: 'Daily',
-                monthlyBtn: 'Monthly', expensesChartTitle: 'Expenses Distribution', expensesChartSub: 'Doughnut chart by payment method',
-                totalExpensesLbl: 'Total Expenses', salesSubDaily: 'Daily colored bars linked to client records',
-                salesSubMonthly: 'Monthly colored bars linked to client records',
-                settingsTitle: 'Settings', langCardTitle: 'App Language',
-                backupCardTitle: 'Backup, Import & Export',
-                backupCardSub: 'Export JSON backup for instant restore, Excel for reports, or safely import any previous file',
-                clientsLbl: 'Clients', expensesLbl: 'Expenses', totalRecordsLbl: 'Total Records',
-                exportJsonBtn: '📥 Export JSON',
-                exportFullBackupBtn: '📊 Full Export (Excel)',
-                importDropTitle: 'Tap or drop backup file here',
-                importDropSub: 'Supports JSON & Excel (.xlsx / .csv) with auto validation',
-                importConfirmTitle: 'Confirm Data Import',
-                importMergeBtn: '🔄 Merge with current data (Safest)',
-                importReplaceBtn: '⚠️ Replace all current data',
-                jsonExportedToast: 'JSON backup exported successfully',
-                importSuccessToast: 'Data imported successfully',
-                importErrorToast: 'Unsupported or corrupted file',
-                closeBtn: 'Close', visitDateLbl: 'Visit Date',
-                statusLbl: 'Order Status', assignTeamLbl: 'Assign to Team (Optional)', clientNameLbl: 'Client Name',
-                phoneLbl: 'Phone Number', addressLbl: 'Address', serviceDescLbl: 'Service / Work Details',
-                amountLbl: 'Amount / Price', paymentOptLbl: 'Payment Method (Optional)', saveBtn: 'Save Data',
-                cancelBtn: 'Cancel', printClientBtn: 'Print Client', waImageBtn: 'WhatsApp Image',
-                waTextBtn: 'Send Text', sendImageBtn: 'Send Image', downloadImageBtn: 'Download Image', copyTextBtn: 'Copy Text',
-                snapshotTitle: 'WhatsApp Image Preview', luxuryKicker: 'SP2 • Instant Confirmation',
-                optOptional: '-- Optional --', payCash: 'Cash', payBank: 'Bank Transfer', payCard: 'Card/POS', payUnknown: 'Unspecified',
+                analyticsTitle: 'SP2 Analytics', analyticsSub: 'Live sales & expenses analysis',
+                monthLbl: 'Month:', allBtn: 'All', salesChartTitle: 'Sales Index', dailyBtn: 'Daily',
+                monthlyBtn: 'Monthly', expensesChartTitle: 'Expenses Distribution', expensesChartSub: 'By payment method',
+                totalExpensesLbl: 'Total Expenses', salesSubDaily: 'Daily bars', salesSubMonthly: 'Monthly bars',
+                settingsTitle: 'Settings', langCardTitle: 'App Language', backupCardTitle: 'Backup & Restore',
+                backupCardSub: 'Export JSON or Excel', clientsLbl: 'Clients', expensesLbl: 'Expenses',
+                totalRecordsLbl: 'Total Records', exportJsonBtn: '📥 Export JSON', exportFullBackupBtn: '📊 Full Export (Excel)',
+                importDropTitle: 'Tap or drop backup file', importDropSub: 'JSON & Excel supported',
+                importConfirmTitle: 'Confirm Import', importMergeBtn: '🔄 Merge with current data',
+                importReplaceBtn: '⚠️ Replace all data', jsonExportedToast: 'JSON exported',
+                importSuccessToast: 'Data imported', importErrorToast: 'Invalid file',
+                closeBtn: 'Close', visitDateLbl: 'Visit Date', statusLbl: 'Status',
+                assignTeamLbl: 'Assign Team', clientNameLbl: 'Client Name', phoneLbl: 'Phone',
+                addressLbl: 'Address', serviceDescLbl: 'Service Details', amountLbl: 'Amount',
+                paymentOptLbl: 'Payment (Optional)', saveBtn: 'Save', cancelBtn: 'Cancel',
+                printClientBtn: 'Print Client', waImageBtn: 'WhatsApp Image', waTextBtn: 'Send Text',
+                sendImageBtn: 'Send Image', downloadImageBtn: 'Download', copyTextBtn: 'Copy Text',
+                snapshotTitle: 'Preview', luxuryKicker: 'SP2 • Confirmed', optOptional: '-- Optional --',
+                payCash: 'Cash', payBank: 'Bank', payCard: 'Card', payUnknown: 'Unspecified',
                 stAll: 'All', stInProgress: 'In Progress', stCompleted: 'Completed', stPendingTransfer: 'Pending Transfer',
-                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote Request', stCancelRequest: 'Cancellation Request',
+                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote', stCancelRequest: 'Cancelled',
                 teamUnassigned: 'Unassigned', team1Short: 'Team 1', team2Short: 'Team 2',
-                team1Full: 'First Team (SP2 - T1)', team2Full: 'Second Team (SP2 - T2)',
-                statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed', statTotalAmount: 'Total Expenses',
-                statTotalTeamTasks: 'Field Teams', statTeam1Collected: 'Team 1 Collected', statTeam2Collected: 'Team 2 Collected',
-                statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit', statExpRatio: 'Expenses / Sales Ratio',
-                voucherUnit: 'vouchers', noData: 'No Data', noExpensesPeriod: 'No expenses recorded in this period',
-                printShort: 'Print', imgShort: 'Image', textShort: 'Text', shareShort: 'Share', editShort: 'Edit', deleteShort: 'Delete',
-                phoneColon: 'Phone:', addressColon: 'Address:', dateColon: 'Date:', statusColon: 'Status:', amountColon: 'Amount:',
-                assignmentColon: 'Assignment:', confirmedLbl: 'Confirmed', awaitingConfirmLbl: 'Awaiting Confirmation',
-                confirmAssignBtn: 'Confirm Assignment', cancelConfirmBtn: 'Cancel Confirmation', completeOrderBtn: 'Complete Order',
-                transferToLbl: 'Transfer to', noAssignedOrders: 'No assigned orders',
-                confirmRateLbl: 'Confirmed:', completionRateLbl: 'Completion:',
-                ratingWaiting: 'Waiting', ratingExcellent: 'Excellent', ratingVeryGood: 'Very Good', ratingAverage: 'Average', ratingFollowUp: 'Follow Up',
-                orderSavedTitle: 'Order Recorded', orderUpdatedTitle: 'Order Updated', orderSavedBanner: 'Client data saved',
-                langChangedToast: 'Language changed to English', orderDeletedToast: 'Order deleted',
+                team1Full: 'Team 1 (SP2 - T1)', team2Full: 'Team 2 (SP2 - T2)',
+                statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed',
+                statTotalAmount: 'Total Expenses', statTotalTeamTasks: 'Team Tasks',
+                statTeam1Collected: 'Team 1 Total', statTeam2Collected: 'Team 2 Total',
+                statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit',
+                statExpRatio: 'Expense Ratio', voucherUnit: 'vouchers', noData: 'No Data',
+                noExpensesPeriod: 'No expenses in this period', printShort: 'Print', imgShort: 'Image',
+                textShort: 'Text', shareShort: 'Share', editShort: 'Edit', deleteShort: 'Delete',
+                phoneColon: 'Phone:', addressColon: 'Address:', dateColon: 'Date:', statusColon: 'Status:',
+                amountColon: 'Amount:', assignmentColon: 'Assignment:', confirmedLbl: 'Confirmed', awaitingConfirmLbl: 'Pending',
+                confirmAssignBtn: 'Confirm', cancelConfirmBtn: 'Unconfirm', completeOrderBtn: 'Complete',
+                transferToLbl: 'Transfer to', noAssignedOrders: 'No assigned orders', confirmRateLbl: 'Confirmed:',
+                completionRateLbl: 'Done:', ratingWaiting: 'Waiting', ratingExcellent: 'Excellent',
+                ratingVeryGood: 'Very Good', ratingAverage: 'Average', ratingFollowUp: 'Follow Up',
+                orderSavedTitle: 'Order Saved', orderUpdatedTitle: 'Order Updated', orderSavedBanner: 'Saved',
+                langChangedToast: 'Language changed', orderDeletedToast: 'Deleted',
                 expSavedToast: 'Expense saved', expUpdatedToast: 'Expense updated', expDeletedToast: 'Expense deleted',
-                copiedToast: 'Text copied', excelExportedToast: 'Excel file exported', backupExportedToast: 'Full backup exported successfully',
-                xlsxLoadingToast: 'Excel library is loading, please try again', noExportDataToast: 'No data to export',
-                noPrintOrdersToast: 'No orders to print', enterInqToast: 'Enter a valid INQ number',
-                enterMaterialToast: 'Enter material name', enterExpReqToast: 'Enter INQ and add at least one item',
-                loadedForEditToast: 'Voucher loaded for editing', ordersCountTooltip: 'Clients / Orders:'
+                copiedToast: 'Copied', excelExportedToast: 'Excel exported', backupExportedToast: 'Backup exported',
+                xlsxLoadingToast: 'Loading Excel library', noExportDataToast: 'No data',
+                noPrintOrdersToast: 'No orders', enterInqToast: 'Enter INQ',
+                enterMaterialToast: 'Enter material', enterExpReqToast: 'Enter INQ & item',
+                loadedForEditToast: 'Loaded for editing'
             }
         };
 
         let currentLang = 'ar';
         let pendingImportData = null;
-
-        function t(key) {
-            return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key);
-        }
-        function trStatus(val) {
-            const map = { 'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted', 'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection', 'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'طلب الغاء': 'stCancelRequest' };
-            return map[val] ? t(map[val]) : val;
-        }
-        function trPayment(val) {
-            const map = { 'كاش': 'payCash', 'تحويل بنكي': 'payBank', 'شبكة': 'payCard', 'غير محدد': 'payUnknown' };
-            return map[val] ? t(map[val]) : (val || '—');
-        }
-        function renderWeekdays() {
-            const html = t('weekdays').map(d => `<div class="weekday-cell">${d}</div>`).join('');
-            const dEl = document.getElementById('dayWeekdaysGrid');
-            const vEl = document.getElementById('visitWeekdaysGrid');
-            if (dEl) dEl.innerHTML = html;
-            if (vEl) vEl.innerHTML = html;
-        }
-
-        function toggleLangDropdown(e) {
-            e.stopPropagation();
-            const menu = document.getElementById('langDropdownMenu');
-            const open = menu.classList.contains('open');
-            closeAllPopovers();
-            if (!open) { menu.classList.add('open'); document.getElementById('langDropdownArrow').textContent = '▴'; }
-        }
-        function selectAppLanguage(lang) { setAppLanguage(lang); closeAllPopovers(); }
-
-        function setAppLanguage(lang, silent = false) {
-            if (!I18N[lang]) lang = 'ar';
-            currentLang = lang;
-            localStorage.setItem(LANG_KEY, lang);
-            const dict = I18N[lang];
-
-            document.documentElement.lang = lang;
-            document.documentElement.dir = dict.dir;
-            document.title = dict.appTitle;
-
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key] !== undefined) el.textContent = dict[key];
-            });
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
-            });
-
-            document.getElementById('currentLangDisplay').textContent = dict.langName;
-            document.querySelectorAll('.lang-option-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-lang') === lang));
-
-            const months = dict.months;
-            if (selectedMonthKey) { const [y, m] = selectedMonthKey.split('-'); document.getElementById('selectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`; }
-            else { document.getElementById('selectedMonthLabel').textContent = dict.chooseMonth; }
-            if (excelSelectedMonthKey) { const [y, m] = excelSelectedMonthKey.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`; }
-            else { document.getElementById('excelSelectedMonthLabel').textContent = dict.allMonths; }
-            if (!selectedDayKey) document.getElementById('selectedDayLabel').textContent = dict.chooseDay;
-
-            document.getElementById('salesChartSub').textContent = salesChartMode === 'daily' ? dict.salesSubDaily : dict.salesSubMonthly;
-            updateTodayStrip();
-            renderWeekdays(); renderStats(); renderFilters(); renderOrders(); renderTeamsPage(); renderDraftItems(); renderExpenses(); renderServicesPage();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            if (!silent) showToast(dict.langChangedToast);
-        }
-
-        function pad2(n) { return String(n).padStart(2, '0'); }
-        function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-        function updateTodayStrip() {
-            const d = new Date();
-            const el = document.getElementById('todayDateStrip');
-            if (!el) return;
-            el.textContent = `${t('weekdays')[d.getDay()]}، ${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}`;
-        }
-        function roundMoney(val) { const n = Number(val); return Number.isFinite(n) ? Math.round((n + Number.EPSILON) * 100) / 100 : 0; }
-        function formatMoney(val) { return roundMoney(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-        function formatQty(val) { const n = Number(val); return Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '0'; }
-        function escapeHtml(val) { return String(val || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function getTeamLabel(teamId) { return teamId === 'team1' ? t('team1Short') : teamId === 'team2' ? t('team2Short') : '—'; }
-        function formatEnglish12HourTime(input) {
-            const d = input ? new Date(input) : new Date();
-            if (Number.isNaN(d.getTime())) return '12:00 PM';
-            return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-        }
-
         let orders = [];
         let expenses = [];
         let draftItems = [];
@@ -2033,246 +1235,100 @@
         let activeFilter = 'الكل';
 
         const now = new Date();
+        const pad2 = n => String(n).padStart(2, '0');
+        const getTodayKey = () => `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
         const curMonthKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
-        let selectedMonthKey = curMonthKey;
-        let monthCalYear = now.getFullYear();
-        let selectedDayKey = '';
-        let dayCalYear = now.getFullYear();
-        let dayCalMonth = now.getMonth();
-        let visitCalYear = now.getFullYear();
-        let visitCalMonth = now.getMonth();
+        let selectedMonthKey = curMonthKey, monthCalYear = now.getFullYear();
+        let selectedDayKey = '', dayCalYear = now.getFullYear(), dayCalMonth = now.getMonth();
+        let visitCalYear = now.getFullYear(), visitCalMonth = now.getMonth();
+        let excelSelectedMonthKey = curMonthKey, excelMonthCalYear = now.getFullYear();
+        let currentSnapshotBlob = null, currentSnapshotFilename = 'SP2_Report.png', currentSnapshotText = '';
+        let salesChartMode = 'daily', salesChartInstance = null, expensesChartInstance = null;
 
-        let excelSelectedMonthKey = curMonthKey;
-        let excelMonthCalYear = now.getFullYear();
+        function t(key) { return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key); }
+        function trStatus(v) { const m = { 'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted', 'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection', 'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'طلب الغاء': 'stCancelRequest' }; return m[v] ? t(m[v]) : v; }
+        function trPayment(v) { const m = { 'كاش': 'payCash', 'تحويل بنكي': 'payBank', 'شبكة': 'payCard', 'غير محدد': 'payUnknown' }; return m[v] ? t(m[v]) : (v || '—'); }
+        function roundMoney(v) { const n = Number(v); return Number.isFinite(n) ? Math.round((n + Number.EPSILON) * 100) / 100 : 0; }
+        function formatMoney(v) { return roundMoney(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function formatQty(v) { const n = Number(v); return Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '0'; }
+        function escapeHtml(v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function getTeamLabel(id) { return id === 'team1' ? t('team1Short') : id === 'team2' ? t('team2Short') : '—'; }
+        function formatEnglish12HourTime(input) { const d = input ? new Date(input) : new Date(); return Number.isNaN(d.getTime()) ? '12:00 PM' : d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }); }
+        function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2800); }
+        function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) { const b = document.getElementById('luxBanner'); document.getElementById('luxBannerIcon').textContent = icon; document.getElementById('luxBannerTitle').textContent = title; document.getElementById('luxBannerSub').textContent = sub; b.classList.add('show'); clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800); }
 
-        let currentSnapshotBlob = null;
-        let currentSnapshotFilename = 'SP2_Report.png';
-        let currentSnapshotText = '';
-
-        let salesChartMode = 'daily';
-        let salesChartInstance = null;
-        let expensesChartInstance = null;
+        function updateTodayStrip() { const d = new Date(); const el = document.getElementById('todayDateStrip'); if (el) el.textContent = `${t('weekdays')[d.getDay()]}، ${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}`; }
+        function renderWeekdays() { const html = t('weekdays').map(d => `<div class="weekday-cell">${d}</div>`).join(''); ['dayWeekdaysGrid', 'visitWeekdaysGrid'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; }); }
+        function toggleLangDropdown(e) { e.stopPropagation(); const m = document.getElementById('langDropdownMenu'); const open = m.classList.contains('open'); closeAllPopovers(); if (!open) { m.classList.add('open'); document.getElementById('langDropdownArrow').textContent = '▴'; } }
+        function selectAppLanguage(lang) { setAppLanguage(lang); closeAllPopovers(); }
+        function setAppLanguage(lang, silent = false) {
+            currentLang = I18N[lang] ? lang : 'ar';
+            localStorage.setItem(LANG_KEY, currentLang);
+            const dict = I18N[currentLang];
+            document.documentElement.lang = currentLang; document.documentElement.dir = dict.dir; document.title = dict.appTitle;
+            document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k] !== undefined) el.textContent = dict[k]; });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]); });
+            document.getElementById('currentLangDisplay').textContent = dict.langName;
+            document.querySelectorAll('.lang-option-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang));
+            updateTodayStrip(); renderWeekdays(); renderStats(); renderFilters(); renderOrders(); renderTeamsPage(); renderDraftItems(); renderExpenses(); renderServicesPage();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            if (!silent) showToast(dict.langChangedToast);
+        }
 
         function normalizeOrderRecord(o) {
             if (!o || typeof o !== 'object') return null;
-            const inq = String(o.inquiry || o.INQ || o.inq || '').replace(/[^0-9]/g, '');
-            const id = String(o.id || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)));
             return {
-                id,
-                inquiry: inq || String(Math.floor(100000 + Math.random() * 900000)),
+                id: String(o.id || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7))),
+                inquiry: String(o.inquiry || '').replace(/[^0-9]/g, '') || String(Math.floor(100000 + Math.random() * 900000)),
                 status: String(o.status || 'قيد التنفيذ'),
                 assignedTeam: (o.assignedTeam === 'team1' || o.assignedTeam === 'team2') ? o.assignedTeam : '',
                 teamConfirmed: Boolean(o.teamConfirmed),
-                client: String(o.client || o.name || 'عميل').trim(),
+                client: String(o.client || 'عميل').trim(),
                 date: String(o.date || getTodayKey()).slice(0, 10),
                 address: String(o.address || '').trim(),
                 phone: String(o.phone || '').trim(),
-                description: String(o.description || o.service || '').trim(),
-                amount: roundMoney(o.amount || o.price || 0),
+                description: String(o.description || '').trim(),
+                amount: roundMoney(o.amount || 0),
                 paymentMethod: String(o.paymentMethod || '').trim(),
                 invoiceTime: o.invoiceTime || new Date().toISOString()
             };
         }
-
         function normalizeExpenseRecord(e) {
             if (!e || typeof e !== 'object') return null;
-            const id = String(e.id || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)));
-            if (Array.isArray(e.items) && e.items.length) {
-                const items = e.items.map(it => ({
-                    name: String(it.name || 'بند'),
-                    count: it.count ?? '',
-                    price: it.price ?? '',
-                    total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0)))
-                }));
-                return { ...e, id, booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''), date: String(e.date || getTodayKey()).slice(0, 10), paymentMethod: String(e.paymentMethod || '').trim(), invoiceNumber: String(e.invoiceNumber || '').trim(), supervisor: String(e.supervisor || '').trim(), items, total: roundMoney(items.reduce((s, x) => s + x.total, 0)), qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: e.createdAt || new Date().toISOString() };
-            }
-            const total = roundMoney(e.total ?? ((Number(e.count) || 0) * (Number(e.price) || 0)));
-            return { ...e, id, booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''), date: String(e.date || getTodayKey()).slice(0, 10), paymentMethod: String(e.paymentMethod || '').trim(), invoiceNumber: String(e.invoiceNumber || '').trim(), supervisor: String(e.supervisor || '').trim(), items: [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total }], total, qty: Number(e.count) || 0, createdAt: e.createdAt || new Date().toISOString() };
+            const items = Array.isArray(e.items) && e.items.length ? e.items.map(it => ({ name: String(it.name || 'بند'), count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) })) : [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total: roundMoney(e.total || 0) }];
+            return {
+                id: String(e.id || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7))),
+                booking: String(e.booking || '').replace(/[^0-9]/g, ''),
+                date: String(e.date || getTodayKey()).slice(0, 10),
+                paymentMethod: String(e.paymentMethod || '').trim(),
+                invoiceNumber: String(e.invoiceNumber || '').trim(),
+                supervisor: String(e.supervisor || '').trim(),
+                items,
+                total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
+                qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0),
+                createdAt: e.createdAt || new Date().toISOString()
+            };
         }
-
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p.map(normalizeOrderRecord).filter(Boolean) : []; } catch (e) { orders = []; } }
-        function saveOrders(skipCloud = false) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-            updateBackupCounts();
-            if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
-        }
-        function loadTeams() {}
+        function saveOrders(skipCloud = false) { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore(); }
         function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord).filter(Boolean) : []; } catch (e) { expenses = []; } }
-        function saveExpenses(skipCloud = false) {
-            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
-            updateBackupCounts();
-            if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
-        }
-
+        function saveExpenses(skipCloud = false) { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts(); if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore(); }
         function updateBackupCounts() {
-            const c = document.getElementById('backupClientsCount');
-            const ex = document.getElementById('backupExpensesCount');
-            const tot = document.getElementById('backupTotalCount');
-            if (c) c.textContent = orders.length;
-            if (ex) ex.textContent = expenses.length;
-            if (tot) tot.textContent = orders.length + expenses.length;
+            const c = document.getElementById('backupClientsCount'), ex = document.getElementById('backupExpensesCount'), tot = document.getElementById('backupTotalCount');
+            if (c) c.textContent = orders.length; if (ex) ex.textContent = expenses.length; if (tot) tot.textContent = orders.length + expenses.length;
         }
-
         function applyCloudData(cloudOrders, cloudExpenses) {
             if (Array.isArray(cloudOrders)) orders = cloudOrders.map(normalizeOrderRecord).filter(Boolean);
             if (Array.isArray(cloudExpenses)) expenses = cloudExpenses.map(normalizeExpenseRecord).filter(Boolean);
-            saveOrders(true);
-            saveExpenses(true);
-            renderStats();
-            renderOrders();
-            renderTeamsPage();
-            renderExpenses();
-            updateBackupCounts();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-        }
-
-        function exportFullAppBackupJson() {
-            const payload = { app: 'SP2_Field_Operations', version: '2.0', exportedAt: new Date().toISOString(), language: currentLang, orders, expenses };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob), a = document.createElement('a');
-            a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-            showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
-        }
-
-        function handleImportDragOver(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.add('dragover'); }
-        function handleImportDragLeave(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.remove('dragover'); }
-        function handleImportDrop(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.remove('dragover'); const file = e.dataTransfer?.files?.[0]; if (file) processImportFile(file); }
-        function handleImportFileSelect(e) { const file = e.target.files?.[0]; if (file) processImportFile(file); e.target.value = ''; }
-
-        function processImportFile(file) {
-            const name = (file.name || '').toLowerCase();
-            const reader = new FileReader();
-            if (name.endsWith('.json') || file.type === 'application/json') {
-                reader.onload = () => {
-                    try {
-                        const raw = JSON.parse(String(reader.result || '{}'));
-                        let parsedOrders = [], parsedExpenses = [];
-                        if (Array.isArray(raw)) parsedOrders = raw.map(normalizeOrderRecord).filter(Boolean);
-                        else if (raw && typeof raw === 'object') {
-                            if (Array.isArray(raw.orders)) parsedOrders = raw.orders.map(normalizeOrderRecord).filter(Boolean);
-                            if (Array.isArray(raw.expenses)) parsedExpenses = raw.expenses.map(normalizeExpenseRecord).filter(Boolean);
-                        }
-                        if (!parsedOrders.length && !parsedExpenses.length) { showToast(t('importErrorToast')); return; }
-                        openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'JSON' });
-                    } catch (err) { showToast(t('importErrorToast')); }
-                };
-                reader.readAsText(file, 'utf-8');
-            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
-                if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
-                reader.onload = (ev) => {
-                    try {
-                        const data = new Uint8Array(ev.target.result);
-                        const wb = XLSX.read(data, { type: 'array' });
-                        let parsedOrders = [], parsedExpenses = [];
-                        const ordersSheetName = wb.SheetNames.find(n => n.includes('عملاء') || n.toLowerCase().includes('client') || n.toLowerCase().includes('order')) || wb.SheetNames[0];
-                        if (ordersSheetName && wb.Sheets[ordersSheetName]) {
-                            const rows = XLSX.utils.sheet_to_json(wb.Sheets[ordersSheetName], { defval: '' });
-                            parsedOrders = rows.filter(r => r['INQ'] || r['العميل'] || r['Client']).map(r => normalizeOrderRecord({ inquiry: r['INQ'] || r['inq'] || '', client: r['العميل'] || r['Client'] || '', phone: r['الجوال'] || r['Phone'] || '', address: r['العنوان'] || r['Address'] || '', date: r['تاريخ الزيارة'] || r['التاريخ'] || r['Date'] || getTodayKey(), status: r['الحالة'] || r['Status'] || 'قيد التنفيذ', assignedTeam: String(r['الفريق'] || '').includes('2') ? 'team2' : (String(r['الفريق'] || '').includes('1') ? 'team1' : ''), description: r['الخدمة / التفاصيل'] || r['التفاصيل'] || r['Description'] || '', paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''), amount: r['المبلغ (ر.س)'] || r['المبلغ'] || r['Amount'] || 0 })).filter(Boolean);
-                        }
-                        const expSheetName = wb.SheetNames.find(n => n.includes('مصروف') || n.toLowerCase().includes('exp'));
-                        if (expSheetName && wb.Sheets[expSheetName]) {
-                            const rows = XLSX.utils.sheet_to_json(wb.Sheets[expSheetName], { defval: '' });
-                            parsedExpenses = rows.filter(r => r['INQ'] || r['المواد'] || r['البنود']).map(r => normalizeExpenseRecord({ date: r['التاريخ'] || r['Date'] || getTodayKey(), booking: r['INQ'] || '', paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''), material: r['البنود'] || r['المواد المستخدمة'] || 'مصروف', count: r['الكميات'] || 1, total: r['الإجمالي (ر.س)'] || r['الإجمالي'] || 0, invoiceNumber: r['رقم الفاتورة'] === '—' ? '' : (r['رقم الفاتورة'] || ''), supervisor: r['المشرف'] === '—' ? '' : (r['المشرف'] || '') })).filter(Boolean);
-                        }
-                        if (!parsedOrders.length && !parsedExpenses.length) { showToast(t('importErrorToast')); return; }
-                        openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'Excel' });
-                    } catch (err) { showToast(t('importErrorToast')); }
-                };
-                reader.readAsArrayBuffer(file);
-            } else { showToast(t('importErrorToast')); }
-        }
-
-        function openImportConfirmModal(data) {
-            pendingImportData = data;
-            document.getElementById('importPreviewContent').innerHTML = `<div class="import-preview-box"><div style="font-weight:900;color:var(--primary-hover);margin-bottom:8px;">📄 ${escapeHtml(data.fileName)} (${data.type})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="backup-stat-item"><div class="backup-stat-num">${data.orders.length}</div><div class="backup-stat-lbl">${t('clientsLbl')}</div></div><div class="backup-stat-item"><div class="backup-stat-num">${data.expenses.length}</div><div class="backup-stat-lbl">${t('expensesLbl')}</div></div></div></div>`;
-            document.getElementById('importConfirmModal').classList.add('open');
-        }
-        function closeImportModal() { pendingImportData = null; document.getElementById('importConfirmModal').classList.remove('open'); }
-        function applyPendingImport(mode) {
-            if (!pendingImportData) return;
-            const { orders: impOrders, expenses: impExpenses } = pendingImportData;
-            if (mode === 'replace') { orders = impOrders; expenses = impExpenses; }
-            else {
-                const orderMap = new Map(orders.map(o => [o.id, o]));
-                impOrders.forEach(o => { const byInq = Array.from(orderMap.values()).find(x => x.inquiry === o.inquiry && x.date === o.date); if (byInq) orderMap.set(byInq.id, { ...byInq, ...o, id: byInq.id }); else orderMap.set(o.id, o); });
-                orders = Array.from(orderMap.values());
-                const expMap = new Map(expenses.map(e => [e.id, e]));
-                impExpenses.forEach(e => { if (!expMap.has(e.id)) expMap.set(e.id, e); else expMap.set(e.id, { ...expMap.get(e.id), ...e }); });
-                expenses = Array.from(expMap.values());
-            }
-            saveOrders(true);
-            saveExpenses();
+            saveOrders(true); saveExpenses(true);
             renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            closeImportModal();
-            showLuxuryBanner({ icon: '✓', title: t('importSuccessToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
-        }
-
-        function renderGalleryMarquee() {
-            const track = document.getElementById('galleryTrack');
-            if (!track) return;
-            const buildCards = () => GALLERY_SLIDES.map(slide => {
-                if (slide.img) return `<div class="gallery-card"><img src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.label)}" loading="lazy"><div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div></div>`;
-                if (slide.svg) return `<div class="gallery-card" style="background:${slide.bg};">${slide.svg}<div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div></div>`;
-                return `<div class="gallery-card" style="background:${slide.bg};"><div class="gallery-card-fallback"><span class="g-icon">${slide.icon}</span><span class="g-lbl">${escapeHtml(slide.label)}</span></div></div>`;
-            }).join('');
-            track.innerHTML = buildCards() + buildCards();
-        }
-
-        function renderServicesPage() {
-            const grid = document.getElementById('servicesGrid'), empty = document.getElementById('servicesEmptyState'), badge = document.getElementById('servicesCountBadge');
-            if (!grid || !empty || !badge) return;
-            const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase();
-            const list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
-            badge.textContent = `${list.length} ${t('serviceUnit')}`;
-            if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
-            empty.style.display = 'none';
-            grid.innerHTML = list.map(s => `<article class="service-guide-card" id="${s.id}"><div class="service-guide-top" onclick="toggleServiceTip('${s.id}')"><div class="service-guide-icon">${s.icon}</div><div class="service-guide-body"><h3 class="service-guide-title"><span>${escapeHtml(s.title)}</span><span style="font-size:13px;color:var(--text-muted);">▾</span></h3><p class="service-guide-desc">${escapeHtml(s.desc)}</p></div></div><div class="service-guide-tip">${escapeHtml(s.tip)}</div><div class="service-guide-actions"><span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button><button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('shareShort')}</button></div></div></article>`).join('');
-        }
-        function toggleServiceTip(id) { const card = document.getElementById(id), hint = document.getElementById(`${id}-hint`); if (!card) return; const isOpen = card.classList.toggle('open'); if (hint) hint.textContent = isOpen ? t('serviceTipHide') : t('serviceTipToggle'); }
-        async function copyServiceText(id) { const s = SP2_SERVICES.find(x => x.id === id); if (!s) return; try { await navigator.clipboard.writeText(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.title}\n${s.desc}\n${s.tip}`); showToast(t('copiedToast')); } catch (e) {} }
-        function shareServiceWhatsApp(id) { const s = SP2_SERVICES.find(x => x.id === id); if (!s) return; sendWhatsAppTextOnly(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`); }
-        function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(`ارشادات وخدمات  TECHNICAL-24  ---Sp2🇸🇦\n\n${SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')}`); }
-
-        function exportFullAppBackupExcel() {
-            if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
-            const wb = XLSX.utils.book_new();
-            const ordersAoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
-            let ordersTotal = 0;
-            orders.forEach((o, i) => { const amt = roundMoney(o.amount); ordersTotal = roundMoney(ordersTotal + amt); ordersAoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
-            ordersAoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', ordersTotal]);
-            const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa); wsOrders['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
-            const expAoa = [['#', 'التاريخ', 'INQ', 'طريقة الدفع', 'البنود', 'الكميات', 'الإجمالي (ر.س)', 'رقم الفاتورة', 'المشرف']];
-            let expTotal = 0;
-            expenses.forEach((e, i) => { const tot = roundMoney(e.total); expTotal = roundMoney(expTotal + tot); expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, tot, e.invoiceNumber || '—', e.supervisor || '—']); });
-            expAoa.push(['', '', '', '', '', 'الإجمالي', expTotal, '', '']);
-            const wsExp = XLSX.utils.aoa_to_sheet(expAoa); wsExp['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
-            const wsSum = XLSX.utils.aoa_to_sheet([['البند', 'القيمة'], ['إجمالي عدد العملاء', orders.length], ['إجمالي المبيعات (ر.س)', ordersTotal], ['إجمالي عدد سندات المصروفات', expenses.length], ['إجمالي المصروفات (ر.س)', expTotal], ['صافي الربح (ر.س)', roundMoney(ordersTotal - expTotal)], ['تاريخ النسخة الاحتياطية', getTodayKey()]]);
-            wsSum['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsSum, 'الملخص');
-            XLSX.writeFile(wb, `SP2_Full_Backup_${getTodayKey()}.xlsx`);
-            showToast(t('backupExportedToast'));
-        }
-
-        function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2600); }
-        function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) {
-            const b = document.getElementById('luxBanner');
-            document.getElementById('luxBannerIcon').textContent = icon; document.getElementById('luxBannerTitle').textContent = title; document.getElementById('luxBannerSub').textContent = sub;
-            b.classList.add('show'); clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800);
-        }
-
-        function initArchiveMotion() {
-            const sec = document.getElementById('clientsArchiveSection'); if (!sec) return;
-            if ('IntersectionObserver' in window) { const obs = new IntersectionObserver((entries) => { entries.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } }); }, { threshold: 0.08 }); obs.observe(sec); }
-            else sec.classList.add('is-visible');
-            setTimeout(() => sec.classList.add('is-visible'), 250);
         }
 
         function switchPage(page) {
             ['orders', 'teams', 'expenses', 'analytics', 'services', 'settings'].forEach(p => { document.getElementById(p + 'Page').style.display = page === p ? 'block' : 'none'; });
             const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', services: 'bnavServices', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
-            if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
@@ -2339,14 +1395,13 @@
         function getExcelOrdersList() { const base = getFilteredOrders(); return excelSelectedMonthKey ? base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey)) : base; }
         function exportOrdersExcelXlsx() {
             const rows = getExcelOrdersList(); if (!rows.length) { showToast(t('noExportDataToast')); return; }
-            if (typeof XLSX !== 'undefined') {
-                const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
-                let total = 0;
-                rows.forEach((o, i) => { const amt = roundMoney(o.amount); total = roundMoney(total + amt); aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
-                aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
-                const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views'] = [{ rightToLeft: true }];
-                XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
-            }
+            if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
+            const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
+            let total = 0;
+            rows.forEach((o, i) => { const amt = roundMoney(o.amount); total = roundMoney(total + amt); aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
+            aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
+            const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views'] = [{ rightToLeft: true }];
+            XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
         }
         function renderOrders() {
             const list = getFilteredOrders(), grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState'), cur = t('currency');
@@ -2361,7 +1416,7 @@
             return `<div class="print-brand-header"><div class="print-logo-box">SP2</div><div class="print-center-title">${escapeHtml(title)}</div></div><div class="print-meta-bar">${pillsRow}<div class="print-sub-row"><div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div><div>${escapeHtml(extraLeft)}</div></div></div>`;
         }
         function buildClientSheetHtml(o) {
-            return `<div class="receipt-box card-table">${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr><tr><th>الفريق</th><td>${escapeHtml(o.assignedTeam ? (o.assignedTeam === 'team1' ? 'الفريق 1' : 'الفريق 2') : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>${formatMoney(o.amount)} ر.س</span></div></div></div>`;
+            return `<div class="receipt-box card-table">${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr><tr><th>الفريق</th><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>${formatMoney(o.amount)} ر.س</span></div></div></div>`;
         }
         function buildExpenseSheetHtml(e) {
             const itemsRows = (e.items || []).map((it, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(it.name || 'بند')}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td></tr>`).join('');
@@ -2377,7 +1432,7 @@
             document.getElementById('snapshotModalTitle').textContent = modalTitle; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#0F9D76;">...</div>'; document.getElementById('snapshotModal').classList.add('open');
             try {
                 printArea.style.display = 'block'; printArea.style.position = 'fixed'; printArea.style.left = '-99999px'; printArea.style.top = '0'; printArea.style.width = '680px'; printArea.style.background = '#FFFFFF'; printArea.style.padding = '12px';
-                const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF', letterRendering: false });
+                const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
                 printArea.style.display = 'none'; printArea.style.position = ''; printArea.style.left = ''; printArea.style.width = ''; printArea.style.padding = '';
                 const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96)); currentSnapshotBlob = blob;
                 document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="Preview">`;
@@ -2392,12 +1447,12 @@
         function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
         function printExpense(id) { const e = expenses.find(x => x.id === id); if (!e) return; document.getElementById('printArea').innerHTML = buildExpenseSheetHtml(e); window.print(); }
-        function shareWhatsAppExpense(id) { const e = expenses.find(x => x.id === id); if (!e) return; openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `${t('snapshotTitle')} (${e.booking})`); }
-        function shareWhatsAppExpenseText(id) { const e = expenses.find(x => x.id === id); if (!e) return; sendWhatsAppTextOnly(buildExpenseWhatsAppText(e)); }
+        function shareWhatsAppExpense(id) { const e = expenses.find(x => x.id === id); if (e) openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `${t('snapshotTitle')} (${e.booking})`); }
+        function shareWhatsAppExpenseText(id) { const e = expenses.find(x => x.id === id); if (e) sendWhatsAppTextOnly(buildExpenseWhatsAppText(e)); }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(o.assignedTeam === 'team1' ? 'الفريق 1' : o.assignedTeam === 'team2' ? 'الفريق 2' : '—')}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
+            const body = rows.map((o, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(o.inquiry)}</td><td>${escapeHtml(o.status)}</td><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td><td>${escapeHtml(o.client)}</td><td dir="ltr">${escapeHtml(o.phone)}</td><td>${escapeHtml(o.address)}</td><td dir="ltr">${escapeHtml(o.date)}</td><td>${escapeHtml(o.description)}</td><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>`).join('');
             return `<div class="receipt-box is-sheet">${buildPrintHeader({ inspectionDate: inspectionDate || getTodayKey(), status: '' })}<div class="print-body-wrap"><table><thead><tr><th>#</th><th>INQ</th><th>الحالة</th><th>الفريق</th><th>العميل</th><th>الجوال</th><th>العنوان</th><th>التاريخ</th><th>التفاصيل</th><th>المبلغ</th></tr></thead><tbody>${body}</tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>العدد: ${rows.length} — الإجمالي: ${formatMoney(total)} ر.س</span></div></div></div>`;
         }
         function renderTablePrint(rows, d = '') { if (!rows.length) { showToast(t('noPrintOrdersToast')); return; } document.getElementById('printArea').innerHTML = buildOrdersTableSheetHtml(rows, d); window.print(); }
@@ -2455,9 +1510,9 @@
             const ratingLabel = !total ? t('ratingWaiting') : score >= 85 ? t('ratingExcellent') : score >= 65 ? t('ratingVeryGood') : score >= 40 ? t('ratingAverage') : t('ratingFollowUp');
             return { list, total, completed, confirmed, collected, completionRate, confirmRate, ratingLabel };
         }
-        function toggleTeamConfirm(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = !o.teamConfirmed; saveOrders(); renderTeamsPage(); showToast(`${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')} — INQ ${o.inquiry}`); }
-        function completeTeamOrderByInq(id) { const o = orders.find(x => x.id === id); if (!o) return; o.status = 'مكتمل'; o.teamConfirmed = true; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); showToast(`${t('stCompleted')} — INQ ${o.inquiry}`); }
-        function reassignTeamOrder(id, targetTeam) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = targetTeam || ''; o.teamConfirmed = false; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); showToast(`${t('transferToLbl')} ${getTeamLabel(targetTeam)} — INQ ${o.inquiry}`); }
+        function toggleTeamConfirm(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = !o.teamConfirmed; saveOrders(); renderTeamsPage(); }
+        function completeTeamOrderByInq(id) { const o = orders.find(x => x.id === id); if (!o) return; o.status = 'مكتمل'; o.teamConfirmed = true; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
+        function reassignTeamOrder(id, targetTeam) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = targetTeam || ''; o.teamConfirmed = false; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
         function clearTeamDateFilter() { document.getElementById('teamDateFilter').value = ''; document.getElementById('teamInqSearch').value = ''; renderTeamsPage(); }
         function renderTeamsPage() {
             const d = document.getElementById('teamDateFilter')?.value || '', q = document.getElementById('teamInqSearch')?.value || '';
@@ -2544,27 +1599,97 @@
             document.getElementById('expensesCountPill').textContent = `${filteredExpenses.length} ${t('voucherUnit')}`;
             document.getElementById('doughnutTotalCenter').textContent = `${formatMoney(totalExpenses)} ${cur}`;
             if (typeof Chart === 'undefined') return;
-            const salesMap = new Map(), countMap = new Map();
-            filteredOrders.forEach(o => { const key = salesChartMode === 'monthly' ? (o.date || getTodayKey()).slice(0, 7) : (o.date || getTodayKey()); salesMap.set(key, roundMoney((salesMap.get(key) || 0) + (Number(o.amount) || 0))); countMap.set(key, (countMap.get(key) || 0) + 1); });
+            const salesMap = new Map();
+            filteredOrders.forEach(o => { const key = salesChartMode === 'monthly' ? (o.date || getTodayKey()).slice(0, 7) : (o.date || getTodayKey()); salesMap.set(key, roundMoney((salesMap.get(key) || 0) + (Number(o.amount) || 0))); });
             const sortedKeys = Array.from(salesMap.keys()).sort();
             const salesLabels = sortedKeys.length ? sortedKeys.map(k => salesChartMode === 'monthly' && k.includes('-') ? `${t('months')[Number(k.split('-')[1]) - 1] || k.split('-')[1]} ${k.split('-')[0]}` : k.slice(5)) : [t('noData')];
             const salesValues = sortedKeys.length ? sortedKeys.map(k => salesMap.get(k)) : [0];
-            const barPalette = ['#0F9D76', '#0D9488', '#14B8A6', '#0B7D5E', '#2DD4BF', '#115E59', '#059669', '#34D399'];
             const sCtx = document.getElementById('salesBarChart').getContext('2d');
             if (salesChartInstance) salesChartInstance.destroy();
-            salesChartInstance = new Chart(sCtx, { type: 'bar', data: { labels: salesLabels, datasets: [{ label: `${t('statTotalSales')} (${cur})`, data: salesValues, backgroundColor: salesValues.map((_, idx) => sortedKeys.length ? barPalette[idx % barPalette.length] : '#CBD5E1'), borderRadius: { topLeft: 8, topRight: 8 }, maxBarThickness: 56 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } } });
+            salesChartInstance = new Chart(sCtx, { type: 'bar', data: { labels: salesLabels, datasets: [{ label: `${t('statTotalSales')} (${cur})`, data: salesValues, backgroundColor: '#0F9D76', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
             const payBuckets = [{ key: 'كاش', color: '#0F9D76' }, { key: 'تحويل بنكي', color: '#0D9488' }, { key: 'شبكة', color: '#34D399' }, { key: 'غير محدد', color: '#9CA3AF' }];
             const bucketTotals = new Map(payBuckets.map(b => [b.key, 0]));
             filteredExpenses.forEach(e => { const pm = (e.paymentMethod || '').trim(); const k = bucketTotals.has(pm) ? pm : 'غير محدد'; bucketTotals.set(k, roundMoney(bucketTotals.get(k) + (Number(e.total) || 0))); });
             const activeBuckets = payBuckets.filter(b => bucketTotals.get(b.key) > 0), hasExpData = activeBuckets.length > 0;
             const eCtx = document.getElementById('expensesDoughnutChart').getContext('2d');
             if (expensesChartInstance) expensesChartInstance.destroy();
-            expensesChartInstance = new Chart(eCtx, { type: 'doughnut', data: { labels: hasExpData ? activeBuckets.map(b => trPayment(b.key)) : [t('noExpensesMsg')], datasets: [{ data: hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1], backgroundColor: hasExpData ? activeBuckets.map(b => b.color) : ['#E5E7EB'], borderColor: '#FFFFFF', borderWidth: 4 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } } });
+            expensesChartInstance = new Chart(eCtx, { type: 'doughnut', data: { labels: hasExpData ? activeBuckets.map(b => trPayment(b.key)) : [t('noExpensesMsg')], datasets: [{ data: hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1], backgroundColor: hasExpData ? activeBuckets.map(b => b.color) : ['#E5E7EB'] }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } } });
             document.getElementById('expensesLegendGrid').innerHTML = hasExpData ? activeBuckets.map(b => { const val = bucketTotals.get(b.key); return `<div class="legend-item"><span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(trPayment(b.key))}</span><span dir="ltr" style="color:var(--primary-hover);">${totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0}%</span></div>`; }).join('') : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">${t('noExpensesPeriod')}</div>`;
         }
 
+        function renderGalleryMarquee() {
+            const track = document.getElementById('galleryTrack'); if (!track) return;
+            const cards = GALLERY_SLIDES.map(s => `<div class="gallery-card" style="background:${s.bg};"><div class="gallery-card-fallback"><span class="g-icon">${s.icon}</span><span class="g-lbl">${escapeHtml(s.label)}</span></div></div>`).join('');
+            track.innerHTML = cards + cards;
+        }
+        function renderServicesPage() {
+            const grid = document.getElementById('servicesGrid'), empty = document.getElementById('servicesEmptyState'), badge = document.getElementById('servicesCountBadge'); if (!grid || !empty || !badge) return;
+            const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase();
+            const list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
+            badge.textContent = `${list.length} ${t('serviceUnit')}`;
+            if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+            empty.style.display = 'none';
+            grid.innerHTML = list.map(s => `<article class="service-guide-card" id="${s.id}"><div class="service-guide-top" onclick="toggleServiceTip('${s.id}')"><div class="service-guide-icon">${s.icon}</div><div class="service-guide-body"><h3 class="service-guide-title"><span>${escapeHtml(s.title)}</span><span>▾</span></h3><p class="service-guide-desc">${escapeHtml(s.desc)}</p></div></div><div class="service-guide-tip">${escapeHtml(s.tip)}</div><div class="service-guide-actions"><span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span><div style="display:flex;gap:6px;"><button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button><button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('shareShort')}</button></div></div></article>`).join('');
+        }
+        function toggleServiceTip(id) { const c = document.getElementById(id), h = document.getElementById(`${id}-hint`); if (!c) return; const o = c.classList.toggle('open'); if (h) h.textContent = o ? t('serviceTipHide') : t('serviceTipToggle'); }
+        async function copyServiceText(id) { const s = SP2_SERVICES.find(x => x.id === id); if (!s) return; try { await navigator.clipboard.writeText(`${s.title}\n${s.desc}\n${s.tip}`); showToast(t('copiedToast')); } catch (e) {} }
+        function shareServiceWhatsApp(id) { const s = SP2_SERVICES.find(x => x.id === id); if (s) sendWhatsAppTextOnly(`${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`); }
+        function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')); }
+
+        function exportFullAppBackupJson() {
+            const payload = { app: 'SP2_Field_Operations', version: '2.0', exportedAt: new Date().toISOString(), orders, expenses };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
+        }
+        function exportFullAppBackupExcel() {
+            if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
+            const wb = XLSX.utils.book_new();
+            const ordersAoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
+            orders.forEach((o, i) => ordersAoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', roundMoney(o.amount)]));
+            const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa); wsOrders['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
+            const expAoa = [['#', 'التاريخ', 'INQ', 'طريقة الدفع', 'البنود', 'الكميات', 'الإجمالي (ر.س)', 'رقم الفاتورة', 'المشرف']];
+            expenses.forEach((e, i) => expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, roundMoney(e.total), e.invoiceNumber || '—', e.supervisor || '—']));
+            const wsExp = XLSX.utils.aoa_to_sheet(expAoa); wsExp['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
+            XLSX.writeFile(wb, `SP2_Full_Backup_${getTodayKey()}.xlsx`); showToast(t('backupExportedToast'));
+        }
+        function handleImportDragOver(e) { e.preventDefault(); }
+        function handleImportDragLeave(e) { e.preventDefault(); }
+        function handleImportDrop(e) { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) processImportFile(f); }
+        function handleImportFileSelect(e) { const f = e.target.files?.[0]; if (f) processImportFile(f); e.target.value = ''; }
+        function processImportFile(file) {
+            const name = (file.name || '').toLowerCase(), reader = new FileReader();
+            if (name.endsWith('.json')) {
+                reader.onload = () => {
+                    try {
+                        const raw = JSON.parse(String(reader.result || '{}'));
+                        const pOrders = Array.isArray(raw?.orders) ? raw.orders.map(normalizeOrderRecord).filter(Boolean) : [];
+                        const pExp = Array.isArray(raw?.expenses) ? raw.expenses.map(normalizeExpenseRecord).filter(Boolean) : [];
+                        if (!pOrders.length && !pExp.length) { showToast(t('importErrorToast')); return; }
+                        openImportConfirmModal({ orders: pOrders, expenses: pExp, fileName: file.name, type: 'JSON' });
+                    } catch (e) { showToast(t('importErrorToast')); }
+                };
+                reader.readAsText(file, 'utf-8');
+            } else { showToast(t('importErrorToast')); }
+        }
+        function openImportConfirmModal(data) {
+            pendingImportData = data;
+            document.getElementById('importPreviewContent').innerHTML = `<div class="import-preview-box"><strong>${escapeHtml(data.fileName)}</strong> — ${data.orders.length} ${t('clientsLbl')} / ${data.expenses.length} ${t('expensesLbl')}</div>`;
+            document.getElementById('importConfirmModal').classList.add('open');
+        }
+        function closeImportModal() { pendingImportData = null; document.getElementById('importConfirmModal').classList.remove('open'); }
+        function applyPendingImport(mode) {
+            if (!pendingImportData) return;
+            if (mode === 'replace') { orders = pendingImportData.orders; expenses = pendingImportData.expenses; }
+            else {
+                const om = new Map(orders.map(o => [o.id, o])); pendingImportData.orders.forEach(o => om.set(o.id, o)); orders = Array.from(om.values());
+                const em = new Map(expenses.map(e => [e.id, e])); pendingImportData.expenses.forEach(e => em.set(e.id, e)); expenses = Array.from(em.values());
+            }
+            saveOrders(true); saveExpenses(); renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts(); closeImportModal(); showToast(t('importSuccessToast'));
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
-            loadOrders(); loadTeams(); loadExpenses();
+            loadOrders(); loadExpenses();
             const today = getTodayKey();
             document.getElementById('teamDateFilter').value = today;
             document.getElementById('expDate').value = today;
@@ -2576,14 +1701,10 @@
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
             document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast(t('copiedToast')); } catch (e) {} };
             setAppLanguage(localStorage.getItem(LANG_KEY) || 'ar', true);
-            updateBackupCounts();
-            renderGalleryMarquee();
-            renderServicesPage();
-            initArchiveMotion();
+            updateBackupCounts(); renderGalleryMarquee(); renderServicesPage();
         });
     </script>
 
-    <!-- ====== Firebase Authentication & Firestore Live Sync (MSp2-sync) ====== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -2616,116 +1737,90 @@
             syncText.textContent = text;
         }
 
-        const isPlaceholder = !firebaseConfig.apiKey || firebaseConfig.apiKey.includes('PUT_YOUR');
-        if (isPlaceholder) {
-            setSyncBadge('error', 'أضف firebaseConfig');
-            authErrorBox.style.display = 'block';
-            authErrorBox.textContent = 'يرجى استبدال قيم firebaseConfig في الكود ببيانات مشروعك MSp2-sync من إعدادات Firebase.';
-        } else {
-            const app = initializeApp(firebaseConfig);
-            const auth = getAuth(app);
-            const db = getFirestore(app);
-            const docRef = doc(db, 'sp2_departments', 'SP2_MAIN');
-            const provider = new GoogleAuthProvider();
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const docRef = doc(db, 'sp2_departments', 'SP2_MAIN');
+        const provider = new GoogleAuthProvider();
 
-            let unsubscribeSnapshot = null;
-            let isApplyingRemote = false;
+        let unsubscribeSnapshot = null;
+        let isApplyingRemote = false;
 
-            window.sp2SignInWithEmail = async (e) => {
-                if (e && e.preventDefault) e.preventDefault();
-                authErrorBox.style.display = 'none';
-                const email = (authEmailInput.value || '').trim();
-                const password = authPasswordInput.value || '';
-                if (!email || !password) {
-                    authErrorBox.style.display = 'block';
-                    authErrorBox.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة السر.';
-                    return;
-                }
-                emailSignInBtn.disabled = true;
-                emailSignInBtn.textContent = 'جاري تسجيل الدخول...';
-                try {
-                    await signInWithEmailAndPassword(auth, email, password);
-                } catch (err) {
-                    authErrorBox.style.display = 'block';
-                    authErrorBox.textContent = 'تعذر تسجيل الدخول: تأكد من البريد الإلكتروني وكلمة السر.';
-                } finally {
-                    emailSignInBtn.disabled = false;
-                    emailSignInBtn.textContent = 'تسجيل الدخول';
-                }
-            };
+        window.sp2SignInWithEmail = async (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            authErrorBox.style.display = 'none';
+            const email = (authEmailInput.value || '').trim();
+            const password = authPasswordInput.value || '';
+            if (!email || !password) { authErrorBox.style.display = 'block'; authErrorBox.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة السر.'; return; }
+            emailSignInBtn.disabled = true; emailSignInBtn.textContent = 'جاري تسجيل الدخول...';
+            try { await signInWithEmailAndPassword(auth, email, password); }
+            catch (err) { authErrorBox.style.display = 'block'; authErrorBox.textContent = 'تعذر تسجيل الدخول: تأكد من البريد الإلكتروني وكلمة السر.'; }
+            finally { emailSignInBtn.disabled = false; emailSignInBtn.textContent = 'تسجيل الدخول'; }
+        };
 
-            window.sp2SignInWithGoogle = async () => {
-                authErrorBox.style.display = 'none';
-                signInBtn.disabled = true;
-                signInLabel.textContent = 'جاري تسجيل الدخول...';
-                try {
-                    await signInWithPopup(auth, provider);
-                } catch (err) {
-                    authErrorBox.style.display = 'block';
-                    authErrorBox.textContent = 'تعذر تسجيل الدخول: ' + (err.message || err.code);
-                } finally {
-                    signInBtn.disabled = false;
-                    signInLabel.textContent = 'تسجيل الدخول بحساب Google';
-                }
-            };
+        window.sp2SignInWithGoogle = async () => {
+            authErrorBox.style.display = 'none'; signInBtn.disabled = true; signInLabel.textContent = 'جاري تسجيل الدخول...';
+            try { await signInWithPopup(auth, provider); }
+            catch (err) { authErrorBox.style.display = 'block'; authErrorBox.textContent = 'تعذر تسجيل الدخول: ' + (err.message || err.code); }
+            finally { signInBtn.disabled = false; signInLabel.textContent = 'تسجيل الدخول بحساب Google'; }
+        };
 
-            window.sp2SignOut = async () => {
-                if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
-                await signOut(auth);
-            };
+        window.sp2SignOut = async () => {
+            if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+            await signOut(auth);
+        };
 
-            window.sp2PushToFirestore = async () => {
-                if (!auth.currentUser || isApplyingRemote) return;
-                setSyncBadge('offline', 'جاري الحفظ...');
-                try {
-                    await setDoc(docRef, {
-                        orders: Array.isArray(orders) ? orders : [],
-                        expenses: Array.isArray(expenses) ? expenses : [],
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
+        window.sp2PushToFirestore = async () => {
+            if (!auth.currentUser || isApplyingRemote) return;
+            setSyncBadge('offline', 'جاري الحفظ...');
+            try {
+                await setDoc(docRef, {
+                    orders: Array.isArray(orders) ? orders : [],
+                    expenses: Array.isArray(expenses) ? expenses : [],
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                setSyncBadge('ok', 'متزامن');
+            } catch (err) {
+                setSyncBadge('error', 'خطأ صلاحيات');
+                showToast('تعذر الحفظ في السحابة: ' + (err.code || 'تحقق من قواعد Firestore'));
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.sp2CurrentUserEmail = user.email || '';
+                renderOrders();
+                renderExpenses();
+                authOverlay.classList.add('hidden');
+                userEmailLabel.textContent = user.email || user.displayName || 'مستخدم';
+                userPill.classList.add('show');
+                setSyncBadge('offline', 'جاري الاتصال...');
+
+                if (unsubscribeSnapshot) unsubscribeSnapshot();
+                unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data() || {};
+                        isApplyingRemote = true;
+                        applyCloudData(data.orders || [], data.expenses || []);
+                        isApplyingRemote = false;
+                    } else if (orders.length || expenses.length) {
+                        window.sp2PushToFirestore();
+                    }
                     setSyncBadge('ok', 'متزامن');
-                } catch (err) {
-                    setSyncBadge('error', 'خطأ صلاحيات');
-                    showToast('تعذر الحفظ في السحابة: تأكد من قواعد Firestore');
-                }
-            };
-
-            onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    window.sp2CurrentUserEmail = user.email || '';
-                    renderOrders();
-                    renderExpenses();
-                    authOverlay.classList.add('hidden');
-                    userEmailLabel.textContent = user.displayName || user.email || 'مستخدم';
-                    userPill.classList.add('show');
-                    setSyncBadge('offline', 'جاري الاتصال...');
-
-                    if (unsubscribeSnapshot) unsubscribeSnapshot();
-                    unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
-                        if (snap.exists()) {
-                            const data = snap.data() || {};
-                            isApplyingRemote = true;
-                            applyCloudData(data.orders || [], data.expenses || []);
-                            isApplyingRemote = false;
-                        } else if (orders.length || expenses.length) {
-                            window.sp2PushToFirestore();
-                        }
-                        setSyncBadge('ok', 'متزامن');
-                    }, (err) => {
-                        setSyncBadge('error', 'مرفوض من القواعد');
-                        showToast('خطأ في قراءة Firestore: ' + (err.code || ''));
-                    });
-                } else {
-                    window.sp2CurrentUserEmail = '';
-                    renderOrders();
-                    renderExpenses();
-                    if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
-                    authOverlay.classList.remove('hidden');
-                    userPill.classList.remove('show');
-                    setSyncBadge('offline', 'بانتظار الدخول');
-                }
-            });
-        }
+                }, (err) => {
+                    setSyncBadge('error', 'مرفوض من القواعد');
+                    showToast('خطأ في قراءة Firestore: ' + (err.code || ''));
+                });
+            } else {
+                window.sp2CurrentUserEmail = '';
+                renderOrders();
+                renderExpenses();
+                if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+                authOverlay.classList.remove('hidden');
+                userPill.classList.remove('show');
+                setSyncBadge('offline', 'بانتظار الدخول');
+            }
+        });
     </script>
 </body>
 </html>
