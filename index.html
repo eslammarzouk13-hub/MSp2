@@ -19,211 +19,45 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
     <style>
         :root {
-            --bg: #F4F6F8;
-            --surface: #FFFFFF;
-            --surface-soft: #F8FAFC;
-            --border: #E5E7EB;
-            --border-strong: #CBD5E1;
-            --text: #111827;
-            --text-muted: #6B7280;
-            --navy: #0F172A;
-            --primary: #0F9D76;
-            --primary-hover: #0B7D5E;
-            --blue-mid: #0D9488;
-            --blue-soft: #ECFDF5;
-            --danger: #B91C1C;
-            --danger-bg: #FEF2F2;
-            --radius: 16px;
-            --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-            --popover-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+            --bg: #F4F6F8; --surface: #FFFFFF; --surface-soft: #F8FAFC; --border: #E5E7EB;
+            --border-strong: #CBD5E1; --text: #111827; --text-muted: #6B7280; --navy: #0F172A;
+            --primary: #0F9D76; --primary-hover: #0B7D5E; --blue-mid: #0D9488; --blue-soft: #ECFDF5;
+            --danger: #B91C1C; --danger-bg: #FEF2F2; --radius: 16px;
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.04); --popover-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
         }
-
         * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.55;
-            padding-bottom: 84px;
-        }
-
-        .auth-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: radial-gradient(circle at top right, #0D9488 0%, #064E3B 42%, #0F172A 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
-        }
-        .auth-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .auth-card {
-            width: min(100%, 420px);
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 26px;
-            padding: 34px 26px 28px;
-            text-align: center;
-            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.38);
-            animation: authPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        @keyframes authPop {
-            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .auth-logo-circle {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 14px;
-            border-radius: 22px;
-            background: linear-gradient(135deg, var(--primary), var(--navy));
-            color: #FFFFFF;
-            font-size: 24px;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 12px 26px rgba(15, 157, 118, 0.35);
-            letter-spacing: 1px;
-        }
-        .auth-kicker {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            margin: 0 auto 8px;
-            padding: 5px 14px;
-            border-radius: 999px;
-            background: var(--blue-soft);
-            border: 1px solid #A7F3D0;
-            color: var(--primary-hover);
-            font-size: 12.5px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            direction: ltr;
-        }
+        body { margin: 0; font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 84px; }
+        .auth-overlay { position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at top right, #0D9488 0%, #064E3B 42%, #0F172A 100%); display: flex; align-items: center; justify-content: center; padding: 18px; transition: opacity 0.35s ease, visibility 0.35s ease; }
+        .auth-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .auth-card { width: min(100%, 420px); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 26px; padding: 34px 26px 28px; text-align: center; box-shadow: 0 28px 65px rgba(0, 0, 0, 0.38); animation: authPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes authPop { 0% { opacity: 0; transform: translateY(18px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        .auth-logo-circle { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 22px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; font-size: 24px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px rgba(15, 157, 118, 0.35); letter-spacing: 1px; }
+        .auth-kicker { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto 8px; padding: 5px 14px; border-radius: 999px; background: var(--blue-soft); border: 1px solid #A7F3D0; color: var(--primary-hover); font-size: 12.5px; font-weight: 900; letter-spacing: 1.2px; direction: ltr; }
         .auth-title { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--navy); }
         .auth-subtitle { margin: 0 0 20px; font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
         .auth-form { display: grid; gap: 12px; text-align: start; margin-bottom: 14px; }
         .auth-field label { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-        .auth-field input {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 14px;
-            border: 1.5px solid #CBD5E1;
-            background: #FFFFFF;
-            color: var(--text);
-            font-size: 14px;
-            font-weight: 700;
-            outline: none;
-        }
+        .auth-field input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: var(--text); font-size: 14px; font-weight: 700; outline: none; }
         .auth-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 157, 118, 0.14); }
-        .auth-submit-btn {
-            width: 100%;
-            margin-top: 4px;
-            padding: 13px 18px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            color: #FFFFFF;
-            border: none;
-            font-size: 15px;
-            font-weight: 800;
-        }
+        .auth-submit-btn { width: 100%; margin-top: 4px; padding: 13px 18px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; border: none; font-size: 15px; font-weight: 800; }
         .auth-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--text-muted); font-size: 12px; font-weight: 700; }
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-        .auth-google-btn {
-            width: 100%;
-            padding: 13px 18px;
-            border-radius: 14px;
-            background: #FFFFFF;
-            border: 1.5px solid #CBD5E1;
-            color: #0F172A;
-            font-size: 14.5px;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .auth-security-note {
-            margin-top: 20px;
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #F8FAFC, #ECFDF5);
-            border: 1px solid #A7F3D0;
-            color: var(--navy);
-            font-size: 11.5px;
-            font-weight: 700;
-            line-height: 1.7;
-            direction: ltr;
-            text-align: center;
-        }
+        .auth-google-btn { width: 100%; padding: 13px 18px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #CBD5E1; color: #0F172A; font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
+        .auth-security-note { margin-top: 20px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #F8FAFC, #ECFDF5); border: 1px solid #A7F3D0; color: var(--navy); font-size: 11.5px; font-weight: 700; line-height: 1.7; direction: ltr; text-align: center; }
         .auth-security-note .dev-name { color: var(--primary-hover); font-weight: 900; }
         .auth-security-note .copyright-line { display: block; margin-top: 2px; font-size: 11px; color: var(--text-muted); }
-        .auth-error {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: var(--danger-bg);
-            border: 1px solid #FECACA;
-            color: var(--danger);
-            font-size: 12.5px;
-            font-weight: 700;
-            display: none;
-        }
-
+        .auth-error { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--danger-bg); border: 1px solid #FECACA; color: var(--danger); font-size: 12.5px; font-weight: 700; display: none; }
         .sync-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .sync-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 11px;
-            border-radius: 999px;
-            font-size: 11.5px;
-            font-weight: 800;
-            background: var(--blue-soft);
-            color: var(--primary-hover);
-            border: 1px solid #A7F3D0;
-            white-space: nowrap;
-        }
+        .sync-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; white-space: nowrap; }
         .sync-badge.offline { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
         .sync-badge.error { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
         .sync-dot { width: 8px; height: 8px; border-radius: 999px; background: #10B981; }
         .sync-badge.offline .sync-dot { background: #F59E0B; }
         .sync-badge.error .sync-dot { background: #EF4444; }
-        .user-pill {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text);
-        }
+        .user-pill { display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; color: var(--text); }
         .user-pill.show { display: inline-flex; }
-        .role-chip {
-            padding: 2px 7px;
-            border-radius: 999px;
-            font-size: 10px;
-            font-weight: 900;
-            background: #ECFDF5;
-            color: #065F46;
-            border: 1px solid #A7F3D0;
-        }
+        .role-chip { padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 900; background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
         .logout-mini-btn { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
-
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
         .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
         .topbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
@@ -231,24 +65,12 @@
         .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-soft); border: 1.5px solid #A7F3D0; color: var(--primary-hover); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
-
         .meta-strip { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 12px 2px 4px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
         .meta-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 800; }
-
-        .hero-action-card {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            border-radius: 18px;
-            padding: 14px 16px;
-            color: #FFFFFF;
-            box-shadow: 0 8px 22px rgba(15, 157, 118, 0.25);
-            cursor: pointer;
-        }
+        .hero-action-card { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); border-radius: 18px; padding: 14px 16px; color: #FFFFFF; box-shadow: 0 8px 22px rgba(15, 157, 118, 0.25); cursor: pointer; }
         .hero-action-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .hero-new-btn { background: transparent; color: #FFFFFF; border: none; padding: 6px 4px; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; gap: 10px; flex: 1; text-align: start; }
         .hero-plus-circle { width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.32); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; flex-shrink: 0; }
-
         button { font-family: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 12px; font-weight: 700; font-size: 13px; padding: 10px 16px; }
         .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
         .btn-primary { background: var(--primary); color: #FFFFFF; }
@@ -256,15 +78,12 @@
         .btn-navy { background: var(--navy); color: #FFFFFF; }
         .btn-soft { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
         .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
-
         .section { margin-top: 14px; }
         .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
         .reveal-section { opacity: 1; transform: none; }
-
         .archive-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 6px 2px 12px; }
         .archive-title { margin: 0; font-size: 16px; font-weight: 900; color: var(--text); }
         .archive-pill { background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; padding: 3px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-
         .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
         .stat-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; }
@@ -273,7 +92,6 @@
         .stat-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--blue-soft); color: var(--primary-hover); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
         .stat-value { margin-top: 8px; font-size: 22px; font-weight: 900; color: var(--text); }
         .stat-sub { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--primary-hover); }
-
         .teams-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
         .teams-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
         @media (min-width: 900px) { .teams-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -288,7 +106,6 @@
         .team-order-meta { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; }
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
-
         .gallery-marquee-wrap { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 0; overflow: hidden; }
         .gallery-marquee-header { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 10px; }
         .gallery-marquee-title { font-size: 13.5px; font-weight: 900; color: var(--text); }
@@ -296,11 +113,9 @@
         .gallery-track { display: flex; gap: 12px; width: max-content; padding: 4px 12px; animation: galleryScroll 32s linear infinite; }
         @keyframes galleryScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .gallery-card { width: 215px; height: 138px; border-radius: 14px; overflow: hidden; position: relative; flex-shrink: 0; border: 1.5px solid #A7F3D0; direction: rtl; }
-        .gallery-card img, .gallery-card svg { width: 100%; height: 100%; object-fit: cover; display: block; }
         .gallery-card-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #FFFFFF; text-align: center; padding: 10px; }
         .gallery-card-fallback .g-icon { font-size: 32px; line-height: 1; }
         .gallery-card-fallback .g-lbl { font-size: 11.5px; font-weight: 800; color: #ECFDF5; }
-
         .services-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
         @media (min-width: 820px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
         .service-guide-card { background: var(--surface); border: 1px solid var(--border); border-inline-start: 4px solid var(--primary); border-radius: var(--radius); padding: 14px 16px; }
@@ -313,17 +128,14 @@
         .service-guide-card.open .service-guide-tip { display: block; }
         .service-guide-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .service-expand-hint { font-size: 11.5px; font-weight: 800; color: var(--primary-hover); }
-
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
         @media (min-width: 768px) { .print-grid { grid-template-columns: repeat(3, 1fr); } }
         .print-box { position: relative; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
         .print-box-title { font-size: 13px; font-weight: 800; color: var(--text); }
         .selected-date-readout { min-height: 38px; padding: 8px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-
         .excel-export-bar { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: relative; }
         .excel-month-picker { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 240px; }
         .excel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
         .calendar-popover { position: absolute; top: calc(100% + 8px); right: 0; left: 0; z-index: 45; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--popover-shadow); padding: 14px; display: none; min-width: 270px; }
         .calendar-popover.open { display: block; }
         .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
@@ -339,23 +151,16 @@
         .day-btn.muted { color: #9CA3AF; background: transparent; }
         .day-btn.has-records::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 999px; background: var(--primary); }
         .day-btn.selected { background: var(--primary); color: #FFFFFF; }
-
         input, select, textarea { width: 100%; font-family: inherit; font-size: 14px; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; outline: none; }
         textarea { resize: vertical; min-height: 84px; }
         .field-label { display: block; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
         .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 640px) {
-            .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
-            .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
-            .form-grid-4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
-        }
+        @media (min-width: 640px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } .form-grid-3 { grid-template-columns: repeat(3, 1fr); } .form-grid-4 { grid-template-columns: 2fr 1fr 1fr 1fr; } }
         .date-picker-wrap { position: relative; }
         .date-picker-trigger { width: 100%; text-align: start; min-height: 42px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; color: var(--text); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
-
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-top: 12px; scrollbar-width: none; }
         .chip { white-space: nowrap; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
         .chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
-
         .orders-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 820px) { .orders-grid { grid-template-columns: repeat(2, 1fr); } }
         .order-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -369,7 +174,6 @@
         .order-payment { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
         .order-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .empty-box { text-align: center; padding: 40px 18px; color: var(--text-muted); font-size: 14px; font-weight: 700; }
-
         .exp-toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface-soft); border: 1px solid var(--border); padding: 8px 10px; border-radius: 12px; }
         .items-builder-box { margin-top: 14px; background: var(--surface-soft); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 14px; }
         .draft-summary-bar { margin-top: 12px; background: var(--blue-soft); border: 1px solid #A7F3D0; color: var(--primary-hover); border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; font-size: 14px; }
@@ -380,7 +184,6 @@
         .exp-table tbody tr:nth-child(even) td { background: var(--surface-soft); }
         .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
         .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
-
         .analytics-hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 20px; border-radius: 18px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; }
         .analytics-hero-title { margin: 0; font-size: 19px; font-weight: 900; }
         .analytics-hero-sub { margin: 3px 0 0; font-size: 12.5px; color: #ECFDF5; font-weight: 600; }
@@ -405,7 +208,6 @@
         .mode-switch { display: inline-flex; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
         .mode-btn { padding: 4px 12px; font-size: 11.5px; font-weight: 800; border-radius: 999px; background: transparent; color: var(--text-muted); border: none; }
         .mode-btn.active { background: var(--primary); color: #FFFFFF; }
-
         .settings-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
         @media (min-width: 820px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
         .lang-dropdown-wrap { position: relative; margin-top: 12px; }
@@ -425,19 +227,16 @@
         .designer-credit-wrap { margin-top: 28px; display: flex; justify-content: center; }
         .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
         .designer-credit-box strong { color: var(--primary-hover); font-weight: 900; }
-
         .bottom-nav { position: fixed; bottom: 0; right: 0; left: 0; z-index: 35; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px env(safe-area-inset-bottom, 6px); }
         .bottom-nav-btn { background: transparent; border: none; border-radius: 10px; padding: 6px 2px; color: var(--text-muted); font-size: 10.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; }
         .bottom-nav-btn.active { color: var(--primary-hover); }
         .bottom-nav-icon { font-size: 16px; line-height: 1.1; }
-
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-backdrop.open { display: flex; }
         .modal-card { width: 100%; max-width: 580px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
         .modal-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
         .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
         .modal-actions { display: flex; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
-
         .success-box { text-align: center; padding: 16px 8px; }
         .luxury-card { border-radius: 20px; padding: 24px 20px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; margin-bottom: 18px; }
         .luxury-seal { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 2px solid rgba(255, 255, 255, 0.45); display: flex; align-items: center; justify-content: center; font-size: 30px; }
@@ -446,7 +245,6 @@
         .luxury-status-line { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; font-size: 15px; font-weight: 800; background: #FFFFFF; color: var(--primary-hover); margin: 4px 0 12px; }
         .luxury-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; text-align: start; }
         .luxury-meta-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: #FFFFFF; }
-
         .lux-banner { position: fixed; top: 78px; left: 50%; transform: translateX(-50%) translateY(-18px); z-index: 85; width: min(92vw, 480px); background: var(--primary-hover); color: #FFFFFF; border-radius: 18px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.28s ease; }
         .lux-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
         .lux-banner-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
@@ -455,7 +253,6 @@
         .lux-banner-sub { font-size: 12.5px; font-weight: 700; color: #ECFDF5; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--navy); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; max-width: 92vw; text-align: center; }
         .toast.show { display: block; }
-
         #printArea { display: none; }
         .receipt-box { --theme: #0F9D76; border: 2px solid var(--theme); border-radius: 16px; overflow: hidden; width: 100%; max-width: 640px; margin: 0 auto; background: #FFFFFF; color: var(--navy); direction: rtl; }
         .receipt-box.is-sheet { max-width: 100%; }
@@ -475,7 +272,6 @@
         .print-signature-footer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--theme); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--theme); }
         .snapshot-preview-wrap { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
         .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
-
         @media print {
             @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
@@ -491,29 +287,15 @@
             <div class="auth-kicker">TECHNICAL 24 🇸🇦</div>
             <h2 class="auth-title">بوابة قسم SP2 الميدانية</h2>
             <p class="auth-subtitle">( إدارة ومتابعة العملاء الموحد )</p>
-
             <form class="auth-form" id="emailAuthForm" onsubmit="window.sp2SignInWithEmail && window.sp2SignInWithEmail(event)">
-                <div class="auth-field">
-                    <label for="authEmailInput">البريد الإلكتروني</label>
-                    <input type="email" id="authEmailInput" dir="ltr" autocomplete="email" required>
-                </div>
-                <div class="auth-field">
-                    <label for="authPasswordInput">كلمة السر</label>
-                    <input type="password" id="authPasswordInput" dir="ltr" autocomplete="current-password" required>
-                </div>
+                <div class="auth-field"><label for="authEmailInput">البريد الإلكتروني</label><input type="email" id="authEmailInput" dir="ltr" autocomplete="email" required></div>
+                <div class="auth-field"><label for="authPasswordInput">كلمة السر</label><input type="password" id="authPasswordInput" dir="ltr" autocomplete="current-password" required></div>
                 <button type="submit" class="auth-submit-btn" id="emailSignInBtn">تسجيل الدخول</button>
             </form>
-
             <div class="auth-divider">أو</div>
-
-            <button type="button" class="auth-google-btn" id="googleSignInBtn" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()">
-                <span id="googleSignInLabel">تسجيل الدخول بحساب Google</span>
-            </button>
+            <button type="button" class="auth-google-btn" id="googleSignInBtn" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()"><span id="googleSignInLabel">تسجيل الدخول بحساب Google</span></button>
             <div class="auth-error" id="authErrorBox"></div>
-            <div class="auth-security-note">
-                Designed &amp; Developed by <span class="dev-name">Eslam Marzouk</span>.
-                <span class="copyright-line">All Rights Reserved © 2027</span>
-            </div>
+            <div class="auth-security-note">Designed &amp; Developed by <span class="dev-name">Eslam Marzouk</span>.<span class="copyright-line">All Rights Reserved © 2027</span></div>
         </div>
     </div>
 
@@ -521,16 +303,10 @@
         <div class="container topbar-inner">
             <div class="brand">
                 <div class="brand-badge">SP2</div>
-                <div>
-                    <h1 class="brand-title" data-i18n="brandTitle">إدارة SP2</h1>
-                    <p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p>
-                </div>
+                <div><h1 class="brand-title" data-i18n="brandTitle">إدارة SP2</h1><p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p></div>
             </div>
             <div class="sync-controls">
-                <span class="sync-badge offline" id="syncStatusBadge">
-                    <span class="sync-dot"></span>
-                    <span id="syncStatusText">بانتظار الدخول</span>
-                </span>
+                <span class="sync-badge offline" id="syncStatusBadge"><span class="sync-dot"></span><span id="syncStatusText">بانتظار الدخول</span></span>
                 <div class="user-pill" id="userPill">
                     <span id="userEmailLabel"></span>
                     <span class="role-chip" id="userRoleChip" style="display:none;">Admin</span>
@@ -542,105 +318,58 @@
 
     <div class="lux-banner" id="luxBanner" onclick="this.classList.remove('show')">
         <div class="lux-banner-icon" id="luxBannerIcon">✓</div>
-        <div class="lux-banner-body">
-            <div class="lux-banner-title" id="luxBannerTitle">تم تسجيل الطلب</div>
-            <div class="lux-banner-sub" id="luxBannerSub">تم حفظ البيانات</div>
-        </div>
+        <div class="lux-banner-body"><div class="lux-banner-title" id="luxBannerTitle">تم تسجيل الطلب</div><div class="lux-banner-sub" id="luxBannerSub">تم حفظ البيانات</div></div>
     </div>
 
     <main class="container">
-        <div class="meta-strip">
-            <span class="meta-pill" id="todayDateStrip">الجمعة، 1 يناير 2027</span>
-        </div>
-
+        <div class="meta-strip"><span class="meta-pill" id="todayDateStrip">الجمعة، 1 يناير 2027</span></div>
         <section class="section hero-action-card" onclick="openCreateModal()">
             <div class="hero-action-top">
-                <button type="button" class="hero-new-btn" onclick="event.stopPropagation(); openCreateModal()">
-                    <span class="hero-plus-circle">+</span>
-                    <span data-i18n="newClientBtn">تسجيل عميل جديد</span>
-                </button>
+                <button type="button" class="hero-new-btn" onclick="event.stopPropagation(); openCreateModal()"><span class="hero-plus-circle">+</span><span data-i18n="newClientBtn">تسجيل عميل جديد</span></button>
                 <span style="font-size:20px;opacity:0.92;font-weight:900;">‹</span>
             </div>
         </section>
 
         <div id="ordersPage">
             <section class="section stats-grid" id="statsGrid"></section>
-
             <section class="section card">
-                <div class="teams-top-bar">
-                    <div style="font-size:14px;font-weight:900;color:var(--text);" data-i18n="printReportsTitle">الطباعة والتقارير</div>
-                </div>
+                <div class="teams-top-bar"><div style="font-size:14px;font-weight:900;color:var(--text);" data-i18n="printReportsTitle">الطباعة والتقارير</div></div>
                 <div class="print-grid">
-                    <div class="print-box">
-                        <div class="print-box-title" data-i18n="printAll">طباعة كاملة</div>
-                        <button type="button" class="btn-primary" onclick="printAll()" data-i18n="printAll">طباعة كاملة</button>
-                    </div>
+                    <div class="print-box"><div class="print-box-title" data-i18n="printAll">طباعة كاملة</div><button type="button" class="btn-primary" onclick="printAll()" data-i18n="printAll">طباعة كاملة</button></div>
                     <div class="print-box" id="monthPrintBox">
                         <div class="print-box-title" data-i18n="printByMonth">طباعة حسب الشهر</div>
-                        <div class="selected-date-readout" onclick="toggleMonthPopover(event)" style="cursor:pointer;">
-                            <span id="selectedMonthLabel">اختر الشهر</span>
-                            <span>▾</span>
-                        </div>
+                        <div class="selected-date-readout" onclick="toggleMonthPopover(event)" style="cursor:pointer;"><span id="selectedMonthLabel">اختر الشهر</span><span>▾</span></div>
                         <button type="button" class="btn-blue" id="printMonthBtn" onclick="printByMonth()" data-i18n="printByMonth">طباعة حسب الشهر</button>
                         <div class="calendar-popover" id="monthPopover" onclick="event.stopPropagation()">
-                            <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)" data-i18n="prev">السابق</button>
-                                <div class="cal-title" id="monthCalYear"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftMonthYear(1)" data-i18n="next">التالي</button>
-                            </div>
+                            <div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftMonthYear(-1)" data-i18n="prev">السابق</button><div class="cal-title" id="monthCalYear"></div><button type="button" class="cal-nav-btn" onclick="shiftMonthYear(1)" data-i18n="next">التالي</button></div>
                             <div class="month-grid" id="monthGrid"></div>
                         </div>
                     </div>
                     <div class="print-box" id="dayPrintBox">
                         <div class="print-box-title" data-i18n="printByDay">طباعة حسب اليوم</div>
-                        <div class="selected-date-readout" onclick="toggleDayPopover(event)" style="cursor:pointer;">
-                            <span id="selectedDayLabel">اختر اليوم</span>
-                            <span>▾</span>
-                        </div>
+                        <div class="selected-date-readout" onclick="toggleDayPopover(event)" style="cursor:pointer;"><span id="selectedDayLabel">اختر اليوم</span><span>▾</span></div>
                         <button type="button" class="btn-navy" id="printDayBtn" onclick="printByDay()" data-i18n="printByDay">طباعة حسب اليوم</button>
                         <div class="calendar-popover" id="dayPopover" onclick="event.stopPropagation()">
-                            <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)" data-i18n="prev">السابق</button>
-                                <div class="cal-title" id="dayCalTitle"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)" data-i18n="next">التالي</button>
-                            </div>
-                            <div class="weekdays-grid" id="dayWeekdaysGrid"></div>
-                            <div class="days-grid" id="dayGrid"></div>
+                            <div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftDayMonth(-1)" data-i18n="prev">السابق</button><div class="cal-title" id="dayCalTitle"></div><button type="button" class="cal-nav-btn" onclick="shiftDayMonth(1)" data-i18n="next">التالي</button></div>
+                            <div class="weekdays-grid" id="dayWeekdaysGrid"></div><div class="days-grid" id="dayGrid"></div>
                         </div>
                     </div>
                 </div>
-
                 <div class="excel-export-bar" id="excelMonthBox">
                     <div class="excel-month-picker">
-                        <div class="selected-date-readout" style="flex:1;cursor:pointer;" onclick="toggleExcelMonthPopover(event)">
-                            <span id="excelSelectedMonthLabel">الشهر الحالي</span>
-                            <span>▾</span>
-                        </div>
+                        <div class="selected-date-readout" style="flex:1;cursor:pointer;" onclick="toggleExcelMonthPopover(event)"><span id="excelSelectedMonthLabel">الشهر الحالي</span><span>▾</span></div>
                         <button type="button" class="btn-soft btn-sm" onclick="clearExcelMonthFilter()" data-i18n="allMonths">كل الشهور</button>
                         <div class="calendar-popover" id="excelMonthPopover" onclick="event.stopPropagation()">
-                            <div class="cal-head">
-                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)" data-i18n="prev">السابق</button>
-                                <div class="cal-title" id="excelMonthCalYear"></div>
-                                <button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(1)" data-i18n="next">التالي</button>
-                            </div>
+                            <div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(-1)" data-i18n="prev">السابق</button><div class="cal-title" id="excelMonthCalYear"></div><button type="button" class="cal-nav-btn" onclick="shiftExcelMonthYear(1)" data-i18n="next">التالي</button></div>
                             <div class="month-grid" id="excelMonthGrid"></div>
                         </div>
                     </div>
-                    <div class="excel-actions">
-                        <button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()" data-i18n="exportExcelBtn">تصدير شيت إكسل</button>
-                    </div>
+                    <div class="excel-actions"><button type="button" class="btn-primary" onclick="exportOrdersExcelXlsx()" data-i18n="exportExcelBtn">تصدير شيت إكسل</button></div>
                 </div>
             </section>
-
             <section class="section reveal-section" id="clientsArchiveSection">
-                <div class="archive-header">
-                    <h2 class="archive-title" data-i18n="clientsArchiveTitle">سجل طلبات العملاء</h2>
-                    <span class="archive-pill" id="archiveCountBadge">0 عميل</span>
-                </div>
-                <div class="card" style="margin-bottom:12px;">
-                    <input type="text" id="searchInput" oninput="renderOrders()" placeholder="ابحث بالعميل، الجوال، العنوان، أو رقم INQ..." data-i18n-placeholder="searchOrdersPlaceholder" aria-label="بحث">
-                    <div class="filters" id="filterChips"></div>
-                </div>
+                <div class="archive-header"><h2 class="archive-title" data-i18n="clientsArchiveTitle">سجل طلبات العملاء</h2><span class="archive-pill" id="archiveCountBadge">0 عميل</span></div>
+                <div class="card" style="margin-bottom:12px;"><input type="text" id="searchInput" oninput="renderOrders()" placeholder="ابحث بالعميل، الجوال، العنوان، أو رقم INQ..." data-i18n-placeholder="searchOrdersPlaceholder" aria-label="بحث"><div class="filters" id="filterChips"></div></div>
                 <div class="orders-grid" id="ordersGrid"></div>
                 <div class="card empty-box" id="emptyState" data-i18n="noOrdersMsg">لا توجد طلبات مسجلة</div>
             </section>
@@ -649,10 +378,7 @@
         <div id="teamsPage" style="display:none;">
             <section class="section card">
                 <div class="teams-top-bar">
-                    <div>
-                        <h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);" data-i18n="teamsPageTitle">فرق SP2 الميدانية</h2>
-                        <div style="font-size:13px;color:var(--text-muted);margin-top:2px;" data-i18n="teamsPageSub">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div>
-                    </div>
+                    <div><h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);" data-i18n="teamsPageTitle">فرق SP2 الميدانية</h2><div style="font-size:13px;color:var(--text-muted);margin-top:2px;" data-i18n="teamsPageSub">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div></div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." data-i18n-placeholder="searchInqPlaceholder" style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
@@ -676,95 +402,47 @@
                         <button type="button" class="btn-primary btn-sm" onclick="exportExpensesCsv()" data-i18n="exportCsvBtn">تصدير CSV</button>
                     </div>
                 </div>
-
                 <form id="expenseForm" onsubmit="handleSaveExpenseBatch(event)">
                     <input type="hidden" id="expEditId">
                     <div class="form-grid form-grid-3">
-                        <div>
-                            <label class="field-label" for="expDate" data-i18n="dateLbl">التاريخ</label>
-                            <input type="date" id="expDate" required>
-                        </div>
-                        <div>
-                            <label class="field-label" for="expBooking">INQ</label>
-                            <input type="text" id="expBooking" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required>
-                        </div>
-                        <div>
-                            <label class="field-label" for="expPayment" data-i18n="paymentLbl">طريقة الدفع</label>
-                            <select id="expPayment">
-                                <option value="" data-i18n="optOptional">-- اختياري --</option>
-                                <option value="كاش" data-i18n="payCash">كاش</option>
-                                <option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option>
-                                <option value="شبكة" data-i18n="payCard">شبكة</option>
-                            </select>
-                        </div>
+                        <div><label class="field-label" for="expDate" data-i18n="dateLbl">التاريخ</label><input type="date" id="expDate" required></div>
+                        <div><label class="field-label" for="expBooking">INQ</label><input type="text" id="expBooking" dir="ltr" inputmode="numeric" pattern="[0-9]*" oninput="digitsOnly(this)" onpaste="handleDigitsPaste(event)" required></div>
+                        <div><label class="field-label" for="expPayment" data-i18n="paymentLbl">طريقة الدفع</label><select id="expPayment"><option value="" data-i18n="optOptional">-- اختياري --</option><option value="كاش" data-i18n="payCash">كاش</option><option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option><option value="شبكة" data-i18n="payCard">شبكة</option></select></div>
                     </div>
-
                     <div class="form-grid form-grid-2" style="margin-top:12px;">
-                        <div>
-                            <label class="field-label" for="expInvoice" data-i18n="invoiceLbl">رقم الفاتورة</label>
-                            <input type="text" id="expInvoice" dir="ltr">
-                        </div>
-                        <div>
-                            <label class="field-label" for="expSupervisor" data-i18n="supervisorLbl">اسم المشرف</label>
-                            <input type="text" id="expSupervisor">
-                        </div>
+                        <div><label class="field-label" for="expInvoice" data-i18n="invoiceLbl">رقم الفاتورة</label><input type="text" id="expInvoice" dir="ltr"></div>
+                        <div><label class="field-label" for="expSupervisor" data-i18n="supervisorLbl">اسم المشرف</label><input type="text" id="expSupervisor"></div>
                     </div>
-
                     <div class="items-builder-box">
                         <div style="font-size:13px;font-weight:900;color:var(--text);margin-bottom:10px;" data-i18n="invoiceItemsTitle">بنود الفاتورة</div>
                         <div class="form-grid form-grid-4">
-                            <div>
-                                <label class="field-label" for="itemNameInput" data-i18n="materialLbl">المواد المستخدمة</label>
-                                <input type="text" id="itemNameInput">
-                            </div>
-                            <div>
-                                <label class="field-label" for="itemCountInput" data-i18n="qtyLbl">الكمية</label>
-                                <input type="number" id="itemCountInput" step="any" min="0" oninput="updateDraftLiveCalc()">
-                            </div>
-                            <div>
-                                <label class="field-label" for="itemPriceInput" data-i18n="unitPriceLbl">سعر الوحدة</label>
-                                <input type="number" id="itemPriceInput" step="any" min="0" oninput="updateDraftLiveCalc()">
-                            </div>
-                            <div>
-                                <label class="field-label" for="itemTotalInput" data-i18n="itemTotalLbl">إجمالي البند</label>
-                                <input type="number" id="itemTotalInput" step="any" min="0" oninput="onManualItemTotalInput()">
-                            </div>
+                            <div><label class="field-label" for="itemNameInput" data-i18n="materialLbl">المواد المستخدمة</label><input type="text" id="itemNameInput"></div>
+                            <div><label class="field-label" for="itemCountInput" data-i18n="qtyLbl">الكمية</label><input type="number" id="itemCountInput" step="any" min="0" oninput="updateDraftLiveCalc()"></div>
+                            <div><label class="field-label" for="itemPriceInput" data-i18n="unitPriceLbl">سعر الوحدة</label><input type="number" id="itemPriceInput" step="any" min="0" oninput="updateDraftLiveCalc()"></div>
+                            <div><label class="field-label" for="itemTotalInput" data-i18n="itemTotalLbl">إجمالي البند</label><input type="number" id="itemTotalInput" step="any" min="0" oninput="onManualItemTotalInput()"></div>
                         </div>
                         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
                             <button type="button" class="btn-blue btn-sm" id="addDraftItemBtn" onclick="addDraftItem()" data-i18n="addItemBtn">إضافة البند</button>
                             <button type="button" class="btn-soft btn-sm" id="cancelDraftEditBtn" style="display:none;" onclick="cancelDraftEdit()" data-i18n="cancelEditBtn">إلغاء التعديل</button>
                         </div>
-
                         <div class="table-scroll" style="margin-top:12px;">
                             <table class="exp-table" style="min-width:680px;">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th data-i18n="materialLbl">المواد المستخدمة</th>
-                                        <th data-i18n="qtyLbl">الكمية</th>
-                                        <th data-i18n="priceLbl">السعر</th>
-                                        <th data-i18n="itemTotalLbl">إجمالي البند</th>
-                                        <th data-i18n="actionLbl">إجراء</th>
-                                    </tr>
-                                </thead>
+                                <thead><tr><th>#</th><th data-i18n="materialLbl">المواد المستخدمة</th><th data-i18n="qtyLbl">الكمية</th><th data-i18n="priceLbl">السعر</th><th data-i18n="itemTotalLbl">إجمالي البند</th><th data-i18n="actionLbl">إجراء</th></tr></thead>
                                 <tbody id="draftItemsBody"></tbody>
                             </table>
                         </div>
-
                         <div class="draft-summary-bar">
                             <span><span data-i18n="itemsCountLbl">عدد البنود</span>: <span id="draftCountSummary">0</span></span>
                             <span><span data-i18n="totalQtyLbl">مجموع الكميات</span>: <span id="draftQtySummary">0</span></span>
                             <span><span data-i18n="voucherTotalLbl">إجمالي السند</span>: <span id="draftTotalSummary">0.00 ر.س</span></span>
                         </div>
                     </div>
-
                     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
                         <button type="submit" class="btn-primary" id="expSubmitBtn" data-i18n="saveAllBtn">حفظ كل البيانات</button>
                         <button type="button" class="btn-soft" id="expCancelEditBtn" style="display:none;" onclick="resetExpenseForm()" data-i18n="cancelEditBtn">إلغاء التعديل</button>
                     </div>
                 </form>
             </section>
-
             <section class="section card">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                     <input type="text" id="expSearchInput" oninput="renderExpenses()" placeholder="ابحث بـ INQ، المادة، الفاتورة، أو المشرف..." data-i18n-placeholder="searchExpPlaceholder" style="max-width:360px;">
@@ -775,20 +453,7 @@
                 </div>
                 <div class="table-scroll">
                     <table class="exp-table">
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th data-i18n="dateLbl">التاريخ</th>
-                                <th>INQ</th>
-                                <th data-i18n="payShortLbl">الدفع</th>
-                                <th data-i18n="itemsShortLbl">البنود</th>
-                                <th data-i18n="qtyLbl">الكميات</th>
-                                <th data-i18n="totalLbl">الإجمالي</th>
-                                <th data-i18n="invoiceShortLbl">الفاتورة</th>
-                                <th data-i18n="supervisorShortLbl">المشرف</th>
-                                <th data-i18n="actionsLbl">إجراءات</th>
-                            </tr>
-                        </thead>
+                        <thead><tr><th>#</th><th data-i18n="dateLbl">التاريخ</th><th>INQ</th><th data-i18n="payShortLbl">الدفع</th><th data-i18n="itemsShortLbl">البنود</th><th data-i18n="qtyLbl">الكميات</th><th data-i18n="totalLbl">الإجمالي</th><th data-i18n="invoiceShortLbl">الفاتورة</th><th data-i18n="supervisorShortLbl">المشرف</th><th data-i18n="actionsLbl">إجراءات</th></tr></thead>
                         <tbody id="expensesTableBody"></tbody>
                     </table>
                 </div>
@@ -798,49 +463,21 @@
 
         <div id="analyticsPage" style="display:none;">
             <section class="section analytics-hero">
-                <div>
-                    <h2 class="analytics-hero-title" data-i18n="analyticsTitle">إحصائيات قسم SP2</h2>
-                    <p class="analytics-hero-sub" data-i18n="analyticsSub">تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق</p>
-                </div>
-                <div class="analytics-controls">
-                    <label for="analyticsMonthFilter" style="font-size:12px;font-weight:800;color:#FFFFFF;" data-i18n="monthLbl">الشهر:</label>
-                    <input type="month" id="analyticsMonthFilter" onchange="renderAnalyticsPage()">
-                    <button type="button" class="btn-soft btn-sm" onclick="clearAnalyticsMonth()" data-i18n="allBtn">الكل</button>
-                </div>
+                <div><h2 class="analytics-hero-title" data-i18n="analyticsTitle">إحصائيات قسم SP2</h2><p class="analytics-hero-sub" data-i18n="analyticsSub">تحليل فوري للمبيعات والمصروفات وصافي الأداء من بيانات التطبيق</p></div>
+                <div class="analytics-controls"><label for="analyticsMonthFilter" style="font-size:12px;font-weight:800;color:#FFFFFF;" data-i18n="monthLbl">الشهر:</label><input type="month" id="analyticsMonthFilter" onchange="renderAnalyticsPage()"><button type="button" class="btn-soft btn-sm" onclick="clearAnalyticsMonth()" data-i18n="allBtn">الكل</button></div>
             </section>
-
             <section class="section stats-grid" id="analyticsKpiGrid"></section>
-
             <section class="analytics-grid">
                 <article class="chart-card">
                     <div class="chart-head">
-                        <div>
-                            <h3 class="chart-title" data-i18n="salesChartTitle">مؤشر المبيعات والإيرادات</h3>
-                            <p class="chart-sub" id="salesChartSub">أعمدة ملونة تلقائية مرتبطة ببيانات العملاء المسجلين</p>
-                        </div>
-                        <div class="mode-switch">
-                            <button type="button" class="mode-btn active" id="salesModeDailyBtn" onclick="setSalesChartMode('daily')" data-i18n="dailyBtn">يومي</button>
-                            <button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')" data-i18n="monthlyBtn">شهري</button>
-                        </div>
+                        <div><h3 class="chart-title" data-i18n="salesChartTitle">مؤشر المبيعات والإيرادات</h3><p class="chart-sub" id="salesChartSub">أعمدة ملونة تلقائية مرتبطة ببيانات العملاء المسجلين</p></div>
+                        <div class="mode-switch"><button type="button" class="mode-btn active" id="salesModeDailyBtn" onclick="setSalesChartMode('daily')" data-i18n="dailyBtn">يومي</button><button type="button" class="mode-btn" id="salesModeMonthlyBtn" onclick="setSalesChartMode('monthly')" data-i18n="monthlyBtn">شهري</button></div>
                     </div>
                     <div class="chart-canvas-wrap"><canvas id="salesBarChart"></canvas></div>
                 </article>
-
                 <article class="chart-card expenses-card">
-                    <div class="chart-head">
-                        <div>
-                            <h3 class="chart-title" data-i18n="expensesChartTitle">توزيع المصروفات</h3>
-                            <p class="chart-sub" data-i18n="expensesChartSub">مخطط حلقي حسب طريقة الدفع</p>
-                        </div>
-                        <span class="chart-pill" id="expensesCountPill">0 سند</span>
-                    </div>
-                    <div class="doughnut-wrap">
-                        <canvas id="expensesDoughnutChart"></canvas>
-                        <div class="doughnut-center">
-                            <div class="doughnut-center-label" data-i18n="totalExpensesLbl">إجمالي المصروفات</div>
-                            <div class="doughnut-center-val" id="doughnutTotalCenter">0.00 ر.س</div>
-                        </div>
-                    </div>
+                    <div class="chart-head"><div><h3 class="chart-title" data-i18n="expensesChartTitle">توزيع المصروفات</h3><p class="chart-sub" data-i18n="expensesChartSub">مخطط حلقي حسب طريقة الدفع</p></div><span class="chart-pill" id="expensesCountPill">0 سند</span></div>
+                    <div class="doughnut-wrap"><canvas id="expensesDoughnutChart"></canvas><div class="doughnut-center"><div class="doughnut-center-label" data-i18n="totalExpensesLbl">إجمالي المصروفات</div><div class="doughnut-center-val" id="doughnutTotalCenter">0.00 ر.س</div></div></div>
                     <div class="chart-legend-grid" id="expensesLegendGrid"></div>
                 </article>
             </section>
@@ -848,55 +485,28 @@
 
         <div id="servicesPage" style="display:none;">
             <section class="section analytics-hero">
-                <div>
-                    <h2 class="analytics-hero-title" data-i18n="servicesTitle">إرشادات وخدمات SP2</h2>
-                    <p class="analytics-hero-sub" data-i18n="servicesSub">دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل والمشاركة السريعة</p>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn-soft btn-sm" onclick="shareAllServicesWhatsApp()" data-i18n="shareAllServicesBtn">مشاركة الدليل كامل</button>
-                </div>
+                <div><h2 class="analytics-hero-title" data-i18n="servicesTitle">إرشادات وخدمات SP2</h2><p class="analytics-hero-sub" data-i18n="servicesSub">دليل خدمات قسم الصحية مع إرشادات تنفيذ العمل والمشاركة السريعة</p></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-soft btn-sm" onclick="shareAllServicesWhatsApp()" data-i18n="shareAllServicesBtn">مشاركة الدليل كامل</button></div>
             </section>
-
-            <section class="section card">
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <input type="text" id="servicesSearchInput" oninput="renderServicesPage()" placeholder="ابحث عن خدمة أو إرشاد..." data-i18n-placeholder="searchServicesPlaceholder" style="flex:1;min-width:220px;">
-                    <span class="archive-pill" id="servicesCountBadge">7 خدمات</span>
-                </div>
-            </section>
-
-            <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2">
-                <div class="gallery-marquee-header">
-                    <span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span>
-                </div>
-                <div class="gallery-viewport">
-                    <div class="gallery-track" id="galleryTrack"></div>
-                </div>
-            </section>
-
+            <section class="section card"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><input type="text" id="servicesSearchInput" oninput="renderServicesPage()" placeholder="ابحث عن خدمة أو إرشاد..." data-i18n-placeholder="searchServicesPlaceholder" style="flex:1;min-width:220px;"><span class="archive-pill" id="servicesCountBadge">7 خدمات</span></div></section>
+            <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2"><div class="gallery-marquee-header"><span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span></div><div class="gallery-viewport"><div class="gallery-track" id="galleryTrack"></div></div></section>
             <section class="services-grid" id="servicesGrid"></section>
             <div class="card empty-box" id="servicesEmptyState" style="display:none;margin-top:12px;" data-i18n="noServicesMatch">لا توجد خدمات مطابقة للبحث</div>
         </div>
 
         <div id="settingsPage" style="display:none;">
-            <section class="section analytics-hero">
-                <div><h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2></div>
-            </section>
-
+            <section class="section analytics-hero"><div><h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2></div></section>
             <section class="settings-grid">
                 <article class="card">
                     <h3 style="margin:0;font-size:16px;font-weight:900;color:var(--text);" data-i18n="langCardTitle">لغة التطبيق</h3>
                     <div class="lang-dropdown-wrap" id="langDropdownWrap">
-                        <button type="button" class="lang-dropdown-toggle" id="langDropdownToggle" onclick="toggleLangDropdown(event)">
-                            <span id="currentLangDisplay">العربية</span>
-                            <span id="langDropdownArrow">▾</span>
-                        </button>
+                        <button type="button" class="lang-dropdown-toggle" id="langDropdownToggle" onclick="toggleLangDropdown(event)"><span id="currentLangDisplay">العربية</span><span id="langDropdownArrow">▾</span></button>
                         <div class="lang-dropdown-menu" id="langDropdownMenu" onclick="event.stopPropagation()">
                             <button type="button" class="lang-option-btn active" data-lang="ar" onclick="selectAppLanguage('ar')"><span>العربية</span><span>AR</span></button>
                             <button type="button" class="lang-option-btn" data-lang="en" onclick="selectAppLanguage('en')"><span>English</span><span>EN</span></button>
                         </div>
                     </div>
                 </article>
-
                 <article class="card">
                     <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--text);" data-i18n="backupCardTitle">النسخ الاحتياطي والاستيراد / التصدير</h3>
                     <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير</p>
@@ -917,13 +527,7 @@
                     </div>
                 </article>
             </section>
-
-            <div class="designer-credit-wrap">
-                <div class="designer-credit-box">
-                    <div>App Designer: <strong>Eslam Marzouk</strong></div>
-                    <div>Copyright © 2027. All Rights Reserved.</div>
-                </div>
-            </div>
+            <div class="designer-credit-wrap"><div class="designer-credit-box"><div>App Designer: <strong>Eslam Marzouk</strong></div><div>Copyright © 2027. All Rights Reserved.</div></div></div>
         </div>
     </main>
 
@@ -938,10 +542,7 @@
 
     <div class="modal-backdrop" id="importConfirmModal">
         <div class="modal-card" style="max-width:480px;">
-            <div class="modal-head">
-                <h2 class="modal-title" data-i18n="importConfirmTitle">تأكيد استيراد البيانات</h2>
-                <button type="button" class="btn-soft btn-sm" onclick="closeImportModal()" data-i18n="closeBtn">إغلاق</button>
-            </div>
+            <div class="modal-head"><h2 class="modal-title" data-i18n="importConfirmTitle">تأكيد استيراد البيانات</h2><button type="button" class="btn-soft btn-sm" onclick="closeImportModal()" data-i18n="closeBtn">إغلاق</button></div>
             <div id="importPreviewContent" style="font-size:13.5px;color:var(--text);"></div>
             <div class="modal-actions" style="flex-direction:column;gap:8px;">
                 <button type="button" class="btn-primary" style="width:100%;" onclick="applyPendingImport('merge')" data-i18n="importMergeBtn">🔄 دمج مع البيانات الحالية</button>
@@ -953,24 +554,15 @@
 
     <div class="modal-backdrop" id="orderModal">
         <div class="modal-card">
-            <div class="modal-head">
-                <h2 class="modal-title" id="modalTitle" data-i18n="newClientBtn">تسجيل عميل جديد</h2>
-                <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button>
-            </div>
+            <div class="modal-head"><h2 class="modal-title" id="modalTitle" data-i18n="newClientBtn">تسجيل عميل جديد</h2><button type="button" class="btn-soft" onclick="closeModal()" data-i18n="closeBtn">إغلاق</button></div>
             <form id="orderForm" onsubmit="handleSaveOrder(event)">
-                <input type="hidden" id="editId">
-                <input type="hidden" id="dateInput">
+                <input type="hidden" id="editId"><input type="hidden" id="dateInput">
                 <div class="date-picker-wrap">
                     <label class="field-label" data-i18n="visitDateLbl">تاريخ الزيارة</label>
                     <button type="button" class="date-picker-trigger" onclick="toggleVisitPopover(event)"><span id="visitDateDisplay"></span><span>▾</span></button>
                     <div class="calendar-popover" id="visitPopover" onclick="event.stopPropagation()">
-                        <div class="cal-head">
-                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)" data-i18n="prev">السابق</button>
-                            <div class="cal-title" id="visitCalTitle"></div>
-                            <button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)" data-i18n="next">التالي</button>
-                        </div>
-                        <div class="weekdays-grid" id="visitWeekdaysGrid"></div>
-                        <div class="days-grid" id="visitGrid"></div>
+                        <div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(-1)" data-i18n="prev">السابق</button><div class="cal-title" id="visitCalTitle"></div><button type="button" class="cal-nav-btn" onclick="shiftVisitMonth(1)" data-i18n="next">التالي</button></div>
+                        <div class="weekdays-grid" id="visitWeekdaysGrid"></div><div class="days-grid" id="visitGrid"></div>
                     </div>
                 </div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
@@ -991,11 +583,7 @@
                 </div>
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
                     <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
-                    <select id="teamInput">
-                        <option value="" data-i18n="teamUnassigned">غير محوّل</option>
-                        <option value="team1" data-i18n="team1Short">الفريق 1</option>
-                        <option value="team2" data-i18n="team2Short">الفريق 2</option>
-                    </select>
+                    <select id="teamInput"><option value="" data-i18n="teamUnassigned">غير محوّل</option><option value="team1" data-i18n="team1Short">الفريق 1</option><option value="team2" data-i18n="team2Short">الفريق 2</option></select>
                 </div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div><label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label><input type="text" id="clientInput" required></div>
@@ -1005,20 +593,9 @@
                 <div style="margin-top:12px;"><label class="field-label" for="descInput" data-i18n="serviceDescLbl">نوع الخدمة / تفاصيل العمل</label><textarea id="descInput" required></textarea></div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div><label class="field-label" for="amountInput" data-i18n="amountLbl">المبلغ / السعر</label><input type="number" id="amountInput" step="any" min="0" required></div>
-                    <div>
-                        <label class="field-label" for="paymentInput" data-i18n="paymentOptLbl">طريقة الدفع (اختياري)</label>
-                        <select id="paymentInput">
-                            <option value="" data-i18n="optOptional">-- اختياري --</option>
-                            <option value="كاش" data-i18n="payCash">كاش</option>
-                            <option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option>
-                            <option value="شبكة" data-i18n="payCard">شبكة</option>
-                        </select>
-                    </div>
+                    <div><label class="field-label" for="paymentInput" data-i18n="paymentOptLbl">طريقة الدفع (اختياري)</label><select id="paymentInput"><option value="" data-i18n="optOptional">-- اختياري --</option><option value="كاش" data-i18n="payCash">كاش</option><option value="تحويل بنكي" data-i18n="payBank">تحويل بنكي</option><option value="شبكة" data-i18n="payCard">شبكة</option></select></div>
                 </div>
-                <div class="modal-actions">
-                    <button type="submit" class="btn-primary" style="flex:1;" id="orderSubmitBtn" data-i18n="saveBtn">حفظ البيانات</button>
-                    <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="cancelBtn">إلغاء</button>
-                </div>
+                <div class="modal-actions"><button type="submit" class="btn-primary" style="flex:1;" id="orderSubmitBtn" data-i18n="saveBtn">حفظ البيانات</button><button type="button" class="btn-soft" onclick="closeModal()" data-i18n="cancelBtn">إلغاء</button></div>
             </form>
             <div class="success-box" id="saveSuccessBox" style="display:none;">
                 <div class="luxury-card" id="luxuryConfirmCard">
@@ -1040,10 +617,7 @@
 
     <div class="modal-backdrop" id="snapshotModal">
         <div class="modal-card" style="max-width:760px;">
-            <div class="modal-head">
-                <h2 class="modal-title" id="snapshotModalTitle" data-i18n="snapshotTitle">معاينة صورة الواتساب</h2>
-                <button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()" data-i18n="closeBtn">إغلاق</button>
-            </div>
+            <div class="modal-head"><h2 class="modal-title" id="snapshotModalTitle" data-i18n="snapshotTitle">معاينة صورة الواتساب</h2><button type="button" class="btn-soft btn-sm" onclick="closeSnapshotModal()" data-i18n="closeBtn">إغلاق</button></div>
             <div class="snapshot-preview-wrap" id="snapshotPreviewWrap"></div>
             <div class="modal-actions" style="flex-wrap:wrap;">
                 <button type="button" class="btn-primary" style="flex:1;" id="shareSnapshotFileBtn" data-i18n="sendImageBtn">إرسال الصورة</button>
@@ -1062,27 +636,23 @@
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
         const PENDING_SYNC_KEY = 'sp2_pending_sync_v1';
+        const DELETED_ORDERS_KEY = 'sp2_deleted_orders_v1';
+        const DELETED_EXPENSES_KEY = 'sp2_deleted_expenses_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
         const ADMIN_EMAILS = ['eslammarzouk13@gmail.com'];
         window.sp2CurrentUserEmail = '';
-        function isAdminUser() {
-            const email = String(window.sp2CurrentUserEmail || '').trim().toLowerCase();
-            return ADMIN_EMAILS.includes(email);
-        }
-        function updateAdminRoleUi() {
-            const chip = document.getElementById('userRoleChip');
-            if (chip) chip.style.display = isAdminUser() ? 'inline-flex' : 'none';
-        }
+        function isAdminUser() { return ADMIN_EMAILS.includes(String(window.sp2CurrentUserEmail || '').trim().toLowerCase()); }
+        function updateAdminRoleUi() { const chip = document.getElementById('userRoleChip'); if (chip) chip.style.display = isAdminUser() ? 'inline-flex' : 'none'; }
 
         const GALLERY_SLIDES = [
-            { icon: '💧', label: 'فني تغيير فلتر مياه', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' },
-            { icon: '🛡️', label: 'رش حشرات داخل المنزل', img: '', bg: 'linear-gradient(135deg, #059669, #064E3B)' },
-            { icon: '🧱', label: 'عزل خزان خارجي', img: '', bg: 'linear-gradient(135deg, #0F766E, #0F172A)' },
-            { icon: '🔧', label: 'تركيب بايبات الخزانات', img: '', bg: 'linear-gradient(135deg, #1E293B, #0D9488)' },
-            { icon: '🛢️', label: 'تنظيف وتعقيم الخزانات', img: '', bg: 'linear-gradient(135deg, #0F9D76, #065F46)' },
-            { icon: '🪠', label: 'تنظيف الصرف الصحي', img: '', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
-            { icon: '❄️', label: 'عزل البايبات والأنابيب', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' }
+            { icon: '💧', label: 'فني تغيير فلتر مياه', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' },
+            { icon: '🛡️', label: 'رش حشرات داخل المنزل', bg: 'linear-gradient(135deg, #059669, #064E3B)' },
+            { icon: '🧱', label: 'عزل خزان خارجي', bg: 'linear-gradient(135deg, #0F766E, #0F172A)' },
+            { icon: '🔧', label: 'تركيب بايبات الخزانات', bg: 'linear-gradient(135deg, #1E293B, #0D9488)' },
+            { icon: '🛢️', label: 'تنظيف وتعقيم الخزانات', bg: 'linear-gradient(135deg, #0F9D76, #065F46)' },
+            { icon: '🪠', label: 'تنظيف الصرف الصحي', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
+            { icon: '❄️', label: 'عزل البايبات والأنابيب', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' }
         ];
 
         const SP2_SERVICES = [
@@ -1240,23 +810,14 @@
             }
         };
 
-        let currentLang = 'ar';
-        let pendingImportData = null;
-        let orders = [];
-        let expenses = [];
-        let draftItems = [];
-        let editingDraftIndex = -1;
-        let manualItemTotalTouched = false;
-        let activeFilter = 'الكل';
+        let currentLang = 'ar', pendingImportData = null, orders = [], expenses = [], draftItems = [], editingDraftIndex = -1, manualItemTotalTouched = false, activeFilter = 'الكل';
+        let deletedOrderIds = new Set(), deletedExpenseIds = new Set();
 
-        const now = new Date();
-        const pad2 = n => String(n).padStart(2, '0');
+        const now = new Date(), pad2 = n => String(n).padStart(2, '0');
         const getTodayKey = () => `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
         const curMonthKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
-        let selectedMonthKey = curMonthKey, monthCalYear = now.getFullYear();
-        let selectedDayKey = '', dayCalYear = now.getFullYear(), dayCalMonth = now.getMonth();
-        let visitCalYear = now.getFullYear(), visitCalMonth = now.getMonth();
-        let excelSelectedMonthKey = curMonthKey, excelMonthCalYear = now.getFullYear();
+        let selectedMonthKey = curMonthKey, monthCalYear = now.getFullYear(), selectedDayKey = '', dayCalYear = now.getFullYear(), dayCalMonth = now.getMonth();
+        let visitCalYear = now.getFullYear(), visitCalMonth = now.getMonth(), excelSelectedMonthKey = curMonthKey, excelMonthCalYear = now.getFullYear();
         let currentSnapshotBlob = null, currentSnapshotFilename = 'SP2_Report.png', currentSnapshotText = '', currentSnapshotUrl = '';
         let salesChartMode = 'daily', salesChartInstance = null, expensesChartInstance = null;
 
@@ -1271,15 +832,23 @@
         function formatEnglish12HourTime(input) { const d = input ? new Date(input) : new Date(); return Number.isNaN(d.getTime()) ? '12:00 PM' : d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }); }
         function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 3200); }
         function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) { const b = document.getElementById('luxBanner'); document.getElementById('luxBannerIcon').textContent = icon; document.getElementById('luxBannerTitle').textContent = title; document.getElementById('luxBannerSub').textContent = sub; b.classList.add('show'); clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800); }
+        function sortByUpdatedDesc(list) { return [...list].sort((a, b) => (Date.parse(b.updatedAt || b.invoiceTime || b.createdAt || 0) || 0) - (Date.parse(a.updatedAt || a.invoiceTime || a.createdAt || 0) || 0)); }
+
+        function loadDeletedIds() {
+            try { deletedOrderIds = new Set(JSON.parse(localStorage.getItem(DELETED_ORDERS_KEY) || '[]').map(String)); } catch (_) { deletedOrderIds = new Set(); }
+            try { deletedExpenseIds = new Set(JSON.parse(localStorage.getItem(DELETED_EXPENSES_KEY) || '[]').map(String)); } catch (_) { deletedExpenseIds = new Set(); }
+        }
+        function saveDeletedIds() {
+            localStorage.setItem(DELETED_ORDERS_KEY, JSON.stringify(Array.from(deletedOrderIds).slice(-500)));
+            localStorage.setItem(DELETED_EXPENSES_KEY, JSON.stringify(Array.from(deletedExpenseIds).slice(-500)));
+        }
 
         function updateTodayStrip() { const d = new Date(); const el = document.getElementById('todayDateStrip'); if (el) el.textContent = `${t('weekdays')[d.getDay()]}، ${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}`; }
         function renderWeekdays() { const html = t('weekdays').map(d => `<div class="weekday-cell">${d}</div>`).join(''); ['dayWeekdaysGrid', 'visitWeekdaysGrid'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; }); }
         function toggleLangDropdown(e) { e.stopPropagation(); const m = document.getElementById('langDropdownMenu'); const open = m.classList.contains('open'); closeAllPopovers(); if (!open) { m.classList.add('open'); document.getElementById('langDropdownArrow').textContent = '▴'; } }
         function selectAppLanguage(lang) { setAppLanguage(lang); closeAllPopovers(); }
         function setAppLanguage(lang, silent = false) {
-            currentLang = I18N[lang] ? lang : 'ar';
-            localStorage.setItem(LANG_KEY, currentLang);
-            const dict = I18N[currentLang];
+            currentLang = I18N[lang] ? lang : 'ar'; localStorage.setItem(LANG_KEY, currentLang); const dict = I18N[currentLang];
             document.documentElement.lang = currentLang; document.documentElement.dir = dict.dir; document.title = dict.appTitle;
             document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k] !== undefined) el.textContent = dict[k]; });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]); });
@@ -1321,60 +890,57 @@
                 paymentMethod: String(e.paymentMethod || '').trim(),
                 invoiceNumber: String(e.invoiceNumber || '').trim(),
                 supervisor: String(e.supervisor || '').trim(),
-                items,
-                total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
+                items, total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
                 qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0),
-                createdAt: e.createdAt || new Date().toISOString(),
-                updatedAt: e.updatedAt || e.createdAt || new Date().toISOString()
+                createdAt: e.createdAt || new Date().toISOString(), updatedAt: e.updatedAt || e.createdAt || new Date().toISOString()
             };
         }
 
-        function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p.map(normalizeOrderRecord).filter(Boolean) : []; } catch (e) { orders = []; } }
+        function loadOrders() { loadDeletedIds(); try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = sortByUpdatedDesc((Array.isArray(p) ? p : []).map(normalizeOrderRecord).filter(o => o && !deletedOrderIds.has(String(o.id)))); } catch (e) { orders = []; } }
         function saveOrders(skipCloud = false) {
+            orders = sortByUpdatedDesc(orders);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
             updateBackupCounts();
-            if (!skipCloud) {
-                localStorage.setItem(PENDING_SYNC_KEY, '1');
-                if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
-            }
+            if (!skipCloud) { localStorage.setItem(PENDING_SYNC_KEY, '1'); if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore().catch(() => {}); }
         }
-        function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord).filter(Boolean) : []; } catch (e) { expenses = []; } }
+        function loadExpenses() { loadDeletedIds(); try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = sortByUpdatedDesc((Array.isArray(p) ? p : []).map(normalizeExpenseRecord).filter(e => e && !deletedExpenseIds.has(String(e.id)))); } catch (e) { expenses = []; } }
         function saveExpenses(skipCloud = false) {
+            expenses = sortByUpdatedDesc(expenses);
             localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
             updateBackupCounts();
-            if (!skipCloud) {
-                localStorage.setItem(PENDING_SYNC_KEY, '1');
-                if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
-            }
+            if (!skipCloud) { localStorage.setItem(PENDING_SYNC_KEY, '1'); if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore().catch(() => {}); }
         }
         function updateBackupCounts() {
             const c = document.getElementById('backupClientsCount'), ex = document.getElementById('backupExpensesCount'), tot = document.getElementById('backupTotalCount');
             if (c) c.textContent = orders.length; if (ex) ex.textContent = expenses.length; if (tot) tot.textContent = orders.length + expenses.length;
         }
 
-        function mergeRecordsByUpdatedAt(localList, remoteList, normalizer) {
+        // دمج موحد يضمن التوافق التام بين كل الأجهزة ودخول المستخدمين الجدد
+        function mergeRecordsByUpdatedAt(localList, remoteList, normalizer, deletedSet) {
             const map = new Map();
-            (remoteList || []).forEach(item => {
+            const add = (item) => {
                 const n = normalizer(item);
-                if (n) map.set(n.id, n);
-            });
-            const hasPending = localStorage.getItem(PENDING_SYNC_KEY) === '1';
-            if (hasPending) {
-                (localList || []).forEach(item => {
-                    const n = normalizer(item);
-                    if (!n) return;
-                    const existing = map.get(n.id);
-                    const nTime = Date.parse(n.updatedAt || 0) || 0;
-                    const eTime = existing ? (Date.parse(existing.updatedAt || 0) || 0) : -1;
-                    if (!existing || nTime >= eTime) map.set(n.id, n);
-                });
+                if (!n || (deletedSet && deletedSet.has(String(n.id)))) return;
+                const prev = map.get(n.id);
+                if (!prev) { map.set(n.id, n); return; }
+                const pT = Date.parse(prev.updatedAt || prev.invoiceTime || prev.createdAt || 0) || 0;
+                const nT = Date.parse(n.updatedAt || n.invoiceTime || n.createdAt || 0) || 0;
+                if (nT >= pT) map.set(n.id, n);
+            };
+            (remoteList || []).forEach(add);
+            if (localStorage.getItem(PENDING_SYNC_KEY) === '1') {
+                (localList || []).forEach(add);
             }
-            return Array.from(map.values());
+            return sortByUpdatedDesc(Array.from(map.values()));
         }
 
-        function applyCloudData(cloudOrders, cloudExpenses) {
-            orders = mergeRecordsByUpdatedAt(orders, cloudOrders, normalizeOrderRecord);
-            expenses = mergeRecordsByUpdatedAt(expenses, cloudExpenses, normalizeExpenseRecord);
+        function applyCloudData(cloudOrders, cloudExpenses, remoteDeletedOrders = [], remoteDeletedExpenses = []) {
+            (remoteDeletedOrders || []).forEach(id => deletedOrderIds.add(String(id)));
+            (remoteDeletedExpenses || []).forEach(id => deletedExpenseIds.add(String(id)));
+            saveDeletedIds();
+
+            orders = mergeRecordsByUpdatedAt(orders, cloudOrders, normalizeOrderRecord, deletedOrderIds);
+            expenses = mergeRecordsByUpdatedAt(expenses, cloudExpenses, normalizeExpenseRecord, deletedExpenseIds);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
             localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
             updateBackupCounts();
@@ -1402,33 +968,26 @@
         function shiftMonthYear(d) { monthCalYear += d; renderMonthCalendar(); }
         function renderMonthCalendar() { document.getElementById('monthCalYear').textContent = String(monthCalYear); const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean)); document.getElementById('monthGrid').innerHTML = t('months').map((n, i) => { const k = `${monthCalYear}-${pad2(i + 1)}`; return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${selectedMonthKey === k ? 'selected' : ''}" onclick="selectMonth('${k}')">${n}</button>`; }).join(''); }
         function selectMonth(k) { selectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('selectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
-
         function toggleExcelMonthPopover(e) { e.stopPropagation(); const p = document.getElementById('excelMonthPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderExcelMonthCalendar(); p.classList.add('open'); } }
         function shiftExcelMonthYear(d) { excelMonthCalYear += d; renderExcelMonthCalendar(); }
         function renderExcelMonthCalendar() { document.getElementById('excelMonthCalYear').textContent = String(excelMonthCalYear); const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean)); document.getElementById('excelMonthGrid').innerHTML = t('months').map((n, i) => { const k = `${excelMonthCalYear}-${pad2(i + 1)}`; return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${excelSelectedMonthKey === k ? 'selected' : ''}" onclick="selectExcelMonth('${k}')">${n}</button>`; }).join(''); }
         function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
         function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = t('allMonths'); }
-
         function toggleDayPopover(e) { e.stopPropagation(); const p = document.getElementById('dayPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderDayCalendar(); p.classList.add('open'); } }
         function shiftDayMonth(d) { const dt = new Date(dayCalYear, dayCalMonth + d, 1); dayCalYear = dt.getFullYear(); dayCalMonth = dt.getMonth(); renderDayCalendar(); }
         function renderDayCalendar() {
-            document.getElementById('dayCalTitle').textContent = `${t('months')[dayCalMonth]} ${dayCalYear}`;
-            const set = new Set(orders.map(o => o.date).filter(Boolean));
-            const first = new Date(dayCalYear, dayCalMonth, 1).getDay(), days = new Date(dayCalYear, dayCalMonth + 1, 0).getDate(), prev = new Date(dayCalYear, dayCalMonth, 0).getDate();
-            const cells = [];
+            document.getElementById('dayCalTitle').textContent = `${t('months')[dayCalMonth]} ${dayCalYear}`; const set = new Set(orders.map(o => o.date).filter(Boolean));
+            const first = new Date(dayCalYear, dayCalMonth, 1).getDay(), days = new Date(dayCalYear, dayCalMonth + 1, 0).getDate(), prev = new Date(dayCalYear, dayCalMonth, 0).getDate(), cells = [];
             for (let i = first - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${prev - i}</button>`);
             for (let d = 1; d <= days; d++) { const k = `${dayCalYear}-${pad2(dayCalMonth + 1)}-${pad2(d)}`; cells.push(`<button type="button" class="day-btn ${set.has(k) ? 'has-records' : ''} ${selectedDayKey === k ? 'selected' : ''}" onclick="selectPrintDay('${k}')">${d}</button>`); }
             document.getElementById('dayGrid').innerHTML = cells.join('');
         }
         function selectPrintDay(k) { selectedDayKey = k; document.getElementById('selectedDayLabel').textContent = k; closeAllPopovers(); }
-
         function toggleVisitPopover(e) { e.stopPropagation(); const p = document.getElementById('visitPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderVisitCalendar(); p.classList.add('open'); } }
         function shiftVisitMonth(d) { const dt = new Date(visitCalYear, visitCalMonth + d, 1); visitCalYear = dt.getFullYear(); visitCalMonth = dt.getMonth(); renderVisitCalendar(); }
         function renderVisitCalendar() {
-            document.getElementById('visitCalTitle').textContent = `${t('months')[visitCalMonth]} ${visitCalYear}`;
-            const sel = document.getElementById('dateInput').value;
-            const first = new Date(visitCalYear, visitCalMonth, 1).getDay(), days = new Date(visitCalYear, visitCalMonth + 1, 0).getDate(), prev = new Date(visitCalYear, visitCalMonth, 0).getDate();
-            const cells = [];
+            document.getElementById('visitCalTitle').textContent = `${t('months')[visitCalMonth]} ${visitCalYear}`; const sel = document.getElementById('dateInput').value;
+            const first = new Date(visitCalYear, visitCalMonth, 1).getDay(), days = new Date(visitCalYear, visitCalMonth + 1, 0).getDate(), prev = new Date(visitCalYear, visitCalMonth, 0).getDate(), cells = [];
             for (let i = first - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${prev - i}</button>`);
             for (let d = 1; d <= days; d++) { const k = `${visitCalYear}-${pad2(visitCalMonth + 1)}-${pad2(d)}`; cells.push(`<button type="button" class="day-btn ${sel === k ? 'selected' : ''}" onclick="selectVisitDate('${k}')">${d}</button>`); }
             document.getElementById('visitGrid').innerHTML = cells.join('');
@@ -1437,28 +996,19 @@
 
         function renderStats() {
             const total = orders.length, active = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length, done = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length, expSum = roundMoney(expenses.reduce((a, e) => a + (Number(e.total) || 0), 0)), cur = t('currency');
-            document.getElementById('statsGrid').innerHTML = `
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalOrders')}</div><span class="stat-icon">📋</span></div><div class="stat-value">${total}</div><div class="stat-sub">${t('clientsArchiveTitle')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statActiveOrders')}</div><span class="stat-icon">⏱</span></div><div class="stat-value">${active}</div><div class="stat-sub">${t('stInProgress')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statDoneOrders')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${done}</div><div class="stat-sub">${t('stCompleted')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalAmount')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(expSum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>`;
+            document.getElementById('statsGrid').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalOrders')}</div><span class="stat-icon">📋</span></div><div class="stat-value">${total}</div><div class="stat-sub">${t('clientsArchiveTitle')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statActiveOrders')}</div><span class="stat-icon">⏱</span></div><div class="stat-value">${active}</div><div class="stat-sub">${t('stInProgress')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statDoneOrders')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${done}</div><div class="stat-sub">${t('stCompleted')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalAmount')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(expSum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>`;
         }
         function renderFilters() { document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${trStatus(f)}</button>`).join(''); }
         function setFilter(f) { activeFilter = f; renderFilters(); renderOrders(); }
-        function getFilteredOrders() {
-            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-            return orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q)));
-        }
+        function getFilteredOrders() { const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase(); return orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q))); }
         function getExcelOrdersList() { const base = getFilteredOrders(); return excelSelectedMonthKey ? base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey)) : base; }
         function exportOrdersExcelXlsx() {
-            const rows = getExcelOrdersList(); if (!rows.length) { showToast(t('noExportDataToast')); return; }
-            if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
+            const rows = getExcelOrdersList(); if (!rows.length) { showToast(t('noExportDataToast')); return; } if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
             const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
             let total = 0;
             rows.forEach((o, i) => { const amt = roundMoney(o.amount); total = roundMoney(total + amt); aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
             aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
-            const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views'] = [{ rightToLeft: true }];
-            XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
+            const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
         }
         function renderOrders() {
             const list = getFilteredOrders(), grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState'), cur = t('currency'), admin = isAdminUser();
@@ -1472,31 +1022,19 @@
             const pillsRow = (status || inquiry) ? `<div class="print-pills-row">${status ? `<div class="print-status-pill">الحالة: ${escapeHtml(status)}</div>` : ''}${inquiry ? `<div class="print-inq-box">${escapeHtml(inquiry)}</div>` : ''}</div>` : '';
             return `<div class="print-brand-header"><div class="print-logo-box">SP2</div><div class="print-center-title">${escapeHtml(title)}</div></div><div class="print-meta-bar">${pillsRow}<div class="print-sub-row"><div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div><div>${escapeHtml(extraLeft)}</div></div></div>`;
         }
-        function buildClientSheetHtml(o) {
-            return `<div class="receipt-box card-table">${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr><tr><th>الفريق</th><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>${formatMoney(o.amount)} ر.س</span></div></div></div>`;
-        }
-        function buildExpenseSheetHtml(e) {
-            const itemsRows = (e.items || []).map((it, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(it.name || 'بند')}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td></tr>`).join('');
-            return `<div class="receipt-box">${buildPrintHeader({ inquiry: `INQ: ${e.booking}`, inspectionDate: e.date, invoiceTime: e.createdAt, status: e.paymentMethod || 'مصروف', title: 'سند مصروفات - قسم SP2' })}<div class="print-body-wrap"><table style="margin-bottom:14px;"><tbody><tr><th style="width:180px;">INQ</th><td dir="ltr">${escapeHtml(e.booking)}</td></tr><tr><th>التاريخ</th><td dir="ltr">${escapeHtml(e.date)}</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr><tr><th>رقم الفاتورة</th><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td></tr><tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr></tbody></table><table><thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${itemsRows}</tbody></table><div class="print-signature-footer"><span>الكميات: ${formatQty(e.qty)}</span><span>الإجمالي: ${formatMoney(e.total)} ر.س</span></div></div></div>`;
-        }
-        function buildExpenseWhatsAppText(e) {
-            const itemsLines = (e.items || []).map((it, idx) => `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`).join('\n');
-            return ['سند مصروفات - قسم SP2', `INQ: ${e.booking}`, `التاريخ: ${e.date}`, e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '', e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '', e.supervisor ? `المشرف: ${e.supervisor}` : '', itemsLines ? `البنود:\n${itemsLines}` : '', `مجموع الكميات: ${formatQty(e.qty)}`, `الإجمالي: ${formatMoney(e.total)} ر.س`].filter(Boolean).join('\n');
-        }
-        function revokeCurrentSnapshotUrl() {
-            if (currentSnapshotUrl) { URL.revokeObjectURL(currentSnapshotUrl); currentSnapshotUrl = ''; }
-        }
+        function buildClientSheetHtml(o) { return `<div class="receipt-box card-table">${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr><tr><th>الفريق</th><td>${escapeHtml(getTeamLabel(o.assignedTeam))}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>${formatMoney(o.amount)} ر.س</span></div></div></div>`; }
+        function buildExpenseSheetHtml(e) { const itemsRows = (e.items || []).map((it, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(it.name || 'بند')}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td></tr>`).join(''); return `<div class="receipt-box">${buildPrintHeader({ inquiry: `INQ: ${e.booking}`, inspectionDate: e.date, invoiceTime: e.createdAt, status: e.paymentMethod || 'مصروف', title: 'سند مصروفات - قسم SP2' })}<div class="print-body-wrap"><table style="margin-bottom:14px;"><tbody><tr><th style="width:180px;">INQ</th><td dir="ltr">${escapeHtml(e.booking)}</td></tr><tr><th>التاريخ</th><td dir="ltr">${escapeHtml(e.date)}</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr><tr><th>رقم الفاتورة</th><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td></tr><tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr></tbody></table><table><thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${itemsRows}</tbody></table><div class="print-signature-footer"><span>الكميات: ${formatQty(e.qty)}</span><span>الإجمالي: ${formatMoney(e.total)} ر.س</span></div></div></div>`; }
+        function buildExpenseWhatsAppText(e) { const itemsLines = (e.items || []).map((it, idx) => `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`).join('\n'); return ['سند مصروفات - قسم SP2', `INQ: ${e.booking}`, `التاريخ: ${e.date}`, e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '', e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '', e.supervisor ? `المشرف: ${e.supervisor}` : '', itemsLines ? `البنود:\n${itemsLines}` : '', `مجموع الكميات: ${formatQty(e.qty)}`, `الإجمالي: ${formatMoney(e.total)} ر.س`].filter(Boolean).join('\n'); }
+        function revokeCurrentSnapshotUrl() { if (currentSnapshotUrl) { URL.revokeObjectURL(currentSnapshotUrl); currentSnapshotUrl = ''; } }
         async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle) {
-            revokeCurrentSnapshotUrl();
-            const printArea = document.getElementById('printArea'); printArea.innerHTML = htmlContent; const targetEl = printArea.firstElementChild;
+            revokeCurrentSnapshotUrl(); const printArea = document.getElementById('printArea'); printArea.innerHTML = htmlContent; const targetEl = printArea.firstElementChild;
             currentSnapshotBlob = null; currentSnapshotFilename = filename; currentSnapshotText = fallbackText || '';
             document.getElementById('snapshotModalTitle').textContent = modalTitle; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#0F9D76;">...</div>'; document.getElementById('snapshotModal').classList.add('open');
             try {
                 printArea.style.display = 'block'; printArea.style.position = 'fixed'; printArea.style.left = '-99999px'; printArea.style.top = '0'; printArea.style.width = '680px'; printArea.style.background = '#FFFFFF'; printArea.style.padding = '12px';
                 const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
                 printArea.style.display = 'none'; printArea.style.position = ''; printArea.style.left = ''; printArea.style.width = ''; printArea.style.padding = '';
-                const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96)); currentSnapshotBlob = blob;
-                currentSnapshotUrl = URL.createObjectURL(blob);
+                const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96)); currentSnapshotBlob = blob; currentSnapshotUrl = URL.createObjectURL(blob);
                 document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${currentSnapshotUrl}" alt="Preview">`;
             } catch (e) { printArea.style.display = 'none'; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#0F9D76;font-weight:700;">Error</div>'; }
         }
@@ -1544,64 +1082,31 @@
 
         async function handleSaveOrder(e) {
             e.preventDefault();
-            const submitBtn = document.getElementById('orderSubmitBtn');
-            const editId = document.getElementById('editId').value;
+            const submitBtn = document.getElementById('orderSubmitBtn'), editId = document.getElementById('editId').value;
             if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
-
-            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
-            const client = document.getElementById('clientInput').value.trim();
-            const phone = document.getElementById('phoneInput').value.trim();
-            const address = document.getElementById('addressInput').value.trim();
-            const description = document.getElementById('descInput').value.trim();
-            const status = document.getElementById('statusInput').value || 'قيد التنفيذ';
-
+            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, ''), client = document.getElementById('clientInput').value.trim(), phone = document.getElementById('phoneInput').value.trim(), address = document.getElementById('addressInput').value.trim(), description = document.getElementById('descInput').value.trim(), status = document.getElementById('statusInput').value || 'قيد التنفيذ';
             if (!inquiry) { showToast(t('enterInqToast')); return; }
             if (!client || !phone || !address || !description) { showToast('يرجى تعبئة جميع الحقول المطلوبة'); return; }
-
             if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...'; }
-
             try {
-                const nowIso = new Date().toISOString();
-                const existing = editId ? orders.find(x => x.id === editId) : null;
+                const nowIso = new Date().toISOString(), existing = editId ? orders.find(x => x.id === editId) : null;
                 const record = normalizeOrderRecord({
                     id: editId || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                    inquiry,
-                    status,
-                    assignedTeam: document.getElementById('teamInput').value || '',
-                    teamConfirmed: Boolean(existing?.teamConfirmed),
-                    client,
-                    date: document.getElementById('dateInput').value || getTodayKey(),
-                    address,
-                    phone,
-                    description,
-                    amount: roundMoney(document.getElementById('amountInput').value),
-                    paymentMethod: document.getElementById('paymentInput').value || '',
-                    invoiceTime: existing?.invoiceTime || nowIso,
-                    updatedAt: nowIso
+                    inquiry, status, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(existing?.teamConfirmed),
+                    client, date: document.getElementById('dateInput').value || getTodayKey(), address, phone, description,
+                    amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '',
+                    invoiceTime: existing?.invoiceTime || nowIso, updatedAt: nowIso
                 });
-
-                if (editId) {
-                    const i = orders.findIndex(x => x.id === editId);
-                    if (i !== -1) orders[i] = record;
-                    else orders.unshift(record);
-                } else {
-                    orders.unshift(record);
-                }
-
-                saveOrders(true);
-                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                deletedOrderIds.delete(String(record.id)); saveDeletedIds();
+                if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; else orders.unshift(record); } else orders.unshift(record);
+                saveOrders(true); localStorage.setItem(PENDING_SYNC_KEY, '1');
                 renderStats(); renderOrders(); renderTeamsPage();
                 if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-
-                if (typeof window.sp2PushToFirestore === 'function') {
-                    await window.sp2PushToFirestore();
-                }
-
+                if (typeof window.sp2PushToFirestore === 'function') await window.sp2PushToFirestore();
                 document.getElementById('luxuryMainTitle').textContent = editId ? t('orderUpdatedTitle') : t('orderSavedTitle');
                 document.getElementById('luxuryStatusLine').textContent = `${t('statusColon')} ${trStatus(record.status)}`;
                 document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ${t('currency')}</div>`;
-                document.getElementById('orderForm').style.display = 'none';
-                document.getElementById('saveSuccessBox').style.display = 'block';
+                document.getElementById('orderForm').style.display = 'none'; document.getElementById('saveSuccessBox').style.display = 'block';
                 document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
                 document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
                 document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
@@ -1613,10 +1118,25 @@
             }
         }
 
-        function deleteOrder(id) {
+        async function deleteOrder(id) {
             if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             if (!confirm(t('confirmDeleteOrder'))) return;
-            orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('orderDeletedToast'));
+            const prevOrders = [...orders];
+            orders = orders.filter(x => String(x.id) !== String(id));
+            deletedOrderIds.add(String(id)); saveDeletedIds();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts();
+            renderStats(); renderOrders(); renderTeamsPage();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            try {
+                if (typeof window.sp2SyncDeletedState === 'function') await window.sp2SyncDeletedState();
+                else if (typeof window.sp2PushToFirestore === 'function') await window.sp2PushToFirestore();
+                showToast(t('orderDeletedToast'));
+            } catch (err) {
+                orders = prevOrders; deletedOrderIds.delete(String(id)); saveDeletedIds();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+                renderStats(); renderOrders(); renderTeamsPage();
+                showToast('تعذر حذف الطلب من السحابة: ' + (err?.code || err?.message || 'permission-denied'));
+            }
         }
 
         function calcTeamMetrics(teamId, dateFilter = '', inqFilter = '') {
@@ -1679,51 +1199,46 @@
         }
         async function handleSaveExpenseBatch(e) {
             e.preventDefault();
-            const submitBtn = document.getElementById('expSubmitBtn');
-            const editId = document.getElementById('expEditId').value;
+            const submitBtn = document.getElementById('expSubmitBtn'), editId = document.getElementById('expEditId').value;
             if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking || !draftItems.length) { showToast(t('enterExpReqToast')); return; }
-
             if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...'; }
             try {
-                const nowIso = new Date().toISOString();
-                const existing = editId ? expenses.find(x => x.id === editId) : null;
-                const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
-                const rec = normalizeExpenseRecord({
-                    id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                    date: document.getElementById('expDate').value || getTodayKey(),
-                    booking,
-                    paymentMethod: document.getElementById('expPayment').value || '',
-                    invoiceNumber: document.getElementById('expInvoice').value.trim(),
-                    supervisor: document.getElementById('expSupervisor').value.trim(),
-                    items: draftItems.map(it => ({ ...it })),
-                    total,
-                    qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0),
-                    createdAt: existing?.createdAt || nowIso,
-                    updatedAt: nowIso
-                });
-                if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = rec; else expenses.unshift(rec); showToast(t('expUpdatedToast')); }
-                else { expenses.unshift(rec); showToast(t('expSavedToast')); }
-
-                saveExpenses(true);
-                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                const nowIso = new Date().toISOString(), existing = editId ? expenses.find(x => x.id === editId) : null, total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
+                const rec = normalizeExpenseRecord({ id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)), date: document.getElementById('expDate').value || getTodayKey(), booking, paymentMethod: document.getElementById('expPayment').value || '', invoiceNumber: document.getElementById('expInvoice').value.trim(), supervisor: document.getElementById('expSupervisor').value.trim(), items: draftItems.map(it => ({ ...it })), total, qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: existing?.createdAt || nowIso, updatedAt: nowIso });
+                deletedExpenseIds.delete(String(rec.id)); saveDeletedIds();
+                if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = rec; else expenses.unshift(rec); showToast(t('expUpdatedToast')); } else { expenses.unshift(rec); showToast(t('expSavedToast')); }
+                saveExpenses(true); localStorage.setItem(PENDING_SYNC_KEY, '1');
                 renderExpenses(); renderStats(); resetExpenseForm();
                 if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-
-                if (typeof window.sp2PushToFirestore === 'function') {
-                    await window.sp2PushToFirestore();
-                }
+                if (typeof window.sp2PushToFirestore === 'function') await window.sp2PushToFirestore();
             } catch (err) {
                 showToast('تم الحفظ محلياً، وسيعاد التزامن تلقائياً');
             } finally {
                 if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = t('saveAllBtn'); }
             }
         }
-        function deleteExpense(id) {
+        async function deleteExpense(id) {
             if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             if (!confirm(t('confirmDeleteExpense'))) return;
-            if (document.getElementById('expEditId').value === id) resetExpenseForm(); expenses = expenses.filter(x => x.id !== id); saveExpenses(); renderExpenses(); renderStats(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('expDeletedToast'));
+            const prevExpenses = [...expenses];
+            if (document.getElementById('expEditId').value === id) resetExpenseForm();
+            expenses = expenses.filter(x => String(x.id) !== String(id));
+            deletedExpenseIds.add(String(id)); saveDeletedIds();
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts();
+            renderExpenses(); renderStats();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+            try {
+                if (typeof window.sp2SyncDeletedState === 'function') await window.sp2SyncDeletedState();
+                else if (typeof window.sp2PushToFirestore === 'function') await window.sp2PushToFirestore();
+                showToast(t('expDeletedToast'));
+            } catch (err) {
+                expenses = prevExpenses; deletedExpenseIds.delete(String(id)); saveDeletedIds();
+                localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+                renderExpenses(); renderStats();
+                showToast('تعذر حذف السند من السحابة');
+            }
         }
         function renderExpenses() {
             const m = document.getElementById('expMonthFilter')?.value || '', q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase(), admin = isAdminUser();
@@ -1743,8 +1258,7 @@
         function clearAnalyticsMonth() { const el = document.getElementById('analyticsMonthFilter'); if (el) el.value = ''; renderAnalyticsPage(); }
         function renderAnalyticsPage() {
             const monthVal = document.getElementById('analyticsMonthFilter')?.value || '';
-            const filteredOrders = orders.filter(o => !monthVal || (o.date || '').startsWith(monthVal));
-            const filteredExpenses = expenses.filter(e => !monthVal || (e.date || '').startsWith(monthVal));
+            const filteredOrders = orders.filter(o => !monthVal || (o.date || '').startsWith(monthVal)), filteredExpenses = expenses.filter(e => !monthVal || (e.date || '').startsWith(monthVal));
             const totalSales = roundMoney(filteredOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0)), totalExpenses = roundMoney(filteredExpenses.reduce((s, e) => s + (Number(e.total) || 0), 0));
             const netProfit = roundMoney(totalSales - totalExpenses), expenseRatio = totalSales > 0 ? Math.round((totalExpenses / totalSales) * 100) : 0, cur = t('currency');
             document.getElementById('analyticsKpiGrid').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalSales')}</div><span class="stat-icon">📈</span></div><div class="stat-value">${formatMoney(totalSales)} ${cur}</div><div class="stat-sub">${filteredOrders.length} ${t('clientUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalExpensesLbl')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(totalExpenses)} ${cur}</div><div class="stat-sub">${filteredExpenses.length} ${t('voucherUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statNetProfit')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${formatMoney(netProfit)} ${cur}</div><div class="stat-sub">${t('statNetProfit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statExpRatio')}</div><span class="stat-icon">%</span></div><div class="stat-value">${expenseRatio}%</div><div class="stat-sub">${t('statExpRatio')}</div></div>`;
@@ -1769,15 +1283,10 @@
             document.getElementById('expensesLegendGrid').innerHTML = hasExpData ? activeBuckets.map(b => { const val = bucketTotals.get(b.key); return `<div class="legend-item"><span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(trPayment(b.key))}</span><span dir="ltr" style="color:var(--primary-hover);">${totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0}%</span></div>`; }).join('') : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">${t('noExpensesPeriod')}</div>`;
         }
 
-        function renderGalleryMarquee() {
-            const track = document.getElementById('galleryTrack'); if (!track) return;
-            const cards = GALLERY_SLIDES.map(s => `<div class="gallery-card" style="background:${s.bg};"><div class="gallery-card-fallback"><span class="g-icon">${s.icon}</span><span class="g-lbl">${escapeHtml(s.label)}</span></div></div>`).join('');
-            track.innerHTML = cards + cards;
-        }
+        function renderGalleryMarquee() { const track = document.getElementById('galleryTrack'); if (!track) return; const cards = GALLERY_SLIDES.map(s => `<div class="gallery-card" style="background:${s.bg};"><div class="gallery-card-fallback"><span class="g-icon">${s.icon}</span><span class="g-lbl">${escapeHtml(s.label)}</span></div></div>`).join(''); track.innerHTML = cards + cards; }
         function renderServicesPage() {
             const grid = document.getElementById('servicesGrid'), empty = document.getElementById('servicesEmptyState'), badge = document.getElementById('servicesCountBadge'); if (!grid || !empty || !badge) return;
-            const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase();
-            const list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
+            const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase(), list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
             badge.textContent = `${list.length} ${t('serviceUnit')}`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
@@ -1789,7 +1298,7 @@
         function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')); }
 
         function exportFullAppBackupJson() {
-            const payload = { app: 'SP2_Field_Operations', version: '2.0', exportedAt: new Date().toISOString(), orders, expenses };
+            const payload = { app: 'SP2_Field_Operations', version: '2.1', exportedAt: new Date().toISOString(), orders, expenses };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
             showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
@@ -1826,62 +1335,38 @@
                 if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
                 reader.onload = () => {
                     try {
-                        const data = new Uint8Array(reader.result);
-                        const wb = XLSX.read(data, { type: 'array' });
-                        const pOrders = [], pExp = [];
+                        const data = new Uint8Array(reader.result), wb = XLSX.read(data, { type: 'array' }), pOrders = [], pExp = [];
                         const ordersSheet = wb.Sheets['العملاء'] || wb.Sheets[wb.SheetNames[0]];
-                        if (ordersSheet) {
-                            const rows = XLSX.utils.sheet_to_json(ordersSheet, { header: 1 });
-                            rows.slice(1).forEach(r => {
-                                if (!r || !r.length || (!r[2] && !r[1])) return;
-                                pOrders.push(normalizeOrderRecord({ inquiry: r[1], client: r[2], phone: r[3], address: r[4], date: r[5], status: r[6], description: r[8], paymentMethod: r[9] === '—' ? '' : r[9], amount: r[10] }));
-                            });
-                        }
+                        if (ordersSheet) XLSX.utils.sheet_to_json(ordersSheet, { header: 1 }).slice(1).forEach(r => { if (!r || !r.length || (!r[2] && !r[1])) return; pOrders.push(normalizeOrderRecord({ inquiry: r[1], client: r[2], phone: r[3], address: r[4], date: r[5], status: r[6], description: r[8], paymentMethod: r[9] === '—' ? '' : r[9], amount: r[10] })); });
                         const expSheet = wb.Sheets['المصروفات'];
-                        if (expSheet) {
-                            const rows = XLSX.utils.sheet_to_json(expSheet, { header: 1 });
-                            rows.slice(1).forEach(r => {
-                                if (!r || !r.length || (!r[1] && !r[2])) return;
-                                pExp.push(normalizeExpenseRecord({ date: r[1], booking: r[2], paymentMethod: r[3] === '—' ? '' : r[3], material: r[4] || 'بند', count: r[5] || 1, total: r[6] || 0, invoiceNumber: r[7] === '—' ? '' : r[7], supervisor: r[8] === '—' ? '' : r[8] }));
-                            });
-                        }
+                        if (expSheet) XLSX.utils.sheet_to_json(expSheet, { header: 1 }).slice(1).forEach(r => { if (!r || !r.length || (!r[1] && !r[2])) return; pExp.push(normalizeExpenseRecord({ date: r[1], booking: r[2], paymentMethod: r[3] === '—' ? '' : r[3], material: r[4] || 'بند', count: r[5] || 1, total: r[6] || 0, invoiceNumber: r[7] === '—' ? '' : r[7], supervisor: r[8] === '—' ? '' : r[8] })); });
                         if (!pOrders.length && !pExp.length) { showToast(t('importErrorToast')); return; }
                         openImportConfirmModal({ orders: pOrders.filter(Boolean), expenses: pExp.filter(Boolean), fileName: file.name, type: 'Excel/CSV' });
                     } catch (e) { showToast(t('importErrorToast')); }
                 };
                 reader.readAsArrayBuffer(file);
-            } else { showToast(t('importErrorToast')); }
+            } else showToast(t('importErrorToast'));
         }
-        function openImportConfirmModal(data) {
-            pendingImportData = data;
-            document.getElementById('importPreviewContent').innerHTML = `<div class="import-preview-box"><strong>${escapeHtml(data.fileName)}</strong> — ${data.orders.length} ${t('clientsLbl')} / ${data.expenses.length} ${t('expensesLbl')}</div>`;
-            document.getElementById('importConfirmModal').classList.add('open');
-        }
+        function openImportConfirmModal(data) { pendingImportData = data; document.getElementById('importPreviewContent').innerHTML = `<div class="import-preview-box"><strong>${escapeHtml(data.fileName)}</strong> — ${data.orders.length} ${t('clientsLbl')} / ${data.expenses.length} ${t('expensesLbl')}</div>`; document.getElementById('importConfirmModal').classList.add('open'); }
         function closeImportModal() { pendingImportData = null; document.getElementById('importConfirmModal').classList.remove('open'); }
         function applyPendingImport(mode) {
             if (!pendingImportData) return;
             if (mode === 'replace') { orders = pendingImportData.orders; expenses = pendingImportData.expenses; }
             else {
-                const om = new Map(orders.map(o => [o.id, o])); pendingImportData.orders.forEach(o => om.set(o.id, o)); orders = Array.from(om.values());
-                const em = new Map(expenses.map(e => [e.id, e])); pendingImportData.expenses.forEach(e => em.set(e.id, e)); expenses = Array.from(em.values());
+                const om = new Map(orders.map(o => [o.id, o])); pendingImportData.orders.forEach(o => { deletedOrderIds.delete(String(o.id)); om.set(o.id, o); }); orders = Array.from(om.values());
+                const em = new Map(expenses.map(e => [e.id, e])); pendingImportData.expenses.forEach(e => { deletedExpenseIds.delete(String(e.id)); em.set(e.id, e); }); expenses = Array.from(em.values());
             }
-            saveOrders(true); saveExpenses(); renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts(); closeImportModal(); showToast(t('importSuccessToast'));
+            saveDeletedIds(); saveOrders(true); saveExpenses(); renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts(); closeImportModal(); showToast(t('importSuccessToast'));
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadOrders(); loadExpenses();
-            const today = getTodayKey();
-            document.getElementById('teamDateFilter').value = today;
-            document.getElementById('expDate').value = today;
-            document.getElementById('expToolbarMonth').value = curMonthKey;
-            document.getElementById('expMonthFilter').value = curMonthKey;
-            document.getElementById('analyticsMonthFilter').value = curMonthKey;
-            document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
-            document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
+            loadOrders(); loadExpenses(); const today = getTodayKey();
+            document.getElementById('teamDateFilter').value = today; document.getElementById('expDate').value = today;
+            document.getElementById('expToolbarMonth').value = curMonthKey; document.getElementById('expMonthFilter').value = curMonthKey; document.getElementById('analyticsMonthFilter').value = curMonthKey;
+            document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot; document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
             document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast(t('copiedToast')); } catch (e) {} };
-            setAppLanguage(localStorage.getItem(LANG_KEY) || 'ar', true);
-            updateBackupCounts(); renderGalleryMarquee(); renderServicesPage();
+            setAppLanguage(localStorage.getItem(LANG_KEY) || 'ar', true); updateBackupCounts(); renderGalleryMarquee(); renderServicesPage();
         });
     </script>
 
@@ -1900,22 +1385,13 @@
             measurementId: "G-49CJ3356WB"
         };
 
-        const authOverlay = document.getElementById('authOverlay');
-        const authErrorBox = document.getElementById('authErrorBox');
-        const signInBtn = document.getElementById('googleSignInBtn');
-        const signInLabel = document.getElementById('googleSignInLabel');
-        const emailSignInBtn = document.getElementById('emailSignInBtn');
-        const authEmailInput = document.getElementById('authEmailInput');
-        const authPasswordInput = document.getElementById('authPasswordInput');
-        const syncBadge = document.getElementById('syncStatusBadge');
-        const syncText = document.getElementById('syncStatusText');
-        const userPill = document.getElementById('userPill');
-        const userEmailLabel = document.getElementById('userEmailLabel');
+        const authOverlay = document.getElementById('authOverlay'), authErrorBox = document.getElementById('authErrorBox');
+        const signInBtn = document.getElementById('googleSignInBtn'), signInLabel = document.getElementById('googleSignInLabel');
+        const emailSignInBtn = document.getElementById('emailSignInBtn'), authEmailInput = document.getElementById('authEmailInput'), authPasswordInput = document.getElementById('authPasswordInput');
+        const syncBadge = document.getElementById('syncStatusBadge'), syncText = document.getElementById('syncStatusText');
+        const userPill = document.getElementById('userPill'), userEmailLabel = document.getElementById('userEmailLabel');
 
-        function setSyncBadge(state, text) {
-            syncBadge.className = 'sync-badge' + (state === 'ok' ? '' : ` ${state}`);
-            syncText.textContent = text;
-        }
+        function setSyncBadge(state, text) { syncBadge.className = 'sync-badge' + (state === 'ok' ? '' : ` ${state}`); syncText.textContent = text; }
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1923,15 +1399,12 @@
         const docRef = doc(db, 'sp2_departments', 'SP2_MAIN');
         const provider = new GoogleAuthProvider();
 
-        let unsubscribeSnapshot = null;
-        let isPushing = false;
-        let pushQueued = false;
+        let unsubscribeSnapshot = null, isPushing = false, pushQueued = false;
 
         window.sp2SignInWithEmail = async (e) => {
             if (e && e.preventDefault) e.preventDefault();
             authErrorBox.style.display = 'none';
-            const email = (authEmailInput.value || '').trim();
-            const password = authPasswordInput.value || '';
+            const email = (authEmailInput.value || '').trim(), password = authPasswordInput.value || '';
             if (!email || !password) { authErrorBox.style.display = 'block'; authErrorBox.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة السر.'; return; }
             emailSignInBtn.disabled = true; emailSignInBtn.textContent = 'جاري تسجيل الدخول...';
             try { await signInWithEmailAndPassword(auth, email, password); }
@@ -1946,40 +1419,48 @@
             finally { signInBtn.disabled = false; signInLabel.textContent = 'تسجيل الدخول بحساب Google'; }
         };
 
-        window.sp2SignOut = async () => {
-            if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
-            await signOut(auth);
-        };
+        window.sp2SignOut = async () => { if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; } await signOut(auth); };
 
         window.sp2PushToFirestore = async () => {
             if (!auth.currentUser) return;
             if (isPushing) { pushQueued = true; return; }
             isPushing = true;
             setSyncBadge('offline', 'جاري الحفظ...');
-
             try {
-                let latestRemoteOrders = [];
-                let latestRemoteExpenses = [];
+                let latestRemoteOrders = [], latestRemoteExpenses = [], remoteDelOrders = [], remoteDelExpenses = [];
                 try {
                     const snap = await getDoc(docRef);
                     if (snap.exists()) {
                         const d = snap.data() || {};
                         latestRemoteOrders = Array.isArray(d.orders) ? d.orders : [];
                         latestRemoteExpenses = Array.isArray(d.expenses) ? d.expenses : [];
+                        remoteDelOrders = Array.isArray(d.deletedOrderIds) ? d.deletedOrderIds : [];
+                        remoteDelExpenses = Array.isArray(d.deletedExpenseIds) ? d.deletedExpenseIds : [];
                     }
                 } catch (_) {}
 
-                const mergedOrders = mergeRecordsByUpdatedAt(orders, latestRemoteOrders, normalizeOrderRecord);
-                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord);
+                remoteDelOrders.forEach(id => deletedOrderIds.add(String(id)));
+                remoteDelExpenses.forEach(id => deletedExpenseIds.add(String(id)));
+                saveDeletedIds();
+
+                const mergedOrders = mergeRecordsByUpdatedAt(orders, latestRemoteOrders, normalizeOrderRecord, deletedOrderIds);
+                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord, deletedExpenseIds);
 
                 await setDoc(docRef, {
                     orders: mergedOrders,
                     expenses: mergedExpenses,
+                    deletedOrderIds: Array.from(deletedOrderIds).slice(-500),
+                    deletedExpenseIds: Array.from(deletedExpenseIds).slice(-500),
                     updatedAt: new Date().toISOString(),
                     updatedBy: auth.currentUser.email || ''
                 }, { merge: true });
 
+                orders = mergedOrders;
+                expenses = mergedExpenses;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+                localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
                 localStorage.removeItem(PENDING_SYNC_KEY);
+                renderStats(); renderOrders(); renderTeamsPage(); renderExpenses();
                 setSyncBadge('ok', 'متزامن');
             } catch (err) {
                 setSyncBadge('error', 'خطأ مزامنة');
@@ -1987,10 +1468,54 @@
                 throw err;
             } finally {
                 isPushing = false;
-                if (pushQueued) {
-                    pushQueued = false;
-                    window.sp2PushToFirestore().catch(() => {});
-                }
+                if (pushQueued) { pushQueued = false; window.sp2PushToFirestore().catch(() => {}); }
+            }
+        };
+
+        window.sp2SyncDeletedState = async () => {
+            if (!auth.currentUser) return;
+            if (isPushing) { pushQueued = true; return; }
+            isPushing = true;
+            setSyncBadge('offline', 'جاري الحذف...');
+            try {
+                let latestRemoteExpenses = [], remoteDelExpenses = [];
+                try {
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        latestRemoteExpenses = Array.isArray(d.expenses) ? d.expenses : [];
+                        remoteDelExpenses = Array.isArray(d.deletedExpenseIds) ? d.deletedExpenseIds : [];
+                    }
+                } catch (_) {}
+
+                remoteDelExpenses.forEach(id => deletedExpenseIds.add(String(id)));
+                saveDeletedIds();
+
+                const cleanOrders = sortByUpdatedDesc(orders.map(normalizeOrderRecord).filter(o => o && !deletedOrderIds.has(String(o.id))));
+                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord, deletedExpenseIds);
+
+                await setDoc(docRef, {
+                    orders: cleanOrders,
+                    expenses: mergedExpenses,
+                    deletedOrderIds: Array.from(deletedOrderIds).slice(-500),
+                    deletedExpenseIds: Array.from(deletedExpenseIds).slice(-500),
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: auth.currentUser.email || ''
+                }, { merge: false });
+
+                orders = cleanOrders;
+                expenses = mergedExpenses;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+                localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+                localStorage.removeItem(PENDING_SYNC_KEY);
+                renderStats(); renderOrders(); renderTeamsPage(); renderExpenses();
+                setSyncBadge('ok', 'متزامن');
+            } catch (err) {
+                setSyncBadge('error', 'خطأ مزامنة');
+                throw err;
+            } finally {
+                isPushing = false;
+                if (pushQueued) { pushQueued = false; window.sp2PushToFirestore().catch(() => {}); }
             }
         };
 
@@ -2004,8 +1529,7 @@
             if (user) {
                 window.sp2CurrentUserEmail = user.email || '';
                 updateAdminRoleUi();
-                renderOrders();
-                renderExpenses();
+                renderOrders(); renderExpenses();
                 authOverlay.classList.add('hidden');
                 userEmailLabel.textContent = user.email || user.displayName || 'مستخدم';
                 userPill.classList.add('show');
@@ -2015,7 +1539,7 @@
                 unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
                     if (snap.exists()) {
                         const data = snap.data() || {};
-                        applyCloudData(data.orders || [], data.expenses || []);
+                        applyCloudData(data.orders || [], data.expenses || [], data.deletedOrderIds || [], data.deletedExpenseIds || []);
                         if (localStorage.getItem(PENDING_SYNC_KEY) === '1') {
                             window.sp2PushToFirestore().catch(() => {});
                         }
@@ -2030,8 +1554,7 @@
             } else {
                 window.sp2CurrentUserEmail = '';
                 updateAdminRoleUi();
-                renderOrders();
-                renderExpenses();
+                renderOrders(); renderExpenses();
                 if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
                 authOverlay.classList.remove('hidden');
                 userPill.classList.remove('show');
