@@ -2461,14 +2461,15 @@
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-        // ضع هنا إعدادات مشروعك MSp2-sync من Firebase Console -> Project Settings
+        // إعدادات مشروعك MSp2-sync من Firebase Console
         const firebaseConfig = {
-            apiKey: "PUT_YOUR_API_KEY",
+            apiKey: "AIzaSyBQme-hQfZaUcGqSdUBd0WISmGJqeliLxM",
             authDomain: "msp2-sync.firebaseapp.com",
             projectId: "msp2-sync",
-            storageBucket: "msp2-sync.appspot.com",
-            messagingSenderId: "PUT_YOUR_SENDER_ID",
-            appId: "PUT_YOUR_APP_ID"
+            storageBucket: "msp2-sync.firebasestorage.app",
+            messagingSenderId: "644340130179",
+            appId: "1:644340130179:web:71290489bb77e79f0556b6",
+            measurementId: "G-49CJ3356WB"
         };
 
         const authOverlay = document.getElementById('authOverlay');
