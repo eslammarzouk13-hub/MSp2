@@ -548,7 +548,6 @@
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
 
-        /* معرض الصور المتحرك */
         .gallery-marquee-wrap {
             margin-top: 12px;
             background: var(--surface);
@@ -642,7 +641,6 @@
         .gallery-card-fallback .g-icon { font-size: 32px; line-height: 1; }
         .gallery-card-fallback .g-lbl { font-size: 11.5px; font-weight: 800; color: #ECFDF5; }
 
-        /* صفحة إرشادات وخدمات SP2 */
         .services-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
         @media (min-width: 820px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
         .service-guide-card {
@@ -872,7 +870,6 @@
         .mode-btn { padding: 4px 12px; font-size: 11.5px; font-weight: 800; border-radius: 999px; background: transparent; color: var(--text-muted); border: none; }
         .mode-btn.active { background: var(--primary); color: #FFFFFF; }
 
-        /* صفحة الإعدادات */
         .settings-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
         @media (min-width: 820px) { .settings-grid { grid-template-columns: repeat(2, 1fr); } }
         .lang-dropdown-wrap { position: relative; margin-top: 12px; }
@@ -1081,7 +1078,7 @@
 
     <main class="container">
         <div class="meta-strip">
-            <span class="meta-pill" id="todayDateStrip">الخميس، 31 ديسمبر 2026</span>
+            <span class="meta-pill" id="todayDateStrip">الجمعة، 1 يناير 2027</span>
         </div>
 
         <section class="section hero-action-card" onclick="openCreateModal()">
@@ -1474,7 +1471,7 @@
             <div class="designer-credit-wrap">
                 <div class="designer-credit-box">
                     <div>App Designer: <strong>Eslam Ahmed</strong></div>
-                    <div>Copyright © 2026. All Rights Reserved.</div>
+                    <div>Copyright © 2027. All Rights Reserved.</div>
                 </div>
             </div>
         </div>
@@ -1666,7 +1663,7 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        const ADMIN_EMAIL = 'eslammarzouk13@gmail.com';
+        const ADMIN_EMAIL = 'admin1@gmail.com';
         window.sp2CurrentUserEmail = '';
         function isAdminUser() {
             return String(window.sp2CurrentUserEmail || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -2592,7 +2589,6 @@
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
         import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-        // إعدادات مشروعك MSp2-sync من Firebase Console
         const firebaseConfig = {
             apiKey: "AIzaSyBQme-hQfZaUcGqSdUBd0WISmGJqeliLxM",
             authDomain: "msp2-sync.firebaseapp.com",
