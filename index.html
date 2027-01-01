@@ -207,7 +207,7 @@
             font-weight: 800;
         }
 
-        /* بطاقات الإحصائيات 2x2 في الموبايل و4 في الديسكتوب */
+        /* بطاقات الإحصائيات */
         .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
         .stat-box {
@@ -253,6 +253,114 @@
         .team-order-meta { margin-top: 6px; font-size: 12.5px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 10px; }
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
+
+        /* معرض الصور المتحرك في صفحة إرشادات وخدمات SP2 */
+        .gallery-marquee-wrap {
+            margin-top: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-marquee-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px 10px;
+        }
+        .gallery-marquee-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .gallery-marquee-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-hover);
+            background: var(--blue-soft);
+            padding: 2px 9px;
+            border-radius: 999px;
+            border: 1px solid #A7F3D0;
+        }
+        .gallery-viewport {
+            width: 100%;
+            overflow: hidden;
+            direction: ltr;
+        }
+        .gallery-track {
+            display: flex;
+            gap: 12px;
+            width: max-content;
+            padding: 4px 12px;
+            animation: galleryScroll 28s linear infinite;
+        }
+        .gallery-viewport:hover .gallery-track,
+        .gallery-viewport:active .gallery-track {
+            animation-play-state: paused;
+        }
+        @keyframes galleryScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .gallery-card {
+            width: 185px;
+            height: 125px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            border: 1.5px solid #A7F3D0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            background: linear-gradient(135deg, #0F9D76, #0F172A);
+            direction: rtl;
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .gallery-card:hover img { transform: scale(1.06); }
+        .gallery-card-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 18px 10px 8px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0));
+            color: #FFFFFF;
+            font-size: 11.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .gallery-card-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 10px;
+        }
+        .gallery-card-fallback .g-icon {
+            font-size: 32px;
+            line-height: 1;
+        }
+        .gallery-card-fallback .g-lbl {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #ECFDF5;
+        }
 
         /* صفحة إرشادات وخدمات SP2 */
         .services-grid {
@@ -964,7 +1072,7 @@
             </section>
         </div>
 
-        <!-- صفحة إرشادات وخدمات SP2 الجديدة -->
+        <!-- صفحة إرشادات وخدمات SP2 -->
         <div id="servicesPage" style="display:none;">
             <section class="section analytics-hero">
                 <div>
@@ -980,6 +1088,17 @@
                 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                     <input type="text" id="servicesSearchInput" oninput="renderServicesPage()" placeholder="ابحث عن خدمة أو إرشاد..." data-i18n-placeholder="searchServicesPlaceholder" style="flex:1;min-width:220px;">
                     <span class="archive-pill" id="servicesCountBadge">7 خدمات</span>
+                </div>
+            </section>
+
+            <!-- معرض الأعمال المتحرك أسفل خانة البحث -->
+            <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2">
+                <div class="gallery-marquee-header">
+                    <span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span>
+                    <span class="gallery-marquee-sub">عرض متحرك</span>
+                </div>
+                <div class="gallery-viewport">
+                    <div class="gallery-track" id="galleryTrack"></div>
                 </div>
             </section>
 
@@ -1216,6 +1335,17 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
+        // صور معرض الأعمال المتحرك (يمكنك لاحقاً وضع مسار صورك في خاصية img)
+        const GALLERY_SLIDES = [
+            { icon: '💧', label: 'تركيب كافة أنواع الفلاتر', img: '', bg: 'linear-gradient(135deg, #0D9488, #0F172A)' },
+            { icon: '🛢️', label: 'تنظيف وتعقيم الخزانات', img: '', bg: 'linear-gradient(135deg, #0F9D76, #065F46)' },
+            { icon: '🪠', label: 'تنظيف الصرف الصحي', img: '', bg: 'linear-gradient(135deg, #1E293B, #0D9488)' },
+            { icon: '🛡️', label: 'رش الحشرات داخل وخارج المنزل', img: '', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
+            { icon: '🧱', label: 'عزل الخزانات ضد التسرب', img: '', bg: 'linear-gradient(135deg, #0F766E, #0F172A)' },
+            { icon: '🔧', label: 'تركيب بايبات الخزانات', img: '', bg: 'linear-gradient(135deg, #059669, #064E3B)' },
+            { icon: '❄️', label: 'عزل البايبات والأنابيب', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' }
+        ];
+
         const SP2_SERVICES = [
             {
                 id: 'srv-filters',
@@ -1329,7 +1459,7 @@
                 statTotalTeamTasks: 'الفرق الميدانية', statTeam1Collected: 'محصّل الفريق 1', statTeam2Collected: 'محصّل الفريق 2',
                 statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح', statExpRatio: 'نسبة المصروفات / المبيعات',
                 voucherUnit: 'سند', noData: 'لا توجد بيانات', noExpensesPeriod: 'لا توجد مصروفات مسجلة في هذه الفترة',
-                printShort: 'طباعة', imgShort: 'صورة', textShort: 'كتابة', editShort: 'تعديل', deleteShort: 'حذف',
+                printShort: 'طباعة', imgShort: 'صورة', textShort: 'كتابة', shareShort: 'مشاركة', editShort: 'تعديل', deleteShort: 'حذف',
                 phoneColon: 'الجوال:', addressColon: 'العنوان:', dateColon: 'التاريخ:', statusColon: 'الحالة:', amountColon: 'المبلغ:',
                 assignmentColon: 'الإسناد:', confirmedLbl: 'مؤكد', awaitingConfirmLbl: 'بانتظار التأكيد',
                 confirmAssignBtn: 'تأكيد الإسناد', cancelConfirmBtn: 'إلغاء التأكيد', completeOrderBtn: 'إتمام الطلب',
@@ -1405,7 +1535,7 @@
                 statTotalTeamTasks: 'Field Teams', statTeam1Collected: 'Team 1 Collected', statTeam2Collected: 'Team 2 Collected',
                 statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit', statExpRatio: 'Expenses / Sales Ratio',
                 voucherUnit: 'vouchers', noData: 'No Data', noExpensesPeriod: 'No expenses recorded in this period',
-                printShort: 'Print', imgShort: 'Image', textShort: 'Text', editShort: 'Edit', deleteShort: 'Delete',
+                printShort: 'Print', imgShort: 'Image', textShort: 'Text', shareShort: 'Share', editShort: 'Edit', deleteShort: 'Delete',
                 phoneColon: 'Phone:', addressColon: 'Address:', dateColon: 'Date:', statusColon: 'Status:', amountColon: 'Amount:',
                 assignmentColon: 'Assignment:', confirmedLbl: 'Confirmed', awaitingConfirmLbl: 'Awaiting Confirmation',
                 confirmAssignBtn: 'Confirm Assignment', cancelConfirmBtn: 'Cancel Confirmation', completeOrderBtn: 'Complete Order',
@@ -1481,7 +1611,7 @@
                 statTotalTeamTasks: 'فیلڈ ٹیمیں', statTeam1Collected: 'ٹیم 1 وصولی', statTeam2Collected: 'ٹیم 2 وصولی',
                 statRecords: 'ریکارڈ', statTotalSales: 'کل فروخت', statNetProfit: 'خالص منافع', statExpRatio: 'اخراجات کا تناسب',
                 voucherUnit: 'واؤچر', noData: 'کوئی ڈیٹا نہیں', noExpensesPeriod: 'اس مدت میں کوئی اخراجات نہیں',
-                printShort: 'پرنٹ', imgShort: 'تصویر', textShort: 'ٹیکسٹ', editShort: 'ترمیم', deleteShort: 'حذف',
+                printShort: 'پرنٹ', imgShort: 'تصویر', textShort: 'ٹیکسٹ', shareShort: 'شیئر', editShort: 'ترمیم', deleteShort: 'حذف',
                 phoneColon: 'فون:', addressColon: 'پتہ:', dateColon: 'تاریخ:', statusColon: 'حالت:', amountColon: 'رقم:',
                 assignmentColon: 'تفویض:', confirmedLbl: 'تصدیق شدہ', awaitingConfirmLbl: 'تصدیق کا انتظار',
                 confirmAssignBtn: 'تفویض کی تصدیق', cancelConfirmBtn: 'تصدیق منسوخ', completeOrderBtn: 'آرڈر مکمل کریں',
@@ -1557,7 +1687,7 @@
                 statTotalTeamTasks: 'Équipes Terrain', statTeam1Collected: 'Collecté Éq. 1', statTeam2Collected: 'Collecté Éq. 2',
                 statRecords: 'Dossiers', statTotalSales: 'Total Ventes', statNetProfit: 'Bénéfice Net', statExpRatio: 'Ratio Dépenses',
                 voucherUnit: 'bons', noData: 'Aucune donnée', noExpensesPeriod: 'Aucune dépense sur cette période',
-                printShort: 'Imprimer', imgShort: 'Image', textShort: 'Texte', editShort: 'Modifier', deleteShort: 'Supprimer',
+                printShort: 'Imprimer', imgShort: 'Image', textShort: 'Texte', shareShort: 'Partager', editShort: 'Modifier', deleteShort: 'Supprimer',
                 phoneColon: 'Tél.:', addressColon: 'Adresse:', dateColon: 'Date:', statusColon: 'Statut:', amountColon: 'Montant:',
                 assignmentColon: 'Assignation:', confirmedLbl: 'Confirmé', awaitingConfirmLbl: 'En attente',
                 confirmAssignBtn: 'Confirmer', cancelConfirmBtn: 'Annuler conf.', completeOrderBtn: 'Terminer',
@@ -1633,7 +1763,7 @@
                 statTotalTeamTasks: 'Außendienst-Teams', statTeam1Collected: 'Team 1 Umsatz', statTeam2Collected: 'Team 2 Umsatz',
                 statRecords: 'Einträge', statTotalSales: 'Gesamtumsatz', statNetProfit: 'Reingewinn', statExpRatio: 'Ausgabenquote',
                 voucherUnit: 'Belege', noData: 'Keine Daten', noExpensesPeriod: 'Keine Ausgaben in diesem Zeitraum',
-                printShort: 'Drucken', imgShort: 'Bild', textShort: 'Text', editShort: 'Bearbeiten', deleteShort: 'Löschen',
+                printShort: 'Drucken', imgShort: 'Bild', textShort: 'Text', shareShort: 'Teilen', editShort: 'Bearbeiten', deleteShort: 'Löschen',
                 phoneColon: 'Tel.:', addressColon: 'Adresse:', dateColon: 'Date:', statusColon: 'Status:', amountColon: 'Betrag:',
                 assignmentColon: 'Zuweisung:', confirmedLbl: 'Bestätigt', awaitingConfirmLbl: 'Ausstehend',
                 confirmAssignBtn: 'Bestätigen', cancelConfirmBtn: 'Aufheben', completeOrderBtn: 'Abschließen',
@@ -1814,6 +1944,27 @@
             if (tot) tot.textContent = orders.length + expenses.length;
         }
 
+        function renderGalleryMarquee() {
+            const track = document.getElementById('galleryTrack');
+            if (!track) return;
+            const buildCards = () => GALLERY_SLIDES.map(slide => {
+                if (slide.img) {
+                    return `<div class="gallery-card">
+                        <img src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.label)}" loading="lazy">
+                        <div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div>
+                    </div>`;
+                }
+                return `<div class="gallery-card" style="background:${slide.bg};">
+                    <div class="gallery-card-fallback">
+                        <span class="g-icon">${slide.icon}</span>
+                        <span class="g-lbl">${escapeHtml(slide.label)}</span>
+                    </div>
+                </div>`;
+            }).join('');
+            // تكرار العناصر مرتين لضمان حركة مستمرة بدون فراغ
+            track.innerHTML = buildCards() + buildCards();
+        }
+
         function renderServicesPage() {
             const grid = document.getElementById('servicesGrid');
             const empty = document.getElementById('servicesEmptyState');
@@ -1847,7 +1998,7 @@
                         <span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span>
                         <div style="display:flex;gap:6px;flex-wrap:wrap;">
                             <button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button>
-                            <button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('textShort')}</button>
+                            <button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('shareShort')}</button>
                         </div>
                     </div>
                 </article>
@@ -1863,17 +2014,17 @@
         async function copyServiceText(id) {
             const s = SP2_SERVICES.find(x => x.id === id);
             if (!s) return;
-            const txt = `${s.title}\n${s.desc}\n${s.tip}`;
+            const txt = `ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.title}\n${s.desc}\n${s.tip}`;
             try { await navigator.clipboard.writeText(txt); showToast(t('copiedToast')); } catch (e) {}
         }
         function shareServiceWhatsApp(id) {
             const s = SP2_SERVICES.find(x => x.id === id);
             if (!s) return;
-            sendWhatsAppTextOnly(`${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`);
+            sendWhatsAppTextOnly(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`);
         }
         function shareAllServicesWhatsApp() {
             const lines = SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`);
-            sendWhatsAppTextOnly(`إرشادات وخدمات SP2 - قسم الصحية\n\n${lines.join('\n\n')}`);
+            sendWhatsAppTextOnly(`ارشادات وخدمات  TECHNICAL-24  ---Sp2🇸🇦\n\n${lines.join('\n\n')}`);
         }
 
         function exportFullAppBackupExcel() {
@@ -1968,7 +2119,7 @@
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
-            if (page === 'services') renderServicesPage();
+            if (page === 'services') { renderGalleryMarquee(); renderServicesPage(); }
             if (page === 'settings') updateBackupCounts();
         }
 
@@ -2883,6 +3034,7 @@
             const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
             setAppLanguage(savedLang, true);
             updateBackupCounts();
+            renderGalleryMarquee();
             renderServicesPage();
             initArchiveMotion();
         });
