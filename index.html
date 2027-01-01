@@ -10,7 +10,7 @@
     <title>قسم SP2 - إدارة المهام الميدانية</title>
     <link id="dynamicFavicon" rel="icon" type="image/png" href="icon-192.png">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="icon-192.png">
-    <link id="dynamicManifest" href="manifest.webmanifest">
+    <link id="dynamicManifest" rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -62,9 +62,16 @@
         .topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); }
         .topbar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
         .brand { display: flex; align-items: center; gap: 10px; }
-        .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: var(--blue-soft); border: 1.5px solid #A7F3D0; color: var(--primary-hover); font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .brand-badge { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 10px rgba(15, 157, 118, 0.25); }
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+
+        /* زر تواصل الدعم الثابت في البنر العلوي */
+        .topbar-support-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; border: 1px solid rgba(15, 157, 118, 0.35); font-size: 11.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14); transition: opacity 0.2s ease; }
+        .topbar-support-btn:hover { opacity: 0.92; }
+        .topbar-support-badge { position: absolute; top: -6px; left: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #EF4444; color: #FFFFFF; font-size: 10px; font-weight: 900; display: none; align-items: center; justify-content: center; border: 2px solid #FFFFFF; }
+        .topbar-support-badge.show { display: inline-flex; }
+
         .meta-strip { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 12px 2px 4px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
         .meta-pill { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 800; }
         .hero-action-card { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); border-radius: 18px; padding: 14px 16px; color: #FFFFFF; box-shadow: 0 8px 22px rgba(15, 157, 118, 0.25); cursor: pointer; }
@@ -292,12 +299,6 @@
         .status-tag-online { color: #059669; font-weight: 900; }
         .status-tag-offline { color: #6B7280; font-weight: 700; }
 
-        /* زر الدعم العائم في صفحة العملاء */
-        .support-fab { position: fixed; bottom: 80px; left: 16px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28); font-size: 13px; font-weight: 900; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .support-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(15, 23, 42, 0.34); }
-        .support-fab-badge { position: absolute; top: -6px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #EF4444; color: #FFFFFF; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center; border: 2px solid #FFFFFF; }
-        .support-fab-badge.show { display: inline-flex; }
-
         /* لوحة الشات الأنيقة */
         .chat-drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(3px); display: none; align-items: flex-end; justify-content: center; padding: 10px; }
         @media (min-width: 720px) { .chat-drawer-backdrop { align-items: center; padding: 18px; } }
@@ -343,7 +344,7 @@
         @media print {
             @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
-            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay, .support-fab, .chat-drawer-backdrop { display: none !important; }
+            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay, .chat-drawer-backdrop { display: none !important; }
             #printArea { display: block !important; padding: 0; }
         }
     </style>
@@ -374,6 +375,12 @@
                 <div><h1 class="brand-title" data-i18n="brandTitle">إدارة SP2</h1><p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p></div>
             </div>
             <div class="sync-controls">
+                <!-- زر تواصل الدعم ثابت في البنر العلوي -->
+                <button type="button" class="topbar-support-btn" id="topbarSupportBtn" onclick="openChatPanel()" aria-label="تواصل الدعم">
+                    <span>🎧</span>
+                    <span>تواصل الدعم</span>
+                    <span class="topbar-support-badge" id="chatUnreadBadge">0</span>
+                </button>
                 <span class="sync-badge offline" id="syncStatusBadge"><span class="sync-dot"></span><span id="syncStatusText">بانتظار الدخول</span></span>
                 <div class="user-pill" id="userPill">
                     <span id="userEmailLabel"></span>
@@ -617,13 +624,6 @@
         </div>
     </main>
 
-    <!-- زر تواصل الدعم العائم في صفحة العملاء -->
-    <button type="button" class="support-fab" id="supportFabBtn" onclick="openChatPanel()" aria-label="تواصل الدعم">
-        <span style="font-size:18px;line-height:1;">🎧</span>
-        <span>تواصل الدعم</span>
-        <span class="support-fab-badge" id="chatUnreadBadge">0</span>
-    </button>
-
     <!-- لوحة الشات المباشر -->
     <div class="chat-drawer-backdrop" id="chatDrawerBackdrop" onclick="if(event.target===this) closeChatPanel()">
         <div class="chat-panel" role="dialog" aria-label="شات التواصل المباشر">
@@ -755,6 +755,83 @@
     <div class="toast" id="toast"></div>
 
     <script>
+        /* توليد شعار وأيقونة تطبيق SP2 تلقائياً للشاشة الرئيسية والمتصفح */
+        function generateSp2AppIconAndManifest() {
+            try {
+                const createIconDataUrl = (size) => {
+                    const c = document.createElement('canvas');
+                    c.width = size; c.height = size;
+                    const ctx = c.getContext('2d');
+                    const r = size * 0.22;
+                    // خلفية متدرجة أنيقة
+                    const grad = ctx.createLinearGradient(0, 0, size, size);
+                    grad.addColorStop(0, '#0F9D76');
+                    grad.addColorStop(0.55, '#0D9488');
+                    grad.addColorStop(1, '#0F172A');
+                    ctx.beginPath();
+                    ctx.moveTo(r, 0); ctx.lineTo(size - r, 0);
+                    ctx.quadraticCurveTo(size, 0, size, r);
+                    ctx.lineTo(size, size - r);
+                    ctx.quadraticCurveTo(size, size, size - r, size);
+                    ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r);
+                    ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
+                    ctx.closePath();
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    // إطار داخلي خفيف لإبراز الفخامة
+                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                    ctx.lineWidth = Math.max(2, size * 0.025);
+                    ctx.stroke();
+                    // لمعة علوية
+                    const shine = ctx.createRadialGradient(size * 0.28, size * 0.2, size * 0.05, size * 0.28, size * 0.2, size * 0.65);
+                    shine.addColorStop(0, 'rgba(255,255,255,0.26)');
+                    shine.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = shine;
+                    ctx.fill();
+                    // شعار SP2
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = `900 ${Math.round(size * 0.36)}px "Cairo", "Segoe UI", Arial, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.shadowColor = 'rgba(0,0,0,0.28)';
+                    ctx.shadowBlur = size * 0.05;
+                    ctx.shadowOffsetY = size * 0.02;
+                    ctx.fillText('SP2', size / 2, size * 0.48);
+                    // شريط سفلي أنيق
+                    ctx.shadowColor = 'transparent';
+                    ctx.fillStyle = '#A7F3D0';
+                    ctx.font = `800 ${Math.round(size * 0.095)}px "Cairo", "Segoe UI", Arial, sans-serif`;
+                    ctx.fillText('FIELD OPS', size / 2, size * 0.74);
+                    return c.toDataURL('image/png');
+                };
+
+                const icon192 = createIconDataUrl(192);
+                const icon512 = createIconDataUrl(512);
+
+                const fav = document.getElementById('dynamicFavicon');
+                const apple = document.getElementById('dynamicAppleIcon');
+                if (fav) fav.href = icon192;
+                if (apple) apple.href = icon192;
+
+                const manifestObj = {
+                    name: 'قسم SP2 - إدارة المهام الميدانية',
+                    short_name: 'قسم SP2',
+                    start_url: location.href,
+                    display: 'standalone',
+                    background_color: '#0F172A',
+                    theme_color: '#0D9488',
+                    icons: [
+                        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manUrl = URL.createObjectURL(blob);
+                const manLink = document.getElementById('dynamicManifest');
+                if (manLink) manLink.href = manUrl;
+            } catch (_) {}
+        }
+
         const STORAGE_KEY = 'sp2_orders_v1';
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
@@ -1075,8 +1152,6 @@
             ['orders', 'teams', 'expenses', 'analytics', 'services', 'settings'].forEach(p => { document.getElementById(p + 'Page').style.display = page === p ? 'block' : 'none'; });
             const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', services: 'bnavServices', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
-            const fab = document.getElementById('supportFabBtn');
-            if (fab) fab.style.display = (page === 'orders' || page === 'settings') ? 'inline-flex' : 'none';
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
@@ -1599,6 +1674,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            generateSp2AppIconAndManifest();
             loadOrders(); loadExpenses(); const today = getTodayKey();
             document.getElementById('teamDateFilter').value = today; document.getElementById('expDate').value = today;
             document.getElementById('expToolbarMonth').value = curMonthKey; document.getElementById('expMonthFilter').value = curMonthKey; document.getElementById('analyticsMonthFilter').value = curMonthKey;
@@ -1651,7 +1727,7 @@
         function isUserOnline(u) {
             if (!u || !u.online) return false;
             const last = Date.parse(u.lastSeen || 0) || 0;
-            return (Date.now() - last) < 120000; // نشط خلال آخر دقيقتين
+            return (Date.now() - last) < 120000;
         }
         function formatLastSeen(iso) {
             const ms = Date.parse(iso || 0) || 0;
