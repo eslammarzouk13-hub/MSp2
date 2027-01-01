@@ -228,7 +228,7 @@
         .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
         .designer-credit-box strong { color: var(--primary-hover); font-weight: 900; }
         .bottom-nav { position: fixed; bottom: 0; right: 0; left: 0; z-index: 35; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px env(safe-area-inset-bottom, 6px); }
-        .bottom-nav-btn { background: transparent; border: none; border-radius: 10px; padding: 6px 2px; color: var(--text-muted); font-size: 10.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .bottom-nav-btn { background: transparent; border: none; border-radius: 10px; padding: 6px 2px; color: var(--text-muted); font-size: 10.5px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
         .bottom-nav-btn.active { color: var(--primary-hover); }
         .bottom-nav-icon { font-size: 16px; line-height: 1.1; }
         .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5); display: none; align-items: center; justify-content: center; padding: 14px; }
@@ -272,10 +272,78 @@
         .print-signature-footer { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed var(--theme); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--theme); }
         .snapshot-preview-wrap { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
         .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
+
+        /* ====== نظام المستخدمين النشطين والشات المباشر ====== */
+        .presence-card { grid-column: 1 / -1; border-top: 4px solid var(--primary); }
+        .presence-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .presence-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .presence-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--blue-soft); color: var(--primary-hover); border: 1px solid #A7F3D0; }
+        .presence-pill.offline { background: var(--surface-soft); color: var(--text-muted); border-color: var(--border); }
+        .presence-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 680px) { .presence-list { grid-template-columns: repeat(2, 1fr); } }
+        .presence-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--border); transition: border-color 0.2s ease, background 0.2s ease; }
+        .presence-item.online { background: #F0FDF9; border-color: #A7F3D0; }
+        .presence-user-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .presence-avatar { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+        .presence-dot { position: absolute; bottom: -2px; left: -2px; width: 12px; height: 12px; border-radius: 999px; border: 2px solid #FFFFFF; background: #9CA3AF; }
+        .presence-item.online .presence-dot { background: #10B981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
+        .presence-name { font-size: 13px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; direction: ltr; text-align: right; }
+        .presence-meta { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .status-tag-online { color: #059669; font-weight: 900; }
+        .status-tag-offline { color: #6B7280; font-weight: 700; }
+
+        /* زر الدعم العائم في صفحة العملاء */
+        .support-fab { position: fixed; bottom: 80px; left: 16px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; border: 2px solid rgba(255,255,255,0.65); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28); font-size: 13px; font-weight: 900; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .support-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(15, 23, 42, 0.34); }
+        .support-fab-badge { position: absolute; top: -6px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #EF4444; color: #FFFFFF; font-size: 11px; font-weight: 900; display: none; align-items: center; justify-content: center; border: 2px solid #FFFFFF; }
+        .support-fab-badge.show { display: inline-flex; }
+
+        /* لوحة الشات الأنيقة */
+        .chat-drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(3px); display: none; align-items: flex-end; justify-content: center; padding: 10px; }
+        @media (min-width: 720px) { .chat-drawer-backdrop { align-items: center; padding: 18px; } }
+        .chat-drawer-backdrop.open { display: flex; }
+        .chat-panel { width: min(100%, 540px); height: min(86vh, 690px); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3); display: flex; flex-direction: column; overflow: hidden; animation: authPop 0.25s ease both; }
+        .chat-header { background: linear-gradient(135deg, var(--navy), var(--primary-hover)); color: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .chat-header-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .chat-header-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .chat-header-title { margin: 0; font-size: 15px; font-weight: 900; }
+        .chat-header-sub { font-size: 11.5px; color: #D1FAE5; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+        .chat-close-btn { background: rgba(255,255,255,0.16); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+        .chat-online-strip { background: var(--blue-soft); border-bottom: 1px solid #A7F3D0; padding: 7px 14px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+        .chat-online-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: #FFFFFF; border: 1px solid #A7F3D0; font-size: 11px; font-weight: 800; color: var(--navy); white-space: nowrap; direction: ltr; }
+        .chat-online-chip .mini-dot { width: 7px; height: 7px; border-radius: 999px; background: #10B981; }
+        .chat-messages { flex: 1; overflow-y: auto; padding: 14px; background: #F1F5F9; display: flex; flex-direction: column; gap: 10px; }
+        .chat-empty { margin: auto; text-align: center; color: var(--text-muted); font-size: 13px; font-weight: 700; padding: 20px; }
+        .chat-msg-row { display: flex; flex-direction: column; max-width: 84%; }
+        .chat-msg-row.mine { align-self: flex-start; }
+        .chat-msg-row.other { align-self: flex-end; }
+        .chat-sender-line { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; padding: 0 4px; direction: ltr; }
+        .chat-msg-row.mine .chat-sender-line { justify-content: flex-start; }
+        .chat-msg-row.other .chat-sender-line { justify-content: flex-end; }
+        .chat-admin-tag { padding: 1px 6px; border-radius: 999px; background: var(--navy); color: #FFFFFF; font-size: 9.5px; font-weight: 900; }
+        .chat-bubble { padding: 10px 13px; border-radius: 16px; font-size: 13.5px; font-weight: 600; line-height: 1.5; word-wrap: break-word; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+        .chat-msg-row.mine .chat-bubble { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: #FFFFFF; border-top-right-radius: 4px; }
+        .chat-msg-row.other .chat-bubble { background: #FFFFFF; color: var(--text); border: 1px solid var(--border); border-top-left-radius: 4px; }
+        .chat-bubble audio { width: 220px; max-width: 100%; height: 34px; margin-top: 4px; border-radius: 999px; }
+        .chat-msg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 4px; font-size: 10.5px; font-weight: 700; opacity: 0.85; direction: ltr; }
+        .chat-read-tick { font-size: 12px; font-weight: 900; letter-spacing: -1px; }
+        .chat-read-tick.read { color: #38BDF8; }
+        .chat-msg-row.mine .chat-read-tick.read { color: #A7F3D0; }
+        .chat-typing-bar { min-height: 22px; padding: 2px 14px 4px; background: #F1F5F9; font-size: 11.5px; font-weight: 800; color: var(--primary-hover); display: flex; align-items: center; gap: 6px; }
+        .chat-input-bar { padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+        .chat-input-bar input[type="text"] { flex: 1; padding: 10px 14px; border-radius: 999px; background: var(--surface-soft); border: 1.5px solid var(--border-strong); font-size: 13.5px; font-weight: 600; }
+        .chat-input-bar input[type="text"]:focus { border-color: var(--primary); }
+        .chat-icon-btn { width: 42px; height: 42px; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--navy); }
+        .chat-icon-btn.recording { background: #EF4444; color: #FFFFFF; border-color: #DC2626; animation: recPulse 1s infinite; }
+        @keyframes recPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .chat-send-btn { width: 42px; height: 42px; padding: 0; border-radius: 999px; background: var(--primary); color: #FFFFFF; border: none; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+        .chat-rec-status { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; background: #FEF2F2; border-top: 1px solid #FECACA; color: var(--danger); font-size: 12px; font-weight: 800; }
+        .chat-rec-status.show { display: flex; }
+
         @media print {
             @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
-            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay { display: none !important; }
+            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay, .support-fab, .chat-drawer-backdrop { display: none !important; }
             #printArea { display: block !important; padding: 0; }
         }
     </style>
@@ -497,6 +565,24 @@
         <div id="settingsPage" style="display:none;">
             <section class="section analytics-hero"><div><h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2></div></section>
             <section class="settings-grid">
+                <!-- بطاقة الأجهزة المتصلة والمستخدمين + الشات المباشر -->
+                <article class="card presence-card">
+                    <div class="presence-header">
+                        <div>
+                            <h3 style="margin:0;font-size:16px;font-weight:900;color:var(--text);">💬 التواصل المباشر والأجهزة المتصلة</h3>
+                            <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);font-weight:600;">قائمة المستخدمين المسجلين وحالة الاتصال المباشرة (نشط / غير نشط)</p>
+                        </div>
+                        <button type="button" class="btn-primary btn-sm" onclick="openChatPanel()">فتح لوحة الشات 💬</button>
+                    </div>
+                    <div class="presence-summary" style="margin-bottom:12px;">
+                        <span class="presence-pill" id="onlineCountPill">● 0 نشط الآن</span>
+                        <span class="presence-pill offline" id="totalUsersPill">0 مسجل</span>
+                    </div>
+                    <div class="presence-list" id="presenceUsersList">
+                        <div class="empty-box" style="grid-column:1 / -1;padding:18px;">جاري تحميل قائمة الأجهزة المتصلة...</div>
+                    </div>
+                </article>
+
                 <article class="card">
                     <h3 style="margin:0;font-size:16px;font-weight:900;color:var(--text);" data-i18n="langCardTitle">لغة التطبيق</h3>
                     <div class="lang-dropdown-wrap" id="langDropdownWrap">
@@ -530,6 +616,43 @@
             <div class="designer-credit-wrap"><div class="designer-credit-box"><div>App Designer: <strong>Eslam Marzouk</strong></div><div>Copyright © 2027. All Rights Reserved.</div></div></div>
         </div>
     </main>
+
+    <!-- زر تواصل الدعم العائم في صفحة العملاء -->
+    <button type="button" class="support-fab" id="supportFabBtn" onclick="openChatPanel()" aria-label="تواصل الدعم">
+        <span style="font-size:18px;line-height:1;">🎧</span>
+        <span>تواصل الدعم</span>
+        <span class="support-fab-badge" id="chatUnreadBadge">0</span>
+    </button>
+
+    <!-- لوحة الشات المباشر -->
+    <div class="chat-drawer-backdrop" id="chatDrawerBackdrop" onclick="if(event.target===this) closeChatPanel()">
+        <div class="chat-panel" role="dialog" aria-label="شات التواصل المباشر">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-header-icon">💬</div>
+                    <div>
+                        <h3 class="chat-header-title">شات قسم SP2 المباشر</h3>
+                        <div class="chat-header-sub"><span class="sync-dot" style="background:#34D399;"></span><span id="chatHeaderOnlineText">متصل الآن</span></div>
+                    </div>
+                </div>
+                <button type="button" class="chat-close-btn" onclick="closeChatPanel()">إغلاق ✕</button>
+            </div>
+            <div class="chat-online-strip" id="chatOnlineStrip"></div>
+            <div class="chat-messages" id="chatMessagesContainer">
+                <div class="chat-empty">ابدأ المحادثة مع الأجهزة المتصلة والأدمن...</div>
+            </div>
+            <div class="chat-typing-bar" id="chatTypingBar"></div>
+            <div class="chat-rec-status" id="chatRecStatus">
+                <span>● جاري التسجيل الصوتي... <span id="chatRecTimer" dir="ltr">00:00</span></span>
+                <button type="button" class="btn-danger btn-sm" onclick="cancelVoiceRecording()">إلغاء</button>
+            </div>
+            <form class="chat-input-bar" onsubmit="handleSendChatMessage(event)">
+                <button type="button" class="chat-icon-btn" id="voiceRecBtn" onclick="toggleVoiceRecording()" title="تسجيل رسالة صوتية">🎙️</button>
+                <input type="text" id="chatMessageInput" placeholder="اكتب رسالتك هنا..." oninput="handleChatTyping()" autocomplete="off">
+                <button type="submit" class="chat-send-btn" title="إرسال">➤</button>
+            </form>
+        </div>
+    </div>
 
     <nav class="bottom-nav" aria-label="التنقل السريع">
         <button type="button" class="bottom-nav-btn active" id="bnavOrders" onclick="switchPage('orders')"><span class="bottom-nav-icon">👥</span><span data-i18n="tabOrders">العملاء</span></button>
@@ -642,6 +765,7 @@
 
         const ADMIN_EMAILS = ['eslammarzouk13@gmail.com'];
         window.sp2CurrentUserEmail = '';
+        window.sp2CurrentUserName = '';
         function isAdminUser() { return ADMIN_EMAILS.includes(String(window.sp2CurrentUserEmail || '').trim().toLowerCase()); }
         function updateAdminRoleUi() { const chip = document.getElementById('userRoleChip'); if (chip) chip.style.display = isAdminUser() ? 'inline-flex' : 'none'; }
 
@@ -915,7 +1039,6 @@
             if (c) c.textContent = orders.length; if (ex) ex.textContent = expenses.length; if (tot) tot.textContent = orders.length + expenses.length;
         }
 
-        // دمج موحد يضمن التوافق التام بين كل الأجهزة ودخول المستخدمين الجدد
         function mergeRecordsByUpdatedAt(localList, remoteList, normalizer, deletedSet) {
             const map = new Map();
             const add = (item) => {
@@ -952,11 +1075,127 @@
             ['orders', 'teams', 'expenses', 'analytics', 'services', 'settings'].forEach(p => { document.getElementById(p + 'Page').style.display = page === p ? 'block' : 'none'; });
             const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', services: 'bnavServices', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
+            const fab = document.getElementById('supportFabBtn');
+            if (fab) fab.style.display = (page === 'orders' || page === 'settings') ? 'inline-flex' : 'none';
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
             if (page === 'analytics') renderAnalyticsPage();
             if (page === 'services') { renderGalleryMarquee(); renderServicesPage(); }
-            if (page === 'settings') updateBackupCounts();
+            if (page === 'settings') { updateBackupCounts(); if (typeof window.sp2RenderPresence === 'function') window.sp2RenderPresence(); }
+        }
+
+        /* ====== دوال واجهة الشات والرسائل الصوتية ====== */
+        let isChatOpen = false;
+        let typingTimer = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recTimerInterval = null;
+        let recSeconds = 0;
+
+        function openChatPanel() {
+            isChatOpen = true;
+            document.getElementById('chatDrawerBackdrop').classList.add('open');
+            const badge = document.getElementById('chatUnreadBadge');
+            if (badge) { badge.textContent = '0'; badge.classList.remove('show'); }
+            if (typeof window.sp2MarkChatAsRead === 'function') window.sp2MarkChatAsRead();
+            setTimeout(() => {
+                const box = document.getElementById('chatMessagesContainer');
+                if (box) box.scrollTop = box.scrollHeight;
+            }, 60);
+        }
+        function closeChatPanel() {
+            isChatOpen = false;
+            document.getElementById('chatDrawerBackdrop').classList.remove('open');
+            if (typeof window.sp2SetTypingStatus === 'function') window.sp2SetTypingStatus(false);
+        }
+        function handleChatTyping() {
+            if (typeof window.sp2SetTypingStatus === 'function') window.sp2SetTypingStatus(true);
+            clearTimeout(typingTimer);
+            typingTimer = setTimeout(() => {
+                if (typeof window.sp2SetTypingStatus === 'function') window.sp2SetTypingStatus(false);
+            }, 2200);
+        }
+        async function handleSendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatMessageInput');
+            const txt = (input.value || '').trim();
+            if (!txt) return;
+            input.value = '';
+            clearTimeout(typingTimer);
+            if (typeof window.sp2SetTypingStatus === 'function') window.sp2SetTypingStatus(false);
+            if (typeof window.sp2SendChatMessage === 'function') {
+                await window.sp2SendChatMessage({ type: 'text', text: txt });
+            }
+        }
+        async function toggleVoiceRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                return;
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('المتصفح لا يدعم تسجيل الصوت على هذا الجهاز');
+                return;
+            }
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
+                mediaRecorder.onstop = async () => {
+                    clearInterval(recTimerInterval);
+                    document.getElementById('voiceRecBtn').classList.remove('recording');
+                    document.getElementById('chatRecStatus').classList.remove('show');
+                    stream.getTracks().forEach(tr => tr.stop());
+                    if (!audioChunks.length) return;
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    if (blob.size > 480000) {
+                        showToast('المقطع الصوتي طويل جداً، يرجى تسجيل مقطع أقصر');
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onloadend = async () => {
+                        if (typeof window.sp2SendChatMessage === 'function') {
+                            await window.sp2SendChatMessage({ type: 'audio', audioData: reader.result, duration: recSeconds });
+                        }
+                    };
+                    reader.readAsDataURL(blob);
+                };
+                mediaRecorder.start();
+                recSeconds = 0;
+                document.getElementById('chatRecTimer').textContent = '00:00';
+                document.getElementById('voiceRecBtn').classList.add('recording');
+                document.getElementById('chatRecStatus').classList.add('show');
+                recTimerInterval = setInterval(() => {
+                    recSeconds++;
+                    const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+                    const s = String(recSeconds % 60).padStart(2, '0');
+                    document.getElementById('chatRecTimer').textContent = `${m}:${s}`;
+                    if (recSeconds >= 45 && mediaRecorder && mediaRecorder.state === 'recording') {
+                        mediaRecorder.stop();
+                    }
+                }, 1000);
+            } catch (err) {
+                showToast('يرجى السماح بصلاحية الميكروفون لتسجيل الصوت');
+            }
+        }
+        function cancelVoiceRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                audioChunks = [];
+                mediaRecorder.onstop = () => {
+                    clearInterval(recTimerInterval);
+                    document.getElementById('voiceRecBtn').classList.remove('recording');
+                    document.getElementById('chatRecStatus').classList.remove('show');
+                };
+                mediaRecorder.stop();
+            }
+        }
+        function chatDirectWith(label) {
+            openChatPanel();
+            const input = document.getElementById('chatMessageInput');
+            if (input) {
+                input.value = `@${label} `;
+                input.focus();
+            }
         }
 
         function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
@@ -1298,7 +1537,7 @@
         function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')); }
 
         function exportFullAppBackupJson() {
-            const payload = { app: 'SP2_Field_Operations', version: '2.1', exportedAt: new Date().toISOString(), orders, expenses };
+            const payload = { app: 'SP2_Field_Operations', version: '2.2', exportedAt: new Date().toISOString(), orders, expenses };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
             showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
@@ -1373,7 +1612,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-        import { getFirestore, doc, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+        import { getFirestore, doc, onSnapshot, setDoc, getDoc, collection, addDoc, query, orderBy, limit, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBQme-hQfZaUcGqSdUBd0WISmGJqeliLxM",
@@ -1397,9 +1636,208 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
         const docRef = doc(db, 'sp2_departments', 'SP2_MAIN');
+        const presenceCol = collection(db, 'sp2_departments', 'SP2_MAIN', 'presence');
+        const chatCol = collection(db, 'sp2_departments', 'SP2_MAIN', 'chat');
         const provider = new GoogleAuthProvider();
 
-        let unsubscribeSnapshot = null, isPushing = false, pushQueued = false;
+        let unsubscribeSnapshot = null, unsubscribePresence = null, unsubscribeChat = null, heartbeatTimer = null;
+        let isPushing = false, pushQueued = false;
+        let cachedUsers = [];
+        let cachedMessages = [];
+
+        function getUserDocId(email) {
+            return String(email || 'user').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_');
+        }
+        function isUserOnline(u) {
+            if (!u || !u.online) return false;
+            const last = Date.parse(u.lastSeen || 0) || 0;
+            return (Date.now() - last) < 120000; // نشط خلال آخر دقيقتين
+        }
+        function formatLastSeen(iso) {
+            const ms = Date.parse(iso || 0) || 0;
+            if (!ms) return 'غير معروف';
+            const diffMin = Math.floor((Date.now() - ms) / 60000);
+            if (diffMin < 1) return 'الآن';
+            if (diffMin < 60) return `منذ ${diffMin} د`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `منذ ${diffHr} س`;
+            return new Date(ms).toLocaleDateString('ar-SA');
+        }
+
+        window.sp2RenderPresence = () => {
+            const listEl = document.getElementById('presenceUsersList');
+            const onlinePill = document.getElementById('onlineCountPill');
+            const totalPill = document.getElementById('totalUsersPill');
+            const onlineStrip = document.getElementById('chatOnlineStrip');
+            const headerOnlineText = document.getElementById('chatHeaderOnlineText');
+            const typingBar = document.getElementById('chatTypingBar');
+
+            const sorted = [...cachedUsers].sort((a, b) => {
+                const aOn = isUserOnline(a) ? 1 : 0;
+                const bOn = isUserOnline(b) ? 1 : 0;
+                if (aOn !== bOn) return bOn - aOn;
+                return (Date.parse(b.lastSeen || 0) || 0) - (Date.parse(a.lastSeen || 0) || 0);
+            });
+            const onlineUsers = sorted.filter(isUserOnline);
+            const me = String(auth.currentUser?.email || '').toLowerCase();
+
+            if (onlinePill) onlinePill.textContent = `● ${onlineUsers.length} نشط الآن`;
+            if (totalPill) totalPill.textContent = `${sorted.length} مسجل`;
+            if (headerOnlineText) headerOnlineText.textContent = onlineUsers.length ? `${onlineUsers.length} جهاز نشط الآن` : 'لا يوجد نشطون حالياً';
+
+            if (onlineStrip) {
+                onlineStrip.innerHTML = onlineUsers.length
+                    ? onlineUsers.map(u => `<span class="chat-online-chip"><span class="mini-dot"></span>${escapeHtml(u.displayName || u.email)}${u.isAdmin ? ' (Admin)' : ''}</span>`).join('')
+                    : `<span style="font-size:11px;font-weight:700;color:var(--text-muted);">لا يوجد مستخدمون نشطون حالياً</span>`;
+            }
+
+            if (typingBar) {
+                const typers = onlineUsers.filter(u => u.typing && String(u.email || '').toLowerCase() !== me);
+                typingBar.innerHTML = typers.length
+                    ? `<span>✍️ ${typers.map(u => escapeHtml(u.displayName || u.email)).join('، ')} جاري الكتابة...</span>`
+                    : '';
+            }
+
+            if (!listEl) return;
+            if (!sorted.length) {
+                listEl.innerHTML = '<div class="empty-box" style="grid-column:1 / -1;padding:18px;">لا توجد أجهزة مسجلة بعد</div>';
+                return;
+            }
+            listEl.innerHTML = sorted.map((u, idx) => {
+                const on = isUserOnline(u);
+                const label = u.displayName || u.email || 'مستخدم';
+                const initials = label.slice(0, 2).toUpperCase();
+                return `<div class="presence-item ${on ? 'online' : ''}">
+                    <div class="presence-user-info">
+                        <div class="presence-avatar">${escapeHtml(initials)}<span class="presence-dot"></span></div>
+                        <div style="min-width:0;">
+                            <div class="presence-name">${idx + 1}. ${escapeHtml(label)}</div>
+                            <div class="presence-meta">
+                                <span class="${on ? 'status-tag-online' : 'status-tag-offline'}">${on ? '● نشط' : '○ غير نشط'}</span>
+                                ${u.isAdmin ? '<span class="role-chip">Admin</span>' : ''}
+                                <span>• ${on ? 'متصل الآن' : formatLastSeen(u.lastSeen)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-sm ${on ? 'btn-primary' : 'btn-soft'}" onclick="chatDirectWith('${escapeHtml(label)}')">مراسلة</button>
+                </div>`;
+            }).join('');
+        };
+
+        function renderChatMessages() {
+            const box = document.getElementById('chatMessagesContainer');
+            const badge = document.getElementById('chatUnreadBadge');
+            if (!box) return;
+            const me = String(auth.currentUser?.email || '').toLowerCase();
+
+            if (!cachedMessages.length) {
+                box.innerHTML = '<div class="chat-empty">ابدأ المحادثة مع الأجهزة المتصلة والأدمن...</div>';
+                if (badge) { badge.textContent = '0'; badge.classList.remove('show'); }
+                return;
+            }
+
+            const wasAtBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
+            box.innerHTML = cachedMessages.map(m => {
+                const mine = String(m.senderEmail || '').toLowerCase() === me;
+                const readBy = Array.isArray(m.readBy) ? m.readBy.map(x => String(x).toLowerCase()) : [];
+                const othersRead = readBy.some(email => email && email !== String(m.senderEmail || '').toLowerCase());
+                const timeStr = formatEnglish12HourTime(m.createdAt);
+                const contentHtml = m.type === 'audio' && m.audioData
+                    ? `<div>🎙️ رسالة صوتية ${m.duration ? `(${m.duration}ث)` : ''}</div><audio controls src="${m.audioData}"></audio>`
+                    : `<div>${escapeHtml(m.text || '')}</div>`;
+                return `<div class="chat-msg-row ${mine ? 'mine' : 'other'}">
+                    <div class="chat-sender-line">
+                        <span>${escapeHtml(m.senderName || m.senderEmail || 'مستخدم')}</span>
+                        ${m.senderIsAdmin ? '<span class="chat-admin-tag">Admin</span>' : ''}
+                    </div>
+                    <div class="chat-bubble">
+                        ${contentHtml}
+                        <div class="chat-msg-footer">
+                            <span>${escapeHtml(timeStr)}</span>
+                            ${mine ? `<span class="chat-read-tick ${othersRead ? 'read' : ''}" title="${othersRead ? 'مقروءة' : 'تم الإرسال'}">${othersRead ? '✓✓' : '✓'}</span>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (isChatOpen) {
+                if (wasAtBottom) box.scrollTop = box.scrollHeight;
+                window.sp2MarkChatAsRead();
+            } else if (badge) {
+                const unreadCount = cachedMessages.filter(m => {
+                    const isMine = String(m.senderEmail || '').toLowerCase() === me;
+                    const readBy = Array.isArray(m.readBy) ? m.readBy.map(x => String(x).toLowerCase()) : [];
+                    return !isMine && !readBy.includes(me);
+                }).length;
+                if (unreadCount > 0) {
+                    badge.textContent = String(unreadCount > 99 ? '99+' : unreadCount);
+                    badge.classList.add('show');
+                } else {
+                    badge.textContent = '0';
+                    badge.classList.remove('show');
+                }
+            }
+        }
+
+        async function updateMyPresence(online = true, extra = {}) {
+            const user = auth.currentUser;
+            if (!user || !user.email) return;
+            const id = getUserDocId(user.email);
+            try {
+                await setDoc(doc(presenceCol, id), {
+                    email: user.email,
+                    displayName: user.displayName || user.email,
+                    isAdmin: isAdminUser(),
+                    online: Boolean(online),
+                    lastSeen: new Date().toISOString(),
+                    ...extra
+                }, { merge: true });
+            } catch (_) {}
+        }
+
+        window.sp2SetTypingStatus = async (isTyping) => {
+            if (!auth.currentUser) return;
+            await updateMyPresence(true, { typing: Boolean(isTyping) });
+        };
+
+        window.sp2SendChatMessage = async (payload) => {
+            const user = auth.currentUser;
+            if (!user || !user.email) { showToast('يرجى تسجيل الدخول أولاً'); return; }
+            try {
+                await addDoc(chatCol, {
+                    senderEmail: user.email,
+                    senderName: user.displayName || user.email,
+                    senderIsAdmin: isAdminUser(),
+                    type: payload.type || 'text',
+                    text: payload.text || '',
+                    audioData: payload.audioData || '',
+                    duration: payload.duration || 0,
+                    createdAt: new Date().toISOString(),
+                    createdAtMs: Date.now(),
+                    readBy: [user.email.toLowerCase()]
+                });
+                const box = document.getElementById('chatMessagesContainer');
+                if (box) setTimeout(() => { box.scrollTop = box.scrollHeight; }, 80);
+            } catch (err) {
+                showToast('تعذر إرسال الرسالة: ' + (err?.code || err?.message || ''));
+            }
+        };
+
+        window.sp2MarkChatAsRead = async () => {
+            const user = auth.currentUser;
+            if (!user || !user.email) return;
+            const me = user.email.toLowerCase();
+            const unreadDocs = cachedMessages.filter(m => {
+                const isMine = String(m.senderEmail || '').toLowerCase() === me;
+                const readBy = Array.isArray(m.readBy) ? m.readBy.map(x => String(x).toLowerCase()) : [];
+                return !isMine && !readBy.includes(me) && m.id;
+            });
+            for (const m of unreadDocs) {
+                try {
+                    await updateDoc(doc(chatCol, m.id), { readBy: arrayUnion(me) });
+                } catch (_) {}
+            }
+        };
 
         window.sp2SignInWithEmail = async (e) => {
             if (e && e.preventDefault) e.preventDefault();
@@ -1419,7 +1857,21 @@
             finally { signInBtn.disabled = false; signInLabel.textContent = 'تسجيل الدخول بحساب Google'; }
         };
 
-        window.sp2SignOut = async () => { if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; } await signOut(auth); };
+        window.sp2SignOut = async () => {
+            await updateMyPresence(false, { typing: false });
+            if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+            if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+            if (unsubscribePresence) { unsubscribePresence(); unsubscribePresence = null; }
+            if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
+            await signOut(auth);
+        };
+
+        window.addEventListener('beforeunload', () => {
+            if (auth.currentUser) updateMyPresence(false, { typing: false });
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (auth.currentUser) updateMyPresence(document.visibilityState === 'visible', { typing: false });
+        });
 
         window.sp2PushToFirestore = async () => {
             if (!auth.currentUser) return;
@@ -1520,20 +1972,30 @@
         };
 
         window.addEventListener('online', () => {
-            if (auth.currentUser && localStorage.getItem(PENDING_SYNC_KEY) === '1') {
-                window.sp2PushToFirestore().catch(() => {});
+            if (auth.currentUser) {
+                updateMyPresence(true);
+                if (localStorage.getItem(PENDING_SYNC_KEY) === '1') {
+                    window.sp2PushToFirestore().catch(() => {});
+                }
             }
         });
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 window.sp2CurrentUserEmail = user.email || '';
+                window.sp2CurrentUserName = user.displayName || user.email || '';
                 updateAdminRoleUi();
                 renderOrders(); renderExpenses();
                 authOverlay.classList.add('hidden');
                 userEmailLabel.textContent = user.email || user.displayName || 'مستخدم';
                 userPill.classList.add('show');
                 setSyncBadge('offline', 'جاري الاتصال...');
+
+                updateMyPresence(true, { typing: false });
+                if (heartbeatTimer) clearInterval(heartbeatTimer);
+                heartbeatTimer = setInterval(() => {
+                    if (document.visibilityState === 'visible') updateMyPresence(true);
+                }, 45000);
 
                 if (unsubscribeSnapshot) unsubscribeSnapshot();
                 unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
@@ -1551,11 +2013,28 @@
                     setSyncBadge('error', 'مرفوض من القواعد');
                     showToast('خطأ في قراءة Firestore: ' + (err?.code || ''));
                 });
+
+                if (unsubscribePresence) unsubscribePresence();
+                unsubscribePresence = onSnapshot(presenceCol, (snap) => {
+                    cachedUsers = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
+                    window.sp2RenderPresence();
+                }, () => {});
+
+                if (unsubscribeChat) unsubscribeChat();
+                const chatQuery = query(chatCol, orderBy('createdAtMs', 'asc'), limit(80));
+                unsubscribeChat = onSnapshot(chatQuery, (snap) => {
+                    cachedMessages = snap.docs.map(d => ({ id: d.id, ...(d.data() || {}) }));
+                    renderChatMessages();
+                }, () => {});
             } else {
                 window.sp2CurrentUserEmail = '';
+                window.sp2CurrentUserName = '';
                 updateAdminRoleUi();
                 renderOrders(); renderExpenses();
+                if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
                 if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+                if (unsubscribePresence) { unsubscribePresence(); unsubscribePresence = null; }
+                if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
                 authOverlay.classList.remove('hidden');
                 userPill.classList.remove('show');
                 setSyncBadge('offline', 'بانتظار الدخول');
