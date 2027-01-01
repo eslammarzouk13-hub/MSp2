@@ -106,49 +106,79 @@
         }
 
         .hero-action-card {
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(135deg, var(--primary), var(--primary-hover));
             border-radius: 18px;
             padding: 14px 16px;
             color: #FFFFFF;
-            box-shadow: 0 8px 22px rgba(15, 157, 118, 0.22);
+            box-shadow: 0 8px 22px rgba(15, 157, 118, 0.25);
+            animation: heroSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both, heroPulseGlow 3.2s ease-in-out infinite 0.6s;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .hero-action-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.22), transparent);
+            animation: heroShimmer 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .hero-action-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(15, 157, 118, 0.34);
+        }
+        @keyframes heroSlideIn {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes heroPulseGlow {
+            0%, 100% { box-shadow: 0 8px 22px rgba(15, 157, 118, 0.24); }
+            50% { box-shadow: 0 12px 30px rgba(15, 157, 118, 0.42); }
+        }
+        @keyframes heroShimmer {
+            0% { right: -120%; }
+            45%, 100% { right: 150%; }
         }
         .hero-action-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+            position: relative;
+            z-index: 1;
         }
         .hero-new-btn {
             background: transparent;
             color: #FFFFFF;
             border: none;
-            padding: 4px 6px;
-            font-size: 15px;
+            padding: 6px 4px;
+            font-size: 16px;
             font-weight: 900;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            flex: 1;
+            text-align: start;
         }
-        .hero-new-btn:hover { opacity: 0.92; }
-        .hero-quick-actions {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            padding-top: 10px;
-        }
-        .hero-quick-btn {
-            background: rgba(255, 255, 255, 0.14);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+        .hero-new-btn:hover { opacity: 0.95; }
+        .hero-plus-circle {
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
-            padding: 8px 10px;
-            font-size: 12px;
-            font-weight: 800;
-            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            line-height: 1;
+            flex-shrink: 0;
         }
-        .hero-quick-btn:hover { background: rgba(255, 255, 255, 0.24); }
 
         button {
             font-family: inherit;
@@ -278,15 +308,6 @@
             display: flex;
             align-items: center;
             gap: 6px;
-        }
-        .gallery-marquee-sub {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--primary-hover);
-            background: var(--blue-soft);
-            padding: 2px 9px;
-            border-radius: 999px;
-            border: 1px solid #A7F3D0;
         }
         .gallery-viewport {
             width: 100%;
@@ -769,18 +790,13 @@
             <span class="meta-pill" id="todayDateStrip">الخميس، 31 ديسمبر 2026</span>
         </div>
 
-        <section class="section hero-action-card">
+        <section class="section hero-action-card" onclick="openCreateModal()">
             <div class="hero-action-top">
-                <button type="button" class="hero-new-btn" onclick="openCreateModal()">
-                    <span>+</span>
+                <button type="button" class="hero-new-btn" onclick="event.stopPropagation(); openCreateModal()">
+                    <span class="hero-plus-circle">+</span>
                     <span data-i18n="newClientBtn">تسجيل عميل جديد</span>
                 </button>
-                <span style="font-size:16px;opacity:0.9;">‹</span>
-            </div>
-            <div class="hero-quick-actions">
-                <button type="button" class="hero-quick-btn" onclick="exportOrdersExcelXlsx()" data-i18n="exportExcelBtn">تصدير إكسل</button>
-                <button type="button" class="hero-quick-btn" onclick="printAll()" data-i18n="printAll">طباعة تقرير</button>
-                <button type="button" class="hero-quick-btn" onclick="shareTeamsDailySummary()" data-i18n="dailySummaryBtn">ملخص اليوم</button>
+                <span style="font-size:20px;opacity:0.92;font-weight:900;">‹</span>
             </div>
         </section>
 
@@ -1095,7 +1111,6 @@
             <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2">
                 <div class="gallery-marquee-header">
                     <span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span>
-                    <span class="gallery-marquee-sub">عرض متحرك</span>
                 </div>
                 <div class="gallery-viewport">
                     <div class="gallery-track" id="galleryTrack"></div>
@@ -1961,7 +1976,6 @@
                     </div>
                 </div>`;
             }).join('');
-            // تكرار العناصر مرتين لضمان حركة مستمرة بدون فراغ
             track.innerHTML = buildCards() + buildCards();
         }
 
