@@ -49,6 +49,175 @@
             padding-bottom: 84px;
         }
 
+        /* ====== شاشة تسجيل الدخول الفخمة (Firebase Auth) ====== */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at top right, #0D9488 0%, #064E3B 42%, #0F172A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+        .auth-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .auth-card {
+            width: min(100%, 420px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 26px;
+            padding: 34px 26px 28px;
+            text-align: center;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.38);
+            animation: authPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes authPop {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .auth-logo-circle {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 14px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--primary), var(--navy));
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 26px rgba(15, 157, 118, 0.35);
+            letter-spacing: 1px;
+        }
+        .auth-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .auth-sub {
+            margin: 6px 0 22px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .auth-google-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            color: #0F172A;
+            font-size: 14.5px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .auth-google-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 24px rgba(15, 157, 118, 0.18);
+        }
+        .auth-google-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .auth-security-note {
+            margin-top: 18px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--blue-soft);
+            border: 1px solid #A7F3D0;
+            color: var(--primary-hover);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .auth-error {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--danger-bg);
+            border: 1px solid #FECACA;
+            color: var(--danger);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* ====== مؤشر المزامنة في الشريط العلوي ====== */
+        .sync-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            background: var(--blue-soft);
+            color: var(--primary-hover);
+            border: 1px solid #A7F3D0;
+            white-space: nowrap;
+        }
+        .sync-badge.offline {
+            background: #FEF3C7;
+            color: #92400E;
+            border-color: #FDE68A;
+        }
+        .sync-badge.error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: #FECACA;
+        }
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        .sync-badge.offline .sync-dot { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+        .sync-badge.error .sync-dot { background: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+        .user-pill {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .user-pill.show { display: inline-flex; }
+        .logout-mini-btn {
+            padding: 4px 9px;
+            font-size: 11px;
+            border-radius: 8px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #FECACA;
+        }
+
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
         .topbar {
@@ -372,26 +541,12 @@
             text-align: center;
             padding: 10px;
         }
-        .gallery-card-fallback .g-icon {
-            font-size: 32px;
-            line-height: 1;
-        }
-        .gallery-card-fallback .g-lbl {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #ECFDF5;
-        }
+        .gallery-card-fallback .g-icon { font-size: 32px; line-height: 1; }
+        .gallery-card-fallback .g-lbl { font-size: 11.5px; font-weight: 800; color: #ECFDF5; }
 
         /* صفحة إرشادات وخدمات SP2 */
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            margin-top: 14px;
-        }
-        @media (min-width: 820px) {
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-        }
+        .services-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+        @media (min-width: 820px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
         .service-guide-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -401,16 +556,8 @@
             padding: 14px 16px;
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
-        .service-guide-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
-        }
-        .service-guide-top {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            cursor: pointer;
-        }
+        .service-guide-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+        .service-guide-top { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
         .service-guide-icon {
             width: 46px;
             height: 46px;
@@ -425,23 +572,8 @@
             flex-shrink: 0;
         }
         .service-guide-body { flex: 1; min-width: 0; }
-        .service-guide-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 900;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .service-guide-desc {
-            margin: 5px 0 0;
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 600;
-            line-height: 1.6;
-        }
+        .service-guide-title { margin: 0; font-size: 15px; font-weight: 900; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .service-guide-desc { margin: 5px 0 0; font-size: 13px; color: var(--text-muted); font-weight: 600; line-height: 1.6; }
         .service-guide-tip {
             margin-top: 12px;
             padding: 10px 12px;
@@ -464,11 +596,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
-        .service-expand-hint {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--primary-hover);
-        }
+        .service-expand-hint { font-size: 11.5px; font-weight: 800; color: var(--primary-hover); }
 
         .print-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
         @media (min-width: 768px) { .print-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -777,13 +905,33 @@
         @media print {
             @page { size: A4 landscape; margin: 8mm; }
             body { background: #FFFFFF !important; color: #000000 !important; padding: 0 !important; }
-            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu { display: none !important; }
+            .topbar, .bottom-nav, main, .modal-backdrop, .calendar-popover, .toast, .lux-banner, .lang-dropdown-menu, .auth-overlay { display: none !important; }
             #printArea { display: block !important; padding: 0; }
             .receipt-box th, .receipt-box td { white-space: normal; word-break: break-word; padding: 8px 9px; font-size: 12px; }
         }
     </style>
 </head>
 <body>
+    <!-- شاشة تسجيل الدخول المحمية -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-card">
+            <div class="auth-logo-circle">SP2</div>
+            <h2 class="auth-title">بوابة قسم SP2 الميدانية</h2>
+            <p class="auth-sub">سجّل دخولك بحساب Google المصرح به للوصول إلى سجل العملاء والمصروفات والمزامنة الفورية</p>
+            <button type="button" class="auth-google-btn" id="googleSignInBtn" onclick="window.sp2SignInWithGoogle && window.sp2SignInWithGoogle()">
+                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+                    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                    <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+                    <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+                </svg>
+                <span id="googleSignInLabel">تسجيل الدخول بحساب Google</span>
+            </button>
+            <div class="auth-error" id="authErrorBox"></div>
+            <div class="auth-security-note">🔒 محمي بواسطة Firebase Authentication وقواعد أمان Firestore</div>
+        </div>
+    </div>
+
     <header class="topbar">
         <div class="container topbar-inner">
             <div class="brand">
@@ -791,6 +939,16 @@
                 <div>
                     <h1 class="brand-title" data-i18n="brandTitle">إدارة SP2</h1>
                     <p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p>
+                </div>
+            </div>
+            <div class="sync-controls">
+                <span class="sync-badge offline" id="syncStatusBadge">
+                    <span class="sync-dot"></span>
+                    <span id="syncStatusText">بانتظار الدخول</span>
+                </span>
+                <div class="user-pill" id="userPill">
+                    <span id="userEmailLabel"></span>
+                    <button type="button" class="logout-mini-btn" onclick="window.sp2SignOut && window.sp2SignOut()">خروج</button>
                 </div>
             </div>
         </div>
@@ -1107,7 +1265,6 @@
             </section>
         </div>
 
-        <!-- صفحة إرشادات وخدمات SP2 -->
         <div id="servicesPage" style="display:none;">
             <section class="section analytics-hero">
                 <div>
@@ -1126,7 +1283,6 @@
                 </div>
             </section>
 
-            <!-- معرض الأعمال المتحرك -->
             <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2">
                 <div class="gallery-marquee-header">
                     <span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span>
@@ -1189,7 +1345,6 @@
                         <button type="button" class="btn-blue" onclick="exportFullAppBackupExcel()" data-i18n="exportFullBackupBtn">📊 تصدير شامل (Excel)</button>
                     </div>
 
-                    <!-- منطقة استيراد JSON / Excel الذكية -->
                     <input type="file" id="importFileInput" accept=".json,.xlsx,.xls,.csv,application/json" style="display:none;" onchange="handleImportFileSelect(event)">
                     <div class="import-drop-zone" id="importDropZone" onclick="document.getElementById('importFileInput').click()" ondragover="handleImportDragOver(event)" ondragleave="handleImportDragLeave(event)" ondrop="handleImportDrop(event)">
                         <div style="font-size:24px;margin-bottom:4px;">📤</div>
@@ -1208,7 +1363,6 @@
         </div>
     </main>
 
-    <!-- شريط تنقل سفلي للموبايل -->
     <nav class="bottom-nav" aria-label="التنقل السريع">
         <button type="button" class="bottom-nav-btn active" id="bnavOrders" onclick="switchPage('orders')">
             <span class="bottom-nav-icon">👥</span>
@@ -1236,7 +1390,6 @@
         </button>
     </nav>
 
-    <!-- نافذة تأكيد استيراد البيانات -->
     <div class="modal-backdrop" id="importConfirmModal">
         <div class="modal-card" style="max-width:480px;">
             <div class="modal-head">
@@ -1252,7 +1405,6 @@
         </div>
     </div>
 
-    <!-- Order Modal -->
     <div class="modal-backdrop" id="orderModal">
         <div class="modal-card">
             <div class="modal-head">
@@ -1371,7 +1523,6 @@
         </div>
     </div>
 
-    <!-- Snapshot Modal -->
     <div class="modal-backdrop" id="snapshotModal">
         <div class="modal-card" style="max-width:760px;">
             <div class="modal-head">
@@ -1398,7 +1549,6 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        // صور SVG احترافية مدمجة للمعرض المتحرك (تعمل بدون إنترنت ويمكن استبدال img برابط صورتك الحقيقية في أي وقت)
         const GALLERY_SLIDES = [
             {
                 icon: '💧',
@@ -1485,55 +1635,13 @@
         ];
 
         const SP2_SERVICES = [
-            {
-                id: 'srv-filters',
-                icon: '💧',
-                title: 'خدمة تركيب كافة أنواع الفلاتر',
-                desc: 'بكج متكامل لضمان نقاء وجودة المياه في منزلك (باحترافية وسرعة).',
-                tip: 'إرشاد الفني: تأكد من إغلاق محبس المياه الرئيسي قبل التركيب، واختبر الوصلات بضغط المياه للتأكد من عدم وجود أي تسريب.'
-            },
-            {
-                id: 'srv-tanks',
-                icon: '🛢️',
-                title: 'خدمة تنظيف وتعقيم الخزانات',
-                desc: 'لضمان مياه نظيفة وآمنة.',
-                tip: 'إرشاد الفني: قم بسحب المياه بالكامل وإزالة الرواسب من القاع والجدران، ثم التعقيم والشطف الجيد قبل إعادة التعبئة.'
-            },
-            {
-                id: 'srv-drain',
-                icon: '🪠',
-                title: 'خدمة تنظيف الصرف الصحي',
-                desc: 'بأساليب حديثة، للحفاظ على بيئة صحية وخالية من الروائح.',
-                tip: 'إرشاد الفني: ارتدِ معدات الوقاية الشخصية، وافحص الانسداد بالمعدات المناسبة مع اختبار تصريف المياه بعد الانتهاء.'
-            },
-            {
-                id: 'srv-pest',
-                icon: '🛡️',
-                title: 'خدمة رش الحشرات',
-                desc: 'بأساليب متنوعة وفعالة داخل وخارج المنازل.',
-                tip: 'إرشاد الفني: راعِ تهوية المكان، وركّز على الزوايا ومصارف المياه والمداخل مع إبلاغ العميل بمدة التهوية المطلوبة.'
-            },
-            {
-                id: 'srv-tank-ins',
-                icon: '🧱',
-                title: 'عزل الخزانات',
-                desc: 'يتم من خلال إضافة طبقات عازلة لحمايتها من تسرب المياه وتقليل تأثير الحرارة، والحفاظ على حرارة المياه داخل الخزان.',
-                tip: 'إرشاد الفني: نظّف السطح وجففه تماماً قبل فرد طبقات العزل لضمان أفضل التصاق ومنع التسرب.'
-            },
-            {
-                id: 'srv-pipes',
-                icon: '🔧',
-                title: 'خدمة تركيب بايبات الخزانات',
-                desc: 'تشمل توصيل الأنابيب الخاصة بدخول وخروج المياه، وضبط المسارات والاتصالات لضمان تدفق مناسب ومنع أي تسربات أو مشاكل تشغيلية.',
-                tip: 'إرشاد الفني: اضبط ميول المسارات بدقة واستخدم محابس تحكم عالية الجودة لسهولة الصيانة المستقبلية.'
-            },
-            {
-                id: 'srv-pipe-ins',
-                icon: '❄️',
-                title: 'خدمة عزل البايبات',
-                desc: 'تغليف الأنابيب بمواد عازلة للحد من فقدان الحرارة أو اكتسابها، ومنع التكاثف، وحماية الأنابيب من التلف والعوامل الخارجية.',
-                tip: 'إرشاد الفني: تأكد من إحكام تغليف جميع الأكواع والوصلات بدون فجوات لمنع التكاثف وتأثير الشمس.'
-            }
+            { id: 'srv-filters', icon: '💧', title: 'خدمة تركيب كافة أنواع الفلاتر', desc: 'بكج متكامل لضمان نقاء وجودة المياه في منزلك (باحترافية وسرعة).', tip: 'إرشاد الفني: تأكد من إغلاق محبس المياه الرئيسي قبل التركيب، واختبر الوصلات بضغط المياه للتأكد من عدم وجود أي تسريب.' },
+            { id: 'srv-tanks', icon: '🛢️', title: 'خدمة تنظيف وتعقيم الخزانات', desc: 'لضمان مياه نظيفة وآمنة.', tip: 'إرشاد الفني: قم بسحب المياه بالكامل وإزالة الرواسب من القاع والجدران، ثم التعقيم والشطف الجيد قبل إعادة التعبئة.' },
+            { id: 'srv-drain', icon: '🪠', title: 'خدمة تنظيف الصرف الصحي', desc: 'بأساليب حديثة، للحفاظ على بيئة صحية وخالية من الروائح.', tip: 'إرشاد الفني: ارتدِ معدات الوقاية الشخصية، وافحص الانسداد بالمعدات المناسبة مع اختبار تصريف المياه بعد الانتهاء.' },
+            { id: 'srv-pest', icon: '🛡️', title: 'خدمة رش الحشرات', desc: 'بأساليب متنوعة وفعالة داخل وخارج المنازل.', tip: 'إرشاد الفني: راعِ تهوية المكان، وركّز على الزوايا ومصارف المياه والمداخل مع إبلاغ العميل بمدة التهوية المطلوبة.' },
+            { id: 'srv-tank-ins', icon: '🧱', title: 'عزل الخزانات', desc: 'يتم من خلال إضافة طبقات عازلة لحمايتها من تسرب المياه وتقليل تأثير الحرارة، والحفاظ على حرارة المياه داخل الخزان.', tip: 'إرشاد الفني: نظّف السطح وجففه تماماً قبل فرد طبقات العزل لضمان أفضل التصاق ومنع التسرب.' },
+            { id: 'srv-pipes', icon: '🔧', title: 'خدمة تركيب بايبات الخزانات', desc: 'تشمل توصيل الأنابيب الخاصة بدخول وخروج المياه، وضبط المسارات والاتصالات لضمان تدفق مناسب ومنع أي تسربات أو مشاكل تشغيلية.', tip: 'إرشاد الفني: اضبط ميول المسارات بدقة واستخدم محابس تحكم عالية الجودة لسهولة الصيانة المستقبلية.' },
+            { id: 'srv-pipe-ins', icon: '❄️', title: 'خدمة عزل البايبات', desc: 'تغليف الأنابيب بمواد عازلة للحد من فقدان الحرارة أو اكتسابها، ومنع التكاثف، وحماية الأنابيب من التلف والعوامل الخارجية.', tip: 'إرشاد الفني: تأكد من إحكام تغليف جميع الأكواع والوصلات بدون فجوات لمنع التكاثف وتأثير الشمس.' }
         ];
 
         const I18N = {
@@ -1708,264 +1816,6 @@
                 noPrintOrdersToast: 'No orders to print', enterInqToast: 'Enter a valid INQ number',
                 enterMaterialToast: 'Enter material name', enterExpReqToast: 'Enter INQ and add at least one item',
                 loadedForEditToast: 'Voucher loaded for editing', ordersCountTooltip: 'Clients / Orders:'
-            },
-            ur: {
-                dir: 'rtl', langName: 'اردو', currency: 'ر.س',
-                months: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
-                weekdays: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
-                appTitle: 'شعبہ SP2 - فیلڈ آپریشنز',
-                brandTitle: 'شعبہ SP2', brandSub: 'فیلڈ آپریشنز',
-                tabOrders: 'کلائنٹس', tabTeams: 'ٹیمیں', tabExpenses: 'اخراجات', tabAnalytics: 'اعداد و شمار', tabServices: 'خدمات', tabSettings: 'ترتیبات',
-                servicesTitle: 'SP2 ہدایات اور خدمات',
-                servicesSub: 'سینیٹری سیکشن کی خدمات اور کام کی ہدایات',
-                shareAllServicesBtn: 'مکمل گائیڈ شیئر کریں',
-                searchServicesPlaceholder: 'سروس تلاش کریں...',
-                noServicesMatch: 'کوئی سروس نہیں ملی',
-                serviceTipToggle: 'ہدایت دیکھیں',
-                serviceTipHide: 'ہدایت چھپائیں',
-                serviceUnit: 'خدمات',
-                newClientBtn: 'نیا کلائنٹ', editClientTitle: 'کلائنٹ کی تفصیلات میں ترمیم',
-                printReportsTitle: 'پرنٹ اور رپورٹس', printAll: 'مکمل پرنٹ',
-                printByMonth: 'مہینے کے لحاظ سے پرنٹ', printByDay: 'دن کے لحاظ سے پرنٹ', prev: 'پچھلا', next: 'اگلا',
-                chooseMonth: 'مہینہ منتخب کریں', chooseDay: 'دن منتخب کریں',
-                allMonths: 'تمام مہینے', exportExcelBtn: 'ایکسل ایکسپورٹ', clientsArchiveTitle: 'کلائنٹ ریکارڈ',
-                clientUnit: 'کلائنٹس', noOrdersMsg: 'کوئی آرڈر درج نہیں ہے',
-                searchOrdersPlaceholder: 'نام، فون، پتہ، یا INQ سے تلاش کریں...',
-                searchInqPlaceholder: 'INQ سے تلاش کریں...',
-                searchExpPlaceholder: 'INQ، سامان، انوائس، یا سپروائزر سے تلاش کریں...',
-                teamsPageTitle: 'SP2 فیلڈ ٹیمیں',
-                teamsPageSub: 'INQ کے ذریعے آرڈر مکمل کریں اور خودکار ریٹنگ دیکھیں', showAllDays: 'تمام دن',
-                dailySummaryBtn: 'آج کا خلاصہ', expensesFormTitle: 'اخراجات درج کریں', reportMonthLbl: 'رپورٹ کا مہینہ:',
-                exportCsvBtn: 'CSV ایکسپورٹ', dateLbl: 'تاریخ', paymentLbl: 'ادائیگی کا طریقہ', invoiceLbl: 'انوائس نمبر',
-                supervisorLbl: 'سپروائزر', invoiceItemsTitle: 'انوائس آئٹمز', materialLbl: 'استعمال شدہ سامان',
-                qtyLbl: 'مقدار', unitPriceLbl: 'فی یونٹ قیمت', itemTotalLbl: 'کل رقم', addItemBtn: 'آئٹم شامل کریں',
-                updateItemBtn: 'آئٹم اپڈیٹ کریں', cancelEditBtn: 'ترمیم منسوخ', priceLbl: 'قیمت', actionLbl: 'عمل',
-                itemsCountLbl: 'کل آئٹمز', totalQtyLbl: 'کل مقدار', voucherTotalLbl: 'کل واؤچر',
-                saveAllBtn: 'تمام ڈیٹا محفوظ کریں', saveEditsBtn: 'تبدیلیاں محفوظ کریں',
-                payShortLbl: 'ادائیگی', itemsShortLbl: 'آئٹمز', totalLbl: 'کل', invoiceShortLbl: 'انوائس',
-                supervisorShortLbl: 'سپروائزر', actionsLbl: 'اقدامات', noExpensesMsg: 'کوئی اخراجات درج نہیں',
-                analyticsTitle: 'SP2 اعداد و شمار', analyticsSub: 'فروخت اور اخراجات کا فوری تجزیہ',
-                monthLbl: 'مہینہ:', allBtn: 'سب', salesChartTitle: 'فروخت اور آمدنی کا گراف', dailyBtn: 'روزانہ',
-                monthlyBtn: 'ماہانہ', expensesChartTitle: 'اخراجات کی تقسیم', expensesChartSub: 'ادائیگی کے طریقے کے لحاظ سے',
-                totalExpensesLbl: 'کل اخراجات', salesSubDaily: 'روزانہ کلائنٹس کے مطابق گراف',
-                salesSubMonthly: 'ماہانہ کلائنٹس کے مطابق گراف',
-                settingsTitle: 'ترتیبات', langCardTitle: 'ایپ کی زبان',
-                backupCardTitle: 'بیک اپ، امپورٹ اور ایکسپورٹ',
-                backupCardSub: 'کسی بھی وقت بحالی کے لیے JSON یا Excel بیک اپ محفوظ اور امپورٹ کریں',
-                clientsLbl: 'کلائنٹس', expensesLbl: 'اخراجات', totalRecordsLbl: 'کل ریکارڈ',
-                exportJsonBtn: '📥 JSON ایکسپورٹ',
-                exportFullBackupBtn: '📊 مکمل ایکسپورٹ (Excel)',
-                importDropTitle: 'فائل منتخب کریں یا یہاں ڈراپ کریں',
-                importDropSub: 'JSON اور Excel (.xlsx / .csv) سپورٹ',
-                importConfirmTitle: 'ڈیٹا امپورٹ کی تصدیق',
-                importMergeBtn: '🔄 موجودہ ڈیٹا کے ساتھ ضم کریں',
-                importReplaceBtn: '⚠️ تمام موجودہ ڈیٹا تبدیل کریں',
-                jsonExportedToast: 'JSON بیک اپ ایکسپورٹ ہو گیا',
-                importSuccessToast: 'ڈیٹا کامیابی سے امپورٹ ہو گیا',
-                importErrorToast: 'فائل فارمیٹ درست نہیں',
-                closeBtn: 'بند کریں', visitDateLbl: 'وزٹ کی تاریخ',
-                statusLbl: 'آرڈر کی حالت', assignTeamLbl: 'ٹیم کو تفویض کریں', clientNameLbl: 'کلائنٹ کا نام',
-                phoneLbl: 'فون نمبر', addressLbl: 'پتہ', serviceDescLbl: 'سروس کی تفصیل',
-                amountLbl: 'رقم', paymentOptLbl: 'ادائیگی کا طریقہ', saveBtn: 'محفوظ کریں',
-                cancelBtn: 'منسوخ', printClientBtn: 'پرنٹ کلائنٹ', waImageBtn: 'واٹس ایپ تصویر',
-                waTextBtn: 'ٹیکسٹ بھیجیں', sendImageBtn: 'تصویر بھیجیں', downloadImageBtn: 'تصویر ڈاؤن لوڈ', copyTextBtn: 'ٹیکسٹ کاپی',
-                snapshotTitle: 'واٹس ایپ تصویر کا پیش منظر', luxuryKicker: 'SP2 • فوری تصدیق',
-                optOptional: '-- اختیاری --', payCash: 'نقد', payBank: 'بینک ٹرانسفر', payCard: 'کارڈ', payUnknown: 'غير متعین',
-                stAll: 'سب', stInProgress: 'جاری', stCompleted: 'مکمل', stPendingTransfer: 'ٹرانسفر کا انتظار',
-                stInspection: 'معائنہ', stMaintenance: 'مرمت', stQuote: 'کوٹیشن کی درخواست', stCancelRequest: 'منسوخی کی درخواست',
-                teamUnassigned: 'غير تفویض شدہ', team1Short: 'ٹیم 1', team2Short: 'ٹیم 2',
-                team1Full: 'پہلی ٹیم (SP2 - T1)', team2Full: 'دوسری ٹیم (SP2 - T2)',
-                statTotalOrders: 'کل آرڈرز', statActiveOrders: 'جاری', statDoneOrders: 'مکمل', statTotalAmount: 'کل اخراجات',
-                statTotalTeamTasks: 'فیلڈ ٹیمیں', statTeam1Collected: 'ٹیم 1 وصولی', statTeam2Collected: 'ٹیم 2 وصولی',
-                statRecords: 'ریکارڈ', statTotalSales: 'کل فروخت', statNetProfit: 'خالص منافع', statExpRatio: 'اخراجات کا تناسب',
-                voucherUnit: 'واؤچر', noData: 'کوئی ڈیٹا نہیں', noExpensesPeriod: 'اس مدت میں کوئی اخراجات نہیں',
-                printShort: 'پرنٹ', imgShort: 'تصویر', textShort: 'ٹیکسٹ', shareShort: 'شیئر', editShort: 'ترمیم', deleteShort: 'حذف',
-                phoneColon: 'فون:', addressColon: 'پتہ:', dateColon: 'تاریخ:', statusColon: 'حالت:', amountColon: 'رقم:',
-                assignmentColon: 'تفویض:', confirmedLbl: 'تصدیق شدہ', awaitingConfirmLbl: 'تصدیق کا انتظار',
-                confirmAssignBtn: 'تفویض کی تصدیق', cancelConfirmBtn: 'تصدیق منسوخ', completeOrderBtn: 'آرڈر مکمل کریں',
-                transferToLbl: 'منتقل کریں', noAssignedOrders: 'کوئی تفویض شدہ آرڈر نہیں',
-                confirmRateLbl: 'تصدیق:', completionRateLbl: 'تکمیل:',
-                ratingWaiting: 'انتظار میں', ratingExcellent: 'بہترین', ratingVeryGood: 'بہت اچھا', ratingAverage: 'اوسط', ratingFollowUp: 'فالو اپ',
-                orderSavedTitle: 'آرڈر درج ہو گیا', orderUpdatedTitle: 'آرڈر اپڈیٹ ہو گیا', orderSavedBanner: 'کلائنٹ کا ڈیٹا محفوظ ہو گیا',
-                langChangedToast: 'زبان اردو میں تبدیل ہو گئی', orderDeletedToast: 'آرڈر حذف کر دیا گیا',
-                expSavedToast: 'خرچہ محفوظ ہو گیا', expUpdatedToast: 'خرچہ اپڈیٹ ہو گیا', expDeletedToast: 'خرچہ حذف ہو گیا',
-                copiedToast: 'ٹیکسٹ کاپی ہو گیا', excelExportedToast: 'ایکسل فائل ایکسپورٹ ہو گئی', backupExportedToast: 'مکمل بیک اپ ایکسپورٹ ہو گیا',
-                xlsxLoadingToast: 'ایکسل لائبریری لوڈ ہو رہی ہے', noExportDataToast: 'ایکسپورٹ کے لیے کوئی ڈیٹا نہیں',
-                noPrintOrdersToast: 'پرنٹ کے لیے کوئی آرڈر نہیں', enterInqToast: 'درست INQ نمبر درج کریں',
-                enterMaterialToast: 'سامان کا نام لکھیں', enterExpReqToast: 'INQ درج کریں اور کم از کم ایک آئٹم شامل کریں',
-                loadedForEditToast: 'واؤچر ترمیم کے لیے لوڈ ہو گیا', ordersCountTooltip: 'کلائنٹس / آرڈرز:'
-            },
-            fr: {
-                dir: 'ltr', langName: 'Français', currency: 'SAR',
-                months: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
-                weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
-                appTitle: 'Département SP2 - Gestion Terrain',
-                brandTitle: 'SP2 Admin', brandSub: 'Gestion Terrain',
-                tabOrders: 'Clients', tabTeams: 'Équipes', tabExpenses: 'Dépenses', tabAnalytics: 'Stats', tabServices: 'Services', tabSettings: 'Paramètres',
-                servicesTitle: 'Guides & Services SP2',
-                servicesSub: 'Guide des services sanitaires et conseils d’intervention',
-                shareAllServicesBtn: 'Partager le guide',
-                searchServicesPlaceholder: 'Rechercher un service...',
-                noServicesMatch: 'Aucun service trouvé',
-                serviceTipToggle: 'Voir le conseil',
-                serviceTipHide: 'Masquer le conseil',
-                serviceUnit: 'services',
-                newClientBtn: 'Nouveau Client', editClientTitle: 'Modifier le Client',
-                printReportsTitle: 'Impression & Rapports', printAll: 'Tout imprimer',
-                printByMonth: 'Par mois', printByDay: 'Par jour', prev: 'Préc.', next: 'Suiv.',
-                chooseMonth: 'Choisir le mois', chooseDay: 'Choisir le jour',
-                allMonths: 'Tous les mois', exportExcelBtn: 'Exporter Excel', clientsArchiveTitle: 'Archive Clients',
-                clientUnit: 'clients', noOrdersMsg: 'Aucune commande enregistrée',
-                searchOrdersPlaceholder: 'Rechercher par client, tél., adresse ou INQ...',
-                searchInqPlaceholder: 'Rechercher par INQ...',
-                searchExpPlaceholder: 'Rechercher par INQ, matériel, facture...',
-                teamsPageTitle: 'Équipes SP2',
-                teamsPageSub: 'Suivi INQ, confirmation et évaluation automatique', showAllDays: 'Tous les jours',
-                dailySummaryBtn: 'Résumé du jour', expensesFormTitle: 'Saisir les Dépenses', reportMonthLbl: 'Mois:',
-                exportCsvBtn: 'Exporter CSV', dateLbl: 'Date', paymentLbl: 'Mode de paiement', invoiceLbl: 'N° Facture',
-                supervisorLbl: 'Superviseur', invoiceItemsTitle: 'Lignes de facture', materialLbl: 'Matériel utilisé',
-                qtyLbl: 'Quantité', unitPriceLbl: 'Prix unitaire', itemTotalLbl: 'Total ligne', addItemBtn: 'Ajouter',
-                updateItemBtn: 'Mettre à jour', cancelEditBtn: 'Annuler', priceLbl: 'Prix', actionLbl: 'Action',
-                itemsCountLbl: 'Articles', totalQtyLbl: 'Qté totale', voucherTotalLbl: 'Total bon',
-                saveAllBtn: 'Tout enregistrer', saveEditsBtn: 'Enregistrer',
-                payShortLbl: 'Paiement', itemsShortLbl: 'Articles', totalLbl: 'Total', invoiceShortLbl: 'Facture',
-                supervisorShortLbl: 'Superviseur', actionsLbl: 'Actions', noExpensesMsg: 'Aucune dépense enregistrée',
-                analyticsTitle: 'Statistiques SP2', analyticsSub: 'Analyse en temps réel des ventes et dépenses',
-                monthLbl: 'Mois:', allBtn: 'Tout', salesChartTitle: 'Indice des Ventes', dailyBtn: 'Jour',
-                monthlyBtn: 'Mois', expensesChartTitle: 'Répartition des Dépenses', expensesChartSub: 'Graphique par mode de paiement',
-                totalExpensesLbl: 'Total Dépenses', salesSubDaily: 'Barres quotidiennes liées aux clients',
-                salesSubMonthly: 'Barres mensuelles liées aux clients',
-                settingsTitle: 'Paramètres', langCardTitle: 'Langue de l’application',
-                backupCardTitle: 'Sauvegarde, Import & Export',
-                backupCardSub: 'Exportez JSON ou Excel et importez vos sauvegardes en toute sécurité',
-                clientsLbl: 'Clients', expensesLbl: 'Dépenses', totalRecordsLbl: 'Total',
-                exportJsonBtn: '📥 Exporter JSON',
-                exportFullBackupBtn: '📊 Export complet (Excel)',
-                importDropTitle: 'Cliquez ou déposez votre fichier ici',
-                importDropSub: 'Supporte JSON et Excel (.xlsx / .csv)',
-                importConfirmTitle: 'Confirmer l’importation',
-                importMergeBtn: '🔄 Fusionner avec les données actuelles',
-                importReplaceBtn: '⚠️ Remplacer toutes les données',
-                jsonExportedToast: 'Sauvegarde JSON exportée',
-                importSuccessToast: 'Données importées avec succès',
-                importErrorToast: 'Fichier invalide ou non supporté',
-                closeBtn: 'Fermer', visitDateLbl: 'Date de visite',
-                statusLbl: 'Statut', assignTeamLbl: 'Assigner à une équipe', clientNameLbl: 'Nom du client',
-                phoneLbl: 'Téléphone', addressLbl: 'Adresse', serviceDescLbl: 'Service / Détails',
-                amountLbl: 'Montant', paymentOptLbl: 'Mode de paiement', saveBtn: 'Enregistrer',
-                cancelBtn: 'Annuler', printClientBtn: 'Imprimer', waImageBtn: 'Image WhatsApp',
-                waTextBtn: 'Envoyer texte', sendImageBtn: 'Envoyer image', downloadImageBtn: 'Télécharger', copyTextBtn: 'Copier',
-                snapshotTitle: 'Aperçu WhatsApp', luxuryKicker: 'SP2 • Confirmation Instantanée',
-                optOptional: '-- Optionnel --', payCash: 'Espèces', payBank: 'Virement', payCard: 'Carte', payUnknown: 'Non spécifié',
-                stAll: 'Tout', stInProgress: 'En cours', stCompleted: 'Terminé', stPendingTransfer: 'En attente',
-                stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Devis', stCancelRequest: 'Demande d’annulation',
-                teamUnassigned: 'Non assigné', team1Short: 'Équipe 1', team2Short: 'Équipe 2',
-                team1Full: 'Équipe 1 (SP2 - T1)', team2Full: 'Équipe 2 (SP2 - T2)',
-                statTotalOrders: 'Total Commandes', statActiveOrders: 'En cours', statDoneOrders: 'Terminées', statTotalAmount: 'Total Dépenses',
-                statTotalTeamTasks: 'Équipes Terrain', statTeam1Collected: 'Collecté Éq. 1', statTeam2Collected: 'Collecté Éq. 2',
-                statRecords: 'Dossiers', statTotalSales: 'Total Ventes', statNetProfit: 'Bénéfice Net', statExpRatio: 'Ratio Dépenses',
-                voucherUnit: 'bons', noData: 'Aucune donnée', noExpensesPeriod: 'Aucune dépense sur cette période',
-                printShort: 'Imprimer', imgShort: 'Image', textShort: 'Texte', shareShort: 'Partager', editShort: 'Modifier', deleteShort: 'Supprimer',
-                phoneColon: 'Tél.:', addressColon: 'Adresse:', dateColon: 'Date:', statusColon: 'Statut:', amountColon: 'Montant:',
-                assignmentColon: 'Assignation:', confirmedLbl: 'Confirmé', awaitingConfirmLbl: 'En attente',
-                confirmAssignBtn: 'Confirmer', cancelConfirmBtn: 'Annuler conf.', completeOrderBtn: 'Terminer',
-                transferToLbl: 'Transférer vers', noAssignedOrders: 'Aucune commande assignée',
-                confirmRateLbl: 'Confirmé:', completionRateLbl: 'Réalisé:',
-                ratingWaiting: 'En attente', ratingExcellent: 'Excellent', ratingVeryGood: 'Très bien', ratingAverage: 'Moyen', ratingFollowUp: 'À suivre',
-                orderSavedTitle: 'Commande enregistrée', orderUpdatedTitle: 'Commande mise à jour', orderSavedBanner: 'Données enregistrées',
-                langChangedToast: 'Langue changée en Français', orderDeletedToast: 'Commande supprimée',
-                expSavedToast: 'Dépense enregistrée', expUpdatedToast: 'Dépense mise à jour', expDeletedToast: 'Dépense supprimée',
-                copiedToast: 'Texte copié', excelExportedToast: 'Excel exporté', backupExportedToast: 'Sauvegarde complète exportée',
-                xlsxLoadingToast: 'Chargement Excel...', noExportDataToast: 'Aucune donnée à exporter',
-                noPrintOrdersToast: 'Aucune commande à imprimer', enterInqToast: 'Entrez un INQ valide',
-                enterMaterialToast: 'Entrez le nom du matériel', enterExpReqToast: 'Entrez INQ et au moins un article',
-                loadedForEditToast: 'Bon chargé pour modification', ordersCountTooltip: 'Clients / Commandes:'
-            },
-            de: {
-                dir: 'ltr', langName: 'Deutsch', currency: 'SAR',
-                months: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
-                weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
-                appTitle: 'Abteilung SP2 - Außendienst',
-                brandTitle: 'SP2 Admin', brandSub: 'Außendienst',
-                tabOrders: 'Kunden', tabTeams: 'Teams', tabExpenses: 'Ausgaben', tabAnalytics: 'Stats', tabServices: 'Services', tabSettings: 'Einstellungen',
-                servicesTitle: 'SP2 Leitfaden & Services',
-                servicesSub: 'Sanitär-Serviceleitfaden mit Tipps und schneller Freigabe',
-                shareAllServicesBtn: 'Leitfaden teilen',
-                searchServicesPlaceholder: 'Service suchen...',
-                noServicesMatch: 'Keine passenden Services gefunden',
-                serviceTipToggle: 'Tipp anzeigen',
-                serviceTipHide: 'Tipp ausblenden',
-                serviceUnit: 'Services',
-                newClientBtn: 'Neuer Kunde', editClientTitle: 'Kunde bearbeiten',
-                printReportsTitle: 'Druck & Berichte', printAll: 'Alle drucken',
-                printByMonth: 'Nach Monat', printByDay: 'Nach Tag', prev: 'Zurück', next: 'Weiter',
-                chooseMonth: 'Monat wählen', chooseDay: 'Tag wählen',
-                allMonths: 'Alle Monate', exportExcelBtn: 'Excel Export', clientsArchiveTitle: 'Kundenarchiv',
-                clientUnit: 'Kunden', noOrdersMsg: 'Keine Aufträge vorhanden',
-                searchOrdersPlaceholder: 'Suche nach Kunde, Telefon, Adresse oder INQ...',
-                searchInqPlaceholder: 'Nach INQ suchen...',
-                searchExpPlaceholder: 'Suche nach INQ, Material, Rechnung...',
-                teamsPageTitle: 'SP2 Teams',
-                teamsPageSub: 'INQ-Abschluss, Bestätigung und automatische Bewertung', showAllDays: 'Alle Tage',
-                dailySummaryBtn: 'Tagesübersicht', expensesFormTitle: 'Ausgaben erfassen', reportMonthLbl: 'Monat:',
-                exportCsvBtn: 'CSV Export', dateLbl: 'Datum', paymentLbl: 'Zahlungsart', invoiceLbl: 'Rechnungsnr.',
-                supervisorLbl: 'Vorgesetzter', invoiceItemsTitle: 'Rechnungsposten', materialLbl: 'Material',
-                qtyLbl: 'Menge', unitPriceLbl: 'Einzelpreis', itemTotalLbl: 'Gesamt', addItemBtn: 'Hinzufügen',
-                updateItemBtn: 'Aktualisieren', cancelEditBtn: 'Abbrechen', priceLbl: 'Preis', actionLbl: 'Aktion',
-                itemsCountLbl: 'Positionen', totalQtyLbl: 'Gesamtmenge', voucherTotalLbl: 'Belegsumme',
-                saveAllBtn: 'Alles speichern', saveEditsBtn: 'Änderungen speichern',
-                payShortLbl: 'Zahlung', itemsShortLbl: 'Posten', totalLbl: 'Gesamt', invoiceShortLbl: 'Rechnung',
-                supervisorShortLbl: 'Leiter', actionsLbl: 'Aktionen', noExpensesMsg: 'Keine Ausgaben vorhanden',
-                analyticsTitle: 'SP2 Statistiken', analyticsSub: 'Echtzeit-Analyse von Umsatz und Ausgaben',
-                monthLbl: 'Monat:', allBtn: 'Alle', salesChartTitle: 'Umsatzindex', dailyBtn: 'Täglich',
-                monthlyBtn: 'Monatlich', expensesChartTitle: 'Ausgabenverteilung', expensesChartSub: 'Kreisdiagramm nach Zahlungsart',
-                totalExpensesLbl: 'Gesamtausgaben', salesSubDaily: 'Tägliche Balken verknüpft mit Kunden',
-                salesSubMonthly: 'Monatliche Balken verknüpft mit Kunden',
-                settingsTitle: 'Einstellungen', langCardTitle: 'App-Sprache',
-                backupCardTitle: 'Backup, Import & Export',
-                backupCardSub: 'JSON oder Excel exportieren und Sicherungen sicher importieren',
-                clientsLbl: 'Kunden', expensesLbl: 'Ausgaben', totalRecordsLbl: 'Einträge',
-                exportJsonBtn: '📥 JSON exportieren',
-                exportFullBackupBtn: '📊 Voll-Export (Excel)',
-                importDropTitle: 'Hier klicken oder Datei ablegen',
-                importDropSub: 'Unterstützt JSON & Excel (.xlsx / .csv)',
-                importConfirmTitle: 'Import bestätigen',
-                importMergeBtn: '🔄 Mit aktuellen Daten zusammenführen',
-                importReplaceBtn: '⚠️ Alle aktuellen Daten ersetzen',
-                jsonExportedToast: 'JSON-Backup exportiert',
-                importSuccessToast: 'Daten erfolgreich importiert',
-                importErrorToast: 'Ungültige oder nicht unterstützte Datei',
-                closeBtn: 'Schließen', visitDateLbl: 'Besuchsdatum',
-                statusLbl: 'Status', assignTeamLbl: 'Team zuweisen', clientNameLbl: 'Kundenname',
-                phoneLbl: 'Telefon', addressLbl: 'Adresse', serviceDescLbl: 'Leistung / Details',
-                amountLbl: 'Betrag', paymentOptLbl: 'Zahlungsart', saveBtn: 'Speichern',
-                cancelBtn: 'Abbrechen', printClientBtn: 'Drucken', waImageBtn: 'WhatsApp Bild',
-                waTextBtn: 'Text senden', sendImageBtn: 'Bild senden', downloadImageBtn: 'Herunterladen', copyTextBtn: 'Kopieren',
-                snapshotTitle: 'WhatsApp-Vorschau', luxuryKicker: 'SP2 • Sofortbestätigung',
-                optOptional: '-- Optional --', payCash: 'Bar', payBank: 'Überweisung', payCard: 'Karte', payUnknown: 'Nicht angegeben',
-                stAll: 'Alle', stInProgress: 'In Arbeit', stCompleted: 'Erledigt', stPendingTransfer: 'Warten auf Transfer',
-                stInspection: 'Inspektion', stMaintenance: 'Wartung', stQuote: 'Angebot', stCancelRequest: 'Stornierungsanfrage',
-                teamUnassigned: 'Nicht zugewiesen', team1Short: 'Team 1', team2Short: 'Team 2',
-                team1Full: 'Team 1 (SP2 - T1)', team2Full: 'Team 2 (SP2 - T2)',
-                statTotalOrders: 'Aufträge Gesamt', statActiveOrders: 'In Arbeit', statDoneOrders: 'Erledigt', statTotalAmount: 'Gesamtausgaben',
-                statTotalTeamTasks: 'Außendienst-Teams', statTeam1Collected: 'Team 1 Umsatz', statTeam2Collected: 'Team 2 Umsatz',
-                statRecords: 'Einträge', statTotalSales: 'Gesamtumsatz', statNetProfit: 'Reingewinn', statExpRatio: 'Ausgabenquote',
-                voucherUnit: 'Belege', noData: 'Keine Daten', noExpensesPeriod: 'Keine Ausgaben in diesem Zeitraum',
-                printShort: 'Drucken', imgShort: 'Bild', textShort: 'Text', shareShort: 'Teilen', editShort: 'Bearbeiten', deleteShort: 'Löschen',
-                phoneColon: 'Tel.:', addressColon: 'Adresse:', dateColon: 'Date:', statusColon: 'Status:', amountColon: 'Betrag:',
-                assignmentColon: 'Zuweisung:', confirmedLbl: 'Bestätigt', awaitingConfirmLbl: 'Ausstehend',
-                confirmAssignBtn: 'Bestätigen', cancelConfirmBtn: 'Aufheben', completeOrderBtn: 'Abschließen',
-                transferToLbl: 'Übertragen an', noAssignedOrders: 'Keine zugewiesenen Aufträge',
-                confirmRateLbl: 'Bestätigt:', completionRateLbl: 'Abschluss:',
-                ratingWaiting: 'Wartend', ratingExcellent: 'Ausgezeichnet', ratingVeryGood: 'Sehr gut', ratingAverage: 'Mittel', ratingFollowUp: 'Prüfen',
-                orderSavedTitle: 'Auftrag gespeichert', orderUpdatedTitle: 'Auftrag aktualisiert', orderSavedBanner: 'Kundendaten gespeichert',
-                langChangedToast: 'Sprache zu Deutsch geändert', orderDeletedToast: 'Auftrag gelöscht',
-                expSavedToast: 'Ausgabe gespeichert', expUpdatedToast: 'Ausgabe aktualisiert', expDeletedToast: 'Ausgabe gelöscht',
-                copiedToast: 'Text kopiert', excelExportedToast: 'Excel exportiert', backupExportedToast: 'Vollständiges Backup exportiert',
-                xlsxLoadingToast: 'Excel wird geladen...', noExportDataToast: 'Keine Daten zum Export',
-                noPrintOrdersToast: 'Keine Aufträge zum Drucken', enterInqToast: 'Gültige INQ eingeben',
-                enterMaterialToast: 'Materialname eingeben', enterExpReqToast: 'INQ eingeben und mind. einen Posten hinzufügen',
-                loadedForEditToast: 'Beleg zum Bearbeiten geladen', ordersCountTooltip: 'Kunden / Aufträge:'
             }
         };
 
@@ -1976,11 +1826,7 @@
             return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key);
         }
         function trStatus(val) {
-            const map = {
-                'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted',
-                'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection',
-                'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'طلب الغاء': 'stCancelRequest'
-            };
+            const map = { 'الكل': 'stAll', 'قيد التنفيذ': 'stInProgress', 'مكتمل': 'stCompleted', 'بانتظار التحويل': 'stPendingTransfer', 'معاينة': 'stInspection', 'صيانة': 'stMaintenance', 'طلب عرض سعر': 'stQuote', 'طلب الغاء': 'stCancelRequest' };
             return map[val] ? t(map[val]) : val;
         }
         function trPayment(val) {
@@ -2000,10 +1846,7 @@
             const menu = document.getElementById('langDropdownMenu');
             const open = menu.classList.contains('open');
             closeAllPopovers();
-            if (!open) {
-                menu.classList.add('open');
-                document.getElementById('langDropdownArrow').textContent = '▴';
-            }
+            if (!open) { menu.classList.add('open'); document.getElementById('langDropdownArrow').textContent = '▴'; }
         }
         function selectAppLanguage(lang) { setAppLanguage(lang); closeAllPopovers(); }
 
@@ -2027,40 +1870,19 @@
             });
 
             document.getElementById('currentLangDisplay').textContent = dict.langName;
-            document.querySelectorAll('.lang-option-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
-            });
+            document.querySelectorAll('.lang-option-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-lang') === lang));
 
             const months = dict.months;
-            if (selectedMonthKey) {
-                const [y, m] = selectedMonthKey.split('-');
-                document.getElementById('selectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`;
-            } else {
-                document.getElementById('selectedMonthLabel').textContent = dict.chooseMonth;
-            }
-            if (excelSelectedMonthKey) {
-                const [y, m] = excelSelectedMonthKey.split('-');
-                document.getElementById('excelSelectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`;
-            } else {
-                document.getElementById('excelSelectedMonthLabel').textContent = dict.allMonths;
-            }
-            if (!selectedDayKey) {
-                document.getElementById('selectedDayLabel').textContent = dict.chooseDay;
-            }
+            if (selectedMonthKey) { const [y, m] = selectedMonthKey.split('-'); document.getElementById('selectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`; }
+            else { document.getElementById('selectedMonthLabel').textContent = dict.chooseMonth; }
+            if (excelSelectedMonthKey) { const [y, m] = excelSelectedMonthKey.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${months[Number(m) - 1]} ${y}`; }
+            else { document.getElementById('excelSelectedMonthLabel').textContent = dict.allMonths; }
+            if (!selectedDayKey) document.getElementById('selectedDayLabel').textContent = dict.chooseDay;
 
             document.getElementById('salesChartSub').textContent = salesChartMode === 'daily' ? dict.salesSubDaily : dict.salesSubMonthly;
             updateTodayStrip();
-
-            renderWeekdays();
-            renderStats();
-            renderFilters();
-            renderOrders();
-            renderTeamsPage();
-            renderDraftItems();
-            renderExpenses();
-            renderServicesPage();
+            renderWeekdays(); renderStats(); renderFilters(); renderOrders(); renderTeamsPage(); renderDraftItems(); renderExpenses(); renderServicesPage();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-
             if (!silent) showToast(dict.langChangedToast);
         }
 
@@ -2142,41 +1964,25 @@
                     price: it.price ?? '',
                     total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0)))
                 }));
-                return {
-                    ...e,
-                    id,
-                    booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''),
-                    date: String(e.date || getTodayKey()).slice(0, 10),
-                    paymentMethod: String(e.paymentMethod || '').trim(),
-                    invoiceNumber: String(e.invoiceNumber || '').trim(),
-                    supervisor: String(e.supervisor || '').trim(),
-                    items,
-                    total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
-                    qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0),
-                    createdAt: e.createdAt || new Date().toISOString()
-                };
+                return { ...e, id, booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''), date: String(e.date || getTodayKey()).slice(0, 10), paymentMethod: String(e.paymentMethod || '').trim(), invoiceNumber: String(e.invoiceNumber || '').trim(), supervisor: String(e.supervisor || '').trim(), items, total: roundMoney(items.reduce((s, x) => s + x.total, 0)), qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: e.createdAt || new Date().toISOString() };
             }
             const total = roundMoney(e.total ?? ((Number(e.count) || 0) * (Number(e.price) || 0)));
-            return {
-                ...e,
-                id,
-                booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''),
-                date: String(e.date || getTodayKey()).slice(0, 10),
-                paymentMethod: String(e.paymentMethod || '').trim(),
-                invoiceNumber: String(e.invoiceNumber || '').trim(),
-                supervisor: String(e.supervisor || '').trim(),
-                items: [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total }],
-                total,
-                qty: Number(e.count) || 0,
-                createdAt: e.createdAt || new Date().toISOString()
-            };
+            return { ...e, id, booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''), date: String(e.date || getTodayKey()).slice(0, 10), paymentMethod: String(e.paymentMethod || '').trim(), invoiceNumber: String(e.invoiceNumber || '').trim(), supervisor: String(e.supervisor || '').trim(), items: [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total }], total, qty: Number(e.count) || 0, createdAt: e.createdAt || new Date().toISOString() };
         }
 
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p.map(normalizeOrderRecord).filter(Boolean) : []; } catch (e) { orders = []; } }
-        function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); }
+        function saveOrders(skipCloud = false) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            updateBackupCounts();
+            if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
+        }
         function loadTeams() {}
         function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord).filter(Boolean) : []; } catch (e) { expenses = []; } }
-        function saveExpenses() { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts(); }
+        function saveExpenses(skipCloud = false) {
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+            updateBackupCounts();
+            if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
+        }
 
         function updateBackupCounts() {
             const c = document.getElementById('backupClientsCount');
@@ -2187,75 +1993,49 @@
             if (tot) tot.textContent = orders.length + expenses.length;
         }
 
-        // ====== تصدير واستيراد JSON / Excel الذكي ======
+        function applyCloudData(cloudOrders, cloudExpenses) {
+            if (Array.isArray(cloudOrders)) orders = cloudOrders.map(normalizeOrderRecord).filter(Boolean);
+            if (Array.isArray(cloudExpenses)) expenses = cloudExpenses.map(normalizeExpenseRecord).filter(Boolean);
+            saveOrders(true);
+            saveExpenses(true);
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            renderExpenses();
+            updateBackupCounts();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+        }
+
         function exportFullAppBackupJson() {
-            const payload = {
-                app: 'SP2_Field_Operations',
-                version: '2.0',
-                exportedAt: new Date().toISOString(),
-                language: currentLang,
-                orders,
-                expenses
-            };
-            const jsonStr = JSON.stringify(payload, null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `SP2_Full_Backup_${getTodayKey()}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
+            const payload = { app: 'SP2_Field_Operations', version: '2.0', exportedAt: new Date().toISOString(), language: currentLang, orders, expenses };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1500);
             showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
         }
 
-        function handleImportDragOver(e) {
-            e.preventDefault();
-            document.getElementById('importDropZone')?.classList.add('dragover');
-        }
-        function handleImportDragLeave(e) {
-            e.preventDefault();
-            document.getElementById('importDropZone')?.classList.remove('dragover');
-        }
-        function handleImportDrop(e) {
-            e.preventDefault();
-            document.getElementById('importDropZone')?.classList.remove('dragover');
-            const file = e.dataTransfer?.files?.[0];
-            if (file) processImportFile(file);
-        }
-        function handleImportFileSelect(e) {
-            const file = e.target.files?.[0];
-            if (file) processImportFile(file);
-            e.target.value = '';
-        }
+        function handleImportDragOver(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.add('dragover'); }
+        function handleImportDragLeave(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.remove('dragover'); }
+        function handleImportDrop(e) { e.preventDefault(); document.getElementById('importDropZone')?.classList.remove('dragover'); const file = e.dataTransfer?.files?.[0]; if (file) processImportFile(file); }
+        function handleImportFileSelect(e) { const file = e.target.files?.[0]; if (file) processImportFile(file); e.target.value = ''; }
 
         function processImportFile(file) {
             const name = (file.name || '').toLowerCase();
             const reader = new FileReader();
-
             if (name.endsWith('.json') || file.type === 'application/json') {
                 reader.onload = () => {
                     try {
                         const raw = JSON.parse(String(reader.result || '{}'));
-                        let parsedOrders = [];
-                        let parsedExpenses = [];
-
-                        if (Array.isArray(raw)) {
-                            parsedOrders = raw.map(normalizeOrderRecord).filter(Boolean);
-                        } else if (raw && typeof raw === 'object') {
+                        let parsedOrders = [], parsedExpenses = [];
+                        if (Array.isArray(raw)) parsedOrders = raw.map(normalizeOrderRecord).filter(Boolean);
+                        else if (raw && typeof raw === 'object') {
                             if (Array.isArray(raw.orders)) parsedOrders = raw.orders.map(normalizeOrderRecord).filter(Boolean);
                             if (Array.isArray(raw.expenses)) parsedExpenses = raw.expenses.map(normalizeExpenseRecord).filter(Boolean);
                         }
-
-                        if (!parsedOrders.length && !parsedExpenses.length) {
-                            showToast(t('importErrorToast'));
-                            return;
-                        }
+                        if (!parsedOrders.length && !parsedExpenses.length) { showToast(t('importErrorToast')); return; }
                         openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'JSON' });
-                    } catch (err) {
-                        showToast(t('importErrorToast'));
-                    }
+                    } catch (err) { showToast(t('importErrorToast')); }
                 };
                 reader.readAsText(file, 'utf-8');
             } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
@@ -2264,302 +2044,114 @@
                     try {
                         const data = new Uint8Array(ev.target.result);
                         const wb = XLSX.read(data, { type: 'array' });
-                        let parsedOrders = [];
-                        let parsedExpenses = [];
-
+                        let parsedOrders = [], parsedExpenses = [];
                         const ordersSheetName = wb.SheetNames.find(n => n.includes('عملاء') || n.toLowerCase().includes('client') || n.toLowerCase().includes('order')) || wb.SheetNames[0];
                         if (ordersSheetName && wb.Sheets[ordersSheetName]) {
                             const rows = XLSX.utils.sheet_to_json(wb.Sheets[ordersSheetName], { defval: '' });
-                            parsedOrders = rows
-                                .filter(r => r['INQ'] || r['العميل'] || r['Client'])
-                                .map(r => normalizeOrderRecord({
-                                    inquiry: r['INQ'] || r['inq'] || '',
-                                    client: r['العميل'] || r['Client'] || '',
-                                    phone: r['الجوال'] || r['Phone'] || '',
-                                    address: r['العنوان'] || r['Address'] || '',
-                                    date: r['تاريخ الزيارة'] || r['التاريخ'] || r['Date'] || getTodayKey(),
-                                    status: r['الحالة'] || r['Status'] || 'قيد التنفيذ',
-                                    assignedTeam: String(r['الفريق'] || '').includes('2') ? 'team2' : (String(r['الفريق'] || '').includes('1') ? 'team1' : ''),
-                                    description: r['الخدمة / التفاصيل'] || r['التفاصيل'] || r['Description'] || '',
-                                    paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''),
-                                    amount: r['المبلغ (ر.س)'] || r['المبلغ'] || r['Amount'] || 0
-                                }))
-                                .filter(Boolean);
+                            parsedOrders = rows.filter(r => r['INQ'] || r['العميل'] || r['Client']).map(r => normalizeOrderRecord({ inquiry: r['INQ'] || r['inq'] || '', client: r['العميل'] || r['Client'] || '', phone: r['الجوال'] || r['Phone'] || '', address: r['العنوان'] || r['Address'] || '', date: r['تاريخ الزيارة'] || r['التاريخ'] || r['Date'] || getTodayKey(), status: r['الحالة'] || r['Status'] || 'قيد التنفيذ', assignedTeam: String(r['الفريق'] || '').includes('2') ? 'team2' : (String(r['الفريق'] || '').includes('1') ? 'team1' : ''), description: r['الخدمة / التفاصيل'] || r['التفاصيل'] || r['Description'] || '', paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''), amount: r['المبلغ (ر.س)'] || r['المبلغ'] || r['Amount'] || 0 })).filter(Boolean);
                         }
-
                         const expSheetName = wb.SheetNames.find(n => n.includes('مصروف') || n.toLowerCase().includes('exp'));
                         if (expSheetName && wb.Sheets[expSheetName]) {
                             const rows = XLSX.utils.sheet_to_json(wb.Sheets[expSheetName], { defval: '' });
-                            parsedExpenses = rows
-                                .filter(r => r['INQ'] || r['المواد'] || r['البنود'])
-                                .map(r => normalizeExpenseRecord({
-                                    date: r['التاريخ'] || r['Date'] || getTodayKey(),
-                                    booking: r['INQ'] || '',
-                                    paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''),
-                                    material: r['البنود'] || r['المواد المستخدمة'] || 'مصروف',
-                                    count: r['الكميات'] || 1,
-                                    total: r['الإجمالي (ر.س)'] || r['الإجمالي'] || 0,
-                                    invoiceNumber: r['رقم الفاتورة'] === '—' ? '' : (r['رقم الفاتورة'] || ''),
-                                    supervisor: r['المشرف'] === '—' ? '' : (r['المشرف'] || '')
-                                }))
-                                .filter(Boolean);
+                            parsedExpenses = rows.filter(r => r['INQ'] || r['المواد'] || r['البنود']).map(r => normalizeExpenseRecord({ date: r['التاريخ'] || r['Date'] || getTodayKey(), booking: r['INQ'] || '', paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''), material: r['البنود'] || r['المواد المستخدمة'] || 'مصروف', count: r['الكميات'] || 1, total: r['الإجمالي (ر.س)'] || r['الإجمالي'] || 0, invoiceNumber: r['رقم الفاتورة'] === '—' ? '' : (r['رقم الفاتورة'] || ''), supervisor: r['المشرف'] === '—' ? '' : (r['المشرف'] || '') })).filter(Boolean);
                         }
-
-                        if (!parsedOrders.length && !parsedExpenses.length) {
-                            showToast(t('importErrorToast'));
-                            return;
-                        }
+                        if (!parsedOrders.length && !parsedExpenses.length) { showToast(t('importErrorToast')); return; }
                         openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'Excel' });
-                    } catch (err) {
-                        showToast(t('importErrorToast'));
-                    }
+                    } catch (err) { showToast(t('importErrorToast')); }
                 };
                 reader.readAsArrayBuffer(file);
-            } else {
-                showToast(t('importErrorToast'));
-            }
+            } else { showToast(t('importErrorToast')); }
         }
 
         function openImportConfirmModal(data) {
             pendingImportData = data;
-            document.getElementById('importPreviewContent').innerHTML = `
-                <div class="import-preview-box">
-                    <div style="font-weight:900;color:var(--primary-hover);margin-bottom:8px;">📄 ${escapeHtml(data.fileName)} (${data.type})</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                        <div class="backup-stat-item">
-                            <div class="backup-stat-num">${data.orders.length}</div>
-                            <div class="backup-stat-lbl">${t('clientsLbl')}</div>
-                        </div>
-                        <div class="backup-stat-item">
-                            <div class="backup-stat-num">${data.expenses.length}</div>
-                            <div class="backup-stat-lbl">${t('expensesLbl')}</div>
-                        </div>
-                    </div>
-                </div>
-            `;
+            document.getElementById('importPreviewContent').innerHTML = `<div class="import-preview-box"><div style="font-weight:900;color:var(--primary-hover);margin-bottom:8px;">📄 ${escapeHtml(data.fileName)} (${data.type})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="backup-stat-item"><div class="backup-stat-num">${data.orders.length}</div><div class="backup-stat-lbl">${t('clientsLbl')}</div></div><div class="backup-stat-item"><div class="backup-stat-num">${data.expenses.length}</div><div class="backup-stat-lbl">${t('expensesLbl')}</div></div></div></div>`;
             document.getElementById('importConfirmModal').classList.add('open');
         }
-        function closeImportModal() {
-            pendingImportData = null;
-            document.getElementById('importConfirmModal').classList.remove('open');
-        }
+        function closeImportModal() { pendingImportData = null; document.getElementById('importConfirmModal').classList.remove('open'); }
         function applyPendingImport(mode) {
             if (!pendingImportData) return;
             const { orders: impOrders, expenses: impExpenses } = pendingImportData;
-
-            if (mode === 'replace') {
-                orders = impOrders;
-                expenses = impExpenses;
-            } else {
+            if (mode === 'replace') { orders = impOrders; expenses = impExpenses; }
+            else {
                 const orderMap = new Map(orders.map(o => [o.id, o]));
-                impOrders.forEach(o => {
-                    const byInq = Array.from(orderMap.values()).find(x => x.inquiry === o.inquiry && x.date === o.date);
-                    if (byInq) orderMap.set(byInq.id, { ...byInq, ...o, id: byInq.id });
-                    else orderMap.set(o.id, o);
-                });
+                impOrders.forEach(o => { const byInq = Array.from(orderMap.values()).find(x => x.inquiry === o.inquiry && x.date === o.date); if (byInq) orderMap.set(byInq.id, { ...byInq, ...o, id: byInq.id }); else orderMap.set(o.id, o); });
                 orders = Array.from(orderMap.values());
-
                 const expMap = new Map(expenses.map(e => [e.id, e]));
-                impExpenses.forEach(e => {
-                    if (!expMap.has(e.id)) expMap.set(e.id, e);
-                    else expMap.set(e.id, { ...expMap.get(e.id), ...e });
-                });
+                impExpenses.forEach(e => { if (!expMap.has(e.id)) expMap.set(e.id, e); else expMap.set(e.id, { ...expMap.get(e.id), ...e }); });
                 expenses = Array.from(expMap.values());
             }
-
-            saveOrders();
+            saveOrders(true);
             saveExpenses();
-            renderStats();
-            renderOrders();
-            renderTeamsPage();
-            renderExpenses();
-            updateBackupCounts();
+            renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-
             closeImportModal();
-            showLuxuryBanner({
-                icon: '✓',
-                title: t('importSuccessToast'),
-                sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}`
-            });
+            showLuxuryBanner({ icon: '✓', title: t('importSuccessToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
         }
 
         function renderGalleryMarquee() {
             const track = document.getElementById('galleryTrack');
             if (!track) return;
             const buildCards = () => GALLERY_SLIDES.map(slide => {
-                if (slide.img) {
-                    return `<div class="gallery-card">
-                        <img src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.label)}" loading="lazy">
-                        <div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div>
-                    </div>`;
-                }
-                if (slide.svg) {
-                    return `<div class="gallery-card" style="background:${slide.bg};">
-                        ${slide.svg}
-                        <div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div>
-                    </div>`;
-                }
-                return `<div class="gallery-card" style="background:${slide.bg};">
-                    <div class="gallery-card-fallback">
-                        <span class="g-icon">${slide.icon}</span>
-                        <span class="g-lbl">${escapeHtml(slide.label)}</span>
-                    </div>
-                </div>`;
+                if (slide.img) return `<div class="gallery-card"><img src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.label)}" loading="lazy"><div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div></div>`;
+                if (slide.svg) return `<div class="gallery-card" style="background:${slide.bg};">${slide.svg}<div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div></div>`;
+                return `<div class="gallery-card" style="background:${slide.bg};"><div class="gallery-card-fallback"><span class="g-icon">${slide.icon}</span><span class="g-lbl">${escapeHtml(slide.label)}</span></div></div>`;
             }).join('');
             track.innerHTML = buildCards() + buildCards();
         }
 
         function renderServicesPage() {
-            const grid = document.getElementById('servicesGrid');
-            const empty = document.getElementById('servicesEmptyState');
-            const badge = document.getElementById('servicesCountBadge');
+            const grid = document.getElementById('servicesGrid'), empty = document.getElementById('servicesEmptyState'), badge = document.getElementById('servicesCountBadge');
             if (!grid || !empty || !badge) return;
-
             const q = (document.getElementById('servicesSearchInput')?.value || '').trim().toLowerCase();
             const list = SP2_SERVICES.filter(s => !q || `${s.title} ${s.desc} ${s.tip}`.toLowerCase().includes(q));
             badge.textContent = `${list.length} ${t('serviceUnit')}`;
-
-            if (!list.length) {
-                grid.innerHTML = '';
-                empty.style.display = 'block';
-                return;
-            }
+            if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            grid.innerHTML = list.map(s => `
-                <article class="service-guide-card" id="${s.id}">
-                    <div class="service-guide-top" onclick="toggleServiceTip('${s.id}')">
-                        <div class="service-guide-icon">${s.icon}</div>
-                        <div class="service-guide-body">
-                            <h3 class="service-guide-title">
-                                <span>${escapeHtml(s.title)}</span>
-                                <span style="font-size:13px;color:var(--text-muted);">▾</span>
-                            </h3>
-                            <p class="service-guide-desc">${escapeHtml(s.desc)}</p>
-                        </div>
-                    </div>
-                    <div class="service-guide-tip">${escapeHtml(s.tip)}</div>
-                    <div class="service-guide-actions">
-                        <span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                            <button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button>
-                            <button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('shareShort')}</button>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
+            grid.innerHTML = list.map(s => `<article class="service-guide-card" id="${s.id}"><div class="service-guide-top" onclick="toggleServiceTip('${s.id}')"><div class="service-guide-icon">${s.icon}</div><div class="service-guide-body"><h3 class="service-guide-title"><span>${escapeHtml(s.title)}</span><span style="font-size:13px;color:var(--text-muted);">▾</span></h3><p class="service-guide-desc">${escapeHtml(s.desc)}</p></div></div><div class="service-guide-tip">${escapeHtml(s.tip)}</div><div class="service-guide-actions"><span class="service-expand-hint" id="${s.id}-hint">${t('serviceTipToggle')}</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn-soft btn-sm" onclick="copyServiceText('${s.id}')">${t('copyTextBtn')}</button><button type="button" class="btn-primary btn-sm" onclick="shareServiceWhatsApp('${s.id}')">${t('shareShort')}</button></div></div></article>`).join('');
         }
-        function toggleServiceTip(id) {
-            const card = document.getElementById(id);
-            const hint = document.getElementById(`${id}-hint`);
-            if (!card) return;
-            const isOpen = card.classList.toggle('open');
-            if (hint) hint.textContent = isOpen ? t('serviceTipHide') : t('serviceTipToggle');
-        }
-        async function copyServiceText(id) {
-            const s = SP2_SERVICES.find(x => x.id === id);
-            if (!s) return;
-            const txt = `ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.title}\n${s.desc}\n${s.tip}`;
-            try { await navigator.clipboard.writeText(txt); showToast(t('copiedToast')); } catch (e) {}
-        }
-        function shareServiceWhatsApp(id) {
-            const s = SP2_SERVICES.find(x => x.id === id);
-            if (!s) return;
-            sendWhatsAppTextOnly(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`);
-        }
-        function shareAllServicesWhatsApp() {
-            const lines = SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`);
-            sendWhatsAppTextOnly(`ارشادات وخدمات  TECHNICAL-24  ---Sp2🇸🇦\n\n${lines.join('\n\n')}`);
-        }
+        function toggleServiceTip(id) { const card = document.getElementById(id), hint = document.getElementById(`${id}-hint`); if (!card) return; const isOpen = card.classList.toggle('open'); if (hint) hint.textContent = isOpen ? t('serviceTipHide') : t('serviceTipToggle'); }
+        async function copyServiceText(id) { const s = SP2_SERVICES.find(x => x.id === id); if (!s) return; try { await navigator.clipboard.writeText(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.title}\n${s.desc}\n${s.tip}`); showToast(t('copiedToast')); } catch (e) {} }
+        function shareServiceWhatsApp(id) { const s = SP2_SERVICES.find(x => x.id === id); if (!s) return; sendWhatsAppTextOnly(`ارشادات وخدمات TECHNICAL-24 ---Sp2🇸🇦\n\n${s.icon} ${s.title}\n${s.desc}\n\n${s.tip}`); }
+        function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(`ارشادات وخدمات  TECHNICAL-24  ---Sp2🇸🇦\n\n${SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')}`); }
 
         function exportFullAppBackupExcel() {
             if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
             const wb = XLSX.utils.book_new();
-
             const ordersAoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
             let ordersTotal = 0;
-            orders.forEach((o, i) => {
-                const amt = roundMoney(o.amount);
-                ordersTotal = roundMoney(ordersTotal + amt);
-                ordersAoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]);
-            });
+            orders.forEach((o, i) => { const amt = roundMoney(o.amount); ordersTotal = roundMoney(ordersTotal + amt); ordersAoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
             ordersAoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', ordersTotal]);
-            const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa);
-            wsOrders['!views'] = [{ rightToLeft: true }];
-            wsOrders['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 26 }, { wch: 14 }, { wch: 16 }, { wch: 12 }, { wch: 30 }, { wch: 14 }, { wch: 14 }];
-            XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
-
+            const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa); wsOrders['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsOrders, 'العملاء');
             const expAoa = [['#', 'التاريخ', 'INQ', 'طريقة الدفع', 'البنود', 'الكميات', 'الإجمالي (ر.س)', 'رقم الفاتورة', 'المشرف']];
             let expTotal = 0;
-            expenses.forEach((e, i) => {
-                const tot = roundMoney(e.total);
-                expTotal = roundMoney(expTotal + tot);
-                expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, tot, e.invoiceNumber || '—', e.supervisor || '—']);
-            });
+            expenses.forEach((e, i) => { const tot = roundMoney(e.total); expTotal = roundMoney(expTotal + tot); expAoa.push([i + 1, e.date || '', String(e.booking || ''), e.paymentMethod || '—', (e.items || []).map(it => it.name).join('، '), Number(e.qty) || 0, tot, e.invoiceNumber || '—', e.supervisor || '—']); });
             expAoa.push(['', '', '', '', '', 'الإجمالي', expTotal, '', '']);
-            const wsExp = XLSX.utils.aoa_to_sheet(expAoa);
-            wsExp['!views'] = [{ rightToLeft: true }];
-            wsExp['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 14 }, { wch: 15 }, { wch: 32 }, { wch: 10 }, { wch: 15 }, { wch: 16 }, { wch: 18 }];
-            XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
-
-            const sumAoa = [
-                ['البند', 'القيمة'],
-                ['إجمالي عدد العملاء', orders.length],
-                ['إجمالي المبيعات (ر.س)', ordersTotal],
-                ['إجمالي عدد سندات المصروفات', expenses.length],
-                ['إجمالي المصروفات (ر.س)', expTotal],
-                ['صافي الربح (ر.س)', roundMoney(ordersTotal - expTotal)],
-                ['تاريخ النسخة الاحتياطية', getTodayKey()]
-            ];
-            const wsSum = XLSX.utils.aoa_to_sheet(sumAoa);
-            wsSum['!views'] = [{ rightToLeft: true }];
-            wsSum['!cols'] = [{ wch: 28 }, { wch: 20 }];
-            XLSX.utils.book_append_sheet(wb, wsSum, 'الملخص');
-
+            const wsExp = XLSX.utils.aoa_to_sheet(expAoa); wsExp['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsExp, 'المصروفات');
+            const wsSum = XLSX.utils.aoa_to_sheet([['البند', 'القيمة'], ['إجمالي عدد العملاء', orders.length], ['إجمالي المبيعات (ر.س)', ordersTotal], ['إجمالي عدد سندات المصروفات', expenses.length], ['إجمالي المصروفات (ر.س)', expTotal], ['صافي الربح (ر.س)', roundMoney(ordersTotal - expTotal)], ['تاريخ النسخة الاحتياطية', getTodayKey()]]);
+            wsSum['!views'] = [{ rightToLeft: true }]; XLSX.utils.book_append_sheet(wb, wsSum, 'الملخص');
             XLSX.writeFile(wb, `SP2_Full_Backup_${getTodayKey()}.xlsx`);
             showToast(t('backupExportedToast'));
         }
 
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg; el.classList.add('show');
-            clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2600);
-        }
-
+        function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2600); }
         function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) {
             const b = document.getElementById('luxBanner');
-            document.getElementById('luxBannerIcon').textContent = icon;
-            document.getElementById('luxBannerTitle').textContent = title;
-            document.getElementById('luxBannerSub').textContent = sub;
-            b.classList.add('show');
-            clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800);
+            document.getElementById('luxBannerIcon').textContent = icon; document.getElementById('luxBannerTitle').textContent = title; document.getElementById('luxBannerSub').textContent = sub;
+            b.classList.add('show'); clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800);
         }
 
         function initArchiveMotion() {
-            const sec = document.getElementById('clientsArchiveSection');
-            if (!sec) return;
-            if ('IntersectionObserver' in window) {
-                const obs = new IntersectionObserver((entries) => {
-                    entries.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } });
-                }, { threshold: 0.08 });
-                obs.observe(sec);
-            } else {
-                sec.classList.add('is-visible');
-            }
+            const sec = document.getElementById('clientsArchiveSection'); if (!sec) return;
+            if ('IntersectionObserver' in window) { const obs = new IntersectionObserver((entries) => { entries.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-visible'); obs.disconnect(); } }); }, { threshold: 0.08 }); obs.observe(sec); }
+            else sec.classList.add('is-visible');
             setTimeout(() => sec.classList.add('is-visible'), 250);
         }
 
         function switchPage(page) {
-            document.getElementById('ordersPage').style.display = page === 'orders' ? 'block' : 'none';
-            document.getElementById('teamsPage').style.display = page === 'teams' ? 'block' : 'none';
-            document.getElementById('expensesPage').style.display = page === 'expenses' ? 'block' : 'none';
-            document.getElementById('analyticsPage').style.display = page === 'analytics' ? 'block' : 'none';
-            document.getElementById('servicesPage').style.display = page === 'services' ? 'block' : 'none';
-            document.getElementById('settingsPage').style.display = page === 'settings' ? 'block' : 'none';
-
+            ['orders', 'teams', 'expenses', 'analytics', 'services', 'settings'].forEach(p => { document.getElementById(p + 'Page').style.display = page === p ? 'block' : 'none'; });
             const bmap = { orders: 'bnavOrders', teams: 'bnavTeams', expenses: 'bnavExpenses', analytics: 'bnavAnalytics', services: 'bnavServices', settings: 'bnavSettings' };
             Object.entries(bmap).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === page));
-
             if (page === 'orders') initArchiveMotion();
             if (page === 'teams') renderTeamsPage();
             if (page === 'expenses') renderExpenses();
@@ -2569,42 +2161,18 @@
         }
 
         function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
-        function handleDigitsPaste(e) {
-            e.preventDefault();
-            const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
-            const el = e.target, s = el.selectionStart || 0, end = el.selectionEnd || 0;
-            el.value = el.value.slice(0, s) + txt + el.value.slice(end);
-        }
-
-        function closeAllPopovers() {
-            ['monthPopover', 'dayPopover', 'visitPopover', 'excelMonthPopover', 'langDropdownMenu'].forEach(id => document.getElementById(id)?.classList.remove('open'));
-            const arrow = document.getElementById('langDropdownArrow');
-            if (arrow) arrow.textContent = '▾';
-        }
+        function handleDigitsPaste(e) { e.preventDefault(); const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, ''); const el = e.target, s = el.selectionStart || 0, end = el.selectionEnd || 0; el.value = el.value.slice(0, s) + txt + el.value.slice(end); }
+        function closeAllPopovers() { ['monthPopover', 'dayPopover', 'visitPopover', 'excelMonthPopover', 'langDropdownMenu'].forEach(id => document.getElementById(id)?.classList.remove('open')); const arrow = document.getElementById('langDropdownArrow'); if (arrow) arrow.textContent = '▾'; }
         document.addEventListener('click', closeAllPopovers);
 
         function toggleMonthPopover(e) { e.stopPropagation(); const p = document.getElementById('monthPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderMonthCalendar(); p.classList.add('open'); } }
         function shiftMonthYear(d) { monthCalYear += d; renderMonthCalendar(); }
-        function renderMonthCalendar() {
-            document.getElementById('monthCalYear').textContent = String(monthCalYear);
-            const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
-            document.getElementById('monthGrid').innerHTML = t('months').map((n, i) => {
-                const k = `${monthCalYear}-${pad2(i + 1)}`;
-                return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${selectedMonthKey === k ? 'selected' : ''}" onclick="selectMonth('${k}')">${n}</button>`;
-            }).join('');
-        }
+        function renderMonthCalendar() { document.getElementById('monthCalYear').textContent = String(monthCalYear); const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean)); document.getElementById('monthGrid').innerHTML = t('months').map((n, i) => { const k = `${monthCalYear}-${pad2(i + 1)}`; return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${selectedMonthKey === k ? 'selected' : ''}" onclick="selectMonth('${k}')">${n}</button>`; }).join(''); }
         function selectMonth(k) { selectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('selectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
 
         function toggleExcelMonthPopover(e) { e.stopPropagation(); const p = document.getElementById('excelMonthPopover'); const open = p.classList.contains('open'); closeAllPopovers(); if (!open) { renderExcelMonthCalendar(); p.classList.add('open'); } }
         function shiftExcelMonthYear(d) { excelMonthCalYear += d; renderExcelMonthCalendar(); }
-        function renderExcelMonthCalendar() {
-            document.getElementById('excelMonthCalYear').textContent = String(excelMonthCalYear);
-            const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean));
-            document.getElementById('excelMonthGrid').innerHTML = t('months').map((n, i) => {
-                const k = `${excelMonthCalYear}-${pad2(i + 1)}`;
-                return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${excelSelectedMonthKey === k ? 'selected' : ''}" onclick="selectExcelMonth('${k}')">${n}</button>`;
-            }).join('');
-        }
+        function renderExcelMonthCalendar() { document.getElementById('excelMonthCalYear').textContent = String(excelMonthCalYear); const set = new Set(orders.map(o => (o.date || '').slice(0, 7)).filter(Boolean)); document.getElementById('excelMonthGrid').innerHTML = t('months').map((n, i) => { const k = `${excelMonthCalYear}-${pad2(i + 1)}`; return `<button type="button" class="month-btn ${set.has(k) ? 'has-records' : ''} ${excelSelectedMonthKey === k ? 'selected' : ''}" onclick="selectExcelMonth('${k}')">${n}</button>`; }).join(''); }
         function selectExcelMonth(k) { excelSelectedMonthKey = k; const [y, m] = k.split('-'); document.getElementById('excelSelectedMonthLabel').textContent = `${t('months')[Number(m) - 1]} ${y}`; closeAllPopovers(); }
         function clearExcelMonthFilter() { excelSelectedMonthKey = ''; document.getElementById('excelSelectedMonthLabel').textContent = t('allMonths'); }
 
@@ -2616,10 +2184,7 @@
             const first = new Date(dayCalYear, dayCalMonth, 1).getDay(), days = new Date(dayCalYear, dayCalMonth + 1, 0).getDate(), prev = new Date(dayCalYear, dayCalMonth, 0).getDate();
             const cells = [];
             for (let i = first - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${prev - i}</button>`);
-            for (let d = 1; d <= days; d++) {
-                const k = `${dayCalYear}-${pad2(dayCalMonth + 1)}-${pad2(d)}`;
-                cells.push(`<button type="button" class="day-btn ${set.has(k) ? 'has-records' : ''} ${selectedDayKey === k ? 'selected' : ''}" onclick="selectPrintDay('${k}')">${d}</button>`);
-            }
+            for (let d = 1; d <= days; d++) { const k = `${dayCalYear}-${pad2(dayCalMonth + 1)}-${pad2(d)}`; cells.push(`<button type="button" class="day-btn ${set.has(k) ? 'has-records' : ''} ${selectedDayKey === k ? 'selected' : ''}" onclick="selectPrintDay('${k}')">${d}</button>`); }
             document.getElementById('dayGrid').innerHTML = cells.join('');
         }
         function selectPrintDay(k) { selectedDayKey = k; document.getElementById('selectedDayLabel').textContent = k; closeAllPopovers(); }
@@ -2632,311 +2197,83 @@
             const first = new Date(visitCalYear, visitCalMonth, 1).getDay(), days = new Date(visitCalYear, visitCalMonth + 1, 0).getDate(), prev = new Date(visitCalYear, visitCalMonth, 0).getDate();
             const cells = [];
             for (let i = first - 1; i >= 0; i--) cells.push(`<button type="button" class="day-btn muted" disabled>${prev - i}</button>`);
-            for (let d = 1; d <= days; d++) {
-                const k = `${visitCalYear}-${pad2(visitCalMonth + 1)}-${pad2(d)}`;
-                cells.push(`<button type="button" class="day-btn ${sel === k ? 'selected' : ''}" onclick="selectVisitDate('${k}')">${d}</button>`);
-            }
+            for (let d = 1; d <= days; d++) { const k = `${visitCalYear}-${pad2(visitCalMonth + 1)}-${pad2(d)}`; cells.push(`<button type="button" class="day-btn ${sel === k ? 'selected' : ''}" onclick="selectVisitDate('${k}')">${d}</button>`); }
             document.getElementById('visitGrid').innerHTML = cells.join('');
         }
         function selectVisitDate(k) { document.getElementById('dateInput').value = k; document.getElementById('visitDateDisplay').textContent = k; closeAllPopovers(); }
 
         function renderStats() {
-            const total = orders.length;
-            const active = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length;
-            const done = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length;
-            const expSum = roundMoney(expenses.reduce((a, e) => a + (Number(e.total) || 0), 0));
-            const cur = t('currency');
+            const total = orders.length, active = orders.filter(o => o.status === 'قيد التنفيذ' || o.status === 'معاينة').length, done = orders.filter(o => o.status === 'مكتمل' || o.status === 'بانتظار التحويل').length, expSum = roundMoney(expenses.reduce((a, e) => a + (Number(e.total) || 0), 0)), cur = t('currency');
             document.getElementById('statsGrid').innerHTML = `
                 <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalOrders')}</div><span class="stat-icon">📋</span></div><div class="stat-value">${total}</div><div class="stat-sub">${t('clientsArchiveTitle')}</div></div>
                 <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statActiveOrders')}</div><span class="stat-icon">⏱</span></div><div class="stat-value">${active}</div><div class="stat-sub">${t('stInProgress')}</div></div>
                 <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statDoneOrders')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${done}</div><div class="stat-sub">${t('stCompleted')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalAmount')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(expSum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>
-            `;
+                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalAmount')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(expSum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>`;
         }
-
-        function renderFilters() {
-            document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${trStatus(f)}</button>`).join('');
-        }
+        function renderFilters() { document.getElementById('filterChips').innerHTML = FILTERS.map(f => `<button type="button" class="${f === activeFilter ? 'chip active' : 'chip'}" onclick="setFilter('${f}')">${trStatus(f)}</button>`).join(''); }
         function setFilter(f) { activeFilter = f; renderFilters(); renderOrders(); }
-
         function getFilteredOrders() {
             const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
             return orders.filter(o => (activeFilter === 'الكل' || o.status === activeFilter) && (!q || [o.inquiry, o.client, o.phone, o.address, o.description, o.paymentMethod, getTeamLabel(o.assignedTeam)].join(' ').toLowerCase().includes(q)));
         }
-
-        function getExcelOrdersList() {
-            const base = getFilteredOrders();
-            if (!excelSelectedMonthKey) return base;
-            return base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey));
-        }
-
+        function getExcelOrdersList() { const base = getFilteredOrders(); return excelSelectedMonthKey ? base.filter(o => (o.date || '').startsWith(excelSelectedMonthKey)) : base; }
         function exportOrdersExcelXlsx() {
-            const rows = getExcelOrdersList();
-            if (!rows.length) { showToast(t('noExportDataToast')); return; }
-            const suffix = excelSelectedMonthKey || 'All';
+            const rows = getExcelOrdersList(); if (!rows.length) { showToast(t('noExportDataToast')); return; }
             if (typeof XLSX !== 'undefined') {
                 const aoa = [['#', 'INQ', 'العميل', 'الجوال', 'العنوان', 'تاريخ الزيارة', 'الحالة', 'الفريق', 'الخدمة / التفاصيل', 'طريقة الدفع', 'المبلغ (ر.س)']];
                 let total = 0;
-                rows.forEach((o, i) => {
-                    const amt = roundMoney(o.amount);
-                    total = roundMoney(total + amt);
-                    aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]);
-                });
+                rows.forEach((o, i) => { const amt = roundMoney(o.amount); total = roundMoney(total + amt); aoa.push([i + 1, String(o.inquiry || ''), o.client || '', String(o.phone || ''), o.address || '', o.date || '', o.status || '', getTeamLabel(o.assignedTeam), o.description || '', o.paymentMethod || '—', amt]); });
                 aoa.push(['', '', '', '', '', '', '', '', '', 'الإجمالي', total]);
-                const wb = XLSX.utils.book_new();
-                const ws = XLSX.utils.aoa_to_sheet(aoa);
-                ws['!views'] = [{ rightToLeft: true }];
-                ws['!cols'] = [{ wch: 6 }, { wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 28 }, { wch: 15 }, { wch: 16 }, { wch: 14 }, { wch: 34 }, { wch: 15 }, { wch: 15 }];
-                XLSX.utils.book_append_sheet(wb, ws, 'العملاء');
-                XLSX.writeFile(wb, `SP2_Clients_${suffix}.xlsx`);
-                showToast(t('excelExportedToast'));
+                const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet(aoa); ws['!views'] = [{ rightToLeft: true }];
+                XLSX.utils.book_append_sheet(wb, ws, 'العملاء'); XLSX.writeFile(wb, `SP2_Clients_${excelSelectedMonthKey || 'All'}.xlsx`); showToast(t('excelExportedToast'));
             }
         }
-
         function renderOrders() {
-            const list = getFilteredOrders();
-            const grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState');
-            const cur = t('currency');
+            const list = getFilteredOrders(), grid = document.getElementById('ordersGrid'), empty = document.getElementById('emptyState'), cur = t('currency');
             document.getElementById('archiveCountBadge').textContent = `${list.length} ${t('clientUnit')}`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            grid.innerHTML = list.map(o => `
-                <article class="card">
-                    <div class="order-top">
-                        <div>
-                            <div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div>
-                            <div class="order-client">${escapeHtml(o.client)}</div>
-                            ${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}
-                        </div>
-                        <span class="badge">● ${escapeHtml(trStatus(o.status))}</span>
-                    </div>
-                    <div class="meta-list">
-                        <div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div>
-                        <div>${t('addressColon')} ${escapeHtml(o.address)}</div>
-                    </div>
-                    <div class="order-desc">${escapeHtml(o.description)}</div>
-                    <div class="order-footer">
-                        <div>
-                            <div class="order-amount">${formatMoney(o.amount)} ${cur}</div>
-                            ${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}
-                        </div>
-                        <div class="order-actions">
-                            <button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button>
-                            <button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button>
-                            <button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>
-                            <button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button>
-                            <button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
+            grid.innerHTML = list.map(o => `<article class="card"><div class="order-top"><div><div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div><div class="order-client">${escapeHtml(o.client)}</div>${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}</div><span class="badge">● ${escapeHtml(trStatus(o.status))}</span></div><div class="meta-list"><div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div><div>${t('addressColon')} ${escapeHtml(o.address)}</div></div><div class="order-desc">${escapeHtml(o.description)}</div><div class="order-footer"><div><div class="order-amount">${formatMoney(o.amount)} ${cur}</div>${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}</div><div class="order-actions"><button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button><button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button><button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button></div></div></article>`).join('');
         }
 
         function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
-            const statusHtml = status ? `<div class="print-status-pill">الحالة: ${escapeHtml(status)}</div>` : '';
-            const inqHtml = inquiry ? `<div class="print-inq-box">${escapeHtml(inquiry)}</div>` : '';
-            const pillsRow = (statusHtml || inqHtml) ? `<div class="print-pills-row">${statusHtml}${inqHtml}</div>` : '';
-            return `
-                <div class="print-brand-header">
-                    <div class="print-logo-box">SP2</div>
-                    <div class="print-center-title">${escapeHtml(title)}</div>
-                </div>
-                <div class="print-meta-bar">
-                    ${pillsRow}
-                    <div class="print-sub-row">
-                        <div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div>
-                        <div>${escapeHtml(extraLeft)}</div>
-                    </div>
-                </div>
-            `;
+            const pillsRow = (status || inquiry) ? `<div class="print-pills-row">${status ? `<div class="print-status-pill">الحالة: ${escapeHtml(status)}</div>` : ''}${inquiry ? `<div class="print-inq-box">${escapeHtml(inquiry)}</div>` : ''}</div>` : '';
+            return `<div class="print-brand-header"><div class="print-logo-box">SP2</div><div class="print-center-title">${escapeHtml(title)}</div></div><div class="print-meta-bar">${pillsRow}<div class="print-sub-row"><div>التاريخ: <span dir="ltr">${escapeHtml(inspectionDate || getTodayKey())}</span> | الوقت: <span dir="ltr">${escapeHtml(formatEnglish12HourTime(invoiceTime))}</span></div><div>${escapeHtml(extraLeft)}</div></div></div>`;
         }
-
         function buildClientSheetHtml(o) {
-            return `
-                <div class="receipt-box card-table">
-                    ${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}
-                    <div class="print-body-wrap">
-                        <table>
-                            <tbody>
-                                <tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr>
-                                <tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr>
-                                <tr><th>الفريق</th><td>${escapeHtml(o.assignedTeam ? (o.assignedTeam === 'team1' ? 'الفريق 1' : 'الفريق 2') : '—')}</td></tr>
-                                <tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr>
-                                <tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr>
-                                <tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr>
-                                <tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr>
-                                <tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr>
-                                <tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr>
-                                <tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr>
-                            </tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <span>تم بواسطة مشرف القسم</span>
-                            <span>${formatMoney(o.amount)} ر.س</span>
-                        </div>
-                    </div>
-                </div>
-            `;
+            return `<div class="receipt-box card-table">${buildPrintHeader({ inquiry: `INQ: ${o.inquiry}`, inspectionDate: o.date, invoiceTime: o.invoiceTime, status: o.status })}<div class="print-body-wrap"><table><tbody><tr><th>INQ</th><td dir="ltr">${escapeHtml(o.inquiry)}</td></tr><tr><th>حالة الطلب</th><td>${escapeHtml(o.status)}</td></tr><tr><th>الفريق</th><td>${escapeHtml(o.assignedTeam ? (o.assignedTeam === 'team1' ? 'الفريق 1' : 'الفريق 2') : '—')}</td></tr><tr><th>تاريخ الزيارة</th><td dir="ltr">${escapeHtml(o.date)}</td></tr><tr><th>اسم العميل</th><td>${escapeHtml(o.client)}</td></tr><tr><th>رقم الجوال</th><td dir="ltr">${escapeHtml(o.phone)}</td></tr><tr><th>العنوان</th><td>${escapeHtml(o.address)}</td></tr><tr><th>الخدمة / التفاصيل</th><td>${escapeHtml(o.description)}</td></tr><tr><th>المبلغ</th><td dir="ltr">${formatMoney(o.amount)} ر.س</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(o.paymentMethod || '—')}</td></tr></tbody></table><div class="print-signature-footer"><span>تم بواسطة مشرف القسم</span><span>${formatMoney(o.amount)} ر.س</span></div></div></div>`;
         }
-
         function buildExpenseSheetHtml(e) {
-            const itemsRows = (e.items || []).map((it, idx) => `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td>${escapeHtml(it.name || 'بند')}</td>
-                    <td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td>
-                    <td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td>
-                    <td dir="ltr">${formatMoney(it.total)} ر.س</td>
-                </tr>
-            `).join('');
-
-            return `
-                <div class="receipt-box">
-                    ${buildPrintHeader({
-                        inquiry: `INQ: ${e.booking}`,
-                        inspectionDate: e.date,
-                        invoiceTime: e.createdAt,
-                        status: e.paymentMethod || 'مصروف',
-                        title: 'سند مصروفات - قسم SP2'
-                    })}
-                    <div class="print-body-wrap">
-                        <table style="margin-bottom:14px;">
-                            <tbody>
-                                <tr><th style="width:180px;">INQ</th><td dir="ltr">${escapeHtml(e.booking)}</td></tr>
-                                <tr><th>التاريخ</th><td dir="ltr">${escapeHtml(e.date)}</td></tr>
-                                <tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr>
-                                <tr><th>رقم الفاتورة</th><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td></tr>
-                                <tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr>
-                            </tbody>
-                        </table>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>المواد المستخدمة</th>
-                                    <th>الكمية</th>
-                                    <th>السعر</th>
-                                    <th>الإجمالي</th>
-                                </tr>
-                            </thead>
-                            <tbody>${itemsRows}</tbody>
-                        </table>
-                        <div class="print-signature-footer">
-                            <span>الكميات: ${formatQty(e.qty)}</span>
-                            <span>الإجمالي: ${formatMoney(e.total)} ر.س</span>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const itemsRows = (e.items || []).map((it, idx) => `<tr><td>${idx + 1}</td><td>${escapeHtml(it.name || 'بند')}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ر.س</td></tr>`).join('');
+            return `<div class="receipt-box">${buildPrintHeader({ inquiry: `INQ: ${e.booking}`, inspectionDate: e.date, invoiceTime: e.createdAt, status: e.paymentMethod || 'مصروف', title: 'سند مصروفات - قسم SP2' })}<div class="print-body-wrap"><table style="margin-bottom:14px;"><tbody><tr><th style="width:180px;">INQ</th><td dir="ltr">${escapeHtml(e.booking)}</td></tr><tr><th>التاريخ</th><td dir="ltr">${escapeHtml(e.date)}</td></tr><tr><th>طريقة الدفع</th><td>${escapeHtml(e.paymentMethod || '—')}</td></tr><tr><th>رقم الفاتورة</th><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td></tr><tr><th>اسم المشرف</th><td>${escapeHtml(e.supervisor || '—')}</td></tr></tbody></table><table><thead><tr><th>#</th><th>المواد المستخدمة</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${itemsRows}</tbody></table><div class="print-signature-footer"><span>الكميات: ${formatQty(e.qty)}</span><span>الإجمالي: ${formatMoney(e.total)} ر.س</span></div></div></div>`;
         }
-
         function buildExpenseWhatsAppText(e) {
-            const itemsLines = (e.items || []).map((it, idx) =>
-                `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`
-            ).join('\n');
-            return [
-                'سند مصروفات - قسم SP2',
-                `INQ: ${e.booking}`,
-                `التاريخ: ${e.date}`,
-                e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '',
-                e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '',
-                e.supervisor ? `المشرف: ${e.supervisor}` : '',
-                itemsLines ? `البنود:\n${itemsLines}` : '',
-                `مجموع الكميات: ${formatQty(e.qty)}`,
-                `الإجمالي: ${formatMoney(e.total)} ر.س`
-            ].filter(Boolean).join('\n');
+            const itemsLines = (e.items || []).map((it, idx) => `${idx + 1}. ${it.name || 'بند'} | كمية: ${it.count === '' ? '—' : formatQty(it.count)} | إجمالي: ${formatMoney(it.total)} ر.س`).join('\n');
+            return ['سند مصروفات - قسم SP2', `INQ: ${e.booking}`, `التاريخ: ${e.date}`, e.paymentMethod ? `طريقة الدفع: ${e.paymentMethod}` : '', e.invoiceNumber ? `رقم الفاتورة: ${e.invoiceNumber}` : '', e.supervisor ? `المشرف: ${e.supervisor}` : '', itemsLines ? `البنود:\n${itemsLines}` : '', `مجموع الكميات: ${formatQty(e.qty)}`, `الإجمالي: ${formatMoney(e.total)} ر.س`].filter(Boolean).join('\n');
         }
-
         async function openWhatsAppImageSheet(htmlContent, filename, fallbackText, modalTitle) {
-            const printArea = document.getElementById('printArea');
-            printArea.innerHTML = htmlContent;
-            const targetEl = printArea.firstElementChild;
-            currentSnapshotBlob = null;
-            currentSnapshotFilename = filename;
-            currentSnapshotText = fallbackText || '';
-            document.getElementById('snapshotModalTitle').textContent = modalTitle;
-            document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#0F9D76;">...</div>';
-            document.getElementById('snapshotModal').classList.add('open');
-
+            const printArea = document.getElementById('printArea'); printArea.innerHTML = htmlContent; const targetEl = printArea.firstElementChild;
+            currentSnapshotBlob = null; currentSnapshotFilename = filename; currentSnapshotText = fallbackText || '';
+            document.getElementById('snapshotModalTitle').textContent = modalTitle; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:20px;font-weight:700;color:#0F9D76;">...</div>'; document.getElementById('snapshotModal').classList.add('open');
             try {
-                printArea.style.display = 'block';
-                printArea.style.position = 'fixed';
-                printArea.style.left = '-99999px';
-                printArea.style.top = '0';
-                printArea.style.width = '680px';
-                printArea.style.background = '#FFFFFF';
-                printArea.style.padding = '12px';
-
+                printArea.style.display = 'block'; printArea.style.position = 'fixed'; printArea.style.left = '-99999px'; printArea.style.top = '0'; printArea.style.width = '680px'; printArea.style.background = '#FFFFFF'; printArea.style.padding = '12px';
                 const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF', letterRendering: false });
-                printArea.style.display = 'none';
-                printArea.style.position = '';
-                printArea.style.left = '';
-                printArea.style.width = '';
-                printArea.style.padding = '';
-
-                const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96));
-                currentSnapshotBlob = blob;
+                printArea.style.display = 'none'; printArea.style.position = ''; printArea.style.left = ''; printArea.style.width = ''; printArea.style.padding = '';
+                const blob = await new Promise(r => canvas.toBlob(r, 'image/png', 0.96)); currentSnapshotBlob = blob;
                 document.getElementById('snapshotPreviewWrap').innerHTML = `<img src="${URL.createObjectURL(blob)}" alt="Preview">`;
-            } catch (e) {
-                printArea.style.display = 'none';
-                document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#0F9D76;font-weight:700;">Error</div>';
-            }
+            } catch (e) { printArea.style.display = 'none'; document.getElementById('snapshotPreviewWrap').innerHTML = '<div style="padding:16px;color:#0F9D76;font-weight:700;">Error</div>'; }
         }
-
         function closeSnapshotModal() { document.getElementById('snapshotModal').classList.remove('open'); }
-        function downloadCurrentSnapshot() {
-            if (!currentSnapshotBlob) return;
-            const url = URL.createObjectURL(currentSnapshotBlob), a = document.createElement('a');
-            a.href = url; a.download = currentSnapshotFilename; document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }
-        async function shareCurrentSnapshotImageOnly() {
-            if (!currentSnapshotBlob) return;
-            if (navigator.share && navigator.canShare) {
-                const f = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' });
-                if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; }
-            }
-            downloadCurrentSnapshot();
-        }
-        function sendWhatsAppTextOnly(text) {
-            if (!text) return;
-            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-        }
-        function buildClientWhatsAppText(o) {
-            return [
-                `تقرير زيارة ميدانية - قسم SP2`,
-                `INQ: ${o.inquiry}`,
-                `الحالة: ${o.status}`,
-                `التاريخ: ${o.date}`,
-                `العميل: ${o.client}`,
-                `الجوال: ${o.phone}`,
-                `العنوان: ${o.address}`,
-                `الخدمة: ${o.description}`,
-                `المبلغ: ${formatMoney(o.amount)} ر.س`,
-                o.paymentMethod ? `الدفع: ${o.paymentMethod}` : ''
-            ].filter(Boolean).join('\n');
-        }
-
+        function downloadCurrentSnapshot() { if (!currentSnapshotBlob) return; const url = URL.createObjectURL(currentSnapshotBlob), a = document.createElement('a'); a.href = url; a.download = currentSnapshotFilename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+        async function shareCurrentSnapshotImageOnly() { if (!currentSnapshotBlob) return; if (navigator.share && navigator.canShare) { const f = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } downloadCurrentSnapshot(); }
+        function sendWhatsAppTextOnly(text) { if (!text) return; window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); }
+        function buildClientWhatsAppText(o) { return [`تقرير زيارة ميدانية - قسم SP2`, `INQ: ${o.inquiry}`, `الحالة: ${o.status}`, `التاريخ: ${o.date}`, `العميل: ${o.client}`, `الجوال: ${o.phone}`, `العنوان: ${o.address}`, `الخدمة: ${o.description}`, `المبلغ: ${formatMoney(o.amount)} ر.س`, o.paymentMethod ? `الدفع: ${o.paymentMethod}` : ''].filter(Boolean).join('\n'); }
         function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `${t('snapshotTitle')} (${o.inquiry})`); }
         function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
-
-        function printExpense(id) {
-            const e = expenses.find(x => x.id === id);
-            if (!e) return;
-            document.getElementById('printArea').innerHTML = buildExpenseSheetHtml(e);
-            window.print();
-        }
-        function shareWhatsAppExpense(id) {
-            const e = expenses.find(x => x.id === id);
-            if (!e) return;
-            openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `${t('snapshotTitle')} (${e.booking})`);
-        }
-        function shareWhatsAppExpenseText(id) {
-            const e = expenses.find(x => x.id === id);
-            if (!e) return;
-            sendWhatsAppTextOnly(buildExpenseWhatsAppText(e));
-        }
+        function printExpense(id) { const e = expenses.find(x => x.id === id); if (!e) return; document.getElementById('printArea').innerHTML = buildExpenseSheetHtml(e); window.print(); }
+        function shareWhatsAppExpense(id) { const e = expenses.find(x => x.id === id); if (!e) return; openWhatsAppImageSheet(buildExpenseSheetHtml(e), `SP2_Expense_${e.booking}.png`, buildExpenseWhatsAppText(e), `${t('snapshotTitle')} (${e.booking})`); }
+        function shareWhatsAppExpenseText(id) { const e = expenses.find(x => x.id === id); if (!e) return; sendWhatsAppTextOnly(buildExpenseWhatsAppText(e)); }
 
         function buildOrdersTableSheetHtml(rows, inspectionDate = '') {
             const total = roundMoney(rows.reduce((s, o) => s + (Number(o.amount) || 0), 0));
@@ -2949,203 +2286,75 @@
         function printByDay() { if (!selectedDayKey) return; renderTablePrint(orders.filter(o => o.date === selectedDayKey), selectedDayKey); }
 
         function openCreateModal() {
-            closeAllPopovers();
-            const today = getTodayKey();
-            document.getElementById('modalTitle').textContent = t('newClientBtn');
-            document.getElementById('orderForm').reset();
-            document.getElementById('editId').value = '';
-            document.getElementById('dateInput').value = today;
-            document.getElementById('visitDateDisplay').textContent = today;
-            document.getElementById('orderForm').style.display = 'block';
-            document.getElementById('saveSuccessBox').style.display = 'none';
-            document.getElementById('orderModal').classList.add('open');
+            closeAllPopovers(); const today = getTodayKey();
+            document.getElementById('modalTitle').textContent = t('newClientBtn'); document.getElementById('orderForm').reset(); document.getElementById('editId').value = '';
+            document.getElementById('dateInput').value = today; document.getElementById('visitDateDisplay').textContent = today;
+            document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function editOrder(id) {
             const o = orders.find(x => x.id === id); if (!o) return;
-            document.getElementById('modalTitle').textContent = t('editClientTitle');
-            document.getElementById('editId').value = o.id;
-            document.getElementById('inquiryInput').value = o.inquiry || '';
-            document.getElementById('statusInput').value = o.status || '';
-            document.getElementById('teamInput').value = o.assignedTeam || '';
-            document.getElementById('clientInput').value = o.client || '';
-            document.getElementById('dateInput').value = o.date || getTodayKey();
-            document.getElementById('visitDateDisplay').textContent = o.date || getTodayKey();
-            document.getElementById('addressInput').value = o.address || '';
-            document.getElementById('phoneInput').value = o.phone || '';
-            document.getElementById('descInput').value = o.description || '';
-            document.getElementById('amountInput').value = o.amount ?? '';
-            document.getElementById('paymentInput').value = o.paymentMethod || '';
-            document.getElementById('orderForm').style.display = 'block';
-            document.getElementById('saveSuccessBox').style.display = 'none';
-            document.getElementById('orderModal').classList.add('open');
+            document.getElementById('modalTitle').textContent = t('editClientTitle'); document.getElementById('editId').value = o.id; document.getElementById('inquiryInput').value = o.inquiry || '';
+            document.getElementById('statusInput').value = o.status || ''; document.getElementById('teamInput').value = o.assignedTeam || ''; document.getElementById('clientInput').value = o.client || '';
+            document.getElementById('dateInput').value = o.date || getTodayKey(); document.getElementById('visitDateDisplay').textContent = o.date || getTodayKey();
+            document.getElementById('addressInput').value = o.address || ''; document.getElementById('phoneInput').value = o.phone || ''; document.getElementById('descInput').value = o.description || '';
+            document.getElementById('amountInput').value = o.amount ?? ''; document.getElementById('paymentInput').value = o.paymentMethod || '';
+            document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function closeModal() { document.getElementById('orderModal').classList.remove('open'); }
         function handleSaveOrder(e) {
             e.preventDefault();
-            const editId = document.getElementById('editId').value;
-            const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
+            const editId = document.getElementById('editId').value, inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
             if (!inquiry) { showToast(t('enterInqToast')); return; }
             const existing = editId ? orders.find(x => x.id === editId) : null;
-            const record = {
-                id: editId || ('ord-' + Date.now()),
-                inquiry,
-                status: document.getElementById('statusInput').value,
-                assignedTeam: document.getElementById('teamInput').value || '',
-                teamConfirmed: Boolean(existing?.teamConfirmed),
-                client: document.getElementById('clientInput').value.trim(),
-                date: document.getElementById('dateInput').value || getTodayKey(),
-                address: document.getElementById('addressInput').value.trim(),
-                phone: document.getElementById('phoneInput').value.trim(),
-                description: document.getElementById('descInput').value.trim(),
-                amount: roundMoney(document.getElementById('amountInput').value),
-                paymentMethod: document.getElementById('paymentInput').value || '',
-                invoiceTime: existing?.invoiceTime || new Date().toISOString()
-            };
+            const record = { id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(existing?.teamConfirmed), client: document.getElementById('clientInput').value.trim(), date: document.getElementById('dateInput').value || getTodayKey(), address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(), description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '', invoiceTime: existing?.invoiceTime || new Date().toISOString() };
             if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
             saveOrders(); renderStats(); renderOrders();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
             document.getElementById('luxuryMainTitle').textContent = editId ? t('orderUpdatedTitle') : t('orderSavedTitle');
             document.getElementById('luxuryStatusLine').textContent = `${t('statusColon')} ${trStatus(record.status)}`;
             document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ${t('currency')}</div>`;
-            document.getElementById('orderForm').style.display = 'none';
-            document.getElementById('saveSuccessBox').style.display = 'block';
+            document.getElementById('orderForm').style.display = 'none'; document.getElementById('saveSuccessBox').style.display = 'block';
             document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
             document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
             document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
             showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
         }
-        function deleteOrder(id) {
-            orders = orders.filter(x => x.id !== id);
-            saveOrders(); renderStats(); renderOrders();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            showToast(t('orderDeletedToast'));
-        }
+        function deleteOrder(id) { orders = orders.filter(x => x.id !== id); saveOrders(); renderStats(); renderOrders(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('orderDeletedToast')); }
 
         function calcTeamMetrics(teamId, dateFilter = '', inqFilter = '') {
             const q = String(inqFilter || '').trim().toLowerCase();
-            const list = orders.filter(o =>
-                o.assignedTeam === teamId &&
-                (!dateFilter || o.date === dateFilter) &&
-                (!q || String(o.inquiry || '').toLowerCase().includes(q))
-            );
-            const total = list.length;
-            const completed = list.filter(o => o.status === 'مكتمل').length;
-            const confirmed = list.filter(o => Boolean(o.teamConfirmed)).length;
+            const list = orders.filter(o => o.assignedTeam === teamId && (!dateFilter || o.date === dateFilter) && (!q || String(o.inquiry || '').toLowerCase().includes(q)));
+            const total = list.length, completed = list.filter(o => o.status === 'مكتمل').length, confirmed = list.filter(o => Boolean(o.teamConfirmed)).length;
             const collected = roundMoney(list.filter(o => o.status === 'مكتمل' || ['كاش','شبكة','تحويل بنكي'].includes(o.paymentMethod)).reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const completionRate = total ? Math.round((completed / total) * 100) : 0;
-            const confirmRate = total ? Math.round((confirmed / total) * 100) : 0;
+            const completionRate = total ? Math.round((completed / total) * 100) : 0, confirmRate = total ? Math.round((confirmed / total) * 100) : 0;
             const score = total ? Math.round(completionRate * 0.7 + confirmRate * 0.3) : 0;
             const ratingLabel = !total ? t('ratingWaiting') : score >= 85 ? t('ratingExcellent') : score >= 65 ? t('ratingVeryGood') : score >= 40 ? t('ratingAverage') : t('ratingFollowUp');
             return { list, total, completed, confirmed, collected, completionRate, confirmRate, ratingLabel };
         }
-        function toggleTeamConfirm(id) {
-            const o = orders.find(x => x.id === id);
-            if (!o) return;
-            o.teamConfirmed = !o.teamConfirmed;
-            saveOrders();
-            renderTeamsPage();
-            showToast(`${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')} — INQ ${o.inquiry}`);
-        }
-        function completeTeamOrderByInq(id) {
-            const o = orders.find(x => x.id === id);
-            if (!o) return;
-            o.status = 'مكتمل';
-            o.teamConfirmed = true;
-            saveOrders();
-            renderStats();
-            renderOrders();
-            renderTeamsPage();
-            showToast(`${t('stCompleted')} — INQ ${o.inquiry}`);
-        }
-        function reassignTeamOrder(id, targetTeam) {
-            const o = orders.find(x => x.id === id);
-            if (!o) return;
-            o.assignedTeam = targetTeam || '';
-            o.teamConfirmed = false;
-            saveOrders();
-            renderStats();
-            renderOrders();
-            renderTeamsPage();
-            showToast(`${t('transferToLbl')} ${getTeamLabel(targetTeam)} — INQ ${o.inquiry}`);
-        }
-        function clearTeamDateFilter() {
-            document.getElementById('teamDateFilter').value = '';
-            document.getElementById('teamInqSearch').value = '';
-            renderTeamsPage();
-        }
+        function toggleTeamConfirm(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = !o.teamConfirmed; saveOrders(); renderTeamsPage(); showToast(`${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')} — INQ ${o.inquiry}`); }
+        function completeTeamOrderByInq(id) { const o = orders.find(x => x.id === id); if (!o) return; o.status = 'مكتمل'; o.teamConfirmed = true; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); showToast(`${t('stCompleted')} — INQ ${o.inquiry}`); }
+        function reassignTeamOrder(id, targetTeam) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = targetTeam || ''; o.teamConfirmed = false; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); showToast(`${t('transferToLbl')} ${getTeamLabel(targetTeam)} — INQ ${o.inquiry}`); }
+        function clearTeamDateFilter() { document.getElementById('teamDateFilter').value = ''; document.getElementById('teamInqSearch').value = ''; renderTeamsPage(); }
         function renderTeamsPage() {
-            const d = document.getElementById('teamDateFilter')?.value || '';
-            const q = document.getElementById('teamInqSearch')?.value || '';
-            const m1 = calcTeamMetrics('team1', d, q), m2 = calcTeamMetrics('team2', d, q);
-            const cur = t('currency');
-            document.getElementById('teamsSummaryStats').innerHTML = `
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalTeamTasks')}</div><span class="stat-icon">👥</span></div><div class="stat-value">${m1.total + m2.total}</div><div class="stat-sub">${t('statTotalTeamTasks')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam1Collected')}</div><span class="stat-icon">1</span></div><div class="stat-value">${formatMoney(m1.collected)} ${cur}</div><div class="stat-sub">${m1.ratingLabel}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam2Collected')}</div><span class="stat-icon">2</span></div><div class="stat-value">${formatMoney(m2.collected)} ${cur}</div><div class="stat-sub">${m2.ratingLabel}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalLbl')}</div><span class="stat-icon">Σ</span></div><div class="stat-value">${formatMoney(m1.collected + m2.collected)} ${cur}</div><div class="stat-sub">${t('totalLbl')}</div></div>
-            `;
+            const d = document.getElementById('teamDateFilter')?.value || '', q = document.getElementById('teamInqSearch')?.value || '';
+            const m1 = calcTeamMetrics('team1', d, q), m2 = calcTeamMetrics('team2', d, q), cur = t('currency');
+            document.getElementById('teamsSummaryStats').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalTeamTasks')}</div><span class="stat-icon">👥</span></div><div class="stat-value">${m1.total + m2.total}</div><div class="stat-sub">${t('statTotalTeamTasks')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam1Collected')}</div><span class="stat-icon">1</span></div><div class="stat-value">${formatMoney(m1.collected)} ${cur}</div><div class="stat-sub">${m1.ratingLabel}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam2Collected')}</div><span class="stat-icon">2</span></div><div class="stat-value">${formatMoney(m2.collected)} ${cur}</div><div class="stat-sub">${m2.ratingLabel}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalLbl')}</div><span class="stat-icon">Σ</span></div><div class="stat-value">${formatMoney(m1.collected + m2.collected)} ${cur}</div><div class="stat-sub">${t('totalLbl')}</div></div>`;
             document.getElementById('teamsGrid').innerHTML = ['team1', 'team2'].map(id => {
-                const m = id === 'team1' ? m1 : m2;
-                const tName = id === 'team1' ? t('team1Full') : t('team2Full');
-                const otherTeam = id === 'team1' ? 'team2' : 'team1';
-                return `
-                    <article class="card team-card ${id === 'team2' ? 'team-2' : ''}">
-                        <div class="team-head">
-                            <div>
-                                <h3 class="team-title">${escapeHtml(tName)}</h3>
-                                <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('confirmRateLbl')} ${m.confirmed}/${m.total} (${m.confirmRate}%) • ${t('completionRateLbl')} ${m.completionRate}%</div>
-                            </div>
-                            <div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div>
-                        </div>
-                        <div class="team-orders-list">
-                            ${m.list.length ? m.list.map(o => `
-                                <div class="team-order-row">
-                                    <div class="team-order-top">
-                                        <div>
-                                            <strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}
-                                            <div class="team-order-meta">
-                                                <span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span>
-                                                <span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span>
-                                                <span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span>
-                                                <span>${t('assignmentColon')} <strong>${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')}</strong></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="team-order-actions">
-                                        <button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? t('cancelConfirmBtn') : t('confirmAssignBtn')}</button>
-                                        ${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}
-                                        <button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">${t('transferToLbl')} ${getTeamLabel(otherTeam)}</button>
-                                        <button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button>
-                                        <button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button>
-                                        <button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>
-                                    </div>
-                                </div>
-                            `).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}
-                        </div>
-                    </article>
-                `;
+                const m = id === 'team1' ? m1 : m2, tName = id === 'team1' ? t('team1Full') : t('team2Full'), otherTeam = id === 'team1' ? 'team2' : 'team1';
+                return `<article class="card team-card ${id === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(tName)}</h3><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('confirmRateLbl')} ${m.confirmed}/${m.total} (${m.confirmRate}%) • ${t('completionRateLbl')} ${m.completionRate}%</div></div><div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div></div><div class="team-orders-list">${m.list.length ? m.list.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}<div class="team-order-meta"><span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span><span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span><span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span><span>${t('assignmentColon')} <strong>${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')}</strong></span></div></div></div><div class="team-order-actions"><button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? t('cancelConfirmBtn') : t('confirmAssignBtn')}</button>${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}<button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">${t('transferToLbl')} ${getTeamLabel(otherTeam)}</button><button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button></div></div>`).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}</div></article>`;
             }).join('');
         }
-        function shareTeamsDailySummary() {
-            const d = document.getElementById('teamDateFilter').value || getTodayKey();
-            const m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d);
-            sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nالفريق 2: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`);
-        }
+        function shareTeamsDailySummary() { const d = document.getElementById('teamDateFilter').value || getTodayKey(), m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d); sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nالفريق 2: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`); }
 
         function syncExpenseMonthFromToolbar() { document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value; renderExpenses(); }
         function syncExpenseMonthFromFilter() { document.getElementById('expToolbarMonth').value = document.getElementById('expMonthFilter').value; renderExpenses(); }
         function clearExpenseMonthFilter() { document.getElementById('expMonthFilter').value = ''; document.getElementById('expToolbarMonth').value = ''; renderExpenses(); }
         function onManualItemTotalInput() { manualItemTotalTouched = document.getElementById('itemTotalInput').value !== ''; }
-        function updateDraftLiveCalc() {
-            if (manualItemTotalTouched) return;
-            const c = document.getElementById('itemCountInput').value, p = document.getElementById('itemPriceInput').value;
-            document.getElementById('itemTotalInput').value = (c === '' && p === '') ? '' : String(roundMoney((Number(c) || 0) * (Number(p) || 0)) || '');
-        }
+        function updateDraftLiveCalc() { if (manualItemTotalTouched) return; const c = document.getElementById('itemCountInput').value, p = document.getElementById('itemPriceInput').value; document.getElementById('itemTotalInput').value = (c === '' && p === '') ? '' : String(roundMoney((Number(c) || 0) * (Number(p) || 0)) || ''); }
         function clearDraftInputs() { ['itemNameInput', 'itemCountInput', 'itemPriceInput', 'itemTotalInput'].forEach(id => document.getElementById(id).value = ''); manualItemTotalTouched = false; editingDraftIndex = -1; document.getElementById('addDraftItemBtn').textContent = t('addItemBtn'); document.getElementById('cancelDraftEditBtn').style.display = 'none'; }
         function cancelDraftEdit() { clearDraftInputs(); }
         function addDraftItem() {
-            const name = document.getElementById('itemNameInput').value.trim();
-            if (!name) { showToast(t('enterMaterialToast')); return; }
+            const name = document.getElementById('itemNameInput').value.trim(); if (!name) { showToast(t('enterMaterialToast')); return; }
             const count = document.getElementById('itemCountInput').value === '' ? '' : Number(document.getElementById('itemCountInput').value);
             const price = document.getElementById('itemPriceInput').value === '' ? '' : Number(document.getElementById('itemPriceInput').value);
             const total = document.getElementById('itemTotalInput').value !== '' ? roundMoney(document.getElementById('itemTotalInput').value) : roundMoney((Number(count) || 0) * (Number(price) || 0));
@@ -3153,23 +2362,8 @@
             if (editingDraftIndex >= 0) draftItems[editingDraftIndex] = item; else draftItems.push(item);
             clearDraftInputs(); renderDraftItems();
         }
-        function editDraftItem(i) {
-            const it = draftItems[i];
-            if (!it) return;
-            editingDraftIndex = i;
-            document.getElementById('itemNameInput').value = it.name || '';
-            document.getElementById('itemCountInput').value = it.count ?? '';
-            document.getElementById('itemPriceInput').value = it.price ?? '';
-            document.getElementById('itemTotalInput').value = it.total ?? '';
-            manualItemTotalTouched = true;
-            document.getElementById('addDraftItemBtn').textContent = t('updateItemBtn');
-            document.getElementById('cancelDraftEditBtn').style.display = 'inline-block';
-        }
-        function removeDraftItem(i) {
-            draftItems.splice(i, 1);
-            if (editingDraftIndex === i) clearDraftInputs();
-            renderDraftItems();
-        }
+        function editDraftItem(i) { const it = draftItems[i]; if (!it) return; editingDraftIndex = i; document.getElementById('itemNameInput').value = it.name || ''; document.getElementById('itemCountInput').value = it.count ?? ''; document.getElementById('itemPriceInput').value = it.price ?? ''; document.getElementById('itemTotalInput').value = it.total ?? ''; manualItemTotalTouched = true; document.getElementById('addDraftItemBtn').textContent = t('updateItemBtn'); document.getElementById('cancelDraftEditBtn').style.display = 'inline-block'; }
+        function removeDraftItem(i) { draftItems.splice(i, 1); if (editingDraftIndex === i) clearDraftInputs(); renderDraftItems(); }
         function renderDraftItems() {
             const cur = t('currency');
             document.getElementById('draftItemsBody').innerHTML = draftItems.map((it, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(it.name)}</td><td dir="ltr">${it.count === '' ? '—' : formatQty(it.count)}</td><td dir="ltr">${it.price === '' ? '—' : formatMoney(it.price)}</td><td dir="ltr">${formatMoney(it.total)} ${cur}</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="editDraftItem(${i})">${t('editShort')}</button><button type="button" class="btn-danger btn-sm" onclick="removeDraftItem(${i})">${t('deleteShort')}</button></div></td></tr>`).join('');
@@ -3177,100 +2371,31 @@
             document.getElementById('draftQtySummary').textContent = formatQty(draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0));
             document.getElementById('draftTotalSummary').textContent = `${formatMoney(draftItems.reduce((s, x) => s + (Number(x.total) || 0), 0))} ${cur}`;
         }
-        function resetExpenseForm() {
-            document.getElementById('expenseForm').reset();
-            document.getElementById('expEditId').value = '';
-            document.getElementById('expDate').value = getTodayKey();
-            document.getElementById('expSubmitBtn').textContent = t('saveAllBtn');
-            document.getElementById('expCancelEditBtn').style.display = 'none';
-            draftItems = [];
-            clearDraftInputs();
-            renderDraftItems();
-        }
+        function resetExpenseForm() { document.getElementById('expenseForm').reset(); document.getElementById('expEditId').value = ''; document.getElementById('expDate').value = getTodayKey(); document.getElementById('expSubmitBtn').textContent = t('saveAllBtn'); document.getElementById('expCancelEditBtn').style.display = 'none'; draftItems = []; clearDraftInputs(); renderDraftItems(); }
         function editExpense(id) {
-            const e = expenses.find(x => x.id === id);
-            if (!e) return;
-            document.getElementById('expEditId').value = e.id;
-            document.getElementById('expDate').value = e.date || getTodayKey();
-            document.getElementById('expBooking').value = e.booking || '';
-            document.getElementById('expPayment').value = e.paymentMethod || '';
-            document.getElementById('expInvoice').value = e.invoiceNumber || '';
-            document.getElementById('expSupervisor').value = e.supervisor || '';
-            draftItems = (e.items || []).map(it => ({ ...it }));
-            clearDraftInputs();
-            renderDraftItems();
-            document.getElementById('expSubmitBtn').textContent = t('saveEditsBtn');
-            document.getElementById('expCancelEditBtn').style.display = 'inline-block';
-            document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            showToast(t('loadedForEditToast'));
+            const e = expenses.find(x => x.id === id); if (!e) return;
+            document.getElementById('expEditId').value = e.id; document.getElementById('expDate').value = e.date || getTodayKey(); document.getElementById('expBooking').value = e.booking || ''; document.getElementById('expPayment').value = e.paymentMethod || ''; document.getElementById('expInvoice').value = e.invoiceNumber || ''; document.getElementById('expSupervisor').value = e.supervisor || '';
+            draftItems = (e.items || []).map(it => ({ ...it })); clearDraftInputs(); renderDraftItems();
+            document.getElementById('expSubmitBtn').textContent = t('saveEditsBtn'); document.getElementById('expCancelEditBtn').style.display = 'inline-block'; document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); showToast(t('loadedForEditToast'));
         }
         function handleSaveExpenseBatch(e) {
             e.preventDefault();
-            const editId = document.getElementById('expEditId').value;
-            const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
+            const editId = document.getElementById('expEditId').value, booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking || !draftItems.length) { showToast(t('enterExpReqToast')); return; }
             const existing = editId ? expenses.find(x => x.id === editId) : null;
             const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
-            const rec = {
-                id: editId || ('exp-' + Date.now()),
-                date: document.getElementById('expDate').value || getTodayKey(),
-                booking,
-                paymentMethod: document.getElementById('expPayment').value || '',
-                invoiceNumber: document.getElementById('expInvoice').value.trim(),
-                supervisor: document.getElementById('expSupervisor').value.trim(),
-                items: draftItems.map(it => ({ ...it })),
-                total,
-                qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0),
-                createdAt: existing?.createdAt || new Date().toISOString()
-            };
-            if (editId) {
-                const idx = expenses.findIndex(x => x.id === editId);
-                if (idx !== -1) expenses[idx] = rec;
-                else expenses.unshift(rec);
-                showToast(t('expUpdatedToast'));
-            } else {
-                expenses.unshift(rec);
-                showToast(t('expSavedToast'));
-            }
+            const rec = { id: editId || ('exp-' + Date.now()), date: document.getElementById('expDate').value || getTodayKey(), booking, paymentMethod: document.getElementById('expPayment').value || '', invoiceNumber: document.getElementById('expInvoice').value.trim(), supervisor: document.getElementById('expSupervisor').value.trim(), items: draftItems.map(it => ({ ...it })), total, qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: existing?.createdAt || new Date().toISOString() };
+            if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = rec; else expenses.unshift(rec); showToast(t('expUpdatedToast')); } else { expenses.unshift(rec); showToast(t('expSavedToast')); }
             saveExpenses(); renderExpenses(); renderStats(); resetExpenseForm();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
         }
-        function deleteExpense(id) {
-            if (document.getElementById('expEditId').value === id) resetExpenseForm();
-            expenses = expenses.filter(x => x.id !== id);
-            saveExpenses(); renderExpenses(); renderStats();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            showToast(t('expDeletedToast'));
-        }
+        function deleteExpense(id) { if (document.getElementById('expEditId').value === id) resetExpenseForm(); expenses = expenses.filter(x => x.id !== id); saveExpenses(); renderExpenses(); renderStats(); if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage(); showToast(t('expDeletedToast')); }
         function renderExpenses() {
-            const m = document.getElementById('expMonthFilter')?.value || '';
-            const q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
+            const m = document.getElementById('expMonthFilter')?.value || '', q = (document.getElementById('expSearchInput')?.value || '').trim().toLowerCase();
             const list = expenses.filter(e => (!m || (e.date || '').startsWith(m)) && (!q || [e.booking, e.invoiceNumber, e.supervisor, ...(e.items || []).map(it => it.name)].join(' ').toLowerCase().includes(q)));
-            const sum = roundMoney(list.reduce((s, e) => s + e.total, 0));
-            const cur = t('currency');
+            const sum = roundMoney(list.reduce((s, e) => s + e.total, 0)), cur = t('currency');
             document.getElementById('expensesStatsGrid').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statRecords')}</div><span class="stat-icon">🧾</span></div><div class="stat-value">${list.length}</div><div class="stat-sub">${t('voucherUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalLbl')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(sum)} ${cur}</div><div class="stat-sub">${t('expensesLbl')}</div></div>`;
-            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td dir="ltr">${escapeHtml(e.date)}</td>
-                    <td dir="ltr">${escapeHtml(e.booking)}</td>
-                    <td>${escapeHtml(trPayment(e.paymentMethod))}</td>
-                    <td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td>
-                    <td dir="ltr">${formatQty(e.qty)}</td>
-                    <td dir="ltr">${formatMoney(e.total)} ${cur}</td>
-                    <td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td>
-                    <td>${escapeHtml(e.supervisor || '—')}</td>
-                    <td>
-                        <div class="exp-row-actions">
-                            <button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">${t('printShort')}</button>
-                            <button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">${t('imgShort')}</button>
-                            <button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">${t('textShort')}</button>
-                            <button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">${t('editShort')}</button>
-                            <button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">${t('deleteShort')}</button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+            document.getElementById('expensesTableBody').innerHTML = list.map((e, i) => `<tr><td>${i + 1}</td><td dir="ltr">${escapeHtml(e.date)}</td><td dir="ltr">${escapeHtml(e.booking)}</td><td>${escapeHtml(trPayment(e.paymentMethod))}</td><td>${(e.items || []).map(it => escapeHtml(it.name)).join('، ')}</td><td dir="ltr">${formatQty(e.qty)}</td><td dir="ltr">${formatMoney(e.total)} ${cur}</td><td dir="ltr">${escapeHtml(e.invoiceNumber || '—')}</td><td>${escapeHtml(e.supervisor || '—')}</td><td><div class="exp-row-actions"><button type="button" class="btn-soft btn-sm" onclick="printExpense('${e.id}')">${t('printShort')}</button><button type="button" class="btn-primary btn-sm" onclick="shareWhatsAppExpense('${e.id}')">${t('imgShort')}</button><button type="button" class="btn-blue btn-sm" onclick="shareWhatsAppExpenseText('${e.id}')">${t('textShort')}</button><button type="button" class="btn-soft btn-sm" onclick="editExpense('${e.id}')">${t('editShort')}</button><button type="button" class="btn-danger btn-sm" onclick="deleteExpense('${e.id}')">${t('deleteShort')}</button></div></td></tr>`).join('');
             document.getElementById('expensesEmptyState').style.display = list.length ? 'none' : 'block';
         }
         function exportExpensesCsv() {
@@ -3279,187 +2404,35 @@
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'SP2_Expenses.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
-        function setSalesChartMode(mode) {
-            salesChartMode = mode;
-            document.getElementById('salesModeDailyBtn').classList.toggle('active', mode === 'daily');
-            document.getElementById('salesModeMonthlyBtn').classList.toggle('active', mode === 'monthly');
-            document.getElementById('salesChartSub').textContent = mode === 'daily' ? t('salesSubDaily') : t('salesSubMonthly');
-            renderAnalyticsPage();
-        }
-        function clearAnalyticsMonth() {
-            const el = document.getElementById('analyticsMonthFilter');
-            if (el) el.value = '';
-            renderAnalyticsPage();
-        }
+        function setSalesChartMode(mode) { salesChartMode = mode; document.getElementById('salesModeDailyBtn').classList.toggle('active', mode === 'daily'); document.getElementById('salesModeMonthlyBtn').classList.toggle('active', mode === 'monthly'); document.getElementById('salesChartSub').textContent = mode === 'daily' ? t('salesSubDaily') : t('salesSubMonthly'); renderAnalyticsPage(); }
+        function clearAnalyticsMonth() { const el = document.getElementById('analyticsMonthFilter'); if (el) el.value = ''; renderAnalyticsPage(); }
         function renderAnalyticsPage() {
             const monthVal = document.getElementById('analyticsMonthFilter')?.value || '';
             const filteredOrders = orders.filter(o => !monthVal || (o.date || '').startsWith(monthVal));
             const filteredExpenses = expenses.filter(e => !monthVal || (e.date || '').startsWith(monthVal));
-
-            const totalSales = roundMoney(filteredOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0));
-            const totalExpenses = roundMoney(filteredExpenses.reduce((s, e) => s + (Number(e.total) || 0), 0));
-            const netProfit = roundMoney(totalSales - totalExpenses);
-            const expenseRatio = totalSales > 0 ? Math.round((totalExpenses / totalSales) * 100) : 0;
-            const cur = t('currency');
-
-            document.getElementById('analyticsKpiGrid').innerHTML = `
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalSales')}</div><span class="stat-icon">📈</span></div><div class="stat-value">${formatMoney(totalSales)} ${cur}</div><div class="stat-sub">${filteredOrders.length} ${t('clientUnit')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalExpensesLbl')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(totalExpenses)} ${cur}</div><div class="stat-sub">${filteredExpenses.length} ${t('voucherUnit')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statNetProfit')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${formatMoney(netProfit)} ${cur}</div><div class="stat-sub">${t('statNetProfit')}</div></div>
-                <div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statExpRatio')}</div><span class="stat-icon">%</span></div><div class="stat-value">${expenseRatio}%</div><div class="stat-sub">${t('statExpRatio')}</div></div>
-            `;
-
+            const totalSales = roundMoney(filteredOrders.reduce((s, o) => s + (Number(o.amount) || 0), 0)), totalExpenses = roundMoney(filteredExpenses.reduce((s, e) => s + (Number(e.total) || 0), 0));
+            const netProfit = roundMoney(totalSales - totalExpenses), expenseRatio = totalSales > 0 ? Math.round((totalExpenses / totalSales) * 100) : 0, cur = t('currency');
+            document.getElementById('analyticsKpiGrid').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalSales')}</div><span class="stat-icon">📈</span></div><div class="stat-value">${formatMoney(totalSales)} ${cur}</div><div class="stat-sub">${filteredOrders.length} ${t('clientUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalExpensesLbl')}</div><span class="stat-icon">💳</span></div><div class="stat-value">${formatMoney(totalExpenses)} ${cur}</div><div class="stat-sub">${filteredExpenses.length} ${t('voucherUnit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statNetProfit')}</div><span class="stat-icon">✓</span></div><div class="stat-value">${formatMoney(netProfit)} ${cur}</div><div class="stat-sub">${t('statNetProfit')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statExpRatio')}</div><span class="stat-icon">%</span></div><div class="stat-value">${expenseRatio}%</div><div class="stat-sub">${t('statExpRatio')}</div></div>`;
             document.getElementById('expensesCountPill').textContent = `${filteredExpenses.length} ${t('voucherUnit')}`;
             document.getElementById('doughnutTotalCenter').textContent = `${formatMoney(totalExpenses)} ${cur}`;
-
             if (typeof Chart === 'undefined') return;
-
-            const salesMap = new Map();
-            const countMap = new Map();
-            filteredOrders.forEach(o => {
-                const rawDate = o.date || getTodayKey();
-                const key = salesChartMode === 'monthly' ? rawDate.slice(0, 7) : rawDate;
-                salesMap.set(key, roundMoney((salesMap.get(key) || 0) + (Number(o.amount) || 0)));
-                countMap.set(key, (countMap.get(key) || 0) + 1);
-            });
-
+            const salesMap = new Map(), countMap = new Map();
+            filteredOrders.forEach(o => { const key = salesChartMode === 'monthly' ? (o.date || getTodayKey()).slice(0, 7) : (o.date || getTodayKey()); salesMap.set(key, roundMoney((salesMap.get(key) || 0) + (Number(o.amount) || 0))); countMap.set(key, (countMap.get(key) || 0) + 1); });
             const sortedKeys = Array.from(salesMap.keys()).sort();
-            const salesLabels = sortedKeys.length ? sortedKeys.map(k => {
-                if (salesChartMode === 'monthly' && k.includes('-')) {
-                    const [y, m] = k.split('-');
-                    return `${t('months')[Number(m) - 1] || m} ${y}`;
-                }
-                return k.slice(5);
-            }) : [t('noData')];
+            const salesLabels = sortedKeys.length ? sortedKeys.map(k => salesChartMode === 'monthly' && k.includes('-') ? `${t('months')[Number(k.split('-')[1]) - 1] || k.split('-')[1]} ${k.split('-')[0]}` : k.slice(5)) : [t('noData')];
             const salesValues = sortedKeys.length ? sortedKeys.map(k => salesMap.get(k)) : [0];
-
             const barPalette = ['#0F9D76', '#0D9488', '#14B8A6', '#0B7D5E', '#2DD4BF', '#115E59', '#059669', '#34D399'];
-            const barColors = salesValues.map((_, idx) => sortedKeys.length ? barPalette[idx % barPalette.length] : '#CBD5E1');
-
-            const salesCanvas = document.getElementById('salesBarChart');
-            const sCtx = salesCanvas.getContext('2d');
+            const sCtx = document.getElementById('salesBarChart').getContext('2d');
             if (salesChartInstance) salesChartInstance.destroy();
-
-            salesChartInstance = new Chart(sCtx, {
-                type: 'bar',
-                data: {
-                    labels: salesLabels,
-                    datasets: [{
-                        label: `${t('statTotalSales')} (${cur})`,
-                        data: salesValues,
-                        backgroundColor: barColors,
-                        hoverBackgroundColor: '#065F46',
-                        borderRadius: { topLeft: 8, topRight: 8, bottomLeft: 0, bottomRight: 0 },
-                        borderSkipped: 'bottom',
-                        maxBarThickness: 56
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            rtl: document.documentElement.dir === 'rtl',
-                            backgroundColor: '#0F172A',
-                            titleColor: '#FFFFFF',
-                            bodyColor: '#ECFDF5',
-                            padding: 12,
-                            cornerRadius: 12,
-                            displayColors: false,
-                            callbacks: {
-                                label: ctx => {
-                                    const rawKey = sortedKeys[ctx.dataIndex];
-                                    const cnt = rawKey ? (countMap.get(rawKey) || 0) : 0;
-                                    return [
-                                        `${t('amountColon')} ${formatMoney(ctx.parsed.y)} ${cur}`,
-                                        `${t('ordersCountTooltip')} ${cnt}`
-                                    ];
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { grid: { display: false }, ticks: { color: '#6B7280', font: { family: 'Cairo', weight: '700', size: 11 } } },
-                        y: {
-                            beginAtZero: true,
-                            grid: { color: 'rgba(15, 157, 118, 0.14)', borderDash: [5, 5] },
-                            ticks: { color: '#6B7280', font: { family: 'Cairo', weight: '700', size: 11 }, callback: val => Number(val).toLocaleString('en-US') }
-                        }
-                    }
-                }
-            });
-
-            const payBuckets = [
-                { key: 'كاش', color: '#0F9D76' },
-                { key: 'تحويل بنكي', color: '#0D9488' },
-                { key: 'شبكة', color: '#34D399' },
-                { key: 'غير محدد', color: '#9CA3AF' }
-            ];
+            salesChartInstance = new Chart(sCtx, { type: 'bar', data: { labels: salesLabels, datasets: [{ label: `${t('statTotalSales')} (${cur})`, data: salesValues, backgroundColor: salesValues.map((_, idx) => sortedKeys.length ? barPalette[idx % barPalette.length] : '#CBD5E1'), borderRadius: { topLeft: 8, topRight: 8 }, maxBarThickness: 56 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } } });
+            const payBuckets = [{ key: 'كاش', color: '#0F9D76' }, { key: 'تحويل بنكي', color: '#0D9488' }, { key: 'شبكة', color: '#34D399' }, { key: 'غير محدد', color: '#9CA3AF' }];
             const bucketTotals = new Map(payBuckets.map(b => [b.key, 0]));
-            filteredExpenses.forEach(e => {
-                const pm = (e.paymentMethod || '').trim();
-                const k = bucketTotals.has(pm) ? pm : 'غير محدد';
-                bucketTotals.set(k, roundMoney(bucketTotals.get(k) + (Number(e.total) || 0)));
-            });
-
-            const activeBuckets = payBuckets.filter(b => bucketTotals.get(b.key) > 0);
-            const hasExpData = activeBuckets.length > 0;
-            const dLabels = hasExpData ? activeBuckets.map(b => trPayment(b.key)) : [t('noExpensesMsg')];
-            const dValues = hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1];
-            const dColors = hasExpData ? activeBuckets.map(b => b.color) : ['#E5E7EB'];
-
-            const expCanvas = document.getElementById('expensesDoughnutChart');
-            const eCtx = expCanvas.getContext('2d');
+            filteredExpenses.forEach(e => { const pm = (e.paymentMethod || '').trim(); const k = bucketTotals.has(pm) ? pm : 'غير محدد'; bucketTotals.set(k, roundMoney(bucketTotals.get(k) + (Number(e.total) || 0))); });
+            const activeBuckets = payBuckets.filter(b => bucketTotals.get(b.key) > 0), hasExpData = activeBuckets.length > 0;
+            const eCtx = document.getElementById('expensesDoughnutChart').getContext('2d');
             if (expensesChartInstance) expensesChartInstance.destroy();
-
-            expensesChartInstance = new Chart(eCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: dLabels,
-                    datasets: [{
-                        data: dValues,
-                        backgroundColor: dColors,
-                        borderColor: '#FFFFFF',
-                        borderWidth: 4,
-                        hoverOffset: hasExpData ? 10 : 0,
-                        borderRadius: hasExpData ? 10 : 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '70%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            enabled: hasExpData,
-                            rtl: document.documentElement.dir === 'rtl',
-                            backgroundColor: '#0F172A',
-                            padding: 11,
-                            cornerRadius: 12,
-                            callbacks: {
-                                label: ctx => {
-                                    const pct = totalExpenses > 0 ? Math.round((ctx.parsed / totalExpenses) * 100) : 0;
-                                    return `${ctx.label}: ${formatMoney(ctx.parsed)} ${cur} (${pct}%)`;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-
-            document.getElementById('expensesLegendGrid').innerHTML = hasExpData
-                ? activeBuckets.map(b => {
-                    const val = bucketTotals.get(b.key);
-                    const pct = totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0;
-                    return `<div class="legend-item">
-                        <span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(trPayment(b.key))}</span>
-                        <span dir="ltr" style="color:var(--primary-hover);">${pct}%</span>
-                    </div>`;
-                }).join('')
-                : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">${t('noExpensesPeriod')}</div>`;
+            expensesChartInstance = new Chart(eCtx, { type: 'doughnut', data: { labels: hasExpData ? activeBuckets.map(b => trPayment(b.key)) : [t('noExpensesMsg')], datasets: [{ data: hasExpData ? activeBuckets.map(b => bucketTotals.get(b.key)) : [1], backgroundColor: hasExpData ? activeBuckets.map(b => b.color) : ['#E5E7EB'], borderColor: '#FFFFFF', borderWidth: 4 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } } });
+            document.getElementById('expensesLegendGrid').innerHTML = hasExpData ? activeBuckets.map(b => { const val = bucketTotals.get(b.key); return `<div class="legend-item"><span class="legend-dot-wrap"><span class="legend-dot" style="background:${b.color};"></span>${escapeHtml(trPayment(b.key))}</span><span dir="ltr" style="color:var(--primary-hover);">${totalExpenses > 0 ? Math.round((val / totalExpenses) * 100) : 0}%</span></div>`; }).join('') : `<div class="legend-item" style="grid-column:1 / -1;justify-content:center;color:var(--text-muted);">${t('noExpensesPeriod')}</div>`;
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -3470,19 +2443,129 @@
             document.getElementById('expToolbarMonth').value = curMonthKey;
             document.getElementById('expMonthFilter').value = curMonthKey;
             document.getElementById('analyticsMonthFilter').value = curMonthKey;
-
             document.getElementById('downloadSnapshotBtn').onclick = downloadCurrentSnapshot;
             document.getElementById('shareSnapshotFileBtn').onclick = shareCurrentSnapshotImageOnly;
             document.getElementById('shareSnapshotTextBtn').onclick = () => sendWhatsAppTextOnly(currentSnapshotText);
             document.getElementById('copySnapshotTextBtn').onclick = async () => { try { await navigator.clipboard.writeText(currentSnapshotText || ''); showToast(t('copiedToast')); } catch (e) {} };
-
-            const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
-            setAppLanguage(savedLang, true);
+            setAppLanguage(localStorage.getItem(LANG_KEY) || 'ar', true);
             updateBackupCounts();
             renderGalleryMarquee();
             renderServicesPage();
             initArchiveMotion();
         });
+    </script>
+
+    <!-- ====== Firebase Authentication & Firestore Live Sync (MSp2-sync) ====== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+        // ضع هنا إعدادات مشروعك MSp2-sync من Firebase Console -> Project Settings
+        const firebaseConfig = {
+            apiKey: "PUT_YOUR_API_KEY",
+            authDomain: "msp2-sync.firebaseapp.com",
+            projectId: "msp2-sync",
+            storageBucket: "msp2-sync.appspot.com",
+            messagingSenderId: "PUT_YOUR_SENDER_ID",
+            appId: "PUT_YOUR_APP_ID"
+        };
+
+        const authOverlay = document.getElementById('authOverlay');
+        const authErrorBox = document.getElementById('authErrorBox');
+        const signInBtn = document.getElementById('googleSignInBtn');
+        const signInLabel = document.getElementById('googleSignInLabel');
+        const syncBadge = document.getElementById('syncStatusBadge');
+        const syncText = document.getElementById('syncStatusText');
+        const userPill = document.getElementById('userPill');
+        const userEmailLabel = document.getElementById('userEmailLabel');
+
+        function setSyncBadge(state, text) {
+            syncBadge.className = 'sync-badge' + (state === 'ok' ? '' : ` ${state}`);
+            syncText.textContent = text;
+        }
+
+        const isPlaceholder = !firebaseConfig.apiKey || firebaseConfig.apiKey.includes('PUT_YOUR');
+        if (isPlaceholder) {
+            setSyncBadge('error', 'أضف firebaseConfig');
+            authErrorBox.style.display = 'block';
+            authErrorBox.textContent = 'يرجى استبدال قيم firebaseConfig في الكود ببيانات مشروعك MSp2-sync من إعدادات Firebase.';
+        } else {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            const docRef = doc(db, 'sp2_departments', 'SP2_MAIN');
+            const provider = new GoogleAuthProvider();
+
+            let unsubscribeSnapshot = null;
+            let isApplyingRemote = false;
+
+            window.sp2SignInWithGoogle = async () => {
+                authErrorBox.style.display = 'none';
+                signInBtn.disabled = true;
+                signInLabel.textContent = 'جاري تسجيل الدخول...';
+                try {
+                    await signInWithPopup(auth, provider);
+                } catch (err) {
+                    authErrorBox.style.display = 'block';
+                    authErrorBox.textContent = 'تعذر تسجيل الدخول: ' + (err.message || err.code);
+                } finally {
+                    signInBtn.disabled = false;
+                    signInLabel.textContent = 'تسجيل الدخول بحساب Google';
+                }
+            };
+
+            window.sp2SignOut = async () => {
+                if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+                await signOut(auth);
+            };
+
+            window.sp2PushToFirestore = async () => {
+                if (!auth.currentUser || isApplyingRemote) return;
+                setSyncBadge('offline', 'جاري الحفظ...');
+                try {
+                    await setDoc(docRef, {
+                        orders: Array.isArray(orders) ? orders : [],
+                        expenses: Array.isArray(expenses) ? expenses : [],
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true });
+                    setSyncBadge('ok', 'متزامن');
+                } catch (err) {
+                    setSyncBadge('error', 'خطأ صلاحيات');
+                    showToast('تعذر الحفظ في السحابة: تأكد من قواعد Firestore');
+                }
+            };
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    authOverlay.classList.add('hidden');
+                    userEmailLabel.textContent = user.displayName || user.email || 'مستخدم';
+                    userPill.classList.add('show');
+                    setSyncBadge('offline', 'جاري الاتصال...');
+
+                    if (unsubscribeSnapshot) unsubscribeSnapshot();
+                    unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data() || {};
+                            isApplyingRemote = true;
+                            applyCloudData(data.orders || [], data.expenses || []);
+                            isApplyingRemote = false;
+                        } else if (orders.length || expenses.length) {
+                            window.sp2PushToFirestore();
+                        }
+                        setSyncBadge('ok', 'متزامن');
+                    }, (err) => {
+                        setSyncBadge('error', 'مرفوض من القواعد');
+                        showToast('خطأ في قراءة Firestore: ' + (err.code || ''));
+                    });
+                } else {
+                    if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+                    authOverlay.classList.remove('hidden');
+                    userPill.classList.remove('show');
+                    setSyncBadge('offline', 'بانتظار الدخول');
+                }
+            });
+        }
     </script>
 </body>
 </html>
