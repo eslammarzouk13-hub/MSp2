@@ -1679,7 +1679,7 @@
                 return (Date.parse(b.lastSeen || 0) || 0) - (Date.parse(a.lastSeen || 0) || 0);
             });
             const onlineUsers = sorted.filter(isUserOnline);
-            const me = String(auth.currentUser?.email || '').toLowerCase();
+            const me = String(auth.currentUser?.email || '').trim().toLowerCase();
 
             if (onlinePill) onlinePill.textContent = `● ${onlineUsers.length} نشط الآن`;
             if (totalPill) totalPill.textContent = `${sorted.length} مسجل`;
@@ -1692,7 +1692,7 @@
             }
 
             if (typingBar) {
-                const typers = onlineUsers.filter(u => u.typing && String(u.email || '').toLowerCase() !== me);
+                const typers = onlineUsers.filter(u => u.typing && String(u.email || '').trim().toLowerCase() !== me);
                 typingBar.innerHTML = typers.length
                     ? `<span>✍️ ${typers.map(u => escapeHtml(u.displayName || u.email)).join('، ')} جاري الكتابة...</span>`
                     : '';
@@ -1707,6 +1707,10 @@
                 const on = isUserOnline(u);
                 const label = u.displayName || u.email || 'مستخدم';
                 const initials = label.slice(0, 2).toUpperCase();
+                const isSelf = String(u.email || '').trim().toLowerCase() === me;
+                const actionHtml = isSelf
+                    ? `<span class="role-chip">أنت</span>`
+                    : `<button type="button" class="btn-sm ${on ? 'btn-primary' : 'btn-soft'}" onclick="chatDirectWith('${escapeHtml(label)}')">مراسلة</button>`;
                 return `<div class="presence-item ${on ? 'online' : ''}">
                     <div class="presence-user-info">
                         <div class="presence-avatar">${escapeHtml(initials)}<span class="presence-dot"></span></div>
@@ -1719,7 +1723,7 @@
                             </div>
                         </div>
                     </div>
-                    <button type="button" class="btn-sm ${on ? 'btn-primary' : 'btn-soft'}" onclick="chatDirectWith('${escapeHtml(label)}')">مراسلة</button>
+                    ${actionHtml}
                 </div>`;
             }).join('');
         };
