@@ -1016,7 +1016,7 @@
                     </div>
                 </div>
                 <div class="modal-actions">
-                    <button type="submit" class="btn-primary" style="flex:1;" data-i18n="saveBtn">حفظ البيانات</button>
+                    <button type="submit" class="btn-primary" style="flex:1;" id="orderSubmitBtn" data-i18n="saveBtn">حفظ البيانات</button>
                     <button type="button" class="btn-soft" onclick="closeModal()" data-i18n="cancelBtn">إلغاء</button>
                 </div>
             </form>
@@ -1061,9 +1061,9 @@
         const STORAGE_KEY = 'sp2_orders_v1';
         const EXPENSES_KEY = 'sp2_expenses_v1';
         const LANG_KEY = 'sp2_lang_v1';
+        const PENDING_SYNC_KEY = 'sp2_pending_sync_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        // الأدمن الوحيد المخوّل بالتعديل والحذف
         const ADMIN_EMAILS = ['eslammarzouk13@gmail.com'];
         window.sp2CurrentUserEmail = '';
         function isAdminUser() {
@@ -1269,7 +1269,7 @@
         function escapeHtml(v) { return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
         function getTeamLabel(id) { return id === 'team1' ? t('team1Short') : id === 'team2' ? t('team2Short') : '—'; }
         function formatEnglish12HourTime(input) { const d = input ? new Date(input) : new Date(); return Number.isNaN(d.getTime()) ? '12:00 PM' : d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true }); }
-        function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2800); }
+        function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 3200); }
         function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) { const b = document.getElementById('luxBanner'); document.getElementById('luxBannerIcon').textContent = icon; document.getElementById('luxBannerTitle').textContent = title; document.getElementById('luxBannerSub').textContent = sub; b.classList.add('show'); clearTimeout(window._lb); window._lb = setTimeout(() => b.classList.remove('show'), 3800); }
 
         function updateTodayStrip() { const d = new Date(); const el = document.getElementById('todayDateStrip'); if (el) el.textContent = `${t('weekdays')[d.getDay()]}، ${d.getDate()} ${t('months')[d.getMonth()]} ${d.getFullYear()}`; }
@@ -1305,12 +1305,15 @@
                 description: String(o.description || '').trim(),
                 amount: roundMoney(o.amount || 0),
                 paymentMethod: String(o.paymentMethod || '').trim(),
-                invoiceTime: o.invoiceTime || new Date().toISOString()
+                invoiceTime: o.invoiceTime || new Date().toISOString(),
+                updatedAt: o.updatedAt || o.invoiceTime || new Date().toISOString()
             };
         }
         function normalizeExpenseRecord(e) {
             if (!e || typeof e !== 'object') return null;
-            const items = Array.isArray(e.items) && e.items.length ? e.items.map(it => ({ name: String(it.name || 'بند'), count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) })) : [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total: roundMoney(e.total || 0) }];
+            const items = Array.isArray(e.items) && e.items.length
+                ? e.items.map(it => ({ name: String(it.name || 'بند'), count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) }))
+                : [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total: roundMoney(e.total || 0) }];
             return {
                 id: String(e.id || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7))),
                 booking: String(e.booking || '').replace(/[^0-9]/g, ''),
@@ -1321,22 +1324,61 @@
                 items,
                 total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
                 qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0),
-                createdAt: e.createdAt || new Date().toISOString()
+                createdAt: e.createdAt || new Date().toISOString(),
+                updatedAt: e.updatedAt || e.createdAt || new Date().toISOString()
             };
         }
+
         function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p.map(normalizeOrderRecord).filter(Boolean) : []; } catch (e) { orders = []; } }
-        function saveOrders(skipCloud = false) { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore(); }
+        function saveOrders(skipCloud = false) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            updateBackupCounts();
+            if (!skipCloud) {
+                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
+            }
+        }
         function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord).filter(Boolean) : []; } catch (e) { expenses = []; } }
-        function saveExpenses(skipCloud = false) { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts(); if (!skipCloud && typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore(); }
+        function saveExpenses(skipCloud = false) {
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+            updateBackupCounts();
+            if (!skipCloud) {
+                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                if (typeof window.sp2PushToFirestore === 'function') window.sp2PushToFirestore();
+            }
+        }
         function updateBackupCounts() {
             const c = document.getElementById('backupClientsCount'), ex = document.getElementById('backupExpensesCount'), tot = document.getElementById('backupTotalCount');
             if (c) c.textContent = orders.length; if (ex) ex.textContent = expenses.length; if (tot) tot.textContent = orders.length + expenses.length;
         }
+
+        function mergeRecordsByUpdatedAt(localList, remoteList, normalizer) {
+            const map = new Map();
+            (remoteList || []).forEach(item => {
+                const n = normalizer(item);
+                if (n) map.set(n.id, n);
+            });
+            const hasPending = localStorage.getItem(PENDING_SYNC_KEY) === '1';
+            if (hasPending) {
+                (localList || []).forEach(item => {
+                    const n = normalizer(item);
+                    if (!n) return;
+                    const existing = map.get(n.id);
+                    const nTime = Date.parse(n.updatedAt || 0) || 0;
+                    const eTime = existing ? (Date.parse(existing.updatedAt || 0) || 0) : -1;
+                    if (!existing || nTime >= eTime) map.set(n.id, n);
+                });
+            }
+            return Array.from(map.values());
+        }
+
         function applyCloudData(cloudOrders, cloudExpenses) {
-            if (Array.isArray(cloudOrders)) orders = cloudOrders.map(normalizeOrderRecord).filter(Boolean);
-            if (Array.isArray(cloudExpenses)) expenses = cloudExpenses.map(normalizeExpenseRecord).filter(Boolean);
-            saveOrders(true); saveExpenses(true);
-            renderStats(); renderOrders(); renderTeamsPage(); renderExpenses(); updateBackupCounts();
+            orders = mergeRecordsByUpdatedAt(orders, cloudOrders, normalizeOrderRecord);
+            expenses = mergeRecordsByUpdatedAt(expenses, cloudExpenses, normalizeExpenseRecord);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses));
+            updateBackupCounts();
+            renderStats(); renderOrders(); renderTeamsPage(); renderExpenses();
             if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
         }
 
@@ -1484,6 +1526,7 @@
             closeAllPopovers(); const today = getTodayKey();
             document.getElementById('modalTitle').textContent = t('newClientBtn'); document.getElementById('orderForm').reset(); document.getElementById('editId').value = '';
             document.getElementById('dateInput').value = today; document.getElementById('visitDateDisplay').textContent = today;
+            const btn = document.getElementById('orderSubmitBtn'); if (btn) { btn.disabled = false; btn.textContent = t('saveBtn'); }
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function editOrder(id) {
@@ -1494,29 +1537,82 @@
             document.getElementById('dateInput').value = o.date || getTodayKey(); document.getElementById('visitDateDisplay').textContent = o.date || getTodayKey();
             document.getElementById('addressInput').value = o.address || ''; document.getElementById('phoneInput').value = o.phone || ''; document.getElementById('descInput').value = o.description || '';
             document.getElementById('amountInput').value = o.amount ?? ''; document.getElementById('paymentInput').value = o.paymentMethod || '';
+            const btn = document.getElementById('orderSubmitBtn'); if (btn) { btn.disabled = false; btn.textContent = t('saveBtn'); }
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function closeModal() { document.getElementById('orderModal').classList.remove('open'); }
-        function handleSaveOrder(e) {
+
+        async function handleSaveOrder(e) {
             e.preventDefault();
+            const submitBtn = document.getElementById('orderSubmitBtn');
             const editId = document.getElementById('editId').value;
             if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+
             const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, '');
+            const client = document.getElementById('clientInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const address = document.getElementById('addressInput').value.trim();
+            const description = document.getElementById('descInput').value.trim();
+            const status = document.getElementById('statusInput').value || 'قيد التنفيذ';
+
             if (!inquiry) { showToast(t('enterInqToast')); return; }
-            const existing = editId ? orders.find(x => x.id === editId) : null;
-            const record = { id: editId || ('ord-' + Date.now()), inquiry, status: document.getElementById('statusInput').value, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(existing?.teamConfirmed), client: document.getElementById('clientInput').value.trim(), date: document.getElementById('dateInput').value || getTodayKey(), address: document.getElementById('addressInput').value.trim(), phone: document.getElementById('phoneInput').value.trim(), description: document.getElementById('descInput').value.trim(), amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '', invoiceTime: existing?.invoiceTime || new Date().toISOString() };
-            if (editId) { const i = orders.findIndex(x => x.id === editId); if (i !== -1) orders[i] = record; } else orders.unshift(record);
-            saveOrders(); renderStats(); renderOrders();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
-            document.getElementById('luxuryMainTitle').textContent = editId ? t('orderUpdatedTitle') : t('orderSavedTitle');
-            document.getElementById('luxuryStatusLine').textContent = `${t('statusColon')} ${trStatus(record.status)}`;
-            document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ${t('currency')}</div>`;
-            document.getElementById('orderForm').style.display = 'none'; document.getElementById('saveSuccessBox').style.display = 'block';
-            document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
-            document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
-            document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
-            showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
+            if (!client || !phone || !address || !description) { showToast('يرجى تعبئة جميع الحقول المطلوبة'); return; }
+
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...'; }
+
+            try {
+                const nowIso = new Date().toISOString();
+                const existing = editId ? orders.find(x => x.id === editId) : null;
+                const record = normalizeOrderRecord({
+                    id: editId || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                    inquiry,
+                    status,
+                    assignedTeam: document.getElementById('teamInput').value || '',
+                    teamConfirmed: Boolean(existing?.teamConfirmed),
+                    client,
+                    date: document.getElementById('dateInput').value || getTodayKey(),
+                    address,
+                    phone,
+                    description,
+                    amount: roundMoney(document.getElementById('amountInput').value),
+                    paymentMethod: document.getElementById('paymentInput').value || '',
+                    invoiceTime: existing?.invoiceTime || nowIso,
+                    updatedAt: nowIso
+                });
+
+                if (editId) {
+                    const i = orders.findIndex(x => x.id === editId);
+                    if (i !== -1) orders[i] = record;
+                    else orders.unshift(record);
+                } else {
+                    orders.unshift(record);
+                }
+
+                saveOrders(true);
+                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                renderStats(); renderOrders(); renderTeamsPage();
+                if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+
+                if (typeof window.sp2PushToFirestore === 'function') {
+                    await window.sp2PushToFirestore();
+                }
+
+                document.getElementById('luxuryMainTitle').textContent = editId ? t('orderUpdatedTitle') : t('orderSavedTitle');
+                document.getElementById('luxuryStatusLine').textContent = `${t('statusColon')} ${trStatus(record.status)}`;
+                document.getElementById('luxuryMetaGrid').innerHTML = `<div class="luxury-meta-item">INQ: ${escapeHtml(record.inquiry)}</div><div class="luxury-meta-item">${escapeHtml(record.client)}</div><div class="luxury-meta-item">${escapeHtml(record.date)}</div><div class="luxury-meta-item">${formatMoney(record.amount)} ${t('currency')}</div>`;
+                document.getElementById('orderForm').style.display = 'none';
+                document.getElementById('saveSuccessBox').style.display = 'block';
+                document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
+                document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
+                document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
+                showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
+            } catch (err) {
+                showToast('تم الحفظ محلياً، وسيعاد التزامن تلقائياً: ' + (err?.code || err?.message || ''));
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = t('saveBtn'); }
+            }
         }
+
         function deleteOrder(id) {
             if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             if (!confirm(t('confirmDeleteOrder'))) return;
@@ -1533,9 +1629,9 @@
             const ratingLabel = !total ? t('ratingWaiting') : score >= 85 ? t('ratingExcellent') : score >= 65 ? t('ratingVeryGood') : score >= 40 ? t('ratingAverage') : t('ratingFollowUp');
             return { list, total, completed, confirmed, collected, completionRate, confirmRate, ratingLabel };
         }
-        function toggleTeamConfirm(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = !o.teamConfirmed; saveOrders(); renderTeamsPage(); }
-        function completeTeamOrderByInq(id) { const o = orders.find(x => x.id === id); if (!o) return; o.status = 'مكتمل'; o.teamConfirmed = true; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
-        function reassignTeamOrder(id, targetTeam) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = targetTeam || ''; o.teamConfirmed = false; saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
+        function toggleTeamConfirm(id) { const o = orders.find(x => x.id === id); if (!o) return; o.teamConfirmed = !o.teamConfirmed; o.updatedAt = new Date().toISOString(); saveOrders(); renderTeamsPage(); }
+        function completeTeamOrderByInq(id) { const o = orders.find(x => x.id === id); if (!o) return; o.status = 'مكتمل'; o.teamConfirmed = true; o.updatedAt = new Date().toISOString(); saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
+        function reassignTeamOrder(id, targetTeam) { const o = orders.find(x => x.id === id); if (!o) return; o.assignedTeam = targetTeam || ''; o.teamConfirmed = false; o.updatedAt = new Date().toISOString(); saveOrders(); renderStats(); renderOrders(); renderTeamsPage(); }
         function clearTeamDateFilter() { document.getElementById('teamDateFilter').value = ''; document.getElementById('teamInqSearch').value = ''; renderTeamsPage(); }
         function renderTeamsPage() {
             const d = document.getElementById('teamDateFilter')?.value || '', q = document.getElementById('teamInqSearch')?.value || '';
@@ -1581,18 +1677,48 @@
             draftItems = (e.items || []).map(it => ({ ...it })); clearDraftInputs(); renderDraftItems();
             document.getElementById('expSubmitBtn').textContent = t('saveEditsBtn'); document.getElementById('expCancelEditBtn').style.display = 'inline-block'; document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); showToast(t('loadedForEditToast'));
         }
-        function handleSaveExpenseBatch(e) {
+        async function handleSaveExpenseBatch(e) {
             e.preventDefault();
+            const submitBtn = document.getElementById('expSubmitBtn');
             const editId = document.getElementById('expEditId').value;
             if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const booking = document.getElementById('expBooking').value.replace(/[^0-9]/g, '');
             if (!booking || !draftItems.length) { showToast(t('enterExpReqToast')); return; }
-            const existing = editId ? expenses.find(x => x.id === editId) : null;
-            const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
-            const rec = { id: editId || ('exp-' + Date.now()), date: document.getElementById('expDate').value || getTodayKey(), booking, paymentMethod: document.getElementById('expPayment').value || '', invoiceNumber: document.getElementById('expInvoice').value.trim(), supervisor: document.getElementById('expSupervisor').value.trim(), items: draftItems.map(it => ({ ...it })), total, qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0), createdAt: existing?.createdAt || new Date().toISOString() };
-            if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = rec; else expenses.unshift(rec); showToast(t('expUpdatedToast')); } else { expenses.unshift(rec); showToast(t('expSavedToast')); }
-            saveExpenses(); renderExpenses(); renderStats(); resetExpenseForm();
-            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...'; }
+            try {
+                const nowIso = new Date().toISOString();
+                const existing = editId ? expenses.find(x => x.id === editId) : null;
+                const total = roundMoney(draftItems.reduce((s, x) => s + x.total, 0));
+                const rec = normalizeExpenseRecord({
+                    id: editId || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                    date: document.getElementById('expDate').value || getTodayKey(),
+                    booking,
+                    paymentMethod: document.getElementById('expPayment').value || '',
+                    invoiceNumber: document.getElementById('expInvoice').value.trim(),
+                    supervisor: document.getElementById('expSupervisor').value.trim(),
+                    items: draftItems.map(it => ({ ...it })),
+                    total,
+                    qty: draftItems.reduce((s, x) => s + (Number(x.count) || 0), 0),
+                    createdAt: existing?.createdAt || nowIso,
+                    updatedAt: nowIso
+                });
+                if (editId) { const idx = expenses.findIndex(x => x.id === editId); if (idx !== -1) expenses[idx] = rec; else expenses.unshift(rec); showToast(t('expUpdatedToast')); }
+                else { expenses.unshift(rec); showToast(t('expSavedToast')); }
+
+                saveExpenses(true);
+                localStorage.setItem(PENDING_SYNC_KEY, '1');
+                renderExpenses(); renderStats(); resetExpenseForm();
+                if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+
+                if (typeof window.sp2PushToFirestore === 'function') {
+                    await window.sp2PushToFirestore();
+                }
+            } catch (err) {
+                showToast('تم الحفظ محلياً، وسيعاد التزامن تلقائياً');
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = t('saveAllBtn'); }
+            }
         }
         function deleteExpense(id) {
             if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
@@ -1702,24 +1828,13 @@
                     try {
                         const data = new Uint8Array(reader.result);
                         const wb = XLSX.read(data, { type: 'array' });
-                        const pOrders = [];
-                        const pExp = [];
+                        const pOrders = [], pExp = [];
                         const ordersSheet = wb.Sheets['العملاء'] || wb.Sheets[wb.SheetNames[0]];
                         if (ordersSheet) {
                             const rows = XLSX.utils.sheet_to_json(ordersSheet, { header: 1 });
                             rows.slice(1).forEach(r => {
                                 if (!r || !r.length || (!r[2] && !r[1])) return;
-                                pOrders.push(normalizeOrderRecord({
-                                    inquiry: r[1],
-                                    client: r[2],
-                                    phone: r[3],
-                                    address: r[4],
-                                    date: r[5],
-                                    status: r[6],
-                                    description: r[8],
-                                    paymentMethod: r[9] === '—' ? '' : r[9],
-                                    amount: r[10]
-                                }));
+                                pOrders.push(normalizeOrderRecord({ inquiry: r[1], client: r[2], phone: r[3], address: r[4], date: r[5], status: r[6], description: r[8], paymentMethod: r[9] === '—' ? '' : r[9], amount: r[10] }));
                             });
                         }
                         const expSheet = wb.Sheets['المصروفات'];
@@ -1727,16 +1842,7 @@
                             const rows = XLSX.utils.sheet_to_json(expSheet, { header: 1 });
                             rows.slice(1).forEach(r => {
                                 if (!r || !r.length || (!r[1] && !r[2])) return;
-                                pExp.push(normalizeExpenseRecord({
-                                    date: r[1],
-                                    booking: r[2],
-                                    paymentMethod: r[3] === '—' ? '' : r[3],
-                                    material: r[4] || 'بند',
-                                    count: r[5] || 1,
-                                    total: r[6] || 0,
-                                    invoiceNumber: r[7] === '—' ? '' : r[7],
-                                    supervisor: r[8] === '—' ? '' : r[8]
-                                }));
+                                pExp.push(normalizeExpenseRecord({ date: r[1], booking: r[2], paymentMethod: r[3] === '—' ? '' : r[3], material: r[4] || 'بند', count: r[5] || 1, total: r[6] || 0, invoiceNumber: r[7] === '—' ? '' : r[7], supervisor: r[8] === '—' ? '' : r[8] }));
                             });
                         }
                         if (!pOrders.length && !pExp.length) { showToast(t('importErrorToast')); return; }
@@ -1782,7 +1888,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-        import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+        import { getFirestore, doc, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBQme-hQfZaUcGqSdUBd0WISmGJqeliLxM",
@@ -1818,7 +1924,8 @@
         const provider = new GoogleAuthProvider();
 
         let unsubscribeSnapshot = null;
-        let isApplyingRemote = false;
+        let isPushing = false;
+        let pushQueued = false;
 
         window.sp2SignInWithEmail = async (e) => {
             if (e && e.preventDefault) e.preventDefault();
@@ -1845,21 +1952,53 @@
         };
 
         window.sp2PushToFirestore = async () => {
-            if (!auth.currentUser || isApplyingRemote) return;
+            if (!auth.currentUser) return;
+            if (isPushing) { pushQueued = true; return; }
+            isPushing = true;
             setSyncBadge('offline', 'جاري الحفظ...');
+
             try {
+                let latestRemoteOrders = [];
+                let latestRemoteExpenses = [];
+                try {
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        latestRemoteOrders = Array.isArray(d.orders) ? d.orders : [];
+                        latestRemoteExpenses = Array.isArray(d.expenses) ? d.expenses : [];
+                    }
+                } catch (_) {}
+
+                const mergedOrders = mergeRecordsByUpdatedAt(orders, latestRemoteOrders, normalizeOrderRecord);
+                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord);
+
                 await setDoc(docRef, {
-                    orders: Array.isArray(orders) ? orders : [],
-                    expenses: Array.isArray(expenses) ? expenses : [],
+                    orders: mergedOrders,
+                    expenses: mergedExpenses,
                     updatedAt: new Date().toISOString(),
                     updatedBy: auth.currentUser.email || ''
                 }, { merge: true });
+
+                localStorage.removeItem(PENDING_SYNC_KEY);
                 setSyncBadge('ok', 'متزامن');
             } catch (err) {
-                setSyncBadge('error', 'خطأ صلاحيات');
-                showToast('تعذر الحفظ في السحابة: ' + (err.code || 'تحقق من قواعد Firestore'));
+                setSyncBadge('error', 'خطأ مزامنة');
+                showToast('تعذر الحفظ في السحابة: ' + (err?.code || err?.message || 'تحقق من قواعد Firestore'));
+                throw err;
+            } finally {
+                isPushing = false;
+                if (pushQueued) {
+                    pushQueued = false;
+                    window.sp2PushToFirestore().catch(() => {});
+                }
             }
         };
+
+        window.addEventListener('online', () => {
+            if (auth.currentUser && localStorage.getItem(PENDING_SYNC_KEY) === '1') {
+                window.sp2PushToFirestore().catch(() => {});
+            }
+        });
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -1876,16 +2015,17 @@
                 unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
                     if (snap.exists()) {
                         const data = snap.data() || {};
-                        isApplyingRemote = true;
                         applyCloudData(data.orders || [], data.expenses || []);
-                        isApplyingRemote = false;
+                        if (localStorage.getItem(PENDING_SYNC_KEY) === '1') {
+                            window.sp2PushToFirestore().catch(() => {});
+                        }
                     } else if (orders.length || expenses.length) {
-                        window.sp2PushToFirestore();
+                        window.sp2PushToFirestore().catch(() => {});
                     }
                     setSyncBadge('ok', 'متزامن');
                 }, (err) => {
                     setSyncBadge('error', 'مرفوض من القواعد');
-                    showToast('خطأ في قراءة Firestore: ' + (err.code || ''));
+                    showToast('خطأ في قراءة Firestore: ' + (err?.code || ''));
                 });
             } else {
                 window.sp2CurrentUserEmail = '';
