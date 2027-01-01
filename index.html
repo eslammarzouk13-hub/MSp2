@@ -51,7 +51,6 @@
 
         .container { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 
-        /* الهيدر العلوي */
         .topbar {
             position: sticky;
             top: 0;
@@ -85,7 +84,6 @@
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
-        /* شريط التاريخ والبطاقة الخضراء الرئيسية */
         .meta-strip {
             display: flex;
             align-items: center;
@@ -237,7 +235,6 @@
             font-weight: 800;
         }
 
-        /* بطاقات الإحصائيات */
         .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
         @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
         .stat-box {
@@ -284,7 +281,7 @@
         .team-order-actions { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .team-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--blue-soft); color: var(--primary-hover); margin-top: 5px; border: 1px solid #A7F3D0; }
 
-        /* معرض الصور المتحرك في صفحة إرشادات وخدمات SP2 */
+        /* معرض الصور المتحرك */
         .gallery-marquee-wrap {
             margin-top: 12px;
             background: var(--surface);
@@ -319,7 +316,7 @@
             gap: 12px;
             width: max-content;
             padding: 4px 12px;
-            animation: galleryScroll 28s linear infinite;
+            animation: galleryScroll 32s linear infinite;
         }
         .gallery-viewport:hover .gallery-track,
         .gallery-viewport:active .gallery-track {
@@ -330,36 +327,38 @@
             100% { transform: translateX(-50%); }
         }
         .gallery-card {
-            width: 185px;
-            height: 125px;
+            width: 215px;
+            height: 138px;
             border-radius: 14px;
             overflow: hidden;
             position: relative;
             flex-shrink: 0;
             border: 1.5px solid #A7F3D0;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
             background: linear-gradient(135deg, #0F9D76, #0F172A);
             direction: rtl;
         }
-        .gallery-card img {
+        .gallery-card img,
+        .gallery-card svg {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s ease;
         }
-        .gallery-card:hover img { transform: scale(1.06); }
+        .gallery-card:hover img,
+        .gallery-card:hover svg { transform: scale(1.06); }
         .gallery-card-overlay {
             position: absolute;
             inset: auto 0 0 0;
-            padding: 18px 10px 8px;
-            background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0));
+            padding: 20px 10px 8px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0));
             color: #FFFFFF;
             font-size: 11.5px;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
         .gallery-card-fallback {
             width: 100%;
@@ -585,7 +584,6 @@
         .exp-row-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
         .exp-row-actions .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
 
-        /* صفحة الإحصائيات */
         .analytics-hero {
             display: flex;
             align-items: center;
@@ -662,11 +660,33 @@
         .backup-stat-item { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
         .backup-stat-num { font-size: 20px; font-weight: 900; color: var(--primary-hover); }
         .backup-stat-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+        .backup-actions-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+        @media (min-width: 520px) { .backup-actions-grid { grid-template-columns: 1fr 1fr; } }
+        .import-drop-zone {
+            border: 2px dashed #6EE7B7;
+            background: var(--blue-soft);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 12px;
+        }
+        .import-drop-zone:hover, .import-drop-zone.dragover {
+            background: #D1FAE5;
+            border-color: var(--primary-hover);
+        }
+        .import-preview-box {
+            margin-top: 12px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 14px;
+        }
         .designer-credit-wrap { margin-top: 28px; display: flex; justify-content: center; }
         .designer-credit-box { display: inline-block; text-align: center; padding: 14px 28px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); font-size: 12.5px; font-weight: 700; line-height: 1.75; direction: ltr; }
         .designer-credit-box strong { color: var(--primary-hover); font-weight: 900; }
 
-        /* شريط التنقل السفلي للموبايل */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -717,10 +737,9 @@
         .lux-banner-body { flex: 1; min-width: 0; }
         .lux-banner-title { font-size: 15px; font-weight: 900; }
         .lux-banner-sub { font-size: 12.5px; font-weight: 700; color: #ECFDF5; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--navy); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
+        .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--navy); color: #FFFFFF; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; max-width: 92vw; text-align: center; }
         .toast.show { display: block; }
 
-        /* Print & Snapshot Sheet */
         #printArea { display: none; }
         .receipt-box {
             --theme: #0F9D76;
@@ -1107,7 +1126,7 @@
                 </div>
             </section>
 
-            <!-- معرض الأعمال المتحرك أسفل خانة البحث -->
+            <!-- معرض الأعمال المتحرك -->
             <section class="gallery-marquee-wrap" aria-label="عرض أعمال قسم SP2">
                 <div class="gallery-marquee-header">
                     <span class="gallery-marquee-title">📸 معرض أعمال قسم الصحية SP2</span>
@@ -1147,8 +1166,9 @@
                 </article>
 
                 <article class="card">
-                    <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--text);" data-i18n="backupCardTitle">النسخ الاحتياطي وتصدير كافة البيانات</h3>
-                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">تصدير جميع بيانات العملاء والمصروفات والفرق في ملف Excel واحد لحمايتها من الحذف</p>
+                    <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;color:var(--text);" data-i18n="backupCardTitle">النسخ الاحتياطي والاستيراد / التصدير</h3>
+                    <p style="margin:0;font-size:12.5px;color:var(--text-muted);" data-i18n="backupCardSub">صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير، واستورد أي نسخة سابقة بأمان تام</p>
+                    
                     <div class="backup-stats">
                         <div class="backup-stat-item">
                             <div class="backup-stat-num" id="backupClientsCount">0</div>
@@ -1163,7 +1183,19 @@
                             <div class="backup-stat-lbl" data-i18n="totalRecordsLbl">إجمالي السجلات</div>
                         </div>
                     </div>
-                    <button type="button" class="btn-primary" style="width:100%;" onclick="exportFullAppBackupExcel()" data-i18n="exportFullBackupBtn">تسجيل وتصدير كافة البيانات (Excel)</button>
+
+                    <div class="backup-actions-grid">
+                        <button type="button" class="btn-primary" onclick="exportFullAppBackupJson()" data-i18n="exportJsonBtn">📥 تصدير نسخة JSON</button>
+                        <button type="button" class="btn-blue" onclick="exportFullAppBackupExcel()" data-i18n="exportFullBackupBtn">📊 تصدير شامل (Excel)</button>
+                    </div>
+
+                    <!-- منطقة استيراد JSON / Excel الذكية -->
+                    <input type="file" id="importFileInput" accept=".json,.xlsx,.xls,.csv,application/json" style="display:none;" onchange="handleImportFileSelect(event)">
+                    <div class="import-drop-zone" id="importDropZone" onclick="document.getElementById('importFileInput').click()" ondragover="handleImportDragOver(event)" ondragleave="handleImportDragLeave(event)" ondrop="handleImportDrop(event)">
+                        <div style="font-size:24px;margin-bottom:4px;">📤</div>
+                        <div style="font-size:13.5px;font-weight:900;color:var(--primary-hover);" data-i18n="importDropTitle">اضغط هنا أو اسحب ملف النسخة الاحتياطية</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);font-weight:700;margin-top:2px;" data-i18n="importDropSub">يدعم ملفات JSON و Excel (.xlsx / .csv) مع التحقق التلقائي</div>
+                    </div>
                 </article>
             </section>
 
@@ -1203,6 +1235,22 @@
             <span data-i18n="tabSettings">الإعدادات</span>
         </button>
     </nav>
+
+    <!-- نافذة تأكيد استيراد البيانات -->
+    <div class="modal-backdrop" id="importConfirmModal">
+        <div class="modal-card" style="max-width:480px;">
+            <div class="modal-head">
+                <h2 class="modal-title" data-i18n="importConfirmTitle">تأكيد استيراد البيانات</h2>
+                <button type="button" class="btn-soft btn-sm" onclick="closeImportModal()" data-i18n="closeBtn">إغلاق</button>
+            </div>
+            <div id="importPreviewContent" style="font-size:13.5px;color:var(--text);"></div>
+            <div class="modal-actions" style="flex-direction:column;gap:8px;">
+                <button type="button" class="btn-primary" style="width:100%;" onclick="applyPendingImport('merge')" data-i18n="importMergeBtn">🔄 دمج مع البيانات الحالية (الأكثر أماناً)</button>
+                <button type="button" class="btn-danger" style="width:100%;" onclick="applyPendingImport('replace')" data-i18n="importReplaceBtn">⚠️ استبدال كافة البيانات الحالية</button>
+                <button type="button" class="btn-soft" style="width:100%;" onclick="closeImportModal()" data-i18n="cancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Order Modal -->
     <div class="modal-backdrop" id="orderModal">
@@ -1350,14 +1398,89 @@
         const LANG_KEY = 'sp2_lang_v1';
         const FILTERS = ['الكل', 'قيد التنفيذ', 'مكتمل', 'بانتظار التحويل', 'معاينة', 'صيانة', 'طلب عرض سعر', 'طلب الغاء'];
 
-        // صور معرض الأعمال المتحرك (يمكنك لاحقاً وضع مسار صورك في خاصية img)
+        // صور SVG احترافية مدمجة للمعرض المتحرك (تعمل بدون إنترنت ويمكن استبدال img برابط صورتك الحقيقية في أي وقت)
         const GALLERY_SLIDES = [
-            { icon: '💧', label: 'تركيب كافة أنواع الفلاتر', img: '', bg: 'linear-gradient(135deg, #0D9488, #0F172A)' },
+            {
+                icon: '💧',
+                label: 'فني تغيير فلتر مياه',
+                img: '',
+                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
+                    <rect width="320" height="200" fill="url(#g1)"/>
+                    <circle cx="255" cy="40" r="55" fill="#38BDF8" opacity="0.16"/>
+                    <rect x="48" y="45" width="38" height="105" rx="8" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="3"/>
+                    <rect x="98" y="45" width="38" height="105" rx="8" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+                    <rect x="148" y="45" width="38" height="105" rx="8" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="3"/>
+                    <rect x="42" y="34" width="150" height="16" rx="5" fill="#0F172A"/>
+                    <path d="M225 58 C236 58 242 66 242 78 L242 135 L208 135 L208 78 C208 66 214 58 225 58 Z" fill="#10B981"/>
+                    <circle cx="225" cy="42" r="14" fill="#FDE68A"/>
+                    <path d="M208 82 L182 96" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="176" cy="98" r="5" fill="#94A3B8"/>
+                    <path d="M67 80 Q67 98 58 106 Q67 112 76 106 Q67 98 67 80Z" fill="#0284C7"/>
+                    <path d="M117 86 Q117 104 108 112 Q117 118 126 112 Q117 104 117 86Z" fill="#0EA5E9"/>
+                </svg>`,
+                bg: 'linear-gradient(135deg, #0284C7, #0F172A)'
+            },
+            {
+                icon: '🛡️',
+                label: 'رش حشرات داخل المنزل',
+                img: '',
+                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#064E3B"/></linearGradient></defs>
+                    <rect width="320" height="200" fill="url(#g2)"/>
+                    <rect x="20" y="135" width="280" height="50" fill="#065F46" opacity="0.7"/>
+                    <rect x="35" y="45" width="75" height="90" rx="6" fill="#A7F3D0" opacity="0.22" stroke="#6EE7B7" stroke-width="2"/>
+                    <path d="M140 70 C152 70 158 80 158 92 L158 148 L122 148 L122 92 C122 80 128 70 140 70Z" fill="#ECFDF5"/>
+                    <circle cx="140" cy="52" r="14" fill="#FDE68A"/>
+                    <rect x="130" y="49" width="20" height="8" rx="3" fill="#0F172A"/>
+                    <rect x="98" y="88" width="22" height="45" rx="6" fill="#F59E0B"/>
+                    <path d="M158 96 L210 112" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M214 112 L278 86 L278 140 Z" fill="#A7F3D0" opacity="0.38"/>
+                    <circle cx="242" cy="108" r="3.5" fill="#ECFDF5"/>
+                    <circle cx="258" cy="100" r="3" fill="#ECFDF5"/>
+                    <circle cx="262" cy="122" r="4" fill="#ECFDF5"/>
+                    <circle cx="248" cy="126" r="2.5" fill="#ECFDF5"/>
+                </svg>`,
+                bg: 'linear-gradient(135deg, #059669, #064E3B)'
+            },
+            {
+                icon: '🧱',
+                label: 'عزل خزان خارجي',
+                img: '',
+                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F766E"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>
+                    <rect width="320" height="200" fill="url(#g3)"/>
+                    <rect x="55" y="55" width="145" height="98" rx="12" fill="#E2E8F0"/>
+                    <rect x="55" y="95" width="145" height="58" rx="6" fill="#0EA5E9" opacity="0.88"/>
+                    <rect x="55" y="55" width="145" height="98" rx="12" fill="none" stroke="#14B8A6" stroke-width="6" stroke-dasharray="10 6"/>
+                    <rect x="98" y="42" width="58" height="16" rx="4" fill="#334155"/>
+                    <path d="M235 66 C247 66 254 75 254 88 L254 148 L216 148 L216 88 C216 75 223 66 235 66Z" fill="#0D9488"/>
+                    <circle cx="235" cy="48" r="14" fill="#FDE68A"/>
+                    <path d="M216 90 L190 105" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+                    <rect x="172" y="96" width="24" height="10" rx="3" fill="#F8FAFC"/>
+                </svg>`,
+                bg: 'linear-gradient(135deg, #0F766E, #0F172A)'
+            },
+            {
+                icon: '🔧',
+                label: 'تركيب بايبات الخزانات',
+                img: '',
+                svg: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
+                    <rect width="320" height="200" fill="url(#g4)"/>
+                    <path d="M25 110 L110 110 L110 60 L205 60" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M110 110 L175 110 L175 148 L285 148" fill="none" stroke="#CBD5E1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="97" y="97" width="26" height="26" rx="5" fill="#0F9D76"/>
+                    <rect x="162" y="97" width="26" height="26" rx="5" fill="#0EA5E9"/>
+                    <circle cx="110" cy="110" r="6" fill="#FFFFFF"/>
+                    <circle cx="242" cy="52" r="14" fill="#FDE68A"/>
+                    <path d="M242 68 C254 68 260 77 260 90 L260 132 L224 132 L224 90 C224 77 230 68 242 68Z" fill="#0F9D76"/>
+                    <path d="M224 90 L195 104" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>
+                </svg>`,
+                bg: 'linear-gradient(135deg, #1E293B, #0D9488)'
+            },
             { icon: '🛢️', label: 'تنظيف وتعقيم الخزانات', img: '', bg: 'linear-gradient(135deg, #0F9D76, #065F46)' },
-            { icon: '🪠', label: 'تنظيف الصرف الصحي', img: '', bg: 'linear-gradient(135deg, #1E293B, #0D9488)' },
-            { icon: '🛡️', label: 'رش الحشرات داخل وخارج المنزل', img: '', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
-            { icon: '🧱', label: 'عزل الخزانات ضد التسرب', img: '', bg: 'linear-gradient(135deg, #0F766E, #0F172A)' },
-            { icon: '🔧', label: 'تركيب بايبات الخزانات', img: '', bg: 'linear-gradient(135deg, #059669, #064E3B)' },
+            { icon: '🪠', label: 'تنظيف الصرف الصحي', img: '', bg: 'linear-gradient(135deg, #0B7D5E, #115E59)' },
             { icon: '❄️', label: 'عزل البايبات والأنابيب', img: '', bg: 'linear-gradient(135deg, #0284C7, #0F172A)' }
         ];
 
@@ -1455,10 +1578,20 @@
                 totalExpensesLbl: 'إجمالي المصروفات', salesSubDaily: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء اليومية',
                 salesSubMonthly: 'أعمدة ملونة تلقائية مرتبطة ببيانات العملاء الشهرية',
                 settingsTitle: 'الإعدادات', langCardTitle: 'لغة التطبيق',
-                backupCardTitle: 'النسخ الاحتياطي وتصدير كافة البيانات',
-                backupCardSub: 'تصدير جميع بيانات العملاء والمصروفات والفرق في ملف Excel واحد لحمايتها من الحذف',
+                backupCardTitle: 'النسخ الاحتياطي والاستيراد / التصدير',
+                backupCardSub: 'صدّر بياناتك كملف JSON للاسترجاع في أي وقت، أو Excel للتقارير، واستورد أي نسخة سابقة بأمان تام',
                 clientsLbl: 'العملاء', expensesLbl: 'المصروفات', totalRecordsLbl: 'إجمالي السجلات',
-                exportFullBackupBtn: 'تسجيل وتصدير كافة البيانات (Excel)', closeBtn: 'إغلاق', visitDateLbl: 'تاريخ الزيارة',
+                exportJsonBtn: '📥 تصدير نسخة JSON',
+                exportFullBackupBtn: '📊 تصدير شامل (Excel)',
+                importDropTitle: 'اضغط هنا أو اسحب ملف النسخة الاحتياطية',
+                importDropSub: 'يدعم ملفات JSON و Excel (.xlsx / .csv) مع التحقق التلقائي',
+                importConfirmTitle: 'تأكيد استيراد البيانات',
+                importMergeBtn: '🔄 دمج مع البيانات الحالية (الأكثر أماناً)',
+                importReplaceBtn: '⚠️ استبدال كافة البيانات الحالية',
+                jsonExportedToast: 'تم تصدير النسخة الاحتياطية JSON بنجاح',
+                importSuccessToast: 'تم استيراد البيانات بنجاح',
+                importErrorToast: 'صيغة الملف غير مدعومة أو الملف تالف',
+                closeBtn: 'إغلاق', visitDateLbl: 'تاريخ الزيارة',
                 statusLbl: 'حالة الطلب', assignTeamLbl: 'تحويل الطلب إلى فريق (اختياري)', clientNameLbl: 'اسم العميل',
                 phoneLbl: 'رقم الجوال', addressLbl: 'العنوان', serviceDescLbl: 'نوع الخدمة / تفاصيل العمل',
                 amountLbl: 'المبلغ / السعر', paymentOptLbl: 'طريقة الدفع (اختياري)', saveBtn: 'حفظ البيانات',
@@ -1531,10 +1664,20 @@
                 totalExpensesLbl: 'Total Expenses', salesSubDaily: 'Daily colored bars linked to client records',
                 salesSubMonthly: 'Monthly colored bars linked to client records',
                 settingsTitle: 'Settings', langCardTitle: 'App Language',
-                backupCardTitle: 'Backup & Export All Data',
-                backupCardSub: 'Export all clients, expenses and teams into one Excel file to protect your data',
+                backupCardTitle: 'Backup, Import & Export',
+                backupCardSub: 'Export JSON backup for instant restore, Excel for reports, or safely import any previous file',
                 clientsLbl: 'Clients', expensesLbl: 'Expenses', totalRecordsLbl: 'Total Records',
-                exportFullBackupBtn: 'Save & Export All Data (Excel)', closeBtn: 'Close', visitDateLbl: 'Visit Date',
+                exportJsonBtn: '📥 Export JSON',
+                exportFullBackupBtn: '📊 Full Export (Excel)',
+                importDropTitle: 'Tap or drop backup file here',
+                importDropSub: 'Supports JSON & Excel (.xlsx / .csv) with auto validation',
+                importConfirmTitle: 'Confirm Data Import',
+                importMergeBtn: '🔄 Merge with current data (Safest)',
+                importReplaceBtn: '⚠️ Replace all current data',
+                jsonExportedToast: 'JSON backup exported successfully',
+                importSuccessToast: 'Data imported successfully',
+                importErrorToast: 'Unsupported or corrupted file',
+                closeBtn: 'Close', visitDateLbl: 'Visit Date',
                 statusLbl: 'Order Status', assignTeamLbl: 'Assign to Team (Optional)', clientNameLbl: 'Client Name',
                 phoneLbl: 'Phone Number', addressLbl: 'Address', serviceDescLbl: 'Service / Work Details',
                 amountLbl: 'Amount / Price', paymentOptLbl: 'Payment Method (Optional)', saveBtn: 'Save Data',
@@ -1607,10 +1750,20 @@
                 totalExpensesLbl: 'کل اخراجات', salesSubDaily: 'روزانہ کلائنٹس کے مطابق گراف',
                 salesSubMonthly: 'ماہانہ کلائنٹس کے مطابق گراف',
                 settingsTitle: 'ترتیبات', langCardTitle: 'ایپ کی زبان',
-                backupCardTitle: 'مکمل ڈیٹا بیک اپ (Excel)',
-                backupCardSub: 'تمام کلائنٹس اور اخراجات کو محفوظ رکھنے کے لیے ایکسل میں ایکسپورٹ کریں',
+                backupCardTitle: 'بیک اپ، امپورٹ اور ایکسپورٹ',
+                backupCardSub: 'کسی بھی وقت بحالی کے لیے JSON یا Excel بیک اپ محفوظ اور امپورٹ کریں',
                 clientsLbl: 'کلائنٹس', expensesLbl: 'اخراجات', totalRecordsLbl: 'کل ریکارڈ',
-                exportFullBackupBtn: 'تمام ڈیٹا محفوظ اور ایکسپورٹ کریں (Excel)', closeBtn: 'بند کریں', visitDateLbl: 'وزٹ کی تاریخ',
+                exportJsonBtn: '📥 JSON ایکسپورٹ',
+                exportFullBackupBtn: '📊 مکمل ایکسپورٹ (Excel)',
+                importDropTitle: 'فائل منتخب کریں یا یہاں ڈراپ کریں',
+                importDropSub: 'JSON اور Excel (.xlsx / .csv) سپورٹ',
+                importConfirmTitle: 'ڈیٹا امپورٹ کی تصدیق',
+                importMergeBtn: '🔄 موجودہ ڈیٹا کے ساتھ ضم کریں',
+                importReplaceBtn: '⚠️ تمام موجودہ ڈیٹا تبدیل کریں',
+                jsonExportedToast: 'JSON بیک اپ ایکسپورٹ ہو گیا',
+                importSuccessToast: 'ڈیٹا کامیابی سے امپورٹ ہو گیا',
+                importErrorToast: 'فائل فارمیٹ درست نہیں',
+                closeBtn: 'بند کریں', visitDateLbl: 'وزٹ کی تاریخ',
                 statusLbl: 'آرڈر کی حالت', assignTeamLbl: 'ٹیم کو تفویض کریں', clientNameLbl: 'کلائنٹ کا نام',
                 phoneLbl: 'فون نمبر', addressLbl: 'پتہ', serviceDescLbl: 'سروس کی تفصیل',
                 amountLbl: 'رقم', paymentOptLbl: 'ادائیگی کا طریقہ', saveBtn: 'محفوظ کریں',
@@ -1683,10 +1836,20 @@
                 totalExpensesLbl: 'Total Dépenses', salesSubDaily: 'Barres quotidiennes liées aux clients',
                 salesSubMonthly: 'Barres mensuelles liées aux clients',
                 settingsTitle: 'Paramètres', langCardTitle: 'Langue de l’application',
-                backupCardTitle: 'Sauvegarde & Export Excel Complet',
-                backupCardSub: 'Exporter tous les clients, dépenses et équipes dans un fichier Excel',
+                backupCardTitle: 'Sauvegarde, Import & Export',
+                backupCardSub: 'Exportez JSON ou Excel et importez vos sauvegardes en toute sécurité',
                 clientsLbl: 'Clients', expensesLbl: 'Dépenses', totalRecordsLbl: 'Total',
-                exportFullBackupBtn: 'Exporter toutes les données (Excel)', closeBtn: 'Fermer', visitDateLbl: 'Date de visite',
+                exportJsonBtn: '📥 Exporter JSON',
+                exportFullBackupBtn: '📊 Export complet (Excel)',
+                importDropTitle: 'Cliquez ou déposez votre fichier ici',
+                importDropSub: 'Supporte JSON et Excel (.xlsx / .csv)',
+                importConfirmTitle: 'Confirmer l’importation',
+                importMergeBtn: '🔄 Fusionner avec les données actuelles',
+                importReplaceBtn: '⚠️ Remplacer toutes les données',
+                jsonExportedToast: 'Sauvegarde JSON exportée',
+                importSuccessToast: 'Données importées avec succès',
+                importErrorToast: 'Fichier invalide ou non supporté',
+                closeBtn: 'Fermer', visitDateLbl: 'Date de visite',
                 statusLbl: 'Statut', assignTeamLbl: 'Assigner à une équipe', clientNameLbl: 'Nom du client',
                 phoneLbl: 'Téléphone', addressLbl: 'Adresse', serviceDescLbl: 'Service / Détails',
                 amountLbl: 'Montant', paymentOptLbl: 'Mode de paiement', saveBtn: 'Enregistrer',
@@ -1759,10 +1922,20 @@
                 totalExpensesLbl: 'Gesamtausgaben', salesSubDaily: 'Tägliche Balken verknüpft mit Kunden',
                 salesSubMonthly: 'Monatliche Balken verknüpft mit Kunden',
                 settingsTitle: 'Einstellungen', langCardTitle: 'App-Sprache',
-                backupCardTitle: 'Komplettes Daten-Backup (Excel)',
-                backupCardSub: 'Alle Kunden, Ausgaben und Teams in einer Excel-Datei sichern',
+                backupCardTitle: 'Backup, Import & Export',
+                backupCardSub: 'JSON oder Excel exportieren und Sicherungen sicher importieren',
                 clientsLbl: 'Kunden', expensesLbl: 'Ausgaben', totalRecordsLbl: 'Einträge',
-                exportFullBackupBtn: 'Alle Daten sichern & exportieren (Excel)', closeBtn: 'Schließen', visitDateLbl: 'Besuchsdatum',
+                exportJsonBtn: '📥 JSON exportieren',
+                exportFullBackupBtn: '📊 Voll-Export (Excel)',
+                importDropTitle: 'Hier klicken oder Datei ablegen',
+                importDropSub: 'Unterstützt JSON & Excel (.xlsx / .csv)',
+                importConfirmTitle: 'Import bestätigen',
+                importMergeBtn: '🔄 Mit aktuellen Daten zusammenführen',
+                importReplaceBtn: '⚠️ Alle aktuellen Daten ersetzen',
+                jsonExportedToast: 'JSON-Backup exportiert',
+                importSuccessToast: 'Daten erfolgreich importiert',
+                importErrorToast: 'Ungültige oder nicht unterstützte Datei',
+                closeBtn: 'Schließen', visitDateLbl: 'Besuchsdatum',
                 statusLbl: 'Status', assignTeamLbl: 'Team zuweisen', clientNameLbl: 'Kundenname',
                 phoneLbl: 'Telefon', addressLbl: 'Adresse', serviceDescLbl: 'Leistung / Details',
                 amountLbl: 'Betrag', paymentOptLbl: 'Zahlungsart', saveBtn: 'Speichern',
@@ -1797,6 +1970,8 @@
         };
 
         let currentLang = 'ar';
+        let pendingImportData = null;
+
         function t(key) {
             return (I18N[currentLang] && I18N[currentLang][key] !== undefined) ? I18N[currentLang][key] : (I18N.ar[key] || key);
         }
@@ -1936,18 +2111,71 @@
         let salesChartInstance = null;
         let expensesChartInstance = null;
 
-        function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p : []; } catch (e) { orders = []; } }
-        function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); }
-        function loadTeams() {}
+        function normalizeOrderRecord(o) {
+            if (!o || typeof o !== 'object') return null;
+            const inq = String(o.inquiry || o.INQ || o.inq || '').replace(/[^0-9]/g, '');
+            const id = String(o.id || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)));
+            return {
+                id,
+                inquiry: inq || String(Math.floor(100000 + Math.random() * 900000)),
+                status: String(o.status || 'قيد التنفيذ'),
+                assignedTeam: (o.assignedTeam === 'team1' || o.assignedTeam === 'team2') ? o.assignedTeam : '',
+                teamConfirmed: Boolean(o.teamConfirmed),
+                client: String(o.client || o.name || 'عميل').trim(),
+                date: String(o.date || getTodayKey()).slice(0, 10),
+                address: String(o.address || '').trim(),
+                phone: String(o.phone || '').trim(),
+                description: String(o.description || o.service || '').trim(),
+                amount: roundMoney(o.amount || o.price || 0),
+                paymentMethod: String(o.paymentMethod || '').trim(),
+                invoiceTime: o.invoiceTime || new Date().toISOString()
+            };
+        }
+
         function normalizeExpenseRecord(e) {
+            if (!e || typeof e !== 'object') return null;
+            const id = String(e.id || ('exp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7)));
             if (Array.isArray(e.items) && e.items.length) {
-                const items = e.items.map(it => ({ name: it.name || 'بند', count: it.count ?? '', price: it.price ?? '', total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0))) }));
-                return { ...e, date: e.date || getTodayKey(), items, total: roundMoney(items.reduce((s, x) => s + x.total, 0)), qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0) };
+                const items = e.items.map(it => ({
+                    name: String(it.name || 'بند'),
+                    count: it.count ?? '',
+                    price: it.price ?? '',
+                    total: roundMoney(it.total ?? ((Number(it.count) || 0) * (Number(it.price) || 0)))
+                }));
+                return {
+                    ...e,
+                    id,
+                    booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''),
+                    date: String(e.date || getTodayKey()).slice(0, 10),
+                    paymentMethod: String(e.paymentMethod || '').trim(),
+                    invoiceNumber: String(e.invoiceNumber || '').trim(),
+                    supervisor: String(e.supervisor || '').trim(),
+                    items,
+                    total: roundMoney(items.reduce((s, x) => s + x.total, 0)),
+                    qty: items.reduce((s, x) => s + (Number(x.count) || 0), 0),
+                    createdAt: e.createdAt || new Date().toISOString()
+                };
             }
             const total = roundMoney(e.total ?? ((Number(e.count) || 0) * (Number(e.price) || 0)));
-            return { ...e, date: e.date || getTodayKey(), items: [{ name: e.material || 'بند', count: e.count ?? '', price: e.price ?? '', total }], total, qty: Number(e.count) || 0 };
+            return {
+                ...e,
+                id,
+                booking: String(e.booking || e.inquiry || '').replace(/[^0-9]/g, ''),
+                date: String(e.date || getTodayKey()).slice(0, 10),
+                paymentMethod: String(e.paymentMethod || '').trim(),
+                invoiceNumber: String(e.invoiceNumber || '').trim(),
+                supervisor: String(e.supervisor || '').trim(),
+                items: [{ name: String(e.material || 'بند'), count: e.count ?? '', price: e.price ?? '', total }],
+                total,
+                qty: Number(e.count) || 0,
+                createdAt: e.createdAt || new Date().toISOString()
+            };
         }
-        function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord) : []; } catch (e) { expenses = []; } }
+
+        function loadOrders() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); orders = Array.isArray(p) ? p.map(normalizeOrderRecord).filter(Boolean) : []; } catch (e) { orders = []; } }
+        function saveOrders() { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); updateBackupCounts(); }
+        function loadTeams() {}
+        function loadExpenses() { try { const p = JSON.parse(localStorage.getItem(EXPENSES_KEY) || '[]'); expenses = Array.isArray(p) ? p.map(normalizeExpenseRecord).filter(Boolean) : []; } catch (e) { expenses = []; } }
         function saveExpenses() { localStorage.setItem(EXPENSES_KEY, JSON.stringify(expenses)); updateBackupCounts(); }
 
         function updateBackupCounts() {
@@ -1959,6 +2187,203 @@
             if (tot) tot.textContent = orders.length + expenses.length;
         }
 
+        // ====== تصدير واستيراد JSON / Excel الذكي ======
+        function exportFullAppBackupJson() {
+            const payload = {
+                app: 'SP2_Field_Operations',
+                version: '2.0',
+                exportedAt: new Date().toISOString(),
+                language: currentLang,
+                orders,
+                expenses
+            };
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SP2_Full_Backup_${getTodayKey()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
+        }
+
+        function handleImportDragOver(e) {
+            e.preventDefault();
+            document.getElementById('importDropZone')?.classList.add('dragover');
+        }
+        function handleImportDragLeave(e) {
+            e.preventDefault();
+            document.getElementById('importDropZone')?.classList.remove('dragover');
+        }
+        function handleImportDrop(e) {
+            e.preventDefault();
+            document.getElementById('importDropZone')?.classList.remove('dragover');
+            const file = e.dataTransfer?.files?.[0];
+            if (file) processImportFile(file);
+        }
+        function handleImportFileSelect(e) {
+            const file = e.target.files?.[0];
+            if (file) processImportFile(file);
+            e.target.value = '';
+        }
+
+        function processImportFile(file) {
+            const name = (file.name || '').toLowerCase();
+            const reader = new FileReader();
+
+            if (name.endsWith('.json') || file.type === 'application/json') {
+                reader.onload = () => {
+                    try {
+                        const raw = JSON.parse(String(reader.result || '{}'));
+                        let parsedOrders = [];
+                        let parsedExpenses = [];
+
+                        if (Array.isArray(raw)) {
+                            parsedOrders = raw.map(normalizeOrderRecord).filter(Boolean);
+                        } else if (raw && typeof raw === 'object') {
+                            if (Array.isArray(raw.orders)) parsedOrders = raw.orders.map(normalizeOrderRecord).filter(Boolean);
+                            if (Array.isArray(raw.expenses)) parsedExpenses = raw.expenses.map(normalizeExpenseRecord).filter(Boolean);
+                        }
+
+                        if (!parsedOrders.length && !parsedExpenses.length) {
+                            showToast(t('importErrorToast'));
+                            return;
+                        }
+                        openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'JSON' });
+                    } catch (err) {
+                        showToast(t('importErrorToast'));
+                    }
+                };
+                reader.readAsText(file, 'utf-8');
+            } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
+                if (typeof XLSX === 'undefined') { showToast(t('xlsxLoadingToast')); return; }
+                reader.onload = (ev) => {
+                    try {
+                        const data = new Uint8Array(ev.target.result);
+                        const wb = XLSX.read(data, { type: 'array' });
+                        let parsedOrders = [];
+                        let parsedExpenses = [];
+
+                        const ordersSheetName = wb.SheetNames.find(n => n.includes('عملاء') || n.toLowerCase().includes('client') || n.toLowerCase().includes('order')) || wb.SheetNames[0];
+                        if (ordersSheetName && wb.Sheets[ordersSheetName]) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets[ordersSheetName], { defval: '' });
+                            parsedOrders = rows
+                                .filter(r => r['INQ'] || r['العميل'] || r['Client'])
+                                .map(r => normalizeOrderRecord({
+                                    inquiry: r['INQ'] || r['inq'] || '',
+                                    client: r['العميل'] || r['Client'] || '',
+                                    phone: r['الجوال'] || r['Phone'] || '',
+                                    address: r['العنوان'] || r['Address'] || '',
+                                    date: r['تاريخ الزيارة'] || r['التاريخ'] || r['Date'] || getTodayKey(),
+                                    status: r['الحالة'] || r['Status'] || 'قيد التنفيذ',
+                                    assignedTeam: String(r['الفريق'] || '').includes('2') ? 'team2' : (String(r['الفريق'] || '').includes('1') ? 'team1' : ''),
+                                    description: r['الخدمة / التفاصيل'] || r['التفاصيل'] || r['Description'] || '',
+                                    paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''),
+                                    amount: r['المبلغ (ر.س)'] || r['المبلغ'] || r['Amount'] || 0
+                                }))
+                                .filter(Boolean);
+                        }
+
+                        const expSheetName = wb.SheetNames.find(n => n.includes('مصروف') || n.toLowerCase().includes('exp'));
+                        if (expSheetName && wb.Sheets[expSheetName]) {
+                            const rows = XLSX.utils.sheet_to_json(wb.Sheets[expSheetName], { defval: '' });
+                            parsedExpenses = rows
+                                .filter(r => r['INQ'] || r['المواد'] || r['البنود'])
+                                .map(r => normalizeExpenseRecord({
+                                    date: r['التاريخ'] || r['Date'] || getTodayKey(),
+                                    booking: r['INQ'] || '',
+                                    paymentMethod: r['طريقة الدفع'] === '—' ? '' : (r['طريقة الدفع'] || ''),
+                                    material: r['البنود'] || r['المواد المستخدمة'] || 'مصروف',
+                                    count: r['الكميات'] || 1,
+                                    total: r['الإجمالي (ر.س)'] || r['الإجمالي'] || 0,
+                                    invoiceNumber: r['رقم الفاتورة'] === '—' ? '' : (r['رقم الفاتورة'] || ''),
+                                    supervisor: r['المشرف'] === '—' ? '' : (r['المشرف'] || '')
+                                }))
+                                .filter(Boolean);
+                        }
+
+                        if (!parsedOrders.length && !parsedExpenses.length) {
+                            showToast(t('importErrorToast'));
+                            return;
+                        }
+                        openImportConfirmModal({ orders: parsedOrders, expenses: parsedExpenses, fileName: file.name, type: 'Excel' });
+                    } catch (err) {
+                        showToast(t('importErrorToast'));
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            } else {
+                showToast(t('importErrorToast'));
+            }
+        }
+
+        function openImportConfirmModal(data) {
+            pendingImportData = data;
+            document.getElementById('importPreviewContent').innerHTML = `
+                <div class="import-preview-box">
+                    <div style="font-weight:900;color:var(--primary-hover);margin-bottom:8px;">📄 ${escapeHtml(data.fileName)} (${data.type})</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <div class="backup-stat-item">
+                            <div class="backup-stat-num">${data.orders.length}</div>
+                            <div class="backup-stat-lbl">${t('clientsLbl')}</div>
+                        </div>
+                        <div class="backup-stat-item">
+                            <div class="backup-stat-num">${data.expenses.length}</div>
+                            <div class="backup-stat-lbl">${t('expensesLbl')}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('importConfirmModal').classList.add('open');
+        }
+        function closeImportModal() {
+            pendingImportData = null;
+            document.getElementById('importConfirmModal').classList.remove('open');
+        }
+        function applyPendingImport(mode) {
+            if (!pendingImportData) return;
+            const { orders: impOrders, expenses: impExpenses } = pendingImportData;
+
+            if (mode === 'replace') {
+                orders = impOrders;
+                expenses = impExpenses;
+            } else {
+                const orderMap = new Map(orders.map(o => [o.id, o]));
+                impOrders.forEach(o => {
+                    const byInq = Array.from(orderMap.values()).find(x => x.inquiry === o.inquiry && x.date === o.date);
+                    if (byInq) orderMap.set(byInq.id, { ...byInq, ...o, id: byInq.id });
+                    else orderMap.set(o.id, o);
+                });
+                orders = Array.from(orderMap.values());
+
+                const expMap = new Map(expenses.map(e => [e.id, e]));
+                impExpenses.forEach(e => {
+                    if (!expMap.has(e.id)) expMap.set(e.id, e);
+                    else expMap.set(e.id, { ...expMap.get(e.id), ...e });
+                });
+                expenses = Array.from(expMap.values());
+            }
+
+            saveOrders();
+            saveExpenses();
+            renderStats();
+            renderOrders();
+            renderTeamsPage();
+            renderExpenses();
+            updateBackupCounts();
+            if (document.getElementById('analyticsPage').style.display !== 'none') renderAnalyticsPage();
+
+            closeImportModal();
+            showLuxuryBanner({
+                icon: '✓',
+                title: t('importSuccessToast'),
+                sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}`
+            });
+        }
+
         function renderGalleryMarquee() {
             const track = document.getElementById('galleryTrack');
             if (!track) return;
@@ -1966,6 +2391,12 @@
                 if (slide.img) {
                     return `<div class="gallery-card">
                         <img src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.label)}" loading="lazy">
+                        <div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div>
+                    </div>`;
+                }
+                if (slide.svg) {
+                    return `<div class="gallery-card" style="background:${slide.bg};">
+                        ${slide.svg}
                         <div class="gallery-card-overlay"><span>${slide.icon}</span><span>${escapeHtml(slide.label)}</span></div>
                     </div>`;
                 }
@@ -2092,7 +2523,7 @@
         function showToast(msg) {
             const el = document.getElementById('toast');
             el.textContent = msg; el.classList.add('show');
-            clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2400);
+            clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2600);
         }
 
         function showLuxuryBanner({ icon = '✓', title = '', sub = '' }) {
