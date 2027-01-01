@@ -66,7 +66,6 @@
         .brand-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.2; }
         .brand-sub { margin: 1px 0 0; font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 
-        /* زر تواصل الدعم الثابت في البنر العلوي */
         .topbar-support-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--navy)); color: #FFFFFF; border: 1px solid rgba(15, 157, 118, 0.35); font-size: 11.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14); transition: opacity 0.2s ease; }
         .topbar-support-btn:hover { opacity: 0.92; }
         .topbar-support-badge { position: absolute; top: -6px; left: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #EF4444; color: #FFFFFF; font-size: 10px; font-weight: 900; display: none; align-items: center; justify-content: center; border: 2px solid #FFFFFF; }
@@ -280,7 +279,6 @@
         .snapshot-preview-wrap { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; overflow: auto; max-height: 62vh; text-align: center; }
         .snapshot-preview-wrap img { max-width: 100%; height: auto; border-radius: 10px; }
 
-        /* ====== نظام المستخدمين النشطين والشات المباشر ====== */
         .presence-card { grid-column: 1 / -1; border-top: 4px solid var(--primary); }
         .presence-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
         .presence-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -296,10 +294,10 @@
         .presence-item.online .presence-dot { background: #10B981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25); }
         .presence-name { font-size: 13px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; direction: ltr; text-align: right; }
         .presence-meta { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .presence-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
         .status-tag-online { color: #059669; font-weight: 900; }
         .status-tag-offline { color: #6B7280; font-weight: 700; }
 
-        /* لوحة الشات الأنيقة */
         .chat-drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(3px); display: none; align-items: flex-end; justify-content: center; padding: 10px; }
         @media (min-width: 720px) { .chat-drawer-backdrop { align-items: center; padding: 18px; } }
         .chat-drawer-backdrop.open { display: flex; }
@@ -375,7 +373,6 @@
                 <div><h1 class="brand-title" data-i18n="brandTitle">إدارة SP2</h1><p class="brand-sub" data-i18n="brandSub">العمليات الميدانية</p></div>
             </div>
             <div class="sync-controls">
-                <!-- زر تواصل الدعم ثابت في البنر العلوي -->
                 <button type="button" class="topbar-support-btn" id="topbarSupportBtn" onclick="openChatPanel()" aria-label="تواصل الدعم">
                     <span>🎧</span>
                     <span>تواصل الدعم</span>
@@ -572,7 +569,6 @@
         <div id="settingsPage" style="display:none;">
             <section class="section analytics-hero"><div><h2 class="analytics-hero-title" data-i18n="settingsTitle">الإعدادات</h2></div></section>
             <section class="settings-grid">
-                <!-- بطاقة الأجهزة المتصلة والمستخدمين + الشات المباشر -->
                 <article class="card presence-card">
                     <div class="presence-header">
                         <div>
@@ -624,7 +620,6 @@
         </div>
     </main>
 
-    <!-- لوحة الشات المباشر -->
     <div class="chat-drawer-backdrop" id="chatDrawerBackdrop" onclick="if(event.target===this) closeChatPanel()">
         <div class="chat-panel" role="dialog" aria-label="شات التواصل المباشر">
             <div class="chat-header">
@@ -755,7 +750,6 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        /* توليد شعار وأيقونة تطبيق SP2 تلقائياً للشاشة الرئيسية والمتصفح */
         function generateSp2AppIconAndManifest() {
             try {
                 const createIconDataUrl = (size) => {
@@ -763,72 +757,40 @@
                     c.width = size; c.height = size;
                     const ctx = c.getContext('2d');
                     const r = size * 0.22;
-                    // خلفية متدرجة أنيقة
                     const grad = ctx.createLinearGradient(0, 0, size, size);
-                    grad.addColorStop(0, '#0F9D76');
-                    grad.addColorStop(0.55, '#0D9488');
-                    grad.addColorStop(1, '#0F172A');
+                    grad.addColorStop(0, '#0F9D76'); grad.addColorStop(0.55, '#0D9488'); grad.addColorStop(1, '#0F172A');
                     ctx.beginPath();
-                    ctx.moveTo(r, 0); ctx.lineTo(size - r, 0);
-                    ctx.quadraticCurveTo(size, 0, size, r);
-                    ctx.lineTo(size, size - r);
-                    ctx.quadraticCurveTo(size, size, size - r, size);
+                    ctx.moveTo(r, 0); ctx.lineTo(size - r, 0); ctx.quadraticCurveTo(size, 0, size, r);
+                    ctx.lineTo(size, size - r); ctx.quadraticCurveTo(size, size, size - r, size);
                     ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r);
-                    ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
-                    ctx.closePath();
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                    // إطار داخلي خفيف لإبراز الفخامة
-                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-                    ctx.lineWidth = Math.max(2, size * 0.025);
-                    ctx.stroke();
-                    // لمعة علوية
-                    const shine = ctx.createRadialGradient(size * 0.28, size * 0.2, size * 0.05, size * 0.28, size * 0.2, size * 0.65);
-                    shine.addColorStop(0, 'rgba(255,255,255,0.26)');
-                    shine.addColorStop(1, 'rgba(255,255,255,0)');
-                    ctx.fillStyle = shine;
-                    ctx.fill();
-                    // شعار SP2
+                    ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.closePath();
+                    ctx.fillStyle = grad; ctx.fill();
                     ctx.fillStyle = '#FFFFFF';
                     ctx.font = `900 ${Math.round(size * 0.36)}px "Cairo", "Segoe UI", Arial, sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.shadowColor = 'rgba(0,0,0,0.28)';
-                    ctx.shadowBlur = size * 0.05;
-                    ctx.shadowOffsetY = size * 0.02;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
                     ctx.fillText('SP2', size / 2, size * 0.48);
-                    // شريط سفلي أنيق
-                    ctx.shadowColor = 'transparent';
                     ctx.fillStyle = '#A7F3D0';
                     ctx.font = `800 ${Math.round(size * 0.095)}px "Cairo", "Segoe UI", Arial, sans-serif`;
                     ctx.fillText('FIELD OPS', size / 2, size * 0.74);
                     return c.toDataURL('image/png');
                 };
-
                 const icon192 = createIconDataUrl(192);
                 const icon512 = createIconDataUrl(512);
-
                 const fav = document.getElementById('dynamicFavicon');
                 const apple = document.getElementById('dynamicAppleIcon');
                 if (fav) fav.href = icon192;
                 if (apple) apple.href = icon192;
-
                 const manifestObj = {
-                    name: 'قسم SP2 - إدارة المهام الميدانية',
-                    short_name: 'قسم SP2',
-                    start_url: location.href,
-                    display: 'standalone',
-                    background_color: '#0F172A',
-                    theme_color: '#0D9488',
+                    name: 'قسم SP2 - إدارة المهام الميدانية', short_name: 'قسم SP2', start_url: location.href,
+                    display: 'standalone', background_color: '#0F172A', theme_color: '#0D9488',
                     icons: [
                         { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
                         { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
                     ]
                 };
                 const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                const manUrl = URL.createObjectURL(blob);
                 const manLink = document.getElementById('dynamicManifest');
-                if (manLink) manLink.href = manUrl;
+                if (manLink) manLink.href = URL.createObjectURL(blob);
             } catch (_) {}
         }
 
@@ -921,7 +883,7 @@
                 statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح',
                 statExpRatio: 'نسبة المصروفات / المبيعات', voucherUnit: 'سند', noData: 'لا توجد بيانات',
                 noExpensesPeriod: 'لا توجد مصروفات في هذه الفترة', printShort: 'طباعة', imgShort: 'صورة',
-                textShort: 'كتابة', shareShort: 'مشاركة', editShort: 'تعديل', deleteShort: 'حذف',
+                textShort: 'كتابة', shareShort: 'مشاركة', editShort: 'تعديل', deleteShort: 'حذف', forceLogoutShort: 'خروج',
                 phoneColon: 'الجوال:', addressColon: 'العنوان:', dateColon: 'التاريخ:', statusColon: 'الحالة:',
                 amountColon: 'المبلغ:', assignmentColon: 'الإسناد:', confirmedLbl: 'مؤكد', awaitingConfirmLbl: 'بانتظار التأكيد',
                 confirmAssignBtn: 'تأكيد الإسناد', cancelConfirmBtn: 'إلغاء التأكيد', completeOrderBtn: 'إتمام الطلب',
@@ -992,7 +954,7 @@
                 statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit',
                 statExpRatio: 'Expense Ratio', voucherUnit: 'vouchers', noData: 'No Data',
                 noExpensesPeriod: 'No expenses in this period', printShort: 'Print', imgShort: 'Image',
-                textShort: 'Text', shareShort: 'Share', editShort: 'Edit', deleteShort: 'Delete',
+                textShort: 'Text', shareShort: 'Share', editShort: 'Edit', deleteShort: 'Delete', forceLogoutShort: 'Logout',
                 phoneColon: 'Phone:', addressColon: 'Address:', dateColon: 'Date:', statusColon: 'Status:',
                 amountColon: 'Amount:', assignmentColon: 'Assignment:', confirmedLbl: 'Confirmed', awaitingConfirmLbl: 'Pending',
                 confirmAssignBtn: 'Confirm', cancelConfirmBtn: 'Unconfirm', completeOrderBtn: 'Complete',
@@ -1159,13 +1121,7 @@
             if (page === 'settings') { updateBackupCounts(); if (typeof window.sp2RenderPresence === 'function') window.sp2RenderPresence(); }
         }
 
-        /* ====== دوال واجهة الشات والرسائل الصوتية ====== */
-        let isChatOpen = false;
-        let typingTimer = null;
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let recTimerInterval = null;
-        let recSeconds = 0;
+        let isChatOpen = false, typingTimer = null, mediaRecorder = null, audioChunks = [], recTimerInterval = null, recSeconds = 0;
 
         function openChatPanel() {
             isChatOpen = true;
@@ -1203,14 +1159,8 @@
             }
         }
         async function toggleVoiceRecording() {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-                mediaRecorder.stop();
-                return;
-            }
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast('المتصفح لا يدعم تسجيل الصوت على هذا الجهاز');
-                return;
-            }
+            if (mediaRecorder && mediaRecorder.state === 'recording') { mediaRecorder.stop(); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showToast('المتصفح لا يدعم تسجيل الصوت على هذا الجهاز'); return; }
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 audioChunks = [];
@@ -1223,10 +1173,7 @@
                     stream.getTracks().forEach(tr => tr.stop());
                     if (!audioChunks.length) return;
                     const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-                    if (blob.size > 480000) {
-                        showToast('المقطع الصوتي طويل جداً، يرجى تسجيل مقطع أقصر');
-                        return;
-                    }
+                    if (blob.size > 480000) { showToast('المقطع الصوتي طويل جداً، يرجى تسجيل مقطع أقصر'); return; }
                     const reader = new FileReader();
                     reader.onloadend = async () => {
                         if (typeof window.sp2SendChatMessage === 'function') {
@@ -1245,13 +1192,9 @@
                     const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
                     const s = String(recSeconds % 60).padStart(2, '0');
                     document.getElementById('chatRecTimer').textContent = `${m}:${s}`;
-                    if (recSeconds >= 45 && mediaRecorder && mediaRecorder.state === 'recording') {
-                        mediaRecorder.stop();
-                    }
+                    if (recSeconds >= 45 && mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
                 }, 1000);
-            } catch (err) {
-                showToast('يرجى السماح بصلاحية الميكروفون لتسجيل الصوت');
-            }
+            } catch (err) { showToast('يرجى السماح بصلاحية الميكروفون لتسجيل الصوت'); }
         }
         function cancelVoiceRecording() {
             if (mediaRecorder && mediaRecorder.state === 'recording') {
@@ -1267,10 +1210,7 @@
         function chatDirectWith(label) {
             openChatPanel();
             const input = document.getElementById('chatMessageInput');
-            if (input) {
-                input.value = `@${label} `;
-                input.focus();
-            }
+            if (input) { input.value = `@${label} `; input.focus(); }
         }
 
         function digitsOnly(input) { input.value = input.value.replace(/[^0-9]/g, ''); }
@@ -1329,7 +1269,7 @@
             document.getElementById('archiveCountBadge').textContent = `${list.length} ${t('clientUnit')}`;
             if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
             empty.style.display = 'none';
-            grid.innerHTML = list.map(o => `<article class="card"><div class="order-top"><div><div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div><div class="order-client">${escapeHtml(o.client)}</div>${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}</div><span class="badge">● ${escapeHtml(trStatus(o.status))}</span></div><div class="meta-list"><div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div><div>${t('addressColon')} ${escapeHtml(o.address)}</div></div><div class="order-desc">${escapeHtml(o.description)}</div><div class="order-footer"><div><div class="order-amount">${formatMoney(o.amount)} ${cur}</div>${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}</div><div class="order-actions"><button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button>${admin ? `<button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button><button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>` : ''}</div></div></article>`).join('');
+            grid.innerHTML = list.map(o => `<article class="card"><div class="order-top"><div><div class="order-ref">INQ: #${escapeHtml(o.inquiry)}</div><div class="order-client">${escapeHtml(o.client)}</div>${o.assignedTeam ? `<div class="team-badge">${getTeamLabel(o.assignedTeam)}</div>` : ''}</div><span class="badge">● ${escapeHtml(trStatus(o.status))}</span></div><div class="meta-list"><div>${t('phoneColon')} <span dir="ltr">${escapeHtml(o.phone)}</span> • ${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></div><div>${t('addressColon')} ${escapeHtml(o.address)}</div></div><div class="order-desc">${escapeHtml(o.description)}</div><div class="order-footer"><div><div class="order-amount">${formatMoney(o.amount)} ${cur}</div>${o.paymentMethod ? `<div class="order-payment">${escapeHtml(trPayment(o.paymentMethod))}</div>` : ''}</div><div class="order-actions"><button type="button" class="btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button><button type="button" class="btn-soft" onclick="editOrder('${o.id}')">${t('editShort')}</button>${admin ? `<button type="button" class="btn-danger" onclick="deleteOrder('${o.id}')">${t('deleteShort')}</button>` : ''}</div></div></article>`).join('');
         }
 
         function buildPrintHeader({ inquiry = '', inspectionDate = '', invoiceTime = '', status = '', extraLeft = '', title = 'تقرير زيارة ميدانية - قسم SP2' }) {
@@ -1382,7 +1322,6 @@
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
         }
         function editOrder(id) {
-            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const o = orders.find(x => x.id === id); if (!o) return;
             document.getElementById('modalTitle').textContent = t('editClientTitle'); document.getElementById('editId').value = o.id; document.getElementById('inquiryInput').value = o.inquiry || '';
             document.getElementById('statusInput').value = o.status || ''; document.getElementById('teamInput').value = o.assignedTeam || ''; document.getElementById('clientInput').value = o.client || '';
@@ -1397,7 +1336,6 @@
         async function handleSaveOrder(e) {
             e.preventDefault();
             const submitBtn = document.getElementById('orderSubmitBtn'), editId = document.getElementById('editId').value;
-            if (editId && !isAdminUser()) { showToast(t('adminOnlyToast')); return; }
             const inquiry = document.getElementById('inquiryInput').value.replace(/[^0-9]/g, ''), client = document.getElementById('clientInput').value.trim(), phone = document.getElementById('phoneInput').value.trim(), address = document.getElementById('addressInput').value.trim(), description = document.getElementById('descInput').value.trim(), status = document.getElementById('statusInput').value || 'قيد التنفيذ';
             if (!inquiry) { showToast(t('enterInqToast')); return; }
             if (!client || !phone || !address || !description) { showToast('يرجى تعبئة جميع الحقول المطلوبة'); return; }
@@ -1424,7 +1362,7 @@
                 document.getElementById('printSavedClientBtn').onclick = () => printClient(record.id);
                 document.getElementById('whatsappSavedClientBtn').onclick = () => shareWhatsAppClient(record.id);
                 document.getElementById('whatsappTextSavedClientBtn').onclick = () => shareWhatsAppClientText(record.id);
-                showLuxuryBanner({ icon: '✓', title: t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
+                showLuxuryBanner({ icon: '✓', title: editId ? t('orderUpdatedTitle') : t('orderSavedBanner'), sub: `INQ: ${record.inquiry} - ${record.client}` });
             } catch (err) {
                 showToast('تم الحفظ محلياً، وسيعاد التزامن تلقائياً: ' + (err?.code || err?.message || ''));
             } finally {
@@ -1612,7 +1550,7 @@
         function shareAllServicesWhatsApp() { sendWhatsAppTextOnly(SP2_SERVICES.map((s, i) => `${i + 1}. ${s.title}\n${s.desc}`).join('\n\n')); }
 
         function exportFullAppBackupJson() {
-            const payload = { app: 'SP2_Field_Operations', version: '2.2', exportedAt: new Date().toISOString(), orders, expenses };
+            const payload = { app: 'SP2_Field_Operations', version: '2.3', exportedAt: new Date().toISOString(), orders, expenses };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `SP2_Full_Backup_${getTodayKey()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
             showLuxuryBanner({ icon: '📥', title: t('jsonExportedToast'), sub: `${orders.length} ${t('clientUnit')} • ${expenses.length} ${t('voucherUnit')}` });
@@ -1716,10 +1654,12 @@
         const chatCol = collection(db, 'sp2_departments', 'SP2_MAIN', 'chat');
         const provider = new GoogleAuthProvider();
 
-        let unsubscribeSnapshot = null, unsubscribePresence = null, unsubscribeChat = null, heartbeatTimer = null;
+        let unsubscribeSnapshot = null, unsubscribePresence = null, unsubscribeChat = null, unsubscribeSelfPresence = null, heartbeatTimer = null;
         let isPushing = false, pushQueued = false;
         let cachedUsers = [];
         let cachedMessages = [];
+        let sessionStartedAtMs = Date.now();
+        let isBeingForcedOut = false;
 
         function getUserDocId(email) {
             return String(email || 'user').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_');
@@ -1740,6 +1680,26 @@
             return new Date(ms).toLocaleDateString('ar-SA');
         }
 
+        window.sp2ForceLogoutUser = async (targetDocId, targetEmail, targetLabel) => {
+            if (!isAdminUser()) { showToast(t('adminOnlyToast')); return; }
+            const docId = String(targetDocId || getUserDocId(targetEmail || '')).trim();
+            if (!docId) return;
+            const meDocId = getUserDocId(auth.currentUser?.email || '');
+            if (docId === meDocId) { showToast('لا يمكن إخراج حسابك الحالي من هنا'); return; }
+            if (!confirm(`تسجيل خروج (${targetLabel || targetEmail || docId}) من التطبيق الآن؟`)) return;
+            try {
+                await setDoc(doc(presenceCol, docId), {
+                    online: false,
+                    typing: false,
+                    forceLogoutAt: Date.now(),
+                    lastSeen: new Date().toISOString()
+                }, { merge: true });
+                showToast(`تم إخراج ${targetLabel || targetEmail || docId} من التطبيق`);
+            } catch (err) {
+                showToast('تعذر إخراج الجهاز: ' + (err?.code || err?.message || 'permission-denied'));
+            }
+        };
+
         window.sp2RenderPresence = () => {
             const listEl = document.getElementById('presenceUsersList');
             const onlinePill = document.getElementById('onlineCountPill');
@@ -1756,6 +1716,7 @@
             });
             const onlineUsers = sorted.filter(isUserOnline);
             const me = String(auth.currentUser?.email || '').trim().toLowerCase();
+            const admin = isAdminUser();
 
             if (onlinePill) onlinePill.textContent = `● ${onlineUsers.length} نشط الآن`;
             if (totalPill) totalPill.textContent = `${sorted.length} مسجل`;
@@ -1784,9 +1745,13 @@
                 const label = u.displayName || u.email || 'مستخدم';
                 const initials = label.slice(0, 2).toUpperCase();
                 const isSelf = String(u.email || '').trim().toLowerCase() === me;
+                const docId = String(u.id || getUserDocId(u.email || ''));
                 const actionHtml = isSelf
                     ? `<span class="role-chip">أنت</span>`
-                    : `<button type="button" class="btn-sm ${on ? 'btn-primary' : 'btn-soft'}" onclick="chatDirectWith('${escapeHtml(label)}')">مراسلة</button>`;
+                    : `<div class="presence-actions">
+                        <button type="button" class="btn-sm ${on ? 'btn-primary' : 'btn-soft'}" onclick="chatDirectWith('${escapeHtml(label)}')">مراسلة</button>
+                        ${admin ? `<button type="button" class="btn-sm btn-danger" onclick="window.sp2ForceLogoutUser('${escapeHtml(docId)}', '${escapeHtml(u.email || '')}', '${escapeHtml(label)}')">${t('forceLogoutShort')}</button>` : ''}
+                    </div>`;
                 return `<div class="presence-item ${on ? 'online' : ''}">
                     <div class="presence-user-info">
                         <div class="presence-avatar">${escapeHtml(initials)}<span class="presence-dot"></span></div>
@@ -1913,9 +1878,7 @@
                 return !isMine && !readBy.includes(me) && m.id;
             });
             for (const m of unreadDocs) {
-                try {
-                    await updateDoc(doc(chatCol, m.id), { readBy: arrayUnion(me) });
-                } catch (_) {}
+                try { await updateDoc(doc(chatCol, m.id), { readBy: arrayUnion(me) }); } catch (_) {}
             }
         };
 
@@ -1937,12 +1900,17 @@
             finally { signInBtn.disabled = false; signInLabel.textContent = 'تسجيل الدخول بحساب Google'; }
         };
 
-        window.sp2SignOut = async () => {
-            await updateMyPresence(false, { typing: false });
+        function cleanupListeners() {
             if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
             if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
             if (unsubscribePresence) { unsubscribePresence(); unsubscribePresence = null; }
             if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
+            if (unsubscribeSelfPresence) { unsubscribeSelfPresence(); unsubscribeSelfPresence = null; }
+        }
+
+        window.sp2SignOut = async () => {
+            await updateMyPresence(false, { typing: false });
+            cleanupListeners();
             await signOut(auth);
         };
 
@@ -2062,6 +2030,8 @@
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
+                isBeingForcedOut = false;
+                sessionStartedAtMs = Date.now();
                 window.sp2CurrentUserEmail = user.email || '';
                 window.sp2CurrentUserName = user.displayName || user.email || '';
                 updateAdminRoleUi();
@@ -2076,6 +2046,21 @@
                 heartbeatTimer = setInterval(() => {
                     if (document.visibilityState === 'visible') updateMyPresence(true);
                 }, 45000);
+
+                const selfDocRef = doc(presenceCol, getUserDocId(user.email || ''));
+                if (unsubscribeSelfPresence) unsubscribeSelfPresence();
+                unsubscribeSelfPresence = onSnapshot(selfDocRef, async (snap) => {
+                    if (!snap.exists() || isBeingForcedOut || isAdminUser()) return;
+                    const data = snap.data() || {};
+                    const forceTs = Number(data.forceLogoutAt || 0);
+                    if (forceTs > sessionStartedAtMs) {
+                        isBeingForcedOut = true;
+                        authErrorBox.style.display = 'block';
+                        authErrorBox.textContent = 'تم تسجيل خروجك من التطبيق بواسطة الأدمن. يمكنك تسجيل الدخول مرة أخرى.';
+                        cleanupListeners();
+                        try { await signOut(auth); } catch (_) {}
+                    }
+                }, () => {});
 
                 if (unsubscribeSnapshot) unsubscribeSnapshot();
                 unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
@@ -2111,10 +2096,7 @@
                 window.sp2CurrentUserName = '';
                 updateAdminRoleUi();
                 renderOrders(); renderExpenses();
-                if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
-                if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
-                if (unsubscribePresence) { unsubscribePresence(); unsubscribePresence = null; }
-                if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
+                cleanupListeners();
                 authOverlay.classList.remove('hidden');
                 userPill.classList.remove('show');
                 setSyncBadge('offline', 'بانتظار الدخول');
