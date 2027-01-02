@@ -701,7 +701,7 @@
                 </div>
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
                     <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
-                    <select id="teamInput"><option value="" data-i18n="teamUnassigned">غير محوّل</option><option value="team1" data-i18n="team1Short">TEAM 1 &gt; Mousa</option><option value="team2" data-i18n="team2Short">TEAM 2 &gt; ESLAM</option></select>
+                    <select id="teamInput"><option value="team1" data-i18n="team1Short">TEAM 1 &gt; Mousa</option><option value="team2" data-i18n="team2Short">TEAM 2 &gt; ESLAM</option></select>
                 </div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div><label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label><input type="text" id="clientInput" required></div>
@@ -875,7 +875,7 @@
                 payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
                 stAll: 'الكل', stInProgress: 'قيد التنفيذ', stCompleted: 'مكتمل', stPendingTransfer: 'بانتظار التحويل',
                 stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stCancelRequest: 'طلب الغاء',
-                teamUnassigned: 'غير محوّل', team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
+                team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
                 team1Full: 'TEAM 1 > Mousa', team2Full: 'TEAM 2 > ESLAM',
                 statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل',
                 statTotalAmount: 'إجمالي المصروفات', statTotalTeamTasks: 'الفرق الميدانية',
@@ -946,7 +946,7 @@
                 payCash: 'Cash', payBank: 'Bank', payCard: 'Card', payUnknown: 'Unspecified',
                 stAll: 'All', stInProgress: 'In Progress', stCompleted: 'Completed', stPendingTransfer: 'Pending Transfer',
                 stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote', stCancelRequest: 'Cancelled',
-                teamUnassigned: 'Unassigned', team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
+                team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
                 team1Full: 'TEAM 1 > Mousa', team2Full: 'TEAM 2 > ESLAM',
                 statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed',
                 statTotalAmount: 'Total Expenses', statTotalTeamTasks: 'Team Tasks',
@@ -1317,6 +1317,7 @@
         function openCreateModal() {
             closeAllPopovers(); const today = getTodayKey();
             document.getElementById('modalTitle').textContent = t('newClientBtn'); document.getElementById('orderForm').reset(); document.getElementById('editId').value = '';
+            document.getElementById('teamInput').value = '';
             document.getElementById('dateInput').value = today; document.getElementById('visitDateDisplay').textContent = today;
             const btn = document.getElementById('orderSubmitBtn'); if (btn) { btn.disabled = false; btn.textContent = t('saveBtn'); }
             document.getElementById('orderForm').style.display = 'block'; document.getElementById('saveSuccessBox').style.display = 'none'; document.getElementById('orderModal').classList.add('open');
