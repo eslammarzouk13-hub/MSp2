@@ -395,14 +395,14 @@
 
     <main class="container">
         <div class="meta-strip"><span class="meta-pill" id="todayDateStrip">الجمعة، 1 يناير 2027</span></div>
-        <section class="section hero-action-card" onclick="openCreateModal()">
-            <div class="hero-action-top">
-                <button type="button" class="hero-new-btn" onclick="event.stopPropagation(); openCreateModal()"><span class="hero-plus-circle">+</span><span data-i18n="newClientBtn">تسجيل عميل جديد</span></button>
-                <span style="font-size:20px;opacity:0.92;font-weight:900;">‹</span>
-            </div>
-        </section>
 
         <div id="ordersPage">
+            <section class="section hero-action-card" onclick="openCreateModal()">
+                <div class="hero-action-top">
+                    <button type="button" class="hero-new-btn" onclick="event.stopPropagation(); openCreateModal()"><span class="hero-plus-circle">+</span><span data-i18n="newClientBtn">تسجيل عميل جديد</span></button>
+                    <span style="font-size:20px;opacity:0.92;font-weight:900;">‹</span>
+                </div>
+            </section>
             <section class="section stats-grid" id="statsGrid"></section>
             <section class="section card">
                 <div class="teams-top-bar"><div style="font-size:14px;font-weight:900;color:var(--text);" data-i18n="printReportsTitle">الطباعة والتقارير</div></div>
@@ -450,7 +450,7 @@
         <div id="teamsPage" style="display:none;">
             <section class="section card">
                 <div class="teams-top-bar">
-                    <div><h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);" data-i18n="teamsPageTitle">فرق SP2 الميدانية</h2><div style="font-size:13px;color:var(--text-muted);margin-top:2px;" data-i18n="teamsPageSub">إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي</div></div>
+                    <div><h2 style="margin:0;font-size:18px;font-weight:900;color:var(--text);" data-i18n="teamsPageTitle">فرق SP2 الميدانية</h2></div>
                     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                         <input type="text" id="teamInqSearch" dir="ltr" inputmode="numeric" oninput="renderTeamsPage()" placeholder="بحث برقم INQ..." data-i18n-placeholder="searchInqPlaceholder" style="width:auto;min-width:150px;padding:7px 10px;font-size:12.5px;">
                         <input type="date" id="teamDateFilter" onchange="renderTeamsPage()" style="width:auto;min-width:155px;">
@@ -844,7 +844,7 @@
                 allMonths: 'كل الشهور', exportExcelBtn: 'تصدير شيت إكسل', clientsArchiveTitle: 'سجل طلبات العملاء',
                 clientUnit: 'عميل', noOrdersMsg: 'لا توجد طلبات مسجلة', searchOrdersPlaceholder: 'ابحث بالعميل، الجوال، العنوان، أو رقم INQ...',
                 searchInqPlaceholder: 'بحث برقم INQ...', searchExpPlaceholder: 'ابحث بـ INQ، المادة، الفاتورة، أو المشرف...',
-                teamsPageTitle: 'فرق SP2 الميدانية', teamsPageSub: 'إتمام الطلبات حسب INQ، تأكيد الإسناد، والتقييم التلقائي',
+                teamsPageTitle: 'فرق SP2 الميدانية', teamsPageSub: '',
                 showAllDays: 'عرض كل الأيام', dailySummaryBtn: 'ملخص اليوم للجروب', expensesFormTitle: 'تسجيل المصروفات',
                 reportMonthLbl: 'شهر التقرير:', exportCsvBtn: 'تصدير CSV', dateLbl: 'التاريخ', paymentLbl: 'طريقة الدفع',
                 invoiceLbl: 'رقم الفاتورة', supervisorLbl: 'اسم المشرف', invoiceItemsTitle: 'بنود الفاتورة',
@@ -915,7 +915,7 @@
                 allMonths: 'All Months', exportExcelBtn: 'Export Excel', clientsArchiveTitle: 'Clients Archive',
                 clientUnit: 'clients', noOrdersMsg: 'No orders recorded', searchOrdersPlaceholder: 'Search client, phone, address, INQ...',
                 searchInqPlaceholder: 'Search INQ...', searchExpPlaceholder: 'Search INQ, material, invoice...',
-                teamsPageTitle: 'SP2 Field Teams', teamsPageSub: 'Complete orders by INQ & confirm assignment',
+                teamsPageTitle: 'SP2 Field Teams', teamsPageSub: '',
                 showAllDays: 'All Days', dailySummaryBtn: 'Daily Summary', expensesFormTitle: 'Record Expenses',
                 reportMonthLbl: 'Report Month:', exportCsvBtn: 'Export CSV', dateLbl: 'Date', paymentLbl: 'Payment',
                 invoiceLbl: 'Invoice No.', supervisorLbl: 'Supervisor', invoiceItemsTitle: 'Invoice Items',
@@ -1345,7 +1345,7 @@
                 const nowIso = new Date().toISOString(), existing = editId ? orders.find(x => x.id === editId) : null;
                 const record = normalizeOrderRecord({
                     id: editId || ('ord-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
-                    inquiry, status, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(existing?.teamConfirmed),
+                    inquiry, status, assignedTeam: document.getElementById('teamInput').value || '', teamConfirmed: Boolean(document.getElementById('teamInput').value),
                     client, date: document.getElementById('dateInput').value || getTodayKey(), address, phone, description,
                     amount: roundMoney(document.getElementById('amountInput').value), paymentMethod: document.getElementById('paymentInput').value || '',
                     invoiceTime: existing?.invoiceTime || nowIso, updatedAt: nowIso
@@ -1411,8 +1411,9 @@
             const m1 = calcTeamMetrics('team1', d, q), m2 = calcTeamMetrics('team2', d, q), cur = t('currency');
             document.getElementById('teamsSummaryStats').innerHTML = `<div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTotalTeamTasks')}</div><span class="stat-icon">👥</span></div><div class="stat-value">${m1.total + m2.total}</div><div class="stat-sub">${t('statTotalTeamTasks')}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam1Collected')}</div><span class="stat-icon">1</span></div><div class="stat-value">${formatMoney(m1.collected)} ${cur}</div><div class="stat-sub">${m1.ratingLabel}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('statTeam2Collected')}</div><span class="stat-icon">2</span></div><div class="stat-value">${formatMoney(m2.collected)} ${cur}</div><div class="stat-sub">${m2.ratingLabel}</div></div><div class="card stat-box"><div class="stat-top"><div class="stat-label">${t('totalLbl')}</div><span class="stat-icon">Σ</span></div><div class="stat-value">${formatMoney(m1.collected + m2.collected)} ${cur}</div><div class="stat-sub">${t('totalLbl')}</div></div>`;
             document.getElementById('teamsGrid').innerHTML = ['team1', 'team2'].map(id => {
-                const m = id === 'team1' ? m1 : m2, tName = id === 'team1' ? t('team1Full') : t('team2Full'), otherTeam = id === 'team1' ? 'team2' : 'team1';
-                return `<article class="card team-card ${id === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(tName)}</h3><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('confirmRateLbl')} ${m.confirmed}/${m.total} (${m.confirmRate}%) • ${t('completionRateLbl')} ${m.completionRate}%</div></div><div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div></div><div class="team-orders-list">${m.list.length ? m.list.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}<div class="team-order-meta"><span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span><span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span><span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span><span>${t('assignmentColon')} <strong>${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')}</strong></span></div></div></div><div class="team-order-actions"><button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? t('cancelConfirmBtn') : t('confirmAssignBtn')}</button>${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}<button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">${t('transferToLbl')} ${getTeamLabel(otherTeam)}</button><button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button></div></div>`).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}</div></article>`;
+                const m = id === 'team1' ? m1 : m2, tName = id === 'team1' ? t('team1Full') : t('team2Full');
+                const logRows = m.list.map((o, idx) => `<tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 8px;">${idx + 1}</td><td style="padding:7px 8px;" dir="ltr">${escapeHtml(o.inquiry)}</td><td style="padding:7px 8px;">${escapeHtml(o.client)}</td><td style="padding:7px 8px;" dir="ltr">${escapeHtml(o.date)}</td><td style="padding:7px 8px;">${escapeHtml(trStatus(o.status))}</td><td style="padding:7px 8px;" dir="ltr">${formatMoney(o.amount)} ${cur}</td></tr>`).join('');
+                return `<article class="card team-card ${id === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(tName)}</h3><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('completionRateLbl')} ${m.completionRate}%</div></div><div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div></div><div class="team-orders-list">${m.list.length ? m.list.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}<div class="team-order-meta"><span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span><span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span><span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span><span>${t('assignmentColon')} <strong>${t('confirmedLbl')}</strong></span></div></div></div><div class="team-order-actions">${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}<button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button></div></div>`).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}</div>${m.list.length ? `<div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-strong);"><div style="font-size:13px;font-weight:900;color:var(--text);margin-bottom:8px;">سجل الطلبات المحولة (${m.list.length})</div><div class="table-scroll"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:460px;"><thead><tr style="background:var(--blue-soft);color:var(--primary-hover);"><th style="padding:7px 8px;text-align:right;">#</th><th style="padding:7px 8px;text-align:right;">INQ</th><th style="padding:7px 8px;text-align:right;">العميل</th><th style="padding:7px 8px;text-align:right;">التاريخ</th><th style="padding:7px 8px;text-align:right;">الحالة</th><th style="padding:7px 8px;text-align:right;">المبلغ</th></tr></thead><tbody>${logRows}</tbody></table></div></div>` : ''}</article>`;
             }).join('');
         }
         function shareTeamsDailySummary() { const d = document.getElementById('teamDateFilter').value || getTodayKey(), m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d); sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nTEAM 1 > Mousa: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nTEAM 2 > ESLAM: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`); }
