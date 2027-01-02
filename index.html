@@ -701,7 +701,7 @@
                 </div>
                 <div style="margin-top:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:12px;">
                     <label class="field-label" for="teamInput" data-i18n="assignTeamLbl">تحويل الطلب إلى فريق (اختياري)</label>
-                    <select id="teamInput"><option value="" data-i18n="teamUnassigned">غير محوّل</option><option value="team1" data-i18n="team1Short">الفريق 1</option><option value="team2" data-i18n="team2Short">الفريق 2</option></select>
+                    <select id="teamInput"><option value="" data-i18n="teamUnassigned">غير محوّل</option><option value="team1" data-i18n="team1Short">TEAM 1 &gt; Mousa</option><option value="team2" data-i18n="team2Short">TEAM 2 &gt; ESLAM</option></select>
                 </div>
                 <div class="form-grid form-grid-2" style="margin-top:12px;">
                     <div><label class="field-label" for="clientInput" data-i18n="clientNameLbl">اسم العميل</label><input type="text" id="clientInput" required></div>
@@ -875,11 +875,11 @@
                 payCash: 'كاش', payBank: 'تحويل بنكي', payCard: 'شبكة', payUnknown: 'غير محدد',
                 stAll: 'الكل', stInProgress: 'قيد التنفيذ', stCompleted: 'مكتمل', stPendingTransfer: 'بانتظار التحويل',
                 stInspection: 'معاينة', stMaintenance: 'صيانة', stQuote: 'طلب عرض سعر', stCancelRequest: 'طلب الغاء',
-                teamUnassigned: 'غير محوّل', team1Short: 'الفريق 1', team2Short: 'الفريق 2',
-                team1Full: 'الفريق الأول (SP2 - T1)', team2Full: 'الفريق الثاني (SP2 - T2)',
+                teamUnassigned: 'غير محوّل', team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
+                team1Full: 'TEAM 1 > Mousa', team2Full: 'TEAM 2 > ESLAM',
                 statTotalOrders: 'إجمالي الطلبات', statActiveOrders: 'قيد التنفيذ', statDoneOrders: 'المكتمل',
                 statTotalAmount: 'إجمالي المصروفات', statTotalTeamTasks: 'الفرق الميدانية',
-                statTeam1Collected: 'محصّل الفريق 1', statTeam2Collected: 'محصّل الفريق 2',
+                statTeam1Collected: 'محصّل TEAM 1 > Mousa', statTeam2Collected: 'محصّل TEAM 2 > ESLAM',
                 statRecords: 'السجلات', statTotalSales: 'إجمالي المبيعات', statNetProfit: 'صافي الربح',
                 statExpRatio: 'نسبة المصروفات / المبيعات', voucherUnit: 'سند', noData: 'لا توجد بيانات',
                 noExpensesPeriod: 'لا توجد مصروفات في هذه الفترة', printShort: 'طباعة', imgShort: 'صورة',
@@ -946,11 +946,11 @@
                 payCash: 'Cash', payBank: 'Bank', payCard: 'Card', payUnknown: 'Unspecified',
                 stAll: 'All', stInProgress: 'In Progress', stCompleted: 'Completed', stPendingTransfer: 'Pending Transfer',
                 stInspection: 'Inspection', stMaintenance: 'Maintenance', stQuote: 'Quote', stCancelRequest: 'Cancelled',
-                teamUnassigned: 'Unassigned', team1Short: 'Team 1', team2Short: 'Team 2',
-                team1Full: 'Team 1 (SP2 - T1)', team2Full: 'Team 2 (SP2 - T2)',
+                teamUnassigned: 'Unassigned', team1Short: 'TEAM 1 > Mousa', team2Short: 'TEAM 2 > ESLAM',
+                team1Full: 'TEAM 1 > Mousa', team2Full: 'TEAM 2 > ESLAM',
                 statTotalOrders: 'Total Orders', statActiveOrders: 'In Progress', statDoneOrders: 'Completed',
                 statTotalAmount: 'Total Expenses', statTotalTeamTasks: 'Team Tasks',
-                statTeam1Collected: 'Team 1 Total', statTeam2Collected: 'Team 2 Total',
+                statTeam1Collected: 'TEAM 1 > Mousa Total', statTeam2Collected: 'TEAM 2 > ESLAM Total',
                 statRecords: 'Records', statTotalSales: 'Total Sales', statNetProfit: 'Net Profit',
                 statExpRatio: 'Expense Ratio', voucherUnit: 'vouchers', noData: 'No Data',
                 noExpensesPeriod: 'No expenses in this period', printShort: 'Print', imgShort: 'Image',
@@ -1296,7 +1296,7 @@
         function downloadCurrentSnapshot() { if (!currentSnapshotBlob) return; const url = URL.createObjectURL(currentSnapshotBlob), a = document.createElement('a'); a.href = url; a.download = currentSnapshotFilename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
         async function shareCurrentSnapshotImageOnly() { if (!currentSnapshotBlob) return; if (navigator.share && navigator.canShare) { const f = new File([currentSnapshotBlob], currentSnapshotFilename, { type: 'image/png' }); if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } downloadCurrentSnapshot(); }
         function sendWhatsAppTextOnly(text) { if (!text) return; window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); }
-        function buildClientWhatsAppText(o) { return [`تقرير زيارة ميدانية - قسم SP2`, `INQ: ${o.inquiry}`, `الحالة: ${o.status}`, `التاريخ: ${o.date}`, `العميل: ${o.client}`, `الجوال: ${o.phone}`, `العنوان: ${o.address}`, `الخدمة: ${o.description}`, `المبلغ: ${formatMoney(o.amount)} ر.س`, o.paymentMethod ? `الدفع: ${o.paymentMethod}` : ''].filter(Boolean).join('\n'); }
+        function buildClientWhatsAppText(o) { return [`تقرير زيارة ميدانية - قسم SP2`, `INQ: ${o.inquiry}`, `الحالة: ${o.status}`, `الفريق: ${getTeamLabel(o.assignedTeam)}`, `التاريخ: ${o.date}`, `العميل: ${o.client}`, `الجوال: ${o.phone}`, `العنوان: ${o.address}`, `الخدمة: ${o.description}`, `المبلغ: ${formatMoney(o.amount)} ر.س`, o.paymentMethod ? `الدفع: ${o.paymentMethod}` : ''].filter(Boolean).join('\n'); }
         function shareWhatsAppClient(id) { const o = orders.find(x => x.id === id); if (o) openWhatsAppImageSheet(buildClientSheetHtml(o), `SP2_${o.inquiry}.png`, buildClientWhatsAppText(o), `${t('snapshotTitle')} (${o.inquiry})`); }
         function shareWhatsAppClientText(id) { const o = orders.find(x => x.id === id); if (o) sendWhatsAppTextOnly(buildClientWhatsAppText(o)); }
         function printClient(id) { const o = orders.find(x => x.id === id); if (!o) return; document.getElementById('printArea').innerHTML = buildClientSheetHtml(o); window.print(); }
@@ -1414,7 +1414,7 @@
                 return `<article class="card team-card ${id === 'team2' ? 'team-2' : ''}"><div class="team-head"><div><h3 class="team-title">${escapeHtml(tName)}</h3><div style="font-size:12px;color:var(--text-muted);margin-top:3px;">${t('confirmRateLbl')} ${m.confirmed}/${m.total} (${m.confirmRate}%) • ${t('completionRateLbl')} ${m.completionRate}%</div></div><div class="rating-pill">${escapeHtml(m.ratingLabel)} • ${m.completed}/${m.total}</div></div><div class="team-orders-list">${m.list.length ? m.list.map(o => `<div class="team-order-row"><div class="team-order-top"><div><strong>INQ ${escapeHtml(o.inquiry)}</strong> — ${escapeHtml(o.client)}<div class="team-order-meta"><span>${t('statusColon')} <strong>${escapeHtml(trStatus(o.status))}</strong></span><span>${t('dateColon')} <span dir="ltr">${escapeHtml(o.date)}</span></span><span>${t('amountColon')} <strong>${formatMoney(o.amount)} ${cur}</strong></span><span>${t('assignmentColon')} <strong>${o.teamConfirmed ? t('confirmedLbl') : t('awaitingConfirmLbl')}</strong></span></div></div></div><div class="team-order-actions"><button type="button" class="btn-sm ${o.teamConfirmed ? 'btn-soft' : 'btn-blue'}" onclick="toggleTeamConfirm('${o.id}')">${o.teamConfirmed ? t('cancelConfirmBtn') : t('confirmAssignBtn')}</button>${o.status !== 'مكتمل' ? `<button type="button" class="btn-sm btn-primary" onclick="completeTeamOrderByInq('${o.id}')">${t('completeOrderBtn')}</button>` : ''}<button type="button" class="btn-sm btn-soft" onclick="reassignTeamOrder('${o.id}', '${otherTeam}')">${t('transferToLbl')} ${getTeamLabel(otherTeam)}</button><button type="button" class="btn-sm btn-soft" onclick="printClient('${o.id}')">${t('printShort')}</button><button type="button" class="btn-sm btn-primary" onclick="shareWhatsAppClient('${o.id}')">${t('imgShort')}</button><button type="button" class="btn-sm btn-blue" onclick="shareWhatsAppClientText('${o.id}')">${t('textShort')}</button></div></div>`).join('') : `<div class="empty-box">${t('noAssignedOrders')}</div>`}</div></article>`;
             }).join('');
         }
-        function shareTeamsDailySummary() { const d = document.getElementById('teamDateFilter').value || getTodayKey(), m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d); sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nالفريق 1: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nالفريق 2: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`); }
+        function shareTeamsDailySummary() { const d = document.getElementById('teamDateFilter').value || getTodayKey(), m1 = calcTeamMetrics('team1', d), m2 = calcTeamMetrics('team2', d); sendWhatsAppTextOnly(`ملخص فرق SP2 (${d})\nTEAM 1 > Mousa: ${m1.total} | ${m1.completed} | ${m1.confirmed} | ${formatMoney(m1.collected)} ر.س\nTEAM 2 > ESLAM: ${m2.total} | ${m2.completed} | ${m2.confirmed} | ${formatMoney(m2.collected)} ر.س`); }
 
         function syncExpenseMonthFromToolbar() { document.getElementById('expMonthFilter').value = document.getElementById('expToolbarMonth').value; renderExpenses(); }
         function syncExpenseMonthFromFilter() { document.getElementById('expToolbarMonth').value = document.getElementById('expMonthFilter').value; renderExpenses(); }
@@ -1944,7 +1944,7 @@
                 saveDeletedIds();
 
                 const mergedOrders = mergeRecordsByUpdatedAt(orders, latestRemoteOrders, normalizeOrderRecord, deletedOrderIds);
-                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord, deletedExpenseIds);
+                const mergedExpenses = mergeRecordsByUpdatedAt(expenses, latestRemoteExpenses, normalizeExpenseRecord, deletedOrderIds);
 
                 await setDoc(docRef, {
                     orders: mergedOrders,
